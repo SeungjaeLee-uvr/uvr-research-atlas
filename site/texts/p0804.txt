@@ -1,0 +1,440 @@
+
+=== PAGE 1 ===
+Indoor Orientation tracking method using ubiTrack*  
+                                                                 
+* This work was supported by DSE of SEC in  Korea 
+ 
+Woojin Jung and Woontack Woo 
+ 
+GIST U-VR Lab. 
+Gwangju 500-712, S.Korea 
++82-(0)62-970-2226 
+{wjung, wwoo}@gist.ac.kr 
+ 
+ 
+ABSTRACT 
+ 
+In this paper, we propose the indoor orientation tracking 
+method using ubiTrack. In ubiquitous computing 
+environment location is one of the important contexts 
+which are used context-awar e service. Necessity of 
+orientation tracking is considered as well as location 
+tracking in order to provide the more intelligent services. 
+To know orientation of a user or device, we attach two 
+infrared receiver modules in ubiTrack receiver. Two IR 
+receiver modules attached in the ubiTrack receiver track 
+location of themselves and they  can track their orientation 
+from their location information in order to know the 
+location and orientation of a user and device. Two IR 
+receiver modules provide the user with information of the 
+each location and orientation a nd size of a user and device 
+from the each location informa tion. The ubiTrack receiver 
+attached on the device broadcasts location information of a 
+device to the environment. Thus, the proposed method can 
+provide the user with the location and orientation from the 
+condition that user’s privacy problem is guaranteed. 
+Experimental results show that it has an error within 15 
+degrees when tracks orientation of a device in home 
+environment. The proposed method can be applied to many 
+LBS gearing the context-aware services in ubiquitous 
+computing environment. 
+Keywords: ubiquitous computing, context tracking, 
+location, orientation, LBS 
+ 
+ 
+1. INTRODUCTION 
+ 
+In ubiquitous computing environments, the environments 
+recognize users’ context and provide personalized services 
+anywhere at any time. To realize these environments, many 
+research organizations have studied on context awareness 
+and have developed various a pplications exploiting context 
+[1-3]. Even though they deal with different context 
+according to their services, lo cation information has been 
+utilized as a common factor. In this sense, the location 
+information has considered as important information to 
+realize ubiquitous computi ng environments. Recently, 
+studies on orientation-aware as well as location-aware have 
+grown increasingly. 
+Currently, various location tracking systems have been 
+developed in order to track users in indoor. Cricket 
+compass [4] developed by MIT uses a RF and ultrasound 
+signal, added the some ultrasound receiver modules in the 
+traditional Cricket. Thus, it can track the location and 
+orientation of a user and device. But when track location of 
+a user and several devices in same time, a server which 
+manages location information of devices is need. It is a 
+disadvantage where ubiquitous computing aims 
+decentralized environments. Active Badge [5] developed 
+by AT&T uses a RF and ultrasound such as Cricket but it 
+has a privacy problem because  it consists of an active 
+sensor and several passive beacons. UbiTrack [6] which is 
+infrared-based indoor location tracking system has 
+advantages of simple operation and consideration of 
+privacy problem. However, it is a difficult to recognize the 
+specific contexts of a user  and device because it cannot 
+track orientation of a user and device. 
+ In this paper we propose the orientation tracking method 
+using ubiTrack. We connect two IR receiver modules using 
+a different ID to ubiTrack receiver not only one. Two IR 
+receiver modules are attached at any place where a user 
+want because they are connect ed as long wire. And mobile 
+device attached on a device broadcasts its information. 
+ Proposed method has three advantages. First, ubiTrack 
+receiver can recognize the orient ation of a user and device 
+using two IR receiver modul es which have each ID. 
+Second, we minimize inconvenience, which a user always 
+handles the mobile device, attaching two IR receiver 
+modules on the shoulder. Lastly, a mobile device attached 
+
+=== PAGE 2 ===
+on a device broadcasts to the user’s mobile device using 
+wireless LAN (IEEE 802.11b). Thus, it can be aware 
+location and orientation in the condition where the privacy 
+of the user is not violated. 
+ This paper is organized as follows. In chapter 2, we 
+describe architecture of proposed method and orientation 
+tracking method. In chapter 3,  we verify the accuracy and 
+performance of proposed method. Various applications are 
+explained in chapter 4. Finally, we mention conclusion and 
+future works in chapter 5. 
+ 
+ 
+2. ORIENTATION tracking METHOD 
+USING UBITRACK 
+ 
+We propose the orientation tracking method using 
+ubiTrack which provides orientation information which is 
+one of the important contexts to context-aware application. 
+This method can be aware orientation information as well 
+as location using two IR r eceiver modules. We can be 
+aware the location and orientation of not only a user but 
+also a device in same time by broadcasting a deivce’s 
+location and orientation information to environment. We 
+attached two IR receiver moduels on the shoulder by 
+connecting with wire in order to be appropriate in mobile 
+environment.  
+ 
+2.1 System architecture 
+ 
+Figure 1 is a diagram of ubiTrack receiver part. If 
+ubiTrack transmitters emit IR signal with each ID, two IR 
+receiver modules receive each ID according to their 
+location. The signal which is received in ubiTrack receiver 
+is transferred to ubiTrack recei ver, and in there the signal 
+restores the ID presented each sensenig areas [6]. The ID of 
+each sesnsing areas received in ubiTrack receiver is 
+transferred to the PDA of a user or device using serial 
+communication (RS232C). The ID is transformed the 
+coordinates, such as (x, y). Using this coordinates, the PDA 
+of a user or device generates the middle point of each 
+sesner location, width, and orientation in orienetation 
+analysis part. Lastlly the location, width, and orientation 
+generated by orientation analysis part are transferred by 
+wirelss LAN (IEEE 802.11b) to the wireless network  
+ 
+2.2 direction recognition techniques  
+ 
+We use two IR receiver modules in order to be aware the  
+  
+Figure 1 diagram of ubiTrack receiver 
+ 
+ 
+Figure 2 ubiTrack receiver 
+orientation. Two receiver modul es have each ID, such as 
+right and left. Two receive r modules are aware of 
+orientation of a device usi ng the each location infroamtion 
+of two IR receiver modules. Figure 3 shows the method of 
+orientation tracking. Six circles are IR sensing areas 
+generated by IR transmitters attached on the ceiling. We 
+attach two IR receiver modules to the each-sdie of a device 
+which we want to know the location and orientation. The 
+device location is presented as the center point (x, y) 
+between two IR receiver modules. ‘ ℓ ’ is the measuring 
+width of a device, which is a distance between two IR 
+receiver modules as shown ta ble 1. Proposed method can 
+be aware 2-dimensional location. It is realer than 
+conventional systems which can be aware only 1-
+demensional location such as a point. Then, it can be aware 
+orientation ( θ) using each location of two IR receiver 
+modules. If left and upside point is (0, 0), Θ is an angle 
+between the north direction and the forward direction of a 
+device. So, if the forward direc tion of a device is headed to 
+north, orientation of this device is 0 degree.  
+The mobile device attached on the device which we want 
+to know location broadcasts its location and orientation 
+information to the environment. The conventional systems 
+caused the user’s privacy problem because the environment 
+managed information of a user and a device. The 
+information of a user is recognized by the mobile device of 
+a user. In case of a device, the mobile device attached on a 
+device broadcasts its information to the environment. The 
+user’s mobile device recognizes a device’s information 
+
+=== PAGE 3 ===
+with 
+ 
+Figure 3 orientation tracking mothod 
+ 
+ 
+Table 1 computation of location, length, and orientation 
+ 
+a user’s information using broadcasted information of 
+decvcie without a server. Thus the propsed method can be 
+aware location of a user and a device decreasing the user’s 
+privacy problem.  
+We divide the IR receive r modules from the ubiTrack 
+receiver. To receive IR signa ls, a user take the ubiTRack 
+receiver classical ubiTrack para llel to the ceiling. However 
+we can be aware location and orientation although a user 
+takes the ubiTrack receiver divideing the IR receiver 
+modules from ubiTrack receiver and attaching them on the 
+shoulders. 
+ 
+ 
+3. EXPERIMENT 
+ 
+To know the characteristic and error of proposed method, 
+we meausered location and orientation of the TV and the 
+sofa in ubiHome [7] which is a smart home test bed.  
+Figure 4 shows the method of experiment. As seen figure 4, 
+we attached two IR receiver modules on both side of a safa. 
+We changed orientation of a sofa from 0 degree and 90 
+degree. The physical width of a sofa is 180cm. To increase 
+the trustness, we used 100 IR signals received from the IR 
+transmitters per each orientation to experiments. And like 
+of a sofa we attached two IR receiver moidules on the both-
+side of a TV, fixed left side, and changed orientation of a 
+TV from 0 degree to 90 degree. Then we measured location, 
+width, and orientation of a TV. Also in case of TV, we 
+used 100 IR samples per each orientation to the 
+experiments. Figure 5(a) is a picture of ubiHome test bed, 
+where ubiTrack is established, and figure 5(b) shows that 
+ubiTrack receiver is attached on the sofa. 
+ 
+Figure 4 measurement method of a sofa’s orientation 
+ 
+ 
+Figure 5 experimental set-up 
+ 
+Table 2 shows the width and orientation which is 
+measured by changing 10 degrees as shown in figure 4. 
+Figure 6 shows errors of TV and sofa orientation. As 
+shown in figure 6, the measured orientation has errors 
+within 15 degrees. Figure 7 shows errors of measuered 
+width of a TV and a sofa. In this experiment, the TV has an 
+error rate of maximum 24% and the sofa has an error rate 
+of maximnum 10%. However in this experiment, we can 
+find some rules. That is the r eason that the cause of errors 
+is difference between each sensing area generated by 
+ubiTrack transmitters.  
+Figure 8 shows the cause of errors. The casue of errors is 
+that ubiTrack used proximity method in location tracking. 
+Although two IR receiver moduels ’ location is different, if 
+two IR receiver modules exist in same sensing area, two IR 
+receiver modules is recognized that they are in same area. 
+For example, in figure 8, the location of two IR receiver 
+modules, which are a and b, are not same. But because two 
+IR receiver modules are same sensing area, both of two IR 
+
+=== PAGE 4 ===
+receiver modules’ locations are c. This means meauserd  
+Table 2 measurement of orientation and legth 
+-20
+-15
+-10
+-5
+0
+5
+10
+15
+0 1 02 03 04 05 06 07 08 09 0
+angle (degree)
+error (degree)
+TV sofa
+ 
+Figure 6 orientation errors of TV and sofa 
+-40
+-30
+-20
+-10
+0
+10
+20
+30
+40
+0 1 02 03 04 05 06 07 08 09 0
+angle (degree)
+error (cm)
+TV sofa
+ 
+Figure 7 length errors of TV and sofa 
+ 
+locations of a and b are same. In this sequence there are 
+errors about location. So width and orientation 
+informations have errors b ecause the location information 
+having errors is used in calculcation.  
+In order to decrease of errors, we shold make each IR 
+sensing areas equal and small. The Errors of the proposed 
+method are generated because the sizes of each IR senging 
+ares are different and the sizes  of some IR sesing areas are 
+big, approximately 2500cm 2. Thus if we mke the IR 
+sensing areas smaller and equaler than now, we can 
+decrease errors of measuered location, width, and 
+orientation of a user and a device. To change sizes of IR 
+sensing areas, we have to change the arrangement of 
+transmitters attached on the ceiling.  
+ 
+Orienataion 
+Figure 8 cause of error  
+ 
+Figure 9 sensing area according to arrangement of IR 
+transmitters 
+ 
+Figure 9 shows IR sesnig areas according to each 
+arrangement. Figure 9(a) is the current arrangement of 
+ubiTrack transmitters. The current arrangement is a grid 
+shape. We expressed the each sensing areas according to 
+distance of each transmitters in fugire 10. In figure 10, the 
+the smallest and equalest dist ance of each sensing area, A, 
+B, and C, is 90cm. Figure 9(b) shows triangle shape 
+arrangement of transmitters. The change of each sensing 
+area according to distance of transmitters is shown in figure 
+11. In figure 11, we can know that the smallest and 
+equalest distance of each sesing area, A, B, and C, is 94cm. 
+In this point, each sensing area is about 1500cm 2, 1500 cm2, 
+and 1000 cm 2. This means that the triangle-shape 
+arrangement of ubiTrack ttracnmitters has more accurate 
+than the grid-shape arrangement. Thus we can decrease 
+errors by changing the arrangement of transmitters to 
+triangle-shape.  
+ 
+ 
+4. APPLICATION 
+ 
+ The proposed method can be used in many location-
+based services. First we applied it to context-aware media 
+service [8]. The context-awaer  media service provides user 
+(degree) 
+TV orientation  
+(degree) 
+sofa orientation 
+(degree) 
+TVlength 
+(cm) 
+Sofa lenght 
+(cm) 
+0 0 0 135 180 
+10 0 0 135 180 
+20 17.70 13.76 142.2 185.4 
+30 44.70 33.25 127.35 162 
+40 44.70 33.25 127.35 162 
+50 44.70 56.17 127.35 162 
+60 56.17 56.17 162.45 162 
+70 63.62 75.66 100.8 185.4 
+80 71.08 75.66 142.2 185.4 
+90 90 90 135 180 
+
+=== PAGE 5 ===
+services of music, TV, and movie according to location of a 
+user. If the direction of a user is face to a TV, we assume  
+0
+1000
+2000
+3000
+4000
+5000
+6000
+74 76 78 80 82 84 86 88 90 92 94 96 98 100 102 104
+Interval between transmitters (cm)
+sub-area (㎠) A'
+B'
+C'
+D'
+E'
+ 
+Figure 10 when the arrangement of transmitters is a gird-shape, 
+ IR sesning area according to distance of transmitters  
+0
+1000
+2000
+3000
+4000
+5000
+6000
+86 90 94 98 102 106 110 114 118 122 126 130 134 138
+distance between transmitters (cm)
+sub-area (㎠)
+A
+B
+C
+ 
+Figure 11 when the arrangement of transmitters is a triangle-shape, 
+ IR sesning area according to distance of transmitters  
+ 
+that the user has an intention of watching TV. So if the 
+difference of angles between orientations of a user and a 
+deivce, TV service is provide d to the user because the 
+context-aware media service assume that thee user has an 
+intention of watching TV. Although the user exist in near 
+the TV, if the user is in beside or back of the TV, the 
+context-aware media service a ssume that the user doesn’t 
+have an intention of watching TV. So in that case the TV 
+service is not provided to the user. The second application 
+is the viewfinder. Viewfiner shows location of devices well 
+as the location of the user. This application is user-centric 
+system. If user’s view direction is changed, the map is 
+changed according to user’s view direction. Thus the 
+viewfinder can prodvie the easy tracking of devices.  
+ 
+ 
+5. CONCLUSION AND FUTURE WORKS 
+ 
+ In this paper, we proposed indoor orientation-aware 
+method using ubiTrack as well as location of a user and a 
+deivce. We use two IR receiver modules in order to be 
+aware the orientatin. The mobile device of a device 
+broadcasts its information about location, width, and 
+orientation. We divided th e IR receiver modules from 
+ubiTrack receiver by connec ting wire. Thus proposed 
+method has advantages of as following. First the proposed 
+method can be aware the orientation and width of a user 
+and a device as well as locati on by using two IR receiver 
+modules. Second it considers a user’s privacy by 
+broadcasting its information to the environment. Lastly we 
+can set free two hands by di viding IR receiver modules 
+from ubiTrack receiver and attaching them on the shoulder.  
+ The propoed method has an advantage that it needs low 
+conputing power due to usage of proximity method. 
+However, on the other hand due to this reason it is aware 
+only approximate location. So we will increase the 
+accuracy of this method by using probability approach.  
+  
+ 
+REFERENCE 
+ 
+[1] Seiie Jang and Woontack Woo, "ubi-UCAM: A Unified 
+Context-Aware Application Model," LNAI/LNCS 
+(Context03), pp. 178-189, 2003.  
+[2] Gregory D. Abowd, Anind Dey, Robert Orr and Jason 
+Brotherton, "Context tracking in Wearable and 
+Ubiquitous Computing," 1st International Symposium 
+on Wearable Computers, pp. 179-180, 1997.  
+[3] Cooperstock, J.R., Tanikoshi, K., Beirne, G., Narine, T. 
+and Buxton, W., "Evolution of a Reactive 
+Environment," CHI '95, pp. 170-177, 1995.  
+[4] N. Priyantha, A. Miu, H. Balakrishnan, S. Teller, "The 
+Cricket Compass For Context-Aware Mobile 
+Applications," ACM MobiCom 2001, pp. 1-14.  
+ [5] RoyWant, Andy Hopper, Veronica Falcao and Jon 
+Gibbons, "The Active Badge Location System," ACM 
+Trans. Information Systems, pp. 91-102, 1992.  
+[6] Seokmin Jung and Woontack Woo. "ubiTrack: 
+Infrared-based user Tracking System for indoor 
+environment," ICAT, pp. 181 ~ 184, 2004.  
+[7] Y.Oh, W.Woo, "A unified Application Service Model 
+for ubiHome by Exploiting Intelligent Context 
+tracking," UCS2004.  
+ [8] C.Shin and W.Woo, "Conflict Resolution among Users 
+for Context-aware Media Services", KHCI2005, 
+pp.594~599, 2005  

@@ -1,0 +1,166 @@
+
+=== PAGE 1 ===
+VR Zen Garden: Designing a Virtual Environment for Stress Relief
+Hail Song*
+UVR Lab, GSCT , KAIST
+Jinseok Hong†
+UVR Lab, GSMV , KAIST
+Seonji Kim‡
+UVR Lab, GSCT , KAIST
+Kyung T aek Oh§
+AIRIS Lab, GSCT , KAIST
+Woontack Woo¶
+UVR Lab, GSCT , KAIST
+Sungyoung Kim||
+KAIST and RIT
+Demo Video:youtu.be/n2F5Gs9k41k
+Figure 1: System Overview. (a) Representative view of the VR Zen Garden. (b) Sand pattern raking interaction (cyan). (c) Object
+placement interaction (magenta). (d) 2D and 3D user interface components (green). (e) T op-down view of the entire VR scene.
+ABSTRACT
+We propose VR Zen Garden, a virtual reality (VR) application de-
+signed to support stress relief and meditation through interactive
+spatial soundscapes. The system enables users to create person-
+alized auditory environments by combining two key interactions:
+Object Placement , which spatializes sound-emitting objects, and
+Sand Pattern Raking , which modulates sound properties through
+visual patterns. These inputs are processed by the Sound Spatial-
+izer and the Metaphoric Sound Mixer , allowing users to intuitively
+shape immersive 3D soundscapes in real time. VR Zen Garden
+offers an engaging and embodied approach to mindfulness, high-
+lighting the potential of sound-driven design in immersive wellness
+applications.
+Index Terms: Virtual Reality (VR), Stress Relief, Mindfulness,
+Soundscape
+1 I NTRODUCTION
+Beyond its origins in entertainment, virtual reality (VR) now en-
+ables applications in education, therapy, and immersive wellness
+[5]. Its capacity to craft fully immersive environments supports
+stress relief and mindfulness practices. Prior research has demon-
+strated that VR-guided mindfulness interventions can reduce stress
+levels and facilitate effective relaxation experiences [3, 2].
+Despite these advances, limited work has examined how inter-
+active 3D spatial soundscapes and dynamically modifiable auditory
+*e-mail: hail96@kaist.ac.kr
+†e-mail: jindogliani@kaist.ac.kr
+‡e-mail: seonji.kim@kaist.ac.kr
+§e-mail: kennyhola@kaist.ac.kr
+¶e-mail: wwoo@kaist.ac.kr
+||e-mail: sungyoung.kim@kaist.ac.kr
+attributes can enhance stress relief in VR. Findings in psychoacous-
+tics highlight the emotional impact of sound: Juslin et al.[ 4] iden-
+tified correlations between timbral attributes and emotions. Sim-
+ilarly, Ahonen et al.[ 1] found that low-frequency stimulation sig-
+nificantly enhanced both physical and emotional relaxation, while
+reducing stress levels.
+To investigate whether spatial auditory cues are effective in in-
+ducing emotional relaxation, we propose the VR Zen Garden: an
+interactive VR system where users design and control personalized
+3D environment focusing on soundscapes through spatial object
+placement and sand pattern interactions. By leveraging intuitive
+design and responsive audio feedback, the system aims to support
+immersive, sound-driven stress relief experiences.
+2 S YSTEM OVERVIEW
+VR Zen Garden is an interactive system that links user actions in
+a virtual environment with dynamic spatial sound generation. The
+system combines user-driven interactions with real-time audio pro-
+cessing to create a personalized and immersive auditory experience
+for stress relief and mindfulness.
+Users engage with the system through two core interactions:
+placing objects that emit spatialized sounds and drawing sand pat-
+terns that influence how those sounds are modulated. These interac-
+tions are supported by two processing modules: the Sound Spatial-
+izer, which handles spatial rendering of object-based sounds, and
+the Metaphoric Sound Mixer, which modulates those sounds based
+on the visual layout of sand patterns.
+The system was implemented using Unity 2022.3.24f11 and was
+deployed on the Meta Quest 3 head-mounted display2.
+Object Placement. Users place sound-emitting objects into the VR
+Zen Garden using a 3D interface panel. Each object corresponds to
+a distinct auditory source (e.g., wind, insects, instruments), and the
+Sound Spatializer renders them in 3D space, with attenuation based
+on their distance and direction relative to the user. This mapping
+between visual objects and their corresponding auditory sources is
+1Unity:https://unity.com/
+2Meta Quest 3: https://www.meta.com/quest/quest-3/
+1383
+2026 IEEE Conference on Virtual Reality and 3D User Interfaces Abstracts and Workshops (VRW)
+979-8-3195-0529-3/26/$31.00 ©2026 IEEE
+DOI 10.1109/VRW70859.2026.00366
+2026 IEEE Conference on Virtual Reality and 3D User Interfaces Abstracts and Workshops (VRW) | 979-8-3195-0529-3/26/$31.00 ©2026 IEEE | DOI: 10.1109/VRW70859.2026.00366
+Authorized licensed use limited to: Korea Advanced Inst of Science & Tech - KAIST. Downloaded on July 22,2026 at 04:56:18 UTC from IEEE Xplore.  Restrictions apply. 
+
+=== PAGE 2 ===
+Figure 2: (a) System Diagram of VR Zen Garden. (b) Metaphoric Sound Mixer
+illustrated inFigure 3 , where each object is assigned a unique sound
+profile.
+Figure 3: Mapping between visual objects and auditory sources.
+Each placeable object represents a distinct sound-emitting source
+(e.g., wind, insects, instruments), which the Sound Spatializer ren-
+ders in 3D space.
+Sand Pattern Drawing. By sweeping a controller ray across the
+garden floor, users can draw patterns on a tiled grid (0.5m × 0.5m
+per cell). Each tile can be assigned one of five visual patterns:V erti-
+cal Wave, V ertical Linear , Horizontal Linear , Horizontal Wave,and
+Swirl, each corresponding to a specific audio preset: Bright, Warm,
+Meditative, Immersive, and Muted, respectively.
+Real-time Sound Mixing. The Metaphoric Sound Mixer dynam-
+ically adjusts the overall soundscape based on the user’s location
+within the pattern grid. Except for the Muted state, each preset is
+encoded as a 2D mixing vector— Meditative (0,0), Bright (0,1),
+Warm (1,0), Immersive (1,1)—and the final sound mix is interpo-
+lated from nearby cell values:
+wi = rmax − |puser − ci|rmax ,( a, b) = ∑i wi · (a, b)i∑i wi (1)
+Here,w i is a spatial weight assigned based on proximity to the
+user’s position puser, and (a, b)i is the mixing value of each pat-
+tern cell i. This ensures that closer patterns have more influence
+on the auditory output. The resulting value (a, b) determines the
+mixing characteristics of four primary audio presets, dynamically
+shaping the 3D soundscape as users move.
+3 C ONCLUSION
+We evaluated the effectiveness of VR Zen Garden in promoting
+stress relief through a user study with 36 participants, following
+a procedure adapted from [ 3]. Participants completed a stress-
+inducing task and were then assigned to either a traditional medita-
+tion session or an interactive session in the VR Zen Garden. Stress
+levels were assessed before and after the task using the State-Trait
+Anxiety Inventory (STAI) [6].
+Participants who used the VR Zen Garden reported a greater re-
+duction in stress levels (mean decrease of 24.75 points) compared to
+those in the meditation condition (mean decrease of 18.58 points).
+These results suggest that immersive, interactive soundscape envi-
+ronments may provide a more effective medium for stress relief in
+virtual reality settings.
+ACKNOWLEDGMENTS
+This research was supported by the MSIT(Ministry of Science and
+ICT), Korea, under the Graduate School of Metaverse Conver-
+gence support program(IITP-2026-RS-2022-00156435) supervised
+by the IITP(Institute for Information & Communications Technol-
+ogy Planning & Evaluation)
+REFERENCES
+[1] H. Ahonen, P. Deek, and J. Kroeker. Low frequency sound treatment
+promoting physical and emotional relaxation qualitative study. Inter-
+national Journal of Psychosocial Rehabilitation. V ol 17 (1) 45-58 This
+research was supported by a WLU SSHRCH internal grant , 2012. 1
+[2] R. R. Feinberg, U. Lakshmi, M. J. Golino, and R. I. Arriaga. ZenVR:
+Design Evaluation of a Virtual Reality Learning System for Medita-
+tion. In Proceedings of the 2022 CHI Conference on Human Factors
+in Computing Systems , CHI ’22, pp. 1–15. Association for Computing
+Machinery, New York, NY , USA, Apr. 2022. doi: 10.1145/3491102.
+3502035 1
+[3] D. Han, D. Kim, K. Kim, and I. Cho. Exploring the effects of vr activ-
+ities on stress relief: A comparison of sitting-in-silence, vr meditation,
+and vr smash room. In 2023 IEEE International Symposium on Mixed
+and Augmented Reality (ISMAR) , pp. 875–884. IEEE, 2023. 1, 2
+[4] P. N. Juslin and P. Laukka. Expression, perception, and induction of
+musical emotions: A review and a questionnaire study of everyday lis-
+tening. Journal of new music research, 33(3):217–238, 2004. 1
+[5] J. Ma, D. Zhao, N. Xu, and J. Yang. The effectiveness of immersive vir-
+tual reality (VR) based mindfulness training on improvement mental-
+health in adults: A narrative systematic review. EXPLORE, 19(3):310–
+318, May 2023. doi: 10.1016/j.explore.2022.08.001 1
+[6] C. D. Spielberger, F. Gonzalez-Reigosa, A. Martinez-Urrutia, L. F. Na-
+talicio, and D. S. Natalicio. The state-trait anxiety inventory.Revista In-
+teramericana de Psicologia/Interamerican journal of psychology , 5(3
+& 4), 1971. 2
+1384
+Authorized licensed use limited to: Korea Advanced Inst of Science & Tech - KAIST. Downloaded on July 22,2026 at 04:56:18 UTC from IEEE Xplore.  Restrictions apply. 

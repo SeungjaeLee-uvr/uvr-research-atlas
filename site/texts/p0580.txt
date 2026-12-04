@@ -1,0 +1,215 @@
+
+=== PAGE 1 ===
+Multi-layer Based Authoring Tool for Digilog
+Book∗
+Jonghee Park and Woontack Woo
+GIST U-VR Lab.
+500-712, Gwangju, S. Korea
+{jpark,wwoo}@gist.ac.kr
+Abstract. In this paper, we propose multi-layer based authoring tool
+for Digilog Book. The main feature is that a user can author some proper-
+ties of printed contents of a paper book. Those properties can be utilized
+for virtual contents authoring. The proposed authoring tool provides an
+interface to allocate some properties for printed contents. Those proper-
+ties are utilized in manipulating virtual contents. As a result, users can
+author a realistic Digilog Book.
+Keywords: augmented reality, authoring, layer, AR book, Digilog Book.
+1 Introduction
+Digilog Book [1] is an Augmented Reality (AR) book which provides additional
+information by stimulating human’s ﬁve senses with multimedia contents. Dig-
+ilog Book provides not only analog emotion of physical book, but also ﬁve senses
+experience of digital contents by combining advantages of paper books and mul-
+timedia content. The knowledge navigator [2] showed a good example in aspect
+of interaction between Digilog Book and human.
+Several AR authoring tools have been proposed. Mobile Augmented Reality
+System (MARS) [3] introduced time line based authoring for a mobile AR. It pro-
+vides Graphic User Interface (GUI) for non-programmers. If user attaches several
+multimedia contents to speciﬁc location invirtual space, end users can experience
+those contents in outdoor environments using a Head Mounted Display (HMD).
+Immersive authoring system for Tangible Augmented Reality (iaTAR) [4] intro-
+duced a component-based immersive authoring method. User can manipulate
+virtual objects by various tangible pads. However, previous works only focused
+on authoring properties of virtual contents without any considerations of con-
+tents in real space. Theref ore, previous authoring tools are general purposed
+authoring tool. In addition, there are no currently authoring tools available for
+Digilog book from our knowledge.
+In this paper, we propose a multi-layer based authoring tool for Digilog Book.
+The main feature is that a user can author some properties of printed contents
+∗ This research was supported by the CTI development project of KOCCA, MCST in
+S.Korea.
+S. Natkin and J. Dupire (Eds.): ICEC 5709, pp. 234–239, 2009.
+c© IFIP International Federation for Information Processing 2009
+
+=== PAGE 2 ===
+Multi-layer Based Authoring Tool for Digilog Book 235
+of a paper book. Those properties can be utilized for virtual contents authoring.
+The proposed authoring tool provides an interface to allocate some properties
+for printed contents. As a result, virtu al contents can be highly related with
+printed contents of a paper book.
+2 Multiple Layers Based Authoring Tool
+The proposed authoring tool is based on natural feature tracking method [5]. The
+architecture mainly consists of two components. The ﬁrst one is a multi-layer
+based authoring system. The other one is Digilog Book viewer. In multi-layer
+based authoring component, it recognize a page number from camera input im-
+ages using SIFT [6] features. After recognition phase, a user can start authoring
+tasks on the page via layer creation module. A user creates many layers by
+provided layer templates in layer creation module. Then, a user has to allocate
+some properties on each layer. The authoring information is stored in page man-
+ager module as a XML format. In Digilog Book viewer, it recognizes a page at
+real-time from camera captured images. After the page recognition, it loads a
+corresponding XML ﬁle from database and construct scene graph based on it.
+Finally, corresponding contents are augmented and a end user can interact with
+Digilog Book.
+Page Recognition
+Camera 
+Capture 
+Image
+Layer Creation
+Multiple Layers based 
+Authoring
+Page Manager
+aXML Files
+Camera
+Capture
+Image
+Page Tracking 
+& Recognition
+Digilog Book Viewer
+XML Parsing ContentsAugmentation
+Interaction
+Interface
+User
+User
+Contents Mapping
+Fig. 1. Overall Architecture
+Authoring tasks are accomplished simply by a repetitive process. A user gen-
+erate multi-layer on each orthogonal image. For creating a layer, the authoring
+tool provides two types of layer templates: circle and rectangle shape. It makes
+creating layer task easy because a user can create a layer minimum number of
+control points. For more complex shape of layer, user can make a polygonal
+shape using a number of control points. After creating multi-layer, users have
+to allocate its properties such as transparent rate, layer level, and so on. As
+table 1 shows, layers can be categorized into two types: a contents layer and a
+description layer.
+The properties of description layer a re meaning of printed object on paper
+book. Description layers can be used for making relationship between virtual
+
+=== PAGE 3 ===
+236 J. Park and W. Woo
+Table 1. Types of Layer and its Property
+Type
+ Detailed Type
+ Property
+Contents Layer
+Video
+ Play Timimg, Frequency
+Sound
+Picture
+ Brightness, Chroma
+Text
+ Font, Size, Color
+Description Layer
+ Description
+ Object
+contents and printed contents. In addition, users can author multimedia contents
+to a speciﬁc layer. The contents layer is for augmentation of multimedia contents.
+The contents layer is mapped to speciﬁc contents ﬁle. The properties of each
+contents layer represent mapping inform ation between contents and layer. It
+contains contents type oriented attributions and event which is applied in Digilog
+Book viewer. Figure 2 shows the concept o f description multi-layer. The layer
+level represents a distance from a page. For example, level three layer is placed
+at higher position than level two layer. Therefore, a user can deﬁne occlusion
+between multi-layer as if multi-plane exists in a three dimensional space.
+Layer 1: sky
+Layer 3: Tree
+Layer 3: Tree
+Layer 2: Mountain
+y
+Layer 3: Tree
+Layer 1: Text
+y
+Fig. 2. Description type of multi-layer of picture area
+As shown in Figure 3(a), multi-layer has a hierarchical data structure. There-
+fore, it is well mixed with a scene graph structure which is appropriate for 3D
+rendering. When a user ﬁnishes authoring one page, user has to input the page
+number which identiﬁes each scene graph. The authoring information including
+the page number is stored as a XML form for extensibility and readability for a
+non-programmer user. Figure 3(b) shows an example of video contents mapped
+to a rectangle type of layer on page number two.
+
+=== PAGE 4 ===
+Multi-layer Based Authoring Tool for Digilog Book 237
+Digilog Book
+Page ID# Page ID# Page ID# ˎˎˎ
+ˎˎˎ
+ˎˎˎ
+Multimedia
+Contents
+BookTrans
+Layer Layer
+LayerTrans LayerTrans
+Description MultimediaContents ˎˎˎ
+(a)
+(b)
+Fig.3. Authoring : (a) authoring a transparent layer with level 2 and 2D animation
+path with level 1 (b) its result in a Digilog Book viewer
+3 Implementation and Result
+We developed our system on a 2.66GHz CPU with an NVidea Quadro FX 4600
+graphic card and 4 GB RAM. The proposed authoring tool is based on MFC
+for GUI interface. For rendering virtual contents, OpenSceneGraph (OSG) [7] is
+used. MSXML [8] is used for storing data.
+In AR space, user’s mouse input can be diﬀerent according to view point
+because mouse input is performed in two dimensional space. Therefore, an or-
+thogonal image of each page can be helpf ul for accurate user input. For that,
+we used reference images which are used in the page training process of marker-
+less tracker. In addition, we provided a GUI which a user is already familiar.
+Figure 4 shows the user interface for the proposed authoring tool. Users can au-
+thor multimedia contents in desktop environment using menu buttons on top of
+the main window. The main window is divided into two views. Left view shows
+video stream from a camera for AR view and right view shows the corresponding
+orthogonal image in VR space.
+
+=== PAGE 5 ===
+238 J. Park and W. Woo
+Fig.4. GUI of proposed authoring tool: Left part is for an AR view and right part is
+for an VR view
+(a)
+(b)
+Fig.5. An example : (a) authoring a transparent layer with level 2 and 2D animation
+path with level 1 in VR view (b) its result in a Digilog Book viewer
+Figure 5 shows an example of multi-layer authoring. Figure 5(a) shows an
+authoring process in VR view. At ﬁrst, an user created one layer along the
+printed black tree. After that, the user made a 2D animation path with a sun
+image behind the tree layer using a lower layer level. End users can see the
+D i g i l o gB o o ko nam o n i t o ri nd e s k t o pe nvironment with a USB camera. It was
+shown as ﬁgure 5(b) in Digilog Book Viewer. The sun was seemed to pass behind
+the printed black tree.
+4 Conclusion and Futurework
+We proposed multi-layer based authoring for Digilog Book. The main function-
+ality is that it considers contents of physical book as well as virtual contents. It
+
+=== PAGE 6 ===
+Multi-layer Based Authoring Tool for Digilog Book 239
+is helpful to make a relationship between virtual contents and printed contents
+of a paper book. In implementation section, we showed an example of realistic
+augmentation using proposed authoring tool. As a future work, we will con-
+sider some higher level authoring for Digilog Book such as storytelling, event
+authoring, and haptic authoring.
+References
+1. Lee, Y., Ha, T., Lee, H., Kim, K., Woo, W.: Digilog book - convergence of analog
+book and digital content. Korea Information Processing Society 14, 186–189 (2007)
+2. Dubberly, H., Mitch, D.: The Knowledge Navigator, pp. 453–469. Apple Computer,
+Inc. (1987)
+3. Guven, S., Feiner, S.: Authoring 3D hypermedia for wearable augmented and virtual
+reality. In: Seventh IEEE International Symposium on Wearable Computers, 2003.
+Proceedings, pp. 118–126 (2003)
+4. Lee, G., Nelles, C., Billinghurst, M., Kim, G.: Immersive authoring of tangible aug-
+mented reality applications. In: Proceedings of the 3rd IEEE/ACM International
+Symposium on Mixed and Augmented Reality, pp. 172–181. IEEE Computer Soci-
+ety, Washington (2004)
+5. Kim, K., Park, J., Woo, W.: Marker-less tracking for multi-layer authoring in ar
+books. In: International Conference on Entertainment Computing (accepted, 2009)
+6. Lowe, D.: Distinctive image features from scale-invariant keypoints. International
+Journal of Computer Vision 60(2), 91–110 (2004)
+7. http://www.OpenSceneGraph.org
+8. http://msdn.microsoft.com/enus/library/ms763742(VS.85).aspx

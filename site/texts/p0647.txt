@@ -1,0 +1,999 @@
+
+=== PAGE 1 ===
+18 
+ 
+Context-aware Mobile AR system for 
+Personalization, Selective Sharing, and 
+Interaction of Contents in Ubiquitous 
+Computing Environments 
+ 
+Youngjung Suh, Youngmin Park, Hyoseok Yoon, and Woontack Woo 
+GIST U-VR Lab 
+500-712, S.Korea 
+ 
+1. Introduction    
+ 
+Now, the augmented reality (AR) systems have been developed to faithfully realize the 
+basic concept that their main purpose is to su pplement the real world with the addition of 
+virtual objects (or information) to enhance a us er’s perception of and interaction with the 
+real world (Azuma,1997; Azuma & Baillot, 2001). To this end, researchers in AR 
+technologies have emphasized the technical challenges involved in providing accurate 
+augmentation, natural interaction, and realistic rendering. With current advances in tracking 
+and increased computing power, there have b een corresponding developments in mobile 
+AR systems. There have also been a number of studies pertaining to mobile AR technologies 
+attempting to overcome these technical cha llenges (Pasman & Woodward, 2003; Wither et 
+al., 2006; Billinghurst et al., 2000; Farbiz et al., 2005). However, we should consider more 
+than just such immediate technical questions, but rather work to resolve issues related to 
+possible interfaces and contents for user interaction in ubiquitous computing environments.  
+Several studies have adopted mobile AR technology to develop systems that offer potential 
+interfaces and contents to users carrying a mobile device (Matsuoka et al., 2002; Geiger et al., 
+2001). Despite this provision, just providing every user wi th a uniform interface using 
+mobile AR technology does not actually give much consideration to an individual user’s 
+desires, needs, and preferences. Also, with  too much content, the use of mobile AR 
+technology may cause users to become easi ly confused. In ubiquitous computing 
+environments, various aspects related to the co ntext of users and their environment can be 
+utilized to provide a user with a personalized user interface and filtered contents.  
+There have been a number of efforts to support  AR-enabling techniques using the notion of 
+context-awareness (Henrysson & Ollila, 2004; Long et al., 1996; Feiner et al., 1997). However, 
+these efforts have been mainly restricted to exploiting spatial contexts in adopting the notion 
+of context-awareness in mobile AR systems. Nevertheless, there is a broad range of contexts 
+available, ranging from physical to user cont exts. This development has in turn led to a 
+number of other efforts attempting to bridge  between ubiquitous computing environments 
+and mobile AR technology.  
+www.intechopen.com
+
+=== PAGE 2 ===
+Human-Computer Interaction 
+ 
+296 
+For instance, aPost-it was proposed as a context-based information augmentation and 
+sharing system (Oh et al., 2004). However, this  system only personalizes media contents 
+through a webpage obtained from an object, and also lacks an efficient interface for 
+controlling smart appliances in an intuitive and personalized manner. However, intuitive 
+and personalized is the type of interface re quired to enable user’s easy access to and 
+customized control of pervasive and invisible smart appliances in a ubiquitous computing 
+environment. In addition, for selective sharing of media contents in aPost-it, users have to 
+explicitly inform the system wh ether they would like to share the contents through the user 
+interface on the web page. Explicitly requesting the selective sharing of contents, however, is 
+quite inconvenient for users. 
+Thus, in this paper, we propose a Contex t-Aware Mobile Augmented Reality (CAMAR) 
+system. Besides enabling new ways of taking pictures of smart appliances in our daily life to 
+control them, it brings innovative ways of associating context with multimedia-based 
+interaction by enabling the interface and media contents to not only be personalized, but 
+shared selectively and interactively among a gr oup of people.The system is based on the 
+ability to access contexts in a user’s mobile device in a ubiquitous computing environment 
+through a mobile AR technology-enabled interface.  
+On the one hand, it is generally agreed that “point-and-click” is the action of a computer 
+user moving a cursor to a certain location on a screen (point) and then clicking a mouse 
+button. In our system, we propose a point-and-click interface (Beigl, 1999) as the user 
+interface, where users only need to take a picture of a smart appliance with a built-in camera 
+in a mobile device to indicate their intention to control the appliance. The action of “taking a 
+picture” is very similar to the one of “pointing”  to indicate a user’s interest. Similarly, the 
+“click” of a mouse button to execute comman ds corresponds to the “control” of smart 
+appliances. In this way, the system allows user s to interact with smart appliances through a 
+personalized control interface displayed on their mobile devices. 
+On the other hand, CAMAR supports enabling me dia contents to be not only personalized, 
+but also shared selectively and interactively among a group of people based on mobile 
+user’s profile and context in ubiquitous computing environments. Even if separate users 
+look into the same AR marker with a built-i n camera in a mobile device, different media 
+contents are augmented on their mobile device. Here, media contents are personalized as 
+they are processed with context information. Then, the personalized media contents can be 
+selectively shared within a community that our system implicitly constructs by analyzing  
+context information. 
+Thus, by bridging a variety of contexts in ubiquitous computing environments and mobile  
+AR technologies, the proposed system over comes limitations in existing Information 
+Technologies, which tend to provide the same information to all end-users. Applicable areas 
+of the proposed system include mobile AR a pplications, such as a meeting system that 
+supports information augmentation to a real environment for collaborations, a universal 
+remote control for controlling various kinds of smart objects, and a mobile service agent  that 
+utilizes a user's location and activity to diversify and expand its use for mobile AR-based 
+services.  
+This paper is organized as follows. In section 2, an overview of the CAMAR system 
+including potential applicable scenarios is provided. We deal with implementations in 
+Section 3, and Section 4 describes usability tests and observations. Finally, we conclude  our 
+work along with a brief outline of remaining work in Section 5. 
+www.intechopen.com
+
+=== PAGE 3 ===
+Context-aware Mobile AR system for Personalization, Selective Sharing, and Interaction 
+of Contents in Ubiquitous Computing Environments 
+ 
+297 
+2. System Overview 
+ 
+In this paper, we present a Context-Awar e Mobile Augmented Reality (CAMAR) system 
+that supports two main functionalities. One is  the intuitive and personalized control of 
+smart appliances with mobile AR devices. Th e other is enabling media contents to be not 
+only personalized, but also sh ared selectively and interactively among a group of people. 
+The important foci of our system are as follows: 
+1) Controller augmentation (translate appearance to controller) –when a user takes a picture 
+of a marker attached to a smart appliance thro ugh a mobile AR device, the system offers the 
+user a personalized visual interface that can be used to control the smart appliance. 
+2) Multimedia augmentation (translate marker to contents) – when a user reads a marker 
+embedded with contents (a digital map) through a mobile AR device, the system offers 
+personalized media contents (photos) to the user.  
+ 
+2.1 System Features 
+Before specifying a concrete scenario, it is perhaps more useful to categorize the 
+functionalities that such a scenario implies.  A Context-Aware Mobile AR system aims at 
+enabling the personalization and selective sharin g of media contents as well as the mobile 
+AR-based control of smart appliances in a ub iquitous computing environment. These aims 
+are achieved as follows. 
+1) Support for easy and intuitive accessib ility – the ubiquitous computing environment 
+includes a large number of pervasive and invisible computing resources. Due to the 
+multitude and invisibility of resources, it is difficult for users to make a use of those  
+computing resources. Moreover, as the computin g resources such as information appliances 
+become smarter with more features, the accomp anying user interfaces get complicated and 
+becomes burdens for users (Badami & Chbat, 1998).  In our approach, CAMAR supports the 
+user-centered access of computing resources, es pecially smart appliances with the interface 
+that is intuitive and easy to use. The user  only needs to take a picture of computing 
+resources with a built-in camera of the mobile device to indicate his intentions to access as in 
+a "point-and-click interface."  
+2) Support for a personalized control interface – if computing resources become ubiquitous, 
+then devices will be used in a wide range of  dynamically changing environments. For these 
+devices to be truly helpful to a user’s intera ction with smart services in this type of 
+environment, they must be aware of both the environment as well as the user who is 
+interacting with the services in the envi ronment. To this end, CAMAR supports the 
+personalization of a smart appliance controlle r that adapts based on what the user’s 
+interface usage patterns are. Our system su pports a personalized control interface by 
+generating a customized control menu that best suits the user’s needs in controlling smart  
+appliances. It allows the system to provide an  intuitive and transparen t user interface such 
+that the user can concentrate on the original task.  
+3) Support for context-based media content provision and selective sharing – a user will b e 
+supplied with a potentially overwhelming amount of media contents in a ubiquitous 
+computing environment. To assist the user in  avoiding confusion, the development of a 
+personalized content provider is needed, one th at adapts based on who is present and what 
+their preferences are. For this reason, CAMA R allows different media contents to be 
+augmented to individuals even if they look  at the same marker. Another key theme of 
+www.intechopen.com
+
+=== PAGE 4 ===
+Human-Computer Interaction 
+ 
+298 
+ubiquitous computing systems is the support for groups of people (Kohno & Reki moto, 
+2005). For selective sharing of media contents in the ubiquitous computing systems, users 
+generally do not like to explicitly inform the system of whether or not they would like to 
+share the contents through conventional us er interfaces. Thus, this system allows 
+personalized media contents to be selectively shared within a community that our system 
+implicitly constructs by analyzing context in formation. It specifically enables selective 
+sharing of common knowledge and experiences of contents interactively and collaboratively 
+among a group of people. Fig. 1 shows the concept diagram for a CAMAR system 
+supporting mobile AR-based control, personalization, and community-based selective 
+sharing.  
+ 
+Mobile AR-based 
+Control
+Community-based 
+selective sharing
+Personalized 
+Contents 
+Augmentation
+Personalized 
+control interface 
+augmentation
+ 
+Fig. 1. Concept diagram for a CAMAR system 
+ 
+2.2 Applicable Scenarios 
+As a test-bed for a ubiquitous computing en vironment, we used a smart home which has 
+been established in our laboratory. In addi tion, as a test-bed for content, we used 
+information on a specific domain, the Unju Temple (Lee et al., 2005), to allow our test data to 
+include photos and detailed 3D models of places (Lee et al., 2005).  Fig. 2 shows a conceptual 
+diagram of the system, suggesting potential scenarios applicable to the CAMAR syst em. A 
+typical scenario is outlined as follows. 
+ 
+www.intechopen.com
+
+=== PAGE 5 ===
+Context-aware Mobile AR system for Personalization, Selective Sharing, and Interaction 
+of Contents in Ubiquitous Computing Environments 
+ 
+299 
+ 
+Fig. 2. Visualization of overall scenarios applicable to the CAMAR system 
+ 
+1) Easy and intuitive accessibility: Embedded marker-based and personalized smart 
+appliance control using a mobile device. 
+When a user takes a picture of a specific smar t appliance with a built-in camera in a mobile 
+device, a controller for the captured smart appliance can be augmented on the mobile 
+device: a smart TV controller, a smart table co ntroller, a smart window controller, and/or a 
+smart light controller. 
+ 
+Scene #1 
+Hyoseok comes home from work. He becomes aware of the fact that his wi fe 
+Hyejin went to a market in the neighborhood. As soon as he comes into the living 
+room, the lighting service prepares the gree n lighting he usually prefers at this 
+time of day. He changes the color of li ghting to a blue one since he feels the 
+weather is so hot, and wants to make the room feel a little more refreshing. 
+Description 
+A user takes a picture of a light switch covered with an embedded marker 
+in consonance with an on-off switch. After that he can control the 
+functions of the lighting service. Al so, he can confirm other available 
+service lists from the service discovery on his mobile device. 
+Scene #2 Then, Hyoseok approaches a smart TV. The smart TV recognizes that he might approach close to it. Hyoseok selects a sports channel using the smart TV 
+controller on his mobile device and begins to watch TV. 
+www.intechopen.com
+
+=== PAGE 6 ===
+Human-Computer Interaction 
+ 
+300 
+Description A user can take a picture of the visible marker displayed on the TV as a 
+kind of screen saver. 
+Scene #3 
+Hyejin then returns home from the market. After she confirms that Hyoseok  has 
+selected a sports channel to watch on TV, she moves to a smart window. She 
+begins to control a service of the smart window that allows her to navigate a 
+virtual view of Unju Temple. After she entertains herself by viewing the virtu al 
+navigation system, she comes over to the smart TV.  When she is in front of  the 
+smart TV, a control hand-over button appears on Hyoseok’s smart TV controll er 
+on his mobile device. As soon as Hyoseo k transfers his control of the smart TV to 
+Hyejin, a visual marker indicating control transfer completion is displayed in the 
+upper-right corner of the smart TV. Hyejin  then takes a picture of the visual 
+marker. Simultaneously, the smart TV recognizes that Hyejin has obta ined 
+control from Hyoseok and provides a rec ommendation menu based on Hyejin’s 
+preferences. Hyejin selects a cooking channel using the smart TV controller on 
+her mobile device and begins to watch TV. 
+Description 
+In this situation, the second user is supplied with a personalized control 
+menu interface that suits her best. She can control the smart appliance, in 
+a personalized manner, by using the personalized menu interface on her 
+mobile device. 
+Table 1. Description of the scenario applicable to the personalized smart appliance controller 
+ 
+Table 1 and Fig. 3 show a description and visualization of the scenario applicable to the 
+Personalized Smart Appliance Controller, respectively. 
+ 
+ 
+Fig. 3. Visualization of the scenario applicable to the Personalized Smart Appliance 
+Controller 
+ 
+2)  Context-based media content augmentation and sharing 
+www.intechopen.com
+
+=== PAGE 7 ===
+Context-aware Mobile AR system for Personalization, Selective Sharing, and Interaction 
+of Contents in Ubiquitous Computing Environments 
+ 
+301 
+Scene #1 (Hyoseok 
+returned from 
+visiting Unju 
+Temple last week) 
+ Hyoseok visited the Unju Temple with hi s family last week. He really loves taking 
+photographs, so he took a number of pictures of the precincts of the Unju Temple. 
+The photos were spatially indexed through a GPS-receiver in the mobile device that 
+was used to take the photographs, allowing Hyoseok to later know where a certa in 
+photo was taken. Hyoseok decides to recommend that his friend Youngmin visit the 
+Unju Temple, so he invites his friend over to his home to show him the pictures of 
+his visit last week. Because it has already been  a week since he visited, it is difficult 
+for Hyoseok to remember exactly when and where he took which shots. For this 
+reason, Hyoseok likes to reminisce about the Unju Temple through a smart table 
+and navigate the paths of the virtual Unju Temple. He then recognizes at a glance 
+the places he took the pictures through the map displayed on the smart table. 
+Hyoseok moves his mobile device, just like looking through a magnifying glass, to a 
+specific region on the map to see the pictu res he took in the region. Thus, Hyoseok 
+can enjoy the pictures augmented on the screen of his mobile device. 
+Description In this situation, only the media conten t with a high degree of similarity to his specified preferences are recommended and augmented. 
+Scene #2 (Hyoseok 
+with his son 
+Hyunmin) 
+Hyunmin visited the Unju Temple with his dad last week, and so cares to join his 
+dad visiting a virtual Unju Temple, after coming back from school. The places at 
+which Hyoseok took the pictures are indicated through makers displayed on the map 
+on a smart table. “Wabul” in the map is indicated by a distinguished marke r. 
+Hyoseok decides to look into that place moving his mobile device with his ha nds to 
+that location. Hyunmin also gets interested  in the “Wabul”and looks at it on the 
+map since he remembers he had taken some pictures with his dad at the rock. The y 
+begin to talk about how they felt at the time while in that place. Then, Hyoseok 
+wishes to share pictures, of which he is thumbing through, with his son i n which 
+they appear together. On Hyoseok’s pressing a button in his mobile device for 
+sharing, Hyunmin receives and enjoys the pictures as well. 
+Description 
+In this situation, Hyoseok’s photos  of “Wabul” tower are delivered to 
+Hyunmin’s mobile device. In this way,  Hyunmin can share Hyoseok’s 
+experiences via the photos augmented on his mobile device. 
+Scene #3 
+(Youngmin visits 
+Hyoseok’s home) 
+Youngmin has never visited the Unju Temple, and so decides to visit a virtual 
+Unju Temple using Hyoseok’s smart table, after hearing from Hyoseok that the  
+Unju Temple is quite unlike other temples. The places at which Hyoseo k took his 
+pictures are indicated through markers displayed on the map on the smart table; fo r 
+instance, “Wabul” tower in the map is indicated by a distinguished marker. 
+Youngmin decides to look at that place by moving his mobile device closer to that 
+marker. Hyoseok wishes to share his experiences of "Wabul" tower wi th Youngmin 
+by sending him pictures of his previous visit, so he presses the sharing bu tton on 
+his mobile device. Youngmin looks at the pictures and feels that “Wabul” rock in 
+the Unju Temple is indeed impressive. Th us, he becomes interested in the temple 
+with the help of content augmentation on his mobile device. 
+Description 
+In this situation, Hyoseok’s photos  of “Wabul” tower are delivered to 
+Youngmin’s mobile device. In this way, Youngmin can share Hyoseok’s 
+experiences via the photos augmented on his mobile device. 
+Table 2. Description of the scenario applicable to a context-based content augmentation and 
+sharing service 
+www.intechopen.com
+
+=== PAGE 8 ===
+Human-Computer Interaction 
+ 
+302 
+Table 2 and Fig. 4 show a description and visu alization of the scenario applicable to a 
+context-based content augmentation and sharing service, respectively. 
+ 
+ 
+Fig. 4. Visualization of the scenario applicable to a context-based content augmentation and 
+sharing service 
+ 
+3. System Details 
+ 
+Here, we identify the main components for a sy stem targeting the main challenges of smart 
+appliance control, personalized content, and se lective sharing of personalized contents. To 
+this end, Fig. 5 shows the overall system block diagram of CAMAR. 
+ 
+Smart 
+AppliancesMobile Device [UMPC]
+Application
+Management
+Sensing
+User profile 
+management
+app.(2): Service 
+control/interaction
+Marker 
+tracking
+User’s access 
+detection
+mobile UI
+Contents 
+personalization
+User input
+app.(1): Contents augmentation 
+and sharing
+User list 
+management
+Service 
+selection 
+management
+: list-based 
+vs. camera-
+based 
+selection
+Service list 
+management
+UI 
+personalization
+Adaptive 
+menu tree 
+generation
+Service 
+discovery
+Contents list 
+management
+Smart 
+TV/Window/ 
+Table/ Light
+Context-
+aware 
+application 
+embedded in 
+Smart 
+appliances
+Multiple users’
+collision 
+Camera image 
+acquisition
+Group 
+context 
+management 
+for 
+community 
+construction
+Pattern list 
+management
+ 
+Fig. 5. CAMAR system block diagram 
+www.intechopen.com
+
+=== PAGE 9 ===
+Context-aware Mobile AR system for Personalization, Selective Sharing, and Interaction 
+of Contents in Ubiquitous Computing Environments 
+ 
+303 
+3.1 Easy and intuitive accessibility for ubiquitous computing resources 
+To support smart appliance control, we have designed a camer a-based method along with a 
+set of logical modules for service discovery, service selection, and service interaction. In the 
+sensing layer, a user’s personal mobile device can discover and visualize potential servi ces 
+in the environment. Specifically, the built-in ca mera is used to recognize and identify smart 
+appliances that can later be personalized. In order to recognize smart appliances, we either 
+embed markers into the appliances or use the ph ysical features of a smart appliance as the 
+marker. In this way, smart appliances with  a display such as ubiTV, MRWindow, and 
+ARTable (Oh et al., 2005; Park & Woo, 2006) display a screen saver while in ready-mode, 
+which later changes into a visible marker when the user is in the effective service area. In 
+terms of the use of physical features, features of a light switch can be used as an embedded 
+marker for the light service. Then, in the mana gement layer, after the user selects a service 
+through either a list-based or camera-based method, the user’s context is exploited to 
+personalize the user interface. Subsequently, the same logical flow can be further developed 
+to control a number of smart appliances, wh ich can then be included in one universal 
+remote controller. Fig. 6 shows the procedural diagram for smart appliance control.  
+ 
+Start AR Controller
+UPnP discovery
+(available device/service list)
+Control interface augmentation with personalized  menu 
+Service control (ubiTV, ubiLight, MRWindow, ARTable)
+Camera-based UI acquisition
+Image acquisition through 
+capturing embedded mark with 
+a built-in camera in UMPC
+Image analysis through template 
+matching
+Device/service user interface 
+acquisition
+Discovered service list-based UI 
+acquisition
+Available device/service list 
+acquisition in the environment
+Conversion discovered 
+device/service list into menu 
+items
+Device/service user interface 
+acquisition from selection of 
+menu
+ 
+Fig. 6. A procedural diagram for an AR Controller 
+ 
+The smart appliances and services in this environment are implemented with ubi-UCAM 
+(Unified Context-aware Application Model for Ubiquitous Computing Environment) (Oh et 
+al., 2005) to enable context-awareness. Context-aware services are deployed into smart 
+appliances to collect, integrate, interpret, and/or manage the user context to provide 
+www.intechopen.com
+
+=== PAGE 10 ===
+Human-Computer Interaction 
+ 
+304 
+personalized services. For effective use of computing resources, context-aware services 
+recognize each user’s preferences and service status to detect conflicts. Then, when/if 
+conflict occurs, the service profile of the conflic ting service and the user profiles of the users 
+in the conflict situation can be utilized to form a recommendation for a unified context (Jang 
+& Woo, 2005). Thus, a conflict-free context can be  delivered to other service providers and 
+into the environment. 
+ 
+3.2 Personalization of control interface 
+When providing users with a smart appliance AR controller, menu tree organization in the 
+control interface was our main consideration in terms of the personalization of the user 
+interface. Mobile devices are becoming ever sma ller, allowing users to make the most out of 
+their portability and convenient manipulation. Thus, it should be possible to display a large 
+amount of data in such a way that a users’ satisfaction of data selection can be enhanced. In 
+our work, personalization of the control interf ace aims to relieve the user from scrolling 
+through screens and exploring a multi-layered menu structure by providing a simpler menu 
+interface that best suits the user. This simplif ication is achieved by analyzing the user’s 
+usage pattern of the menu interface in his mobile device; first, the information pertaining to 
+the menu items used as part of the user’s interaction with his mobile device is collecte d and 
+managed as a history.  
+We can then simplify the menu structure in the control interface using the history data 
+collected over a certain period of time. Note that the menu items we simplify may involve 
+the full range of items on the menu. The basic me thod we consider is to learn the frequency 
+of selection of the menu item. However, this method may give rise to wrong results because 
+the frequency in selecting the upper and middl e levels of the menu gradually increases 
+regardless of the user’s intention. To overcome this inaccuracy, we used a reciprocal scoring 
+method that includes the position  information of the menu in the interface. In equation (1),   
+indicates the score of menu x,   the depth of the menu, and   the constant. 
+ 
+) 010(1 === ∑− d
+x
+d
+x
+x
+d
+x
+d
+x
+q
+setthenq if
+q
+Kq                   (1) 
+ 
+The order of the menu item is determined by the score calculated by (1) and then displayed 
+in the user’s mobile device. 
+ 
+3.3 Context-based contents augmentation and sharing 
+To consider the personalization of media contents, we developed a photo content 
+recommendation module based on the user profile and the symbolic location information of 
+the virtual heritage map displayed in a smart ta ble. We exploit the metadata of the photos 
+that were already spatially-indexed by the GPS- receiver in the mobile device that was used 
+to take the photograph. First of all, we filt er the photo contents shot at the sites that 
+correspond with the symbolic location informat ion of the virtual map in the smart table. 
+Then, we use the user preferences with respect to the photo contents to draw up a list of 
+photo contents and recommend them to the user. As a method for recommending photo 
+contents based on user preferences, we use a similarity measuring equation (2) (Yu et al., 
+www.intechopen.com
+
+=== PAGE 11 ===
+Context-aware Mobile AR system for Personalization, Selective Sharing, and Interaction 
+of Contents in Ubiquitous Computing Environments 
+ 
+305 
+2006). Here, the user preference ) (P  and the metadata of the photo contents ) (C  are 
+described in terms of the vectors, ), , (1 nwwP Κ= and ), , (1 nuuC Κ= , respectively.  In this 
+representation, iw is the weight value of the users on  a certain property of the photo 
+contents, and iu is the weight value of the photo cont ents on the property corresponding 
+to iw .   
+ 
+∑∑
+∑
+==
+==×⋅= n
+i
+i
+n
+i
+i
+n
+i
+i i
+wu
+w u
+PC
+P CP CSimilarity
+11
+1
+22
+|| || || ||) , (
+                 (2) 
+ 
+The fundamental context information we can acquire in this aspect includes the time when 
+we took the photograph, and the location of where we took the photograph. 
+ 
+Context 
+Element Meaning Description 
+Who Who the user is User ID  
+When 
+When the 
+interaction takes 
+place 
+The time the picture is taken at. 
+The time the user interacts with contents in 
+ARTable. 
+Spatial context when taking the picture at the real 
+Unju Temple. Where Where the user is 
+Spatial context when exploring the virtual Unju 
+Temple in the virtual world displayed on ARTable. 
+What What the interaction is about Service ID Content ID 
+Why What the user is interested in Preferences: mathematics, photography, history, etc. 
+Table 3. Context information used in the system 
+ 
+Types of 5W1H context information (Jang & Woo,  2005) used in our system are described in 
+Table 3. Additionally, the system generate s and manages group context by extracting 
+common preferences through an analysis of mult iple users’ integrated contexts and their 
+relationships. After managing the group contex t, it selectively allows users with common 
+interests to share contents. Fig. 7 shows the ov erall process of the phase in which one user 
+has priority over another in enjoying cont ext-based content augmentation and sharing in 
+ARTable. 
+www.intechopen.com
+
+=== PAGE 12 ===
+Human-Computer Interaction 
+ 
+306 
+UMPC
+ARTable
+Screen 
+saver
+mode
+ARTable
+On 
+Take a 
+picture 
+of 
+marker 
+on AR 
+Table
+Fetch marker 
+position with 
+context of 
+User 1
+Spatial 
+user 
+context
+Display markers on the map 
+(the places where User 1 visit and take the pictures)
+Acquire 
+available 
+service 
+lists on 
+ARTable
+Observ
+e a 
+specific 
+marker
+Observe 
+the same 
+marker 
+with 
+User 1
+User 2: be asked to share contents from User1
+User 1:has priority over User 2
+Augment 
+contents 
+B which 
+reflects
+User 2’s 
+context
+Augment 
+contents
+A which 
+reflects
+User 
+1’context
+Time
+Accept 
+“share”
+from 
+User 1
+Recom
+mend 
+“share”
+of 
+contents 
+A
+Augmen
+t 
+contents
+A
+Symbolic 
+location 
+context in 
+virtual map
+Trigger 
+AR 
+Table 
+with 
+control 
+interface
+Deliver 
+contents 
+A to 
+User 2
+Start 
+context 
+copy
+service
+User 1 User 2
+ 
+Fig. 7. Process flowchart for context-based content augmentation and sharing in ARTable 
+ 
+4. Implementation 
+ 
+We implemented a Context-Aware Mobile Augmented Reality (CAMAR) system that 
+supports two main functionalities. One is th e control of smart appliances with mobile 
+devices. The other is enabling media contents to not only be personalized, but also 
+selectively and interactively shared among a group of people. Table 4 describes the CAMAR 
+system platform. 
+ 
+HW/SW Specification 
+UMPC SONY VAIO VGN-UX-17LP 1  
+OS Microsoft Windows XP Professional 
+Software Development IDE Microsoft Windows Visual Studio 2005 
+Camera Library OpenCV beta 5 2  
+Image Processing Library ARToolkit 0 Glut 3.7.63  
+UPnP SDK 
+Intel® Authoring Tools for UPnP Technologies 
+(Build1825) 
+Intel® Tools for UPnP Technologies (Build 1768) 
+Table 4. System Platform 
+                                                 
+1 http://vaio-online.sony.co.kr/ 
+2 http://sourceforge.net/projects/opencvlibrary 
+3 http://www.xmission.com/~nate/glut.html 
+www.intechopen.com
+
+=== PAGE 13 ===
+Context-aware Mobile AR system for Personalization, Selective Sharing, and Interaction 
+of Contents in Ubiquitous Computing Environments 
+ 
+307 
+1)  Smart appliance control: Controlling smart appliances with mobile devices 
+ 
+A Personalized Smart Appliance AR Controller is  a mobile user interface that enables users 
+to control smart appliances in a personalized manner using a mobile device with a built-in 
+camera. Most mobile devices have only one dedicated user, making it easy for a mobile  
+device to provide a personalized interface. For example, a mobile device provides an 
+interface that is consistent with the interface for smart appliance that the user is familiar 
+w i t h  o r  p r e f e r s .  I n  t h i s  w a y ,  w e  d e s i g ned and implemented the Personalized Smart 
+Appliance AR Controller to allow users to co ntrol smart appliances in the environment 
+through a personalized user inte rface. When a user wishes to control a smart appliance, he 
+or she only needs to take a picture of it with  the built-in camera. Then, the personalized and 
+tailored service interface is automatically augmented on the mobile device. The controller 
+device processes the pattern matching, obtain s contextual information that contains an 
+abstract functional description from the smart appliance, and uses the contextual 
+information of the description to properly generate a personalized user interface.  
+The Personalized Smart Appliance AR Controlle r provides four main functions. The first 
+function is the personalization of the mobile us er interface. The second function pertains to 
+service notification in terms of discovering devices and services in a user’s home network 
+environment. The third function is that a sing le mobile device such as PDA functions as a 
+universal remote control for multiple devices and services. Lastly, when/if a service conflict 
+occurs, i.e., you are prohibited from using a certain service because it is pre-occupied by 
+another user, service recommendations and service control hand -over functions can be used 
+to resolve any conflicts. Fig. 8 and Fig. 9 show  smart appliance control functions in a UMPC 
+version and a PDA version, resp ectively. The personalized controllers for smart appliances 
+augmented on the mobile devices include ubiTV Controller, MRWindow Controller, 
+ubiLight Controller, and ARTable Controller. 
+ 
+ 
+  
+  
+(a) (b) (c) 
+Fig. 8. Smart appliance control with AR Controller embedded in UMPC, (a) taking a picture 
+of the ubiLight service, (b) controlling the ubiTV service, and (c) navigating in VR contents 
+www.intechopen.com
+
+=== PAGE 14 ===
+Human-Computer Interaction 
+ 
+308 
+ 
+  
+  
+(a) (b) (c) 
+Fig. 9. Smart appliance control with AR Controller embedded in a PDA, (a) controlling the 
+ubiTV service, (b) taking a picture of the ubiLight service, and (c) taking a picture of the 
+ubiTV service. 
+ 
+As prototypes, the AR Controller is implemented in both PDA and UMPC platforms. Here, 
+the PDA platform has an advantage because it is relatively smaller,  cheaper, and more 
+portable. However, the UMPC platform perfor ms better in image processing for pattern 
+matching. Thus, for research pu rposes, we used both platform s interchangeably to develop 
+compatible components for both the PDA and UMPC platforms. Fig. 10 shows two different  
+versions of the AR Controller. 
+ 
+ 
+  
+(a) (b) 
+Fig. 10. AR Controller in (a) UMPC platform and (b) PDA platform 
+www.intechopen.com
+
+=== PAGE 15 ===
+Context-aware Mobile AR system for Personalization, Selective Sharing, and Interaction 
+of Contents in Ubiquitous Computing Environments 
+ 
+309 
+2)  Context-based content augmentation and sharing 
+ 
+To present content augmentation and shar ing with mobile AR technologies, we 
+implemented an edutainment syst em that augments photos taken in a site and allows users 
+to share them. As shown in Fig. 11, we used  ARTable to display a navigation map and AR 
+markers, and UMPCs to augment and share the photo contents. We selected Unju Temple as 
+the site and temple photos as the contents to augment and share. 
+ 
+UMPC
+ARTable
+User detection
+Selective sharing 
+based on group 
+context
+Community 
+construction
+Personalized 
+contents 
+augmentation
+ 
+Fig. 11. System overview of context-based content augmentation and sharing system 
+When we explore a cultural site, we tend to take  pictures of cultural assets and save them in 
+our mobile device to record our memory or ex perience. Then, from the photos or video data 
+the visitor can revisit the moment of visiting a cultural heritage site. Our system aims to 
+realize Context Copy by extracting contexts, providing personalized media contents, and 
+h a v i n g  t h e m  s h a r e d  t h r o u g h  m o b i l e  A R  t e c h n i q u e s .  T o  t h i s  e n d,  F i g .  1 2  s h o w s  a  c o n t e x t -
+based photo content augmentation and sharing sy stem for realizing the concept of Context 
+Copy. 
+www.intechopen.com
+
+=== PAGE 16 ===
+Human-Computer Interaction 
+ 
+310 
+ 
+Fig. 12. Context-based photo content augmentation and sharing system for Context Copy 
+ 
+The personal context information such as time, location, etc. is managed in an individual 
+mobile device. We allowed our system to show the distinct personalized media contents of 
+two users depending on whether or not the user has visited Unju Temple. Here, we 
+assumed that User A has been to Unju Temple, and that the pictures he took at several 
+places around the temple are saved in his UMPC. When User A looks at a specific AR 
+marker on a map on ARTable with his UMPC in his hands, the pictu res he took at that place 
+are augmented. Then, User A can flick through th e pictures one by one. Here, the pictures 
+are augmented in order of User A’s preferen ces. ARTable (Park & Woo, 2006) is a smart 
+table in which contents are dynamically displayed as a reaction to a user’s interaction. In our 
+system, ARTable constructs a space that allows multiple users to interact with services; here, 
+a map with the paths around Unju Temple is di splayed. To indicate a specific site on the 
+map, we designed a particular AR marker in consonance with th e surroundings in the map, 
+and the system allows these markers to be detected. We extracted context appropriate 
+www.intechopen.com
+
+=== PAGE 17 ===
+Context-aware Mobile AR system for Personalization, Selective Sharing, and Interaction 
+of Contents in Ubiquitous Computing Environments 
+ 
+311 
+information for application to this kind of system. The context information that is brought 
+into play in the first phase is the location in formation on the sites the user has visited and 
+taken pictures of. As shown in Fig. 13, ARTable displays a customized map of Unju Temple  
+with the sites that the user has already visite d indicated by AR markers. In addition, the 
+larger the number of photos taken at a specif ic place, the larger the size of the marker 
+indicating the place. 
+ 
+ 
+  
+Fig. 13. Customized map of Unju Temple with the sites visited by the user indicated by AR 
+markers 
+ 
+In the user’s mobile device, the photos based on his or her context are then augmented. To 
+determine the photos to augment, our system investigates if they are taken at the 
+corresponding places as the specific marker th at the user looks at with the built-in camera 
+from among the markers displayed on ARTable. If we assume tha t User B has never been to 
+Unju Temple, then the photos of Unju Temp le would not exist in his UMPC. Thus, when 
+User B uses his UMPC to view the same photo as the AR marker that User A sees in the map, 
+the photos relating to that place are not au gmented. Our system just provides the general 
+information relating to that place without any personalized content augmented on the 
+marker, as User B has no personal  experience of visiting Unju Te mple.  In this context, User 
+A has the option of then delivering the augme n t e d  p h o t o s  f r o m  h i s  U M P C  t o  U s e r  B ,  
+allowing User B an opportunity to look at these photos. In addition, User B can receive 
+abundant information related to the place th rough sound or animation augmentation. To 
+this end, Fig. 14 illustrates context-based photo content sharing 
+www.intechopen.com
+
+=== PAGE 18 ===
+Human-Computer Interaction 
+ 
+312 
+ 
+  
+Fig. 14. Context-based photo content sharing 
+ 
+5. Conclusion and Future works 
+ 
+With this exploratory study on CAMAR, we ha ve shown a novel way of using context in a 
+multimedia-based interaction that breaks fr om the preconceptions originating from the 
+limitations of conventional AR applications. We believe that our work demonstrated the 
+feasibility of personalized smart appliance AR controllers as well as context-based content 
+augmentation and sharing systems. Besides enab ling new ways of taking pictures of smart 
+appliances in our daily life to control them , CAMAR broadened the possibilities of using 
+context as a resource in new multimedia-based interaction techniques that naturally bridge 
+the interface between human and mobile devices.  Nevertheless, we need  to conduct further 
+user studies to see how useful our system is  and accepted as a means of interaction for 
+potential consumers by comparing with similar existing systems. Then , by considering the 
+compatibility of the embodied technologies an d contents, we will try to determine better 
+contents for supporting the concretizing of  user’s experiences and sharing something 
+meaningful to families through a CAMAR-em bedded device. Moreover, to increase the 
+satisfaction of the embodied technology, we  should investigate the possibilities for 
+controlling various smart but complex appliances with an intuitive interface on CAMAR-
+embedded devices. Subsequently, it will be valuable that we design CAMAR core platform 
+to meet the system requirements and integrate them into an extensive framework. 
+ 
+6. References 
+ 
+R. Azuma (1997), “A Survey of Augmented Reality,” Presence: Teleoperators and Virtual 
+Environments. vol. 6, no. 4, pp. 355-385, Aug. 1997. 
+R. Azuma, Y. Baillot (2001), R. Behringer, S. Feiner, S. Julier, and B. MacIntyre, "Recent 
+advances in augmented reality,"  IEEE Computer Graphics and Applications , vol. 21, 
+Issue 6, pp. 34 - 47, Nov.-Dec. 2001. 
+www.intechopen.com
+
+=== PAGE 19 ===
+Context-aware Mobile AR system for Personalization, Selective Sharing, and Interaction 
+of Contents in Ubiquitous Computing Environments 
+ 
+313 
+W. Pasman and C. Woodward (2003), “Implementation of an augmented reality system on a 
+PDA,” The Second IEEE and ACM International Symposium on Mixed and Augmented 
+Reality, pp. 276 – 277, 2003. 
+J. Wither, S. Diverdi, and T. Hollerer (2006), "Using aerial photographs for improved mobile 
+AR annotation," IEEE/ACM International Symposium on Mixed and Augmented Reality, 
+pp.159 - 162, Oct. 2006. 
+M. Billinghurst, I. Poupyrev, H. Kato, and R. May(2000), “Mixin g realities in shared space: 
+An augmented reality interface for collaborative computing,” in Proc. IEEE Int. Conf. 
+Multimedia and Expo., New York, Jul. 2000. 
+F. Farbiz, A.D. Cheok, L.Wei, Z. Zhiying, X. Ke, S. Prince, M. Billinghurst, H. Kato (2005), 
+"Live three-dimensional cont ent for augmented reality", Multimedia, IEEE 
+Transactions on, Vol. 7, No. 3., pp. 514-523, 2005. 
+H. Matsuoka, A. Onozawa, and E. Hosoya(2002) , “Environment Mapping for Objects in the 
+Real World: A Trial Using ARToolkit,” Proc. First IEEE Intl. Augmented Reality 
+Toolkit Workshop (ART02), Darmstadt, Germany, Sep. 2002. 
+C. Geiger, B. Kleinjohann, C. Reimann, and D. Stichling (2001), “Mobile AR4All," Proc. The 
+Second IEEE and ACM International Sy mposium on Augmented Reality (ISAR’01), New 
+York, Oct. 2001. 
+A. Henrysson and M. Ollila (2004), "UMAR: Ubiquitous Mobile Augmented Reality," 
+Proceedings of the 3rd international conferen ce on Mobile and ubiquitous multimedia 
+(MUM 2004), vol. 83, pp. 41-45, Oct. 2004. 
+S. Long, D. Aust, G. Abowd, and C. Atke son (1996), "Cyberguide: Prototyping context-
+aware mobile applications," In CHI ’96 Conference Companion , pp. 293–294, Apr. 
+1996. 
+S. Feiner, B. MacIntyre, T. Höllerer, and T. Webster (1997), "A Touring Machine: Prototyping 
+3D Mobile Augmented Reality Systems for Exploring the Urban Environment," In 
+Proc ISWC ‘97 (Int. Symp. on Wearable Computing), pp. 74–81, Oct. 1997. 
+Y. Oh, M. Lee, S. Jung, and W. Woo (2004), "D ynamic Contents Provision of Context-based 
+Information Augmentation & Sharing System," ACM/IEEE ICAT04 , pp. 594-597, 
+2004. 
+M. Beigl (1999), “Point & Click - Interaction in Smart Environments,” Handheld and 
+Ubiquitous Computing: First Intern ational Symposium, HUC'99, LNCS 1707 , pp.311-
+313, 1999 
+VV Badami and NW Chbat (1998), “Home appliances get smart,” Spectrum, IEEE, vol. 35, pp. 
+36~43, Aug. 1998 
+M. Kohno, and J. Rekimoto (2005), "Sea rching Common Experience: A Social 
+Communication Tool Based on Mobile Ad-hoc Networking", ACM MobileHCI '05  
+pp.15~22, September 2005 
+Y. Lee, S. Oh, B. Lee, J. Park, Y. Park, Y. Oh, S. Lee, H. Oh, J. Ryu, K. H. Lee, H. Kim, Y. Lee, J. 
+Kim, Y. Ho, and W. Woo (2005), “Responsive Multimedia System for Context-based 
+Storytelling,” LNCS (PCM), vol.3767, pp.361-372, 2005.  
+Y. Lee, S. Oh, and W. Woo (2005), "A Context-based Storytelling with Responsive 
+Multimedia System (RMS)," LNCS(ICVS), 3805, pp. 12-21, 2005. 
+Y. Oh, C. Shin, W. Jung, and W. Woo (2005), “The ubiTV application for a Family in 
+ubiHome,” 2nd Ubiquitous Home workshop, pp. 23-32, 2005. 
+www.intechopen.com
+
+=== PAGE 20 ===
+Human-Computer Interaction 
+ 
+314 
+Y. Park and W. Woo (2006), "The ARTable: An  AR-based Tangible User Interface System",  
+LNCS (Edutainment), vol.3942, pp.1198-1207, 2006.  
+H. Kato and M. Billinghurst (1999), “Marker tracking and HMD calibration for a video-
+based augmented reality conferencing system,” Proceedings of 2nd IEEE and ACM 
+International Workshop on Augmented Reality, (IWAR '99), pp. 85~94, 1999.  
+S. Jang and W. Woo (2005), “Unified Contex t Representing User-Cen tric Context: Who, 
+Where, When, What, How and Why,” ubiComp workshop (ubiPCMM ), pp. 26-34, 
+2005. 
+Z. Yu, X. Zhou, D. Zhang, C. Chin, X. Wa ng, J. Men (2006), "Supporting Context-Aware 
+Media Recommendations for Smart Phones", Pervasive Computing, IEEE, Vol. 5, 
+No. 3, pp. 68-75, 2006. 
+ 
+ 
+ 
+www.intechopen.com
+
+=== PAGE 21 ===
+Human Computer Interaction
+Edited by Ioannis Pavlidis
+ISBN 978-953-7619-19-0
+Hard cover, 522 pages
+Publisher InTech
+Published online 01, October, 2008
+Published in print edition October, 2008
+InTech Europe
+University Campus STeP Ri 
+Slavka Krautzeka 83/A 
+51000 Rijeka, Croatia 
+Phone: +385 (51) 770 447 
+Fax: +385 (51) 686 166
+www.intechopen.com
+InTech China
+Unit 405, Office Block, Hotel Equatorial Shanghai 
+No.65, Yan An Road (West), Shanghai, 200040, China 
+Phone: +86-21-62489820 
+Fax: +86-21-62489821
+This book includes 23 chapters introducing basic re search, advanced developments and applications. The
+book covers topics such us modeling and practical r ealization of robotic control for different applica tions,
+researching of the problems of stability and robust ness, automation in algorithm and program developme nts
+with application in speech signal processing and li nguistic research, system's applied control, comput ations,
+and control theory application in mechanics and ele ctronics.
+How to reference
+In order to correctly reference this scholarly work , feel free to copy and paste the following:
+Youngjung Suh, Youngmin Park, Hyoseok Yoon and Woon tack Woo (2008). Context-aware Mobile AR system
+for Personalization, Selective Sharing, and Interac tion of Contents in Ubiquitous Computing Environmen ts,
+Human Computer Interaction, Ioannis Pavlidis (Ed.),  ISBN: 978-953-7619-19-0, InTech, Available from:
+http://www.intechopen.com/books/human_computer_inte raction/context-
+aware_mobile_ar_system_for_personalization__selecti ve_sharing__and_interaction_of_contents_i
+
+
+=== PAGE 22 ===
+© 2008 The Author(s). Licensee IntechOpen. This chapter is distributed
+under the terms of the 
+Creative Commons Attribution-NonCommercial-
+ShareAlike-3.0 License
+, which permits use, distribution and reproduction for
+non-commercial purposes, provided the original is properly cited and
+derivative works building on this content are distributed under the same
+license.

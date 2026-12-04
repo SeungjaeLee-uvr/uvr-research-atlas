@@ -1,0 +1,906 @@
+
+=== PAGE 1 ===
+62
+IEICE TRANS. INF. & SYST., VOL.E89–D, NO.1 JANUAR Y 2006
+P APER Special Section on Artiﬁcial Reality and T elexistence
+Registration of Partial 3D Point Clouds Acquired from a Multi-view
+Camera for Indoor Scene Reconstruction
+Sehwan KIM†, Student Member and Woontack WOO†a), Nonmember
+SUMMARY In this paper, a novel projection-based method is pre-
+sented to register partial 3D point clouds, acquired from a multi-view cam-
+era, for 3D reconstruction of an indoor scene. In general, conventional
+registration methods for partial 3D point clouds require a high computa-
+tional complexity and much time for registration. Moreover, these methods
+are not robust for 3D point cloud which has a low precision. To over-
+come these drawbacks, a projection-based registration method is proposed.
+Firstly, depth images are reﬁned based on both temporal and spatial proper-
+ties. The former involves excluding 3D points with large variation, and the
+latter ﬁlls up holes referring to four neighboring 3D points, respectively.
+Secondly, 3D point clouds acquired from two views are projected onto
+the same image plane, and two-step integer mapping is applied to search
+for correspondences through the modiﬁed KLT. Then, ﬁne registration is
+carried out by minimizing distance errors based on adaptive search range.
+Finally, we calculate a ﬁnal color re ferring to the colors of corresponding
+points and reconstruct an indoor scene by applying the above procedure
+to consecutive scenes. The proposed method not only reduces computa-
+tional complexity by searching for correspondences on a 2D image plane,
+but also enables eﬀective registration even for 3D points which have a low
+precision. Furthermore, only a few color and depth images are needed to
+reconstruct an indoor scene. The generated model can be adopted for inter-
+action with as well as navigation in a virtual environment.
+key words: projection-based registration, virtual environment generation,
+multi-view camera, scene reconstruction
+1. Introduction
+Image-based 3D reconstruction of a real environment plays
+a key role in providing visual realism for navigation in
+and interaction with a virtual environment (VE). Espe-
+cially, the 3D reconstruction of a real environment is es-
+sential for Mediated Reality (MR) in which users can re-
+move/augment or replace the generated virtual objects [1].
+Nevertheless, most conventional approaches only empha-
+size reconstruction itself without considering the interac-
+tion with the reconstructed models. Whereas the recon-
+struction of a real environment with 3D modeling tools is
+tedious and time-consuming, the generated models are not
+realistic. Though the reconstruction using active range sen-
+sors, combined with a camera, generates an accurate and
+realistic model, they require expensive sensing equipments
+and time-intensive reconstruction processing. Furthermore,
+alignment of 3D point cloud with a texture map is also re-
+quired. On the other hand, image-based 3D reconstruction
+methods not only preserve realism but also provide a rather
+Manuscript received March 11, 2005.
+Manuscript revised June 21, 2005.
+†The authors are with U-VR Lab., GIST, Gwangju, 500–712,
+Korea.
+a) E-mail: wwoo@gist.ac.kr
+DOI: 10.1093/ietisy/e89–d.1.62
+simple modeling procedure. Especially, oﬀ-the-shelf multi-
+view cameras, which provide color as well as depth im-
+ages, enable us to generate image-based models more easily.
+Therefore, a delicate registration is indispensable to register
+seamlessly partial 3D point clouds, acquired from the multi-
+view camera in a few directions, for 3D reconstruction of a
+real environment. Note that a magniﬁed 2D image, gener-
+ated by 2D registration, restricts user navigation and has a
+limitation in providing interaction. On the other hand, 3D
+registration can not only overcome these disadvantages but
+also generate interactive models.
+V arious registration methods for 3D reconstruction of
+a real environment have been proposed. Besl proposed
+ICP (Iterative Closest Point) algorithm [2], which has been
+widely used so far, and Johnson proposed Color ICP to
+reconstruct an indoor scene [3], [4]. Blais et al. exploited
+a simulated annealing to minimize a cost metric based on
+the total distance between all matches in all views [5]. On
+the other hand, Nishino presented an optimization method
+based on M-estimator to implement a robust registration
+method for several range images [6]. Especially, Pulli devel-
+oped a data acquisition device, and adopted a projective reg-
+istration method employing planar perspective warping [7].
+Sharp deﬁned invariant features to improve ICP [8], and
+Fisher applied projective ICP to Augmented Reality (AR)
+applications [9]. However, most of these methods rely on
+expensive, accurate equipment, and require much time in
+generating 3D models [5], [6], [8]. In addition, if 3D point
+clouds have large error variations, there is a limitation in im-
+proving registration accuracy [2]–[4]. Furthermore, stereo
+cameras are usually used for object modeling, and not for
+an indoor scene reconstruction [7].
+On the other hand, many research activities reconstruct
+a 3D scene from multiple 2D images captured by a hand-
+held camera [10]–[12]. However, if enough salient features
+are not found in the images (e.g. indoor environment), it
+is diﬃcult to reliably estimate the camera poses. Even af-
+ter estimating camera poses through optimization, 3D point
+should also be calculated, e.g., by the multi-baseline stereo
+technique.
+To lessen these problems, a novel projection-based reg-
+istration method for partial 3D point clouds is proposed.
+Firstly, a depth image is reﬁned based on the spatio-temporal
+property of 3D point clouds by using adaptive uncertainty
+regions. Secondly, 3D point clouds, acquired at two camera
+views, are projected onto the same destination image plane,
+and correspondences are searched for within the overlapping
+Copyright c© 2006 The Institute of Electronics, Infor mation and Communication Engineers
+
+=== PAGE 2 ===
+KIM and WOO: PROJECTION-BASED REGISTRA TION FOR INDOOR SCENE RECONSTRUCTION
+63
+area through the modiﬁed KL T (Kanade-Lucas-Tomasi) fea-
+ture tracker. Then, two sets of 3D point clouds are ﬁne-
+registered by minimizing Euc lidean distance errors with the
+help of Levenberg-Marquardt algorithm. Thus, an opti-
+mized camera pose is estimat ed. Finally, each linearly-
+triangulated point is evaluated referring to corresponding
+points, and a new color is assigned to each point in the over-
+lapping area. Consequently, we reconstruct an indoor en-
+vironment by applying the above procedure to consecutive
+views.
+The proposed 3D reconstruction method has the fol-
+lowing characteristics. First of all, the proposed registration
+method, adopting a multi-view camera, paves the way for
+development of a convenient way to reconstruct a real en-
+vironment. Until now, there h ave been extensive researches
+on indoor scene reconstruction using accurate active range
+sensors. Thus, the registration results are also accurate since
+precise 3D point clouds are measured. However, the equip-
+ment is very large and much time is needed for reconstruc-
+tion. Even though the precision of 3D point cloud acquired
+with pre-calibrated multiple lenses is relatively low, its per-
+vasiveness can simplify the modeling procedure [13], [14].
+For this purpose, the proposed method estimates a camera’s
+pose using the projected 2D correspondences instead of 3D
+coordinates. Thus, registration is eﬀectively carried out even
+if the available 3D data are less accurate than those of the
+optical sensor. Besides, the computational complexity is
+reduced since our approach ﬁnds correspondences in a 2D
+image plane. In addition, the proposed method simpliﬁes
+the 3D reconstruction of a real environment since it requires
+placing a multi-view camera only at a few positions in an
+indoor environment. In summary, the proposed method re-
+quires a few 2D images and depth images to reconstruct an
+indoor environment in a more convenient and fast way. This
+is made possible by employing a multi-view camera which
+provides 3D information.
+The paper is organized as follows. In Sect. 2, we ex-
+plain the depth image reﬁnement. Fine registration using
+color and depth images is discussed in Sect. 3. Then, color
+selection for the overlapping area and extension to the con-
+secutive views are described in Sect. 4. After experimental
+results are analyzed in Sect. 5, conclusions and future work
+are presented in Sect. 6.
+2. Depth Image Reﬁnement
+2.1 Erroneous 3D Points
+Unlike optical sensor-based methods which use an active
+range sensing technique, passive techniques use images gen-
+erated by the light reﬂected by objects. However, disparity
+estimation results in inherent stereo mismatching errors, es-
+pecially at depth discontin uity areas and on homogeneous
+areas. These errors cause poor registration results. Thus, un-
+reliable regions should be eliminated before registration. In
+this regard, a depth image is reﬁned by employing its spatio-
+temporal property. In the ﬁrst step, erroneous 3D points are
+Fig. 1 Flow diagram for 3D reconstruction.
+removed using the temporal property that the erroneous 3D
+points change dramatically in 3D space with time. In the
+second step, holes are ﬁlled by means of the spatial property
+that there is a spatial correlation among neighboring pix-
+els. Figure 1 is a ﬂow diagram for 3D reconstruction of two
+views in a real environment.
+To analyze the characteristics of 3D point cloud, mean
+and standard deviation are calculated for each pixel after ac-
+quiring N f depth images for the same view. However, depth
+values of some parts have large variations even in a static
+scene. The reason is that even though the materials of ob-
+jects are assumed to obey the properties of Lambertian sur-
+face, some parts do not satisfy the postulation. In general,
+depth values drift with time, camera position, illumination
+conditions of a scene, etc. These factors induce large varia-
+tions in depth values, especially at depth discontinuity areas
+as well as on homogeneous areas, when disparity is esti-
+mated. Thus, these unstable parts should be removed.
+In the depth image of a static scene, depth variation of
+each pixel is modeled as a Gaussian distribution. After in-
+vestigating depth value of each pixel, we get rid of the pixels
+whose depth variation is larger than the threshold value for
+the ith pixel as follows.
+σi>α Th i (1)
+whereσi represents a standard deviation for depth variation
+of the ith pixel.α and Th i denote a scale factor and a thresh-
+old value for the ith pixel, respectively. Then, Median ﬁlter
+is applied to remove spot noises.
+However, note that the threshold values depend on 3D
+coordinates of a scene with respect to the optical center of
+the multi-view camera. This is because the disparity estima-
+tion error increases as an object moves away from the cam-
+era. Therefore, Th i must be expressed as a function of 3D
+coordinates with respect to the optical center of the camera.
+2.2 Adaptive Uncertainty Region
+To decide Th i in terms of the 3D coordinates for a scene,
+
+=== PAGE 3 ===
+64
+IEICE TRANS. INF. & SYST., VOL.E89–D, NO.1 JANUAR Y 2006
+error bounds of each axis should be calculated for every ray,
+which starts from the optical center and passes through cor-
+responding pixel on the image plane. A 3D point within the
+estimated error bound cannot be distinguished from the er-
+ror itself due to the inherent disparity estimation errors. The
+above description drives us to conclude that an adaptively
+changing shape appears to be ellipsoidal in a 3D space, and
+we call it Adaptive Uncertainty Region.
+The multi-view camera has a correlation error m in dis-
+parity estimation and a calibration error p. In terms of 3D
+coordinates for x, y and z, the tolerance for each axis is de-
+termined as follows.
+u
+f = x
+z ; v
+f = y
+z ; z
+f = B
+d (2)
+where d denotes disparity and ( u, v) is the 2D coordinates of
+current pixel with respect to image center. B and f represent
+baseline and focal length, respectively. The tolerances of x
+and y are estimated as follows.
+∆x= pz
+f ; ∆y= pz
+f (3)
+On the other hand, the accuracy for z is derived as fol-
+lows.
+∆z= fB
+d− m− fB
+d (4)
+Figure 2 depicts the tolerances with the distance from
+camera to the object using Eq. (3) and Eq. (4). Figure 2 (a)
+(a)
+(b)
+Fig. 2 Distance from camera vs. resolution, (a) ∆x or∆y,( b )∆z.
+and Fig. 2 (b) represent∆x (or∆y)a n d∆z with the distance,
+respectively. As shown in ﬁgures, ∆x or∆y increases lin-
+early with z, while ∆z increases monotonically. Note that
+these values have Gaussian distributions for each axis, and
+change depending on standard deviations.
+In this regard, after the tolerance of each axis is ap-
+plied to a multi-view camera with a constant FOV (Field
+Of View), the adaptive uncertainty regions are evaluated as
+illustrated in Fig. 3. Thus, we obtain the ﬁnal uncertainty
+region whose uncertainty distance, for each axis, is mod-
+eled as a Gaussian distribution. The Gaussian distributions
+increase linearly with the distance along x or y axis, and
+increase monotonically with the distance along z axis, re-
+spectively.
+Thus, each 3D point, calcula ted from corresponding
+2D pixel, generates an ellipsoidal uncertainty region in 3D
+space. Therefore, the threshold, Th i, is determined referring
+to the adaptive uncertainty re gion that changes according to
+3D coordinates of a scene, and is described as follows.
+(x− xc)2
+(∆x)2 + (y− yc)2
+(∆y)2 + (z− zc)2
+(∆z)2 = 1( 5 )
+where ( xc yc zc)T denotes a translation vector from optical
+center of the camera to center of the uncertainty region. ∆x,
+∆y and∆z represent uncertainty distances along each axis.
+However, the ellipsoid should be rotated with respect to the
+optical center reﬂecting the dir ection of the ray. Therefore,
+after the ellipsoid of Eq. (6) is rotated with respect to the
+optical center using Eq. (7), it moves to ( xc yc zc).
+x2
+(∆x)2 + y2
+(∆y)2 + z2
+(∆z)2 = 1( 6 )
+x′y′
+z′
+= R1R2 xyz+ xcyczc  (7)
+R1=
+ 10 00 zc/dy c/d0 −yc/dz c/d ,
+Fig. 3 Adaptive uncertainty region.
+
+=== PAGE 4 ===
+KIM and WOO: PROJECTION-BASED REGISTRA TION FOR INDOOR SCENE RECONSTRUCTION
+65
+R2=
+ d 0 xc01 0−xc 0 d , d= √
+y2c+ z2c
+where ( x′, y′, z′) is a ﬁnal uncertainty region in terms of 3D
+coordinates of a scene with respect to the optical center.
+Therefore, Eq. (1) is reexpressed reﬂecting 3D coordinates,
+(xc, yc, zc), with respect to optical center of the camera as
+well as direction of ray as follows.
+σi>α Th i(xc, yc, zc)( 8 )
+2.3 Hole Filling
+Through the above step, some parts of a scene, which do not
+satisfy the assumption of Lambe rtian surface, are removed.
+The depth discontinuity and homogeneous areas are also ex-
+cluded. However, hole ﬁlling is required on holes, generated
+during the preceding step, and homogeneous areas where
+disparity may not be estimated. Thus, the spatial property
+for a current point, i.e. spatial correlation among 3D points
+of four neighboring pixels, is exploited. The 3D point of the
+current pixel is estimated by calculating the ratios in hori-
+zontal and vertical directions as follows.
+xc= ((1− u)× xl+ u× xr+ (1− v)× xt+ v× xb)/2
+yc= ((1− u)× yl+ u× yr+ (1− v)× yt+ v× yb)/2
+zc= ((1− u)× zl+ u× zr+ (1− v)× zt+ v× zb)/2
+(9)
+where ( xc, yc, zc) is 3D coordinates of the current pixel
+(within a hole) in an image as shown in Fig. 4. We can reach
+four valid points in horizontal and vertical directions start-
+ing from the current position. Then, corresponding 3D co-
+ordinates are ( xt, yt, zt), ( xb, yb, zb), ( xl, yl, zl)a n d( xr, yr, zr)
+for top, bottom, left and right directions, respectively. u
+and v denote the ratios in horizontal and vertical directions,
+respectively. That is, 3D coordinates of the current pixel,
+(xc, yc, zc) is estimated.
+However, errors may be generated if depth di ﬀerence
+between neighboring points is large. Therefore, this step is
+not carried out if depth diﬀerence is larger than a threshold,
+Th dd , e.g., at object boundaries. After investigating valid
+3D coordinates in each of four directions, we apply the step
+only to the holes whose size is so small that we can consider
+each of them as a plane.
+Fig. 4 Hole ﬁlling.
+3. Registration of Partial 3D Point Clouds
+The depth image reﬁnement not only gets rid of inherent
+stereo mismatching errors but also reduces the error bound
+of 3D point cloud. However, the precision of 3D point cloud
+is still low for registration. That is, the registration method
+exploiting the conventional ICP , which employs the shortest
+distance, is inappropriate since the error bound of 3D point
+cloud is relatively large. Thus, a projection-based registra-
+tion method is proposed to carry out a pairing process that
+searches for correspondences between 3D point clouds of
+destination and source views. Figure 5 shows the projection-
+based registration of Fig. 1 in detail.
+3.1 Initial Registration
+We let a multi-view camera located around an indoor envi-
+ronment and its pose is estimated by tracking features of a
+scene. Firstly, a coplanar calibration pattern and structural
+constraints of the multi-view camera are used to calibrate
+the camera [15], [16]. Then, intrinsic parameters and cam-
+era pose are estimated with respect to a reference position
+in a real environment. Finally, a rigid-body transformation
+is applied to 3D points of features at each camera view to
+estimate the poses of the camera at each view. Therefore,
+partial 3D point clouds, acquired from a multi-view camera
+at each position, are registered initially.
+Figure 6 shows projected images onto the destination
+view after the initial registration. Figure 6 (a) and Fig. 6 (b)
+are projection results of 3D point clouds, which are acquired
+from the destination and source views, onto the destina-
+tion view. Mid-luminance value is assigned to unprojected
+Fig. 5 Flow diagram for projection-based registration.
+
+=== PAGE 5 ===
+66
+IEICE TRANS. INF. & SYST., VOL.E89–D, NO.1 JANUAR Y 2006
+(a) (b)
+Fig. 6 Projection of 3D point cloud onto 2D image plane, (a) projection
+of 3D point cloud of destination view onto its own view, (b) projection of
+3D point cloud of source view onto the destination view.
+points to diﬀerentiate them from projected ones. It should
+be noted that the projection of 3D point cloud acquired from
+the source view induces self-occlusion. This is eliminated
+based on the rays that originate at the camera center and
+pass though each pixel. Theoretically, Fig. 6 (b) should ex-
+actly overlap with Fig. 6 (a). However, discrepancies occur
+due to the errors in disparity estimation, camera calibration,
+etc. Therefore, accurate geomet ric relationship between two
+views is found by minimizing errors between correspon-
+dences within the overlapping area in terms of projection
+matrix, PS , of a source view. Accordingly, ﬁne registration
+should be accomplished to compensate the errors induced
+by disparity estimation, camera calibration, and so forth.
+3.2 Projected Image Reﬁnement
+After initial registration, two sets of 3D point clouds, ac-
+quired from the source and destination views, are projected
+onto the destination view using evaluated calibration param-
+eters. Then, the modiﬁed KL T feature tracker is applied to
+ﬁnd the correspondences between two image planes. How-
+ever, the projection of 3D point cloud acquired from the
+source view onto the destination view produces ﬂoating-
+point numbers. Thus, some pixels do not have any value
+as shown in Fig. 8 (a). These unprojected pixels can gener-
+ate false alarms when corresponding features are searched
+for through the modiﬁed KL T feature tracker. Therefore, to
+preserve an original image as well as to remove unprojected
+pixels, a special care should be taken. In this case, linear in-
+terpolation is useless since object boundaries are smoothed.
+On the other hand, bi-linear interpolation cannot be used
+since the exact relationship of two images is unknown.
+A two-step integer mapping is presented to meet these
+requirements. In Fig. 7, grid points are on the lines. White
+circles represent grid points, and black circles denote pro-
+jected pixels of 3D point cloud of the source view onto the
+destination view.
+At the ﬁrst step, a search range is set to −0.5∼+0.5
+along x and y axes, respectively, for each grid point. The
+color of each grid point is evaluated by considering weights,
+which are decided by relative distances with all pixels within
+the search range. However, there exist grid points which
+do not include any projected point at the ﬁrst step. At the
+second step, the search range is expanded to −1.0∼+1.0
+Fig. 7 Two-step integer mapping.
+(a) (b)
+Fig. 8 Two-step integer mapping, (a) before, (b) after.
+and a similar procedure is accomplished. Figure 8 shows
+the results. Figure 8 (a) is an enlarged part of Fig. 6 (b), and
+Fig. 8 (b) is the result after the two-step integer mapping is
+applied. The presented method improves the modiﬁed KL T
+feature tracking performance by removing unmapped grid
+points and preserving an original image as it is, at the same
+time.
+3.3 Fine Registration Using Correspondences
+Correct pairing plays a key role in accurate registration to
+compensate the errors induced by the disparity estimation,
+camera calibration, etc. In ﬁne registration phase , corre-
+sponding features, on 2D image plane instead of 3D space,
+are employed. That is, a feature-based approach is proposed
+by exploiting corresponding features within the overlapping
+area.
+Let us consider two textured surfaces that are already in
+close alignment. If you render the acquired 3D surfaces as
+they would be seen from an arbitrary viewpoint, the result-
+ing 2D color images are also in alignment. Each point on the
+source surface projects to the same pixel as its correspond-
+ing point on the destination surface. If we could move the
+partial surface of source view such that its projected image
+aligns well with the image of the other surface, we could be
+conﬁdent that visible surface points projecting to the same
+pixel correspond to the same point on the object surface. We
+can then ﬁnd good point pairs by pairing points that project
+to the same pixel.
+We apply our registration method to align two par-
+tial surfaces by iteratively adju sting extrinsic calibration pa-
+rameters of source view with respect to destination view.
+In other words, we apply a Euclidean transformation T:
+ℜ3 →ℜ 3 to the source surface. The destination surface,
+S Dst , is projected onto its own image plane and features,
+fDst , are extracted in the projected image plane. On the
+other hand, at each iteration, the source surface, S Sr c,i sp r o -
+
+=== PAGE 6 ===
+KIM and WOO: PROJECTION-BASED REGISTRA TION FOR INDOOR SCENE RECONSTRUCTION
+67
+Fig. 9 Selection of corresponding features.
+jected onto the destination image plane and corresponding
+features, fSr c′, are searched for. This is illustrated in Fig. 9.
+For each feature fDst of the destination image, the cor-
+responding feature fSr c′ of the source image is found in the
+neighborhood of the same position as fDst using the modi-
+ﬁed KL T feature tracker.PDst and PSr c are 3D points of fDst
+and fSr c, respectively. cDst and cSr c are RGB color compo-
+nents of fDst and fSr c, respectively.
+Firstly, features are extracted over the overlapping area,
+Ω, in the destination image. The modiﬁed KL T feature
+tracker is adopted to extract feature corners that are robust to
+noise and can be tracked well. Fo r this, local autocorrelation
+and eigenvalues are computed. After features are extracted,
+S Sr c is projected onto the destination image plane using the
+same calibration parameters as the projection of S Dst .T h e n ,
+correspondences are searched for in the projected source im-
+age using cross-correlation in sub-pixel unit. However, there
+may occur some mismatches that should be ﬁltered out. In
+order to guarantee correct paring, RANSAC is applied at
+each iteration [17]. By exploiting RANSAC, we can elimi-
+nate outliners and obtain only correct pairs between source
+and destination views.
+Projecting S Sr c onto the destination view produces an
+image ISr c′. Then, we can deﬁne a cost function measuring
+the mismatch between and ISr c′ and the destination image
+IDst .
+L=
+Nfeat−1∑
+i=0
+κ1
+1− ‖‖‖ fDst,i− fSr c,i′‖‖‖
+Distmax
+ ‖‖‖ fDst,i− fSr c,i′‖‖‖2
++κ2
+‖‖‖cDst,i− cSr c,i′‖‖‖2
+ (10)
+whereκ1 is described as follows to exclude the pair whose
+distance in 3D space exceeds a preset threshold Th .I no t h e r
+words, the pair, whose depth di ﬀerence is large, is not in-
+cluded.
+κ1=
+{ 1i f ‖PDst− PSr c‖< Th
+0o /w (11)
+‖.‖ and Distmax represent the norm and a maximum distance
+between fDst and fSr c′, respectively. κ2 is a weighting fac-
+tor for color information and Nfeat denotes the number of
+features.
+In summary, we search for correspondences and use
+some features to deﬁne a total cost function within the over-
+lapping area. By minimizing the cost function, a ﬁnal pose
+of the source view is estimated. That is, we can estimate the
+pose of source view{RSr c, TSr c}, with respect to the pose of
+destination view{RDst , TDst} through minimizing the errors
+on N feature points as follows.
+Given two sets of corresponding points,
+Find{RSr c, TSr c} w.r.t{RDst, TDst} (12)
+such that arg min
+{RSr c,TSr c}
+L
+The total error is minimized through Levenberg-
+Marquardt non-linear optimization algorithm.
+By employing the proposed method, the correspon-
+dences between destination and projected source images can
+be found. Therefore, correspondences between destination
+and original source images can be established after apply-
+ing RANSAC. Usually, it is hard to ﬁnd correspondences
+between two views with a wide baseline. However, if depth
+image and initial camera pose are available, corresponding
+features can be extracted eﬀectively [18].
+4. Surface Reconstruction of Registered 3D Point
+Clouds
+4.1 Integration
+Even after the ﬁne registration phase, there exist points,
+which do not have the same 3D coordinates even though
+they are the same point in the real world, due to disparity
+estimation error. Thus, corresponding points should be ma-
+nipulated so that they may occupy the same 3D coordinates
+in the reconstructed space. Af ter the estimation of the cam-
+era parameters of source view with respect to destination
+view, trimming and color selection, for duplicate 3D point
+clouds within the overlapping area, are carried out. After
+registration of two views, each grid point of the overlapping
+area in the destination view has its own correspondence in
+the source view. This means that we can obtain the corre-
+sponding features in 3D point cloud of the original source
+view. Thus, ﬁnal 3D coordinates are calculated by a lin-
+ear triangulation method for the overlapping area [19]. Note
+that the following clues are exploited; 3D point, for each
+pixel obtained from a multi-view camera, should lie within
+an adaptive uncertainty region, and the 3D point within the
+uncertainty region conforms a Gaussian distribution.
+Then, color adjustment is required to consider changes
+in lighting conditions depending on camera position. We
+suppose that all materials within a captured scene satisfy the
+property of Lambertian surface.
+ R′G′
+B′
+= v×  RDstGDst
+BDst
++ u×  RSr cGSr c
+BSr c
+/(u+ v) (13)
+
+=== PAGE 7 ===
+68
+IEICE TRANS. INF. & SYST., VOL.E89–D, NO.1 JANUAR Y 2006
+Fig. 10 Indoor scene reconstruction.
+where u and v are distances from left and right borders of the
+overlapping area to the current pixel, respectively. RDst (or
+GDst , BDst )a n d RSr c (or GSr c, BSr c) are red (or green, blue)
+of a current pixel for both images. On the other hand, R′ (or
+G′, B′) means ﬁnal colors for the overlapping area.
+4.2 Surface Reconstruction of a Wall
+Through the above procedure, a 3D scene is reconstructed
+with the help of images and 3D point clouds acquired at
+two consecutive views. To reconstruct a ﬁnal surface, af-
+ter placing a multi-view camera at several positions succes-
+sively and acquiring images and 3D point clouds, we apply
+the above procedure to them. Figure 10 shows a conceptual
+diagram describing an indoor scene reconstruction.
+As shown in Fig. 10, we ﬁrst place a calibration pat-
+tern whose relative position from an indoor environment is
+already known. Then, based on the pattern, we estimate in-
+trinsic and extrinsic parameters of a multi-view camera with
+respect to the origin of the world coordinate system. We
+calculate [RT ]0 by exploiting Intra-/Inter-calibration which
+employs Tsai’s algorithm and structural information of the
+multi-view camera [16]. [ RT ]0 is a camera pose with re-
+spect to a speciﬁc point of the pattern. After moving the
+camera to an arbitrary position, we acquire an image and
+3D point cloud for the scene. Minimum requirement is that
+two consecutive images should be overlapped by about 1/2.
+Through the ﬁne registration, we estimate the pose of the
+second view with respect to the ﬁrst view, [ RT ]01.T h a t i s ,
+we can calculate the pose of the second view, [ RT ]1, from
+a reference point. Thus, we can get a relative pose [ RT ]i at
+each position of an indoor environment from the reference
+point, and carry out 3D surface reconstruction. By using
+the proposed method, we do not need a dense depth estima-
+tion process employing the multi-baseline stereo technique.
+Thus, we can reduce a computational complexity.
+5. Experimental Results and Analysis
+The experiments were carried out under a normal illumi-
+nation condition of a general indoor environment. We used
+Digiclops, an IEEE 1394 multi-view camera for color image
+and 3D point cloud acquisition, and a Xeon 2.8 GHz CPU
+computer [13]. Digiclops calculates 3D coordinates through
+disparity estimation by exploiting three lenses on a plane
+and ICX084AK CCD censor. Its baseline ( B)i s1 0 c ma n d
+Fig. 11 Camera layout for synthetic data acquisition.
+(a) (b)
+Fig. 12 Synthetic data, (a) left image, (b) right image.
+focal length ( f ) of each lens is 6 mm. We employed a copla-
+nar pattern with 7×5 grid points to get an initial camera pose
+from the origin of the world coordinate system. Distance be-
+tween two consecutive points of the pattern is 10.6 cm. Cor-
+relation error (m) and calibration error ( p) of the multi-view
+camera are set as 0.08 and 0.08, respectively.
+5.1 Synthetic Data
+Before the proposed method is applied to real data, experi-
+mental results for synthetic data are demonstrated to prove
+its robustness. Figure 11 illustrates camera layout for syn-
+thetic data acquisition. The distance between two consecu-
+tive views and the depth from a wall are set to about 1.5 me-
+ters and 3.5 meters, respectively. This ensures that the over-
+lapping area is about 1/2 of the image. Figure 12 shows gen-
+erated destination and source views considering the above
+requirement. They also have their corresponding depth im-
+ages.
+The multi-view camera, Digiclops, has a depth resolu-
+tion as described in Sect. 2.2. F or the performance test, we
+set the standard deviations of the rotation and translation er-
+rors to 0.3◦ and 0.02 m, respectively, in each direction. In
+the above camera layout, the rotation error of±0.3◦ in pitch,
+yaw or roll, induces a variation of ±0.018 m (≈± 3.5m
+× tan(0.3◦)).
+The reprojection errors calcu lated before and after reg-
+istration are shown in Fig. 13. The reprojection error is de-
+ﬁned as follows.
+N fe a t−1∑
+i=0
+d(xi, ˆxi)+ d(x′i, ˆx′i ) (14)
+
+=== PAGE 8 ===
+KIM and WOO: PROJECTION-BASED REGISTRA TION FOR INDOOR SCENE RECONSTRUCTION
+69
+Fig. 13 Reprojection error before and registration.
+Tab le 1 Average rotation and translation errors after registration.
+where xi and x′i are the measured correspondences, and ˆ xi
+and ˆx′i are the estimated correspondences. N fe a t denotes the
+number of corresponding features and d(x, y) represents the
+Euclidean distance between x and y, respectively. In this
+case, N fe a t= 216. We can also observe that the reprojection
+error is much reduced after registration.
+Table 1 shows the average rotation and translation er-
+rors after registration when the standard deviations of the ro-
+tation and translation are 0.3◦ and 0.02 m, respectively. Note
+that even though errors are large enough to represent the er-
+ror bound of the multi-view camer a, the registration results
+are feasible.
+5.2 Real Data
+The proposed method is also applied to the real data as fol-
+lows. Figure 14 shows the results of depth image reﬁne-
+ment. Figure 14 (a) and Fig. 14 (b) show an original image
+and a corresponding depth image, respectively. Correspond-
+ing 3D point cloud and the results of depth image reﬁnement
+are shown in Fig. 14 (c) and Fig. 14 (d), respectively. We set
+N f to 30 and Th dd to 0.15. We can observe that invalid ar-
+eas, such as object boundaries, homogeneous areas and non-
+Lambertian surfaces, are eﬀectively removed. Holes, whose
+depth diﬀerences are small, are also ﬁlled.
+Figure 15 demonstrates the results of minimizing the
+distance errors between corresponding features. That is, we
+applied the modiﬁed KL T feature tracker to Fig. 6 (a) and
+Fig. 6 (b), and minimized the distance between them. Fig-
+ure 15 (a) and Fig. 15 (b) are projected images of 3D point
+clouds of the destination and source views onto the desti-
+nation view. Corresponding features are also marked. En-
+larged areas are also shown in Fig. 15 (c) and Fig. 15 (d) at
+the initial and ﬁnal steps. Red and white markers represent
+corresponding features of source and destination views, re-
+spectively. We can see that the distances between correspon-
+(a) (b)
+(c) (d)
+Fig. 14 Depth image reﬁnement, (a) origi nal image, (b) depth image, (c)
+3D point cloud before depth image re ﬁnement, (d) 3D point cloud after
+depth image reﬁnement.
+(a) (b)
+(c) (d)
+Fig. 15 Corresponding features, (a) projection of 3D point cloud of des-
+tination view onto its own view, (b) projection of 3D point cloud of source
+view to destination view, (c) enlarged area of (b) before error minimization,
+(d) enlarged area of (b) after error minimization.
+dences are eﬀectively minimized.
+Figure 16 illustrates registration results. Figure 16 (a)
+and Fig. 16 (b) show a combined 3D point cloud acquired
+from both views and a registered 3D point cloud after apply-
+ing the proposed method, respectively. On the other hand,
+Fig. 16 (c) and Fig. 16 (d), Fig. 16 (e) and Fig. 16 (f) are en-
+larged areas for the corresponding scenes. By observing the
+boundary shape of a circle, Chinese or English characters,
+we can see that the registration works well. Furthermore,
+the navigation, from left to right view within the generated
+VE as shown from Fig. 16 (g) to Fig. 16 (i), proves the valid-
+ity of the depth information of the model and some motion
+
+=== PAGE 9 ===
+70
+IEICE TRANS. INF. & SYST., VOL.E89–D, NO.1 JANUAR Y 2006
+(a) (b)
+(c) (d)
+(e) (f)
+(g) (h) (i)
+Fig. 16 Registration results, (a) combined 3D point cloud before regis-
+tration, (b) registered 3D point cloud, (c) enlarged area I of (a), (d) enlarged
+area I of (b), (e) enlarged area II of (a), (f) enlarged area II of (b), (g) left
+view, (h) front view, (i) right view.
+parallax.
+The registration results for another scene are shown
+in Fig. 17, which explain that the visual quality of the pro-
+posed method is better than that of ICP. Figure 17 (a) and
+Fig. 17 (b) show left and right images, respectively. After
+initial registration, we can obtain the results as shown in
+Fig. 17 (c). Note that heart shape, face part of bear and some
+letters are smeared. In Fig. 17 (d) and Fig. 17 (e), we can see
+the ﬁnal registration results of ICP and the proposed method,
+respectively. Actually, total error is larger than the conven-
+tional ICP in terms of the closest distance. However, we
+observed that the visual quality of the proposed method is
+much better than that of the conventional ICP. The reason is
+that the conventional ICP only considers the closest distance
+instead of data themselves.
+The registration and modeling results for two walls are
+shown in Fig. 18. We let the multi-view camera located
+around a wall, and acquired a color image and 3D point
+cloud. In Fig. 18 (a), two walls are shown at the same time.
+On the other hand, Fig. 18 (b) and Fig. 18 (c) are scenes for
+each wall. By applying the proposed method to several sets
+of 3D point clouds, we can do a dense 3D reconstruction for
+(a) (b)
+(c) (d)
+(e)
+Fig. 17 The comparison of visual quality, (a) left image, (b) right image,
+(c) initial registration, (d) ICP , (e) proposed method.
+(a)
+(b)
+(c)
+Fig. 18 Indoor scene reconstruction, (a) two walls, (b) left wall, (c) right
+wall.
+
+=== PAGE 10 ===
+KIM and WOO: PROJECTION-BASED REGISTRA TION FOR INDOOR SCENE RECONSTRUCTION
+71
+Fig. 19 PSNR according to alpha (α).
+an indoor environment.
+We compared the proposed method with the conven-
+tional ICP and color ICP on the basis of PSNR (Peak Sig-
+nal to Noise Ratio), which represents visual quality of reg-
+istered results [2], [3]. In general, accurate registration is
+diﬃcult for 3D point cloud, which has large disparity es-
+timation errors, through ICP and color ICP. This is because
+those methods are just based on the closest distance and do
+not consider neighboring pixels. Projection-based ICP just
+projects 3D point cloud of source view to destination view
+and searches for paired 3D point. However, it is di ﬃcult
+to guarantee correct corresponding features in case of the
+large error bound. On the other hand, the proposed method
+tracks the corresponding features by exploiting surrounding
+information for each block in a 2D image plane. Then, it
+minimizes the distance between the corresponding features.
+Thus, we can see that the proposed method provides results
+that are more reliable. We took advantage of the following
+measure for comparing performance in the overlapping area.
+PS NR= 20 log10
+255
+/radicaltp/radicalvertex√
+1
+N
+N−1∑
+i=0
+(YSr c,i− YDst,i)2
+(dB) (15)
+where N is the number of pixels, which are valid for both
+images; and YSr c,i and YDst,i denote the luminance value of
+the ith point on the projected source and destination data,
+respectively.
+Figure 19 depicts PSNR according to α when block
+size is 40× 40 and the number of block NB = 192 [20]. As
+shown in the results, convergence rate as well as PSNR may
+be diﬀerent depending on α.W h e nα is 7.0, not only con-
+vergence is the fastest but also PSNR is the highest. How-
+ever, special care should be taken while choosing the op-
+timal value for α. Also, much time is required to extract
+texture information from using a Gabor ﬁlter.
+As shown in Fig. 20, the visual quality of the proposed
+method is superior to those of conventional ICP and color
+ICP. The visual quality of the method using color and tex-
+ture simultaneously (α = 7.0, NB = 192) is better than
+that of the method using only color. Furthermore, the con-
+vergence of the feature-based method is faster than that of
+Fig. 20 Comparison of convergence rate.
+the color and texture-based method because it employs the
+corresponding features. Besides, visual quality of the pro-
+posed method is also similar to the color and texture-based
+method. Although it seems that the conventional ICP and
+color ICP converge faster, they take longer to search for cor-
+respondences than does the proposed method. The reason
+is that our method is based on a 2D image plane while the
+conventional ICP and color ICP search for correspondences
+in 3D space.
+6. Conclusions and Future Work
+We proposed a novel registration method that exploits par-
+tial 3D point clouds acquired from a multi-view camera to
+carry out 3D reconstruction of an indoor environment. We
+proved that even though the error of depth information is
+relatively large compared to that of laser-scanned data, 3D
+point clouds are eﬀectively registered between two views.
+Furthermore, the time required for registration is reduced.
+We also showed that an eﬀective reconstruction is possible
+using a few views of the real environment instead of many
+2D images. There are still several remaining challenges.
+First, we have to reduce convergence rate for registration.
+Global registration should also be optimized for 3D recon-
+struction of the entire indoor environment. Natural augmen-
+tation of virtual objects into the reconstructed room environ-
+ment requires light source estimation and analysis to match
+illumination conditions of the VE. Finally, dense disparity
+estimation is required to obtain better results.
+Acknowledgments
+This research was supported by the MIC, Korea, under the
+ITRC support program supervised by the IIT A, and in part
+by CTRC at GIST.
+References
+[1] S. Mann, “Mediated reality,” TR 260, MIT Media Lab Perceptual
+Computing Section, Cambridge, MA, 1994.
+[2] P .J. Besl and N.D. McKay, “A method for registration of 3-D
+shapes,” IEEE Trans. Pattern Anal. Mach. Intell., vol.14, no.2,
+pp.239–256, 1992.
+[3] A. Johnson and S. Kang, “Registration and integration of textured
+3-D data,” Tech. Report CRL96/4, Digital Equipment Corporation,
+
+=== PAGE 11 ===
+72
+IEICE TRANS. INF. & SYST., VOL.E89–D, NO.1 JANUAR Y 2006
+Cambridge Research Lab, 1996.
+[4] S. Kang and R. Szeliski, “3-D scene data recovery using omnidirec-
+tional multibaseline stereo,” Tech. Report CRL-95-6, Oct. 1995.
+[5] G. Blais and M.D. Levine, “Registering multiview range data to cre-
+ate 3-D computer objects,” IEEE Trans. Pattern Anal. Mach. Intell.,
+vol.17, no.8, pp.820–824, 1995.
+[6] K. Nishino and K. Ikeuchi, “Robust simultaneous registration
+of multiple range images comprising a large number of points,”
+ACCV2002, pp.454–461, 2002.
+[7] K. Pulli, Surface Reconstruction and Display from Range and Color
+Data, Ph.D. Dissertation, Un iversity of Washington, 1997.
+[8] G.C. Sharp, S.W. Lee, and D.K. Wehe, “Invariant features and the
+registration of rigid bodies,” IEEE Int’l Conf., Robotics and Au-
+tomation, pp.932–937, 1999.
+[9] R. Fisher, “Projective ICP and stabilizing architectural augmented
+reality overlays,” Int. Symp. on Virtual and Augmented Architecture
+(V AA01), pp 69–80, 2001.
+[10] T. Rodriguez, P . Sturm, M. Wilc zkowiak, A. Bartoli, M. Personnaz,
+N. Guilbert, F. Kahl, M. Johanss on, A. Heyden, J.M. Menendez, I.
+Ronda, and F. Jaureguiza, “VISIRE. Photorealistic 3D reconstruc-
+tion from video sequences,” ICIP03, vol.III, pp.705–708, 2003.
+[11] M. Pollefeys, L. V an Gool, M. V ergauwen, F. V erbiest, K. Cornelis,
+J. Tops, and R. Koch, “Visual modeling with a hand-held camera,”
+Int. J. Comput. Vis., vol.59, no.3, pp. 207–232, 2004.
+[12] T. Sato, M. Kanbara, and N. Y okoya, “Outdoor scene reconstruction
+from multiple image sequences captured by a hand-held video cam-
+era,” Proc. IEEE Int. Conf. Multisensor Fusion and Integration for
+Intelligent System (MFI2003), pp.113–118, 2003.
+[13] Point Grey Research Inc., http: //www.ptgrey.com, 2002.
+[14] VIDERE DESIGN, http: //www.videredesign.com, 2004.
+[15] R. Tsai, “A V ersatile Camera Calibration Technique for High-
+Accuracy 3D Machine Vision Metrology Using O ﬀ-the-shelf TV
+Cameras and Lenses,” IEEE J. Robot. Autom., vol.3, no.4, pp.323–
+344, 1987.
+[16] K. Kim and W. Woo, “Multi-view camera tracking for modeling
+of indoor environment,” Lecture Notes in Computer Science 3331,
+pp.288–297, 2004.
+[17] M.A. Fischler and R.C. Bolles, “Random sample consensus: A
+paradigm for model ﬁtting with applications to image analysis
+and automated cartography,” Commun. ACM, vol.24, pp.381–395,
+1981.
+[18] S. Kim and W. Woo, “Projection-based registration using multi-view
+camera for indoor scene reconstruction,” 3-D Digital Imaging and
+Modeling (3DIM), pp.484–491, 2005.
+[19] R. Hartley and A. Zisserman, Multiple View Geometry in Computer
+Vision, Cambridge University Press, 2004.
+[20] S. Kim, K. Kim, and W. Woo, “Projection-based registration using
+color and texture information for virtual environment generation,”
+Lecture Notes in Computer Science 3331, pp.434–443, 2004.
+Sehwan Kim received his B.S. de-
+gree in Electronics Engineering from Univer-
+sity of Seoul (UOS), Seoul, Korea, in 1998 and
+M.S. degree in Dept. of Info. & Comm. from
+Gwangju Institute of Science and Technology
+(GIST), Gwangju, Korea, in 2000, respectively.
+Now, he is a Ph.D. candidate in Dept. of Info.
+& Comm. at GIST since 2000. Research Inter-
+est: Virtual/Mixed Reality, 3D computer vision
+and its applications including attentive AR and
+mediated reality, HCI.
+Woontack Woo received his B.S. degree
+in EE from Kyungpook National University,
+Daegu, Korea, in 1989 and M.S. degree in EE
+from POSTECH, Pohang, Korea, in 1991. He
+received his Ph.D. degree in EE-Systems from
+University of Southern California, Los Ange-
+les, USA. During 1999–2001, as an invited
+researcher, he worked for A TR, Kyoto, Japan.
+In 2001, as an Assistant Professor, he joined
+Gwangju Institute of Science and Technology
+(GIST), Gwangju, Korea and now at GIST he
+is leading U-VR Lab. Research Interest: 3D computer vision and its appli-
+cations including attentive AR and mediated reality, HCI, aﬀective sensing
+and context-aware for ubiquitos computing, etc.

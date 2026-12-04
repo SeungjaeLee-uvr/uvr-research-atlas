@@ -1,0 +1,774 @@
+
+=== PAGE 1 ===
+DeWorldSG: Depth-Aware 3D Semantic 
+Scene Graph Generation 
+via World-Model Priors 
+Seok-Young Kim1(B ) , Abdelrahman Elskhawy2,3 , Taewook Ha1 , 
+Dooyoung Kim4 , Eunjae Shin1 , Benjamin Busam2,3 , 
+and Woontack W oo1 
+1 Korea Advanced Institute of Science and Technology, Daejeon, South Korea 
+seokyoung@kaist.ac.kr 
+2 Technical University of Munich, Munich, Germany 
+3 Munich Center for Machine Learning (MCML), M unich, Germany 
+4 La Trobe University, Melb ourne, Australia
+https://deworldsg2026.github.io 
+Abstract. We  present  DeWorldSG , a  novel  framework  that  gener-
+ates spatio-temporally robust 3D Semantic Scene Graphs from RGB-D 
+sequences. Existing methods often struggle to construct reliable 3D scene 
+graphs due to unstable 3D object  representations and missing relations 
+caused by  frame-wise  inference.  DeWorldSG addresses  these  issues  by  
+estimating instance-level geometric  3D  Gaussian  distributions  through  
+depth-guided ﬁltering and representing each object as a probabilistic 3D 
+node rather than a single projected  point. To mitigate relational spar-
+sity from  frame-wise  inference,  our  framework  further  aggregates  spa-
+tiotemporal evidence across object pairs and reﬁnes relations using con-
+textual priors  derived  from  a  world  model  (V-JEPA 2).  Experiments  
+on the  3DSSG  and  ReplicaSSG  datasets  demonstrate  state-of-the-art  
+(SoTA) performance in both object and predicate prediction, while pro-
+ducing temporally consistent scene structures. In particular, our method 
+improves triplet recall by 77.4% and predicate recall by 23.2% o ver prior
+SoTA approaches, making it suitable for robotic manipulation and AR
+applications. Our code and models are open-sourced.
+Keywords: 3D  Semantic Scene Graph · World Mode  ls · 3D Scene
+Understanding
+1 Introduction 
+For robotic intelligence and Augmented Reality (AR) systems to operate reliably 
+in real-world environments, it is necessary to go beyond recognizing individual 
+objects and instead reason about the complex spatial relationships among them. 
+To fundamen  tally perceive  3D  space  and  perform  high-level tasks,  a  compact  
+structural representation that captures scene entities and their mutual relations
+B. Busam and W. W oo—Co-corresponding authors. 
+c The Author(s), under exclusive license to Springer Nature Switzerland AG 2026 
+P. Favaro et al. (Eds.): ECCV 2026, LNCS 17051, pp. 1–19, 2026. 
+https://doi.org/10.1007/978-3-032-37356-4_1
+
+=== PAGE 2 ===
+2 S.-Y. Kim et al.
+Fig. 1. DeWorldSG  generates  a  spatio-temporally  robust  3D  semantic  scene  graph  
+from RGB-D observations. It  combines  2D  scene  graph  generation,  depth-aware 3D  
+lifting, and  world-model-based  relation  enhancement to  produce  stable  obj  ect nodes  
+and context-aware relational edges for AR and e mbodied robotic systems.
+is essential [16,34]. 3D Semantic Scene Graph (SSG) generation [42] addresses 
+this need by transforming complex 3D environments into a compact graph struc-
+ture consisting of object-level nodes and relational edges. Such a structural rep-
+resentation preserves both  geometric information  and  semantic con  text of  the  
+scene, thereby  providing  a  fundamental  basis  for  higher-level  cognitive tasks
+such as agent planning [4,9,39], 3D content synthesis [15,19,49–51], and object 
+augmentation [20,25,26] in AR. However, current 3D SSG generation approaches 
+still suﬀer from unstable 3D geometry and inconsistent relational inference across 
+video frames, often resulting in missing or unreliable relations in the ﬁnal graph.
+Recently, with the goal of enabling these interactive applications, increasing 
+attention has  been  given to approaches [ 10,13,21] that  ﬁrst  extract  2D  scene  
+graphs from RGB(-D) sequences and then progressively lift and merge them into 
+a global 3D scene graph. This strategy reduces dependency on full 3D reconstruc-
+tion, maintains robustness to geometric noise, and lessens sensitivity to camera 
+pose errors, making it suitable for stable operation in real-world settings. Despite 
+these advantages, unstable depth estimates near object  boundaries can distort 
+lifted object geometry and destabilize object-level 3D representations, leading to 
+erroneous merging of distinct objects or fragmentation of a single one [13]. More-
+over, because existing approaches [10,13,21,44–46] infer relationships indepen-
+dently for each frame, limited observations caused by occlusion or low-resolution 
+input often  result  in  missing  essential edges.  As  a  result,  the  generated  scene  
+graphs tend to reﬂect local geometric proximity rather than coherent scene-level
+context.
+The root cause of these issues is treating scene graph generation as a sequence 
+of independent frame-level predictions. In real-world environments, object geom-
+etry must be  modeled  with uncertainty during 2D-to-3D lifting, and semantic 
+relationships should be inferred by accumulating evidence over time rather than 
+from single observations. This calls for an incremental 3D SSG framework that 
+maintains stable object represen tations while reﬁning inter-object relations using
+spatiotemporal context.
+In this  work,  we  propose  DeWorldSG , a  novel  framework  for  context-
+grounded 3D  SSG  generation  that  combines  depth-aware probabilistic object
+
+=== PAGE 3 ===
+DeWorldSG 3
+modeling with spatiotemporal relation reasoning (Fig. 1). Our approach con-
+structs per-frame 2D scene graphs from RGB-D sequences and incrementally 
+builds a global 3D graph while explicitly accounting for uncertainty in lifted 
+object geometry. To enhance relational completeness and consistency, it aggre-
+gates relation evidence across temporally dispersed observations and incorpo-
+rates video-based priors from a world model [ 1] when local visual evidence is 
+insuﬃcient. Finally, conﬁdence-based probabilistic fusion balances the inﬂuence 
+of these priors against direct visual and geometric cues, suppressing hallucinated 
+relations and yielding a more globally consistent 3D scene graph.
+We evaluate DeWorldSG on the 3DSSG [ 42] and ReplicaSSG [ 13] datasets, 
+which provide object class and relation annotations for indoor environments. 
+Our method consistently outperforms existing baselines in both object classiﬁ-
+cation and relationship prediction, achieving state-of-the-art performance across 
+all metrics. Ablation studies further validate each component’s contribution and 
+demonstrate robust graph generation even without ground-truth camera poses, 
+while sustaining incremental graph updates at int eractive rates. These results 
+indicate that DeWorldSG provides a reliable structural representation with high-
+ﬁdelity relational reasoning, which is essential for downstream spatial reasoning
+applications such as robotic manipulation [28,47] and context-aware AR anc hor-
+ing [19]. 
+The main contributions of this work a re summarized as follows:
+1. We present DeWorldSG, a novel framework for depth-aware 3D semantic 
+scene graph generation from RGB-D sequences that represents each ob ject as 
+an instance-level probabilistic 3D Gaussian distribution deriv ed from mask-
+guided depth observations.
+2. We propose Dual-Domain Depth Reﬁnement (DR), a sequential ﬁltering 
+mechanism that eﬀectively removes spatial and distributional depth noise, 
+demonstrating robust instance-level 3D Gaussian estimation and stabilizing 
+global 3D scene graph construction.
+3. We introduce a spatiotemporal relation reasoning scheme that aggregates 
+relational evidence across frames and leverages world model priors t o contex-
+tualize local observations, enhancing relational completeness and consistency.
+2 Related Work 
+2.1 Geometry-Explicit 3D SSG Generation 
+3D Semantic Scene Graphs [31,42,43] represent a 3D environment as a structured 
+graph, where nodes correspond to object instances and edges encode semantic 
+and s patial relationships, providing a compact yet expressive abstraction for
+embodied AI [ 36,37] and robotics reasoning [ 3,12,35]. Early 3D SSG genera-
+tion methods [ 32,42,44,45] follow a geometry-ﬁrst paradigm, explicitly lever-
+aging point-clouds or SLAM-estimated 3D structure. In [ 42], a learned pipeline 
+regresses a semantic scene graph directly from reconstructed indoor point-clouds,
+
+=== PAGE 4 ===
+4 S.-Y. Kim et al.
+extracting features for object instances and pairwise union regions and reﬁn-
+ing them with a GCN [ 22] to jointly predict objects a nd relations. Similarly ,
+[44,45] leverage Visual-SLAM [5,40] to estimate point-clouds and 3D bounding 
+boxes from RGB(-D) sequences, and then construct scene graphs from the recon-
+structed 3D structure using GNN-based reasoning [ 11]. The main advantage of 
+this line of work is that relations are grounded in explicit 3D geometry from 
+the outset, which historically made it eﬀective for spatial reasoning. However, 
+graph quality is tightly coupled to reconstruction quality, making these meth-
+ods sensitive to pose drift, incomplete geometry, and computational overhead. 
+DeWorldSG mitigates this bottleneck by estimating instance-level probabilis-
+tic geometry directly from RGB-D observ ations, enabling stable object nodes
+without requiring dense reconstruction.
+2.2 2D-to-3D Lifted 3D SSG Generation 
+Lifting-based 3D SSG methods ﬁrst predict per-frame 2D entities and relations 
+from RGB(-D) observations and then align them in a shared 3D c oordinate
+frame. [10] generates 3D scene graphs from multi-view image sequences by ﬁrst 
+estimating object 3D locations and occupancies from matched 2D detections via 
+multi-view geometry, followed by relation prediction. Also, [ 21] enables incre-
+mental construction and updating of a global 3D scene graph from sequential 
+observations for intelligent-agent reasoning. More recently, FROSS [13] directly 
+lifts 2D scene graphs to 3D and merges objects as 3D Gaussian distributions [7], 
+facilitating online 3D SSG generation. Unlike earlier lifting pipelines that rely 
+primarily on geometric alignment, FROSS introduces probabilistic Gaussian rep-
+resentations for object merging, improving robustness during incremental graph 
+construction. However, because the 2D-to-3D lifting pipeline of FROSS does 
+not explicitly model object geometry or depth distributions, the generated scene 
+graphs often contain spatially inconsistent or missing relations, which limits ﬁne-
+grained spatial reasoning. In contrast, DeWorldSG explicitly estimates mask-
+guided instance-level depth distributions from ﬁltered RGB-D evidence, yielding 
+geometrically grounded 3D Gaussians that support more reliable graph reason-
+ing than weakly constrained lifting.
+2.3 W orld Models for 3D Scene Understanding 
+A world model is a predictive model that (i) infers and completes a latent state 
+of the environment from partial observations [ 1,2,6] and (ii) forecasts the evo-
+lution of this state to support internal rollouts for planning [ 24]. In this work, 
+we focus on latent-state inference and completion, exploiting it as a contextual 
+prior for 3D scene understanding. Recent works exploit this abilit y for 3D scene 
+understanding by recovering occluded structure with explicit 3D Gaussian world
+models [14], imagining plausible unseen views with controllable video w orld mod-
+els [18,48], or learning geometry-aware cross-modal latent representations [ 52]. 
+While these approaches primarily target geometric reconstruction, view syn-
+thesis, or representation learning, we instead incorporate world-model priors into
+
+=== PAGE 5 ===
+DeWorldSG 5
+a scene graph structure for structured 3D spatial reasoning. In scene graph gener-
+ation, relations between instances are often under-constrained by instantaneous 
+visual evidence due to occlusion, noisy geometry, and viewpoint-dependent ambi-
+guities. A world model learns predictive representations that c omplete unob-
+served aspects of the current state and encode regularities and commonsense 
+constraints over object interactions beyond per-frame appearance [24]. Building 
+on this insight, DeWorldSG leverages the contextual understanding of a pre-
+trained video world model to infer relational priors across clips a nd fuses these 
+priors with geometric evidence to construct a s patio-temporally consistent 3D
+semantic scene graph.
+3 Preliminary 
+3D Semantic Scene Graph. A 3D Semantic Scene Graph (SSG) abstracts 
+a scene into a directed graph .G=(V,E) composed of object nodes and inter-
+object relation edges. Each node.vi ∈V represents the.i-th object instance and is 
+deﬁned by its 3D geometric parameters (position, scale, a nd spatial uncertainty) 
+and a semantic category label . ci. Each directed edge .ei→j ∈E encodes a spatial 
+relation between a subject .vi and an object . vj, where the predicate type .ri→j is 
+selected from a predeﬁned predicate set . R (e.g., attached to, under). Depending 
+on downstream scene-graph applications, nodes can be extended with additional 
+attributes such as visual descriptors, text embeddings, or temporal information. 
+In this paper, we focus on the core components required for semantic graph
+reasoning: .(ci,μ 3Di ,Σ 3Di ) and .ri→j. Accordingly, our goal is to construct a 3 D
+SSG .G from an RGB-D sequence .{(It,Dt)}Tt=1, given camera intrinsics . K, a n d 
+per-frame camera poses .Tt =[R t |t t]. 
+Object Representation with 3D Gaussians. In 3D SSG, each object node 
+represents an instance in the scene, which can be deﬁned using various geometric 
+representations such as a 3D bounding box, a point-cloud or mesh, or a probabil-
+ity distribution. Inspired by [13], we model the observation of object instance . i
+at frame . t as a 3D Gaussian .N(μ 3Di,t ,Σ 3Di,t ). Compared with point-cloud or mesh-
+based representations, this probabilistic form summarizes an object’s position 
+and spatial extent using low-dimensional statistics, resulting in improved compu-
+tational eﬃciency. In contrast to rigid 3D bounding-box representations, it pro-
+vides a more faithful approximation of the underlying object’s geometric struc-
+ture. Furthermore, this representation enables concise integration of multi-view 
+observations through iterative updates of the mean and covariance, while facil-
+itating stable object association during global graph merging via distribution-
+based distance metrics. Unlike prior 2D-to-3D lifting approaches that approxi-
+mate object geometry from projected 2D bounding boxes, we directly estimate 
+instance-level 3D Gaussian distributions from depth observations. This proba-
+bilistic formulation provides a robust spatial foundation for downstream relation
+reasoning and global graph construction.
+
+=== PAGE 6 ===
+6 S.-Y. Kim et al.
+Fig. 2. Overview of DeW orldSG. Given  RGB-D  image  sequences,  DeWorldSG  
+ﬁrst constructs frame-wise 2D scene graphs by detecting objects  and extracting their 
+relationships (a).  The  detected  instances  are  lifted  to  depth-aware  probabilistic  3D  
+Gaussians through mask-guided depth ﬁltering and dual-domain depth reﬁnement (b). 
+Finally, spatiotemporal predicate priors from a video world model are aggregated and 
+fused with visual predictions to incrementally merge local graphs into a globally con-
+sistent 3D semantic scene graph (c).
+4M e t h o d 
+Overview. We propose  DeWorldSG , a  framework  for  generating  spatially  
+coherent 3D  semantic  scene  graphs  from  RGB-D  sequences.  As  illustrated  in
+Fig.2, the  core  of  DeWorldSG is  to  represent  each  object  as  a  probabilistic  
+3D Gaussian estimated from ﬁltered instance-level depth observations. For each 
+frame, we ﬁrst infer 2D object  instances and pairwise relations from t he input
+RGB-D sequence (Sect. 4.1). We then  reﬁne  the  depth  of  each instance  using  
+SAM-guided masks and dual-domain ﬁltering, and estimate a depth-aware 3D 
+Gaussian that serves as the local object node. These l ocal graphs are incremen-
+tally merged into a global 3D scene graph b ased on semantic consistency and
+Gaussian similarity (Sect. 4.2). Finally, ambiguous relational  edges  are  reﬁned  
+by fusing temporally aggregated visual evidence with priors from a video world 
+model through  conﬁdence-aware probabilistic fusion (Sect. 4.3). This  process  
+yields stable, globally consistent 3D Semantic Scene Graphs that capture b oth 
+geometric accuracy and context-aw are relational structure.
+4.1 Depth-Aware Local 3D Gaussian Representation 
+Relying on  a  single  representative depth  value for  2D-to-3D  lifting  inherently 
+limits the stability of the approximated 3D Gaussian distribution. In scenes with 
+signiﬁcant object overlap, boundary depth distortions and ﬂying pixels intro duce
+high variance into .μ3D and .Σ3D, often  leading  to  fragmented  or  incorrectly  
+merged instances in the global graph. To overcome this limitation, DeWorldSG 
+reformulates object  lifting  as  direct  estimation  of a 3D Gaussian distribution
+
+=== PAGE 7 ===
+DeWorldSG 7
+from instance-level depth observations, instead of inferring geometry from lifting 
+2D bounding b oxes.
+2D Scene Graph Generation. For each frame . t of the input RGB-D sequence, 
+we extract a 2D scene graph.G2Dt from the RGB image. It. Following the strategy 
+of [ 13], we use an object detector [ 27,53] to obtain a p er-frame instance set
+.{oi,t}, and predict a bounding bo x .bi,t =(c x,cy,w,h) and class p robability 
+.p(ci,t) for each object. A 2D relation inference model [17] is then applied to eac h 
+ordered object pair .(i, j) within the frame, producing relation logits .p(ri→j,t). 
+As a result, the 2D scene graph at frame . t consists of nodes .{(bi,t,p(ci,t))} and 
+edges .{p(ri→j,t)}, which are subsequently reprojected into 3D and serv e as input 
+for global graph construction.
+Box-Conditioned Instance Extraction. Given the estimated bounding box 
+.bi,t, we generate an object-wise binary mask.Mi,t via semantic segmentation [33]. 
+If masks from diﬀerent classes assign the same pixel within a frame, we identify 
+it as an ambiguous pixel and discard it from all masks to prevent depth mixing 
+across objects. Moreover, if the number of valid pixels in a mask is too small
+(.<10 pixels), covariance estimation becomes numerically unstable. In this case, 
+we deem the instance as an invalid observation and exclude it from subsequent 
+steps. This mask-based conditioning exploits object shape to produce cleaner 
+depth s amples for subsequent Gaussian estimation.
+Dual-Domain Depth Reﬁnement. Despite the use of instance masks .Mi,t, 
+the corresponding depth map.Dt often contains outliers from multi-surface obser-
+vations or overlapping objects, which bias the estimated 3D Gaussians. We 
+address this with Dual-Domain Reﬁnement (DR), a sequential ﬁltering algo-
+rithm operating in both spatial and depth-distribution domains. In the spatial 
+domain, we enforce local depth consistency to preserve continuous geometric
+structures. For each pixel .p∈M i,t, we compare its depth .Dt(p) to the median 
+depth of its .3×3 neighborhood .Ω(p). Pixels that deviate signiﬁcantly from the 
+local median are ﬁltered out as follows:
+.Mspatial = p∈M i,t Dt(p)− ˜Dt(p) <τ ˜Dt(p)+ , (1) 
+where . ˜Dt(p) = medianq∈Ω(p) Dt(q), a n d. are tolerance hyperparameters. This 
+step suppresses discontinuous boundary noise (e.g., ﬂying pixels) and yields a 
+more coherent depth distribution around the object.
+In the depth-distribution domain, we further reﬁne the spatial inliers via 1 D 
+clustering along the depth axis. Let.Zspatial ={D t(p)|p∈M spatial} be the set of 
+reﬁned depth values, and deﬁne the reference depth as.dref = median(Zspatial). T o 
+adapt to varying depth scales, the clustering threshold is dynamically determined
+as:
+.Δthr = max (γbase,α·median(Δz),β·d ref), (2)
+
+=== PAGE 8 ===
+8 S.-Y. Kim et al.
+where .Δz denotes adjacent depth diﬀerences in the sorted depth set, . γbase
+enforces a minimum separation, . α scales the typical local depth variation, a nd
+. β adjusts the threshold according to the global depth scale. We t hen partition 
+the sorted depth sequence using .Δthr, and retain the cluster whose m ean depth 
+is closest to .dref as the ﬁnal inlier s et .Pﬁnal. DR therefore isolates a dominant, 
+self-consistent depth layer per instance, which is crucial for s table Gaussian 
+parameter estimation and erroneous global merging prevention.
+Depth-Guided 3D Gaussian Estimation. Given the reﬁned inlier pixel set 
+.Pﬁnal ⊆M i,t, each pixel .(u, v)∈P ﬁnal is back-projected into 3D camera co ordi-
+nates using depth .z=D t(u, v), and then transformed into the world frame to 
+form an instance-speciﬁc 3D point set .Pi,t. With camera intrinsics . K, each pixel 
+is mapped to a camera-coordinate point. ˜x, and using the frame po se. Tt =[R t |t t]
+yields the world-coordinate point .xn: 
+.˜x=zK −1
+⎡
+⎣
+u
+v
+1
+⎤
+⎦ ,x n =R t˜x+t t,x n ∈R 3. (3) 
+.Pi,t thus aggregates multiple reﬁned depth observations, through mask-based 
+instance extraction and DR, for instance . i in frame . t. In contrast to 
+representative-depth lifting, which relies on a single depth value per object, we 
+explicitly mo del geometric uncertainty and surface spread b y estimating a 3D
+Gaussian from .Pi,t via the sample mean and covariance: 
+. μ3Di,t = 1|Pi,t| xn∈Pi,t xn,Σ 3Di,t = 1|Pi,t|−1 xn∈Pi,t(xn −μ 3Di,t )(xn −μ 3Di,t ) + I.
+(4) 
+where . I is a regularization term for numerical stability. Each object node is 
+therefore represented as a probabilistic 3D Gaussian derived from instance-level 
+depth-reﬁned observations. Together with frame-wise relation predictions, these 
+nodes form the local 3D scene graph .G3Dt =(V t,Et) at frame . t. 
+4.2 Incremental Merging Into the Global 3D SSG 
+DeWorldSG incrementally integrates each local 3D graph .G3Dt =(V t,Et) into 
+the global graph .G3D. A key challenge is establishing cross-frame object iden-
+tity between 3D Gaussian nodes and merging those that correspond t o the same 
+instance. For each local node .vti ∈V t, we therefore search for a correspondence 
+in the global node set .V 3D. To compare geometric similarity, we compute the 
+Hellinger distance [29] between two Gaussians .N(μi,Σi) and .N(μj,Σj). If this 
+distance is below a threshold . δg, the nodes are considered to have compatible 
+spatial location and dispersion structure. In parallel, for class probabilit y distri-
+butions .pi,pj ∈R |C|, we deﬁne an inner-product-based class d istance:
+.Dc(i, j)=1−
+|C|
+k=1
+p(k)i p(k)j . (5)
+
+=== PAGE 9 ===
+DeWorldSG 9
+Fig. 3. For  each object pair, we extract a 16-frame union-crop clip and encode it with 
+a frozen  V-JEPA 2  backbone.  The  resulting  spatiotemporal  tokens are  mean-po  oled 
+and passed to an MLP probe to p roduce a clip-level predicate distribution.
+This distance is small when two nodes assign high probability mass to the same 
+class. We merge n odes only when both geometric and seman tic criteria are sat-
+isﬁed:
+.HD(i, j)<δ g andD c(i, j)<δ c. (6) 
+When these conditions hold, we fuse the two Gaussians using w eighted aver-
+aging. Let.wi and.wj denote their respective observation frequencies. T he merged 
+node .vk is updated a s: 
+. μk = wiμi +w jμjwi +w j ,Σ k = wiΣi +w jΣjwi +w j + wiwj(wi +w j)2 (μi −μ j)(μi −μ j) .
+(7) 
+where .μi and .μj are the mean vectors, .Σi and .Σj are the associated covariance 
+matrices of the Gaussians being merged.
+For relation edges, we reassign all edges connected to the merged nodes and 
+aggregate the relation prediction distributions for each object pair. The ﬁnal rela-
+tion is obtained by accumulating prediction probabilities across multiple frames 
+and selecting the most probable relation. This temporal  aggregation mitigates 
+noisy single frame predictions and yields a more s table and temporally consistent
+3D scene graph (Fig. 3). 
+4.3 3D Semantic Scene Graph Meets W orld Models 
+DeWorldSG is motivated by the premise that scene-graph relations should be  
+reﬁned through aggregated visual evidence, rather than inferred from a single-
+frame prediction. To this end, we integrate geometric constraints from the global 
+3D scene graph with temporal visual context encoded by a world model. In par-
+ticular, V-JEPA 2 [1] captures structural regularities and physical consistency 
+beyond frame-level feature extraction. We leverage it as a visual evidence collec-
+tor to  reﬁne relational edges in the global graph.
+Geometric Neighbor Pairing with T emporal Context. To  reduce halluci-
+nated relations, we do not treat all mask pairs within a frame as candidate edges. 
+Instead, we restrict inference to geometrically proximal object pairs. Following
+
+=== PAGE 10 ===
+10 S.-Y. Kim et al.
+[8], we adopt a geometric proximity cost that com bines the normalized 2D center
+distance .d2D(i, j) and the depth d isparity: 
+.GeoCost(i, j)=0.5· d2D(i, j)ddiag +|z i −z j|,GeoCost(i, j)<0.45. (8) 
+In Eq. (8), .ddiag denotes the image diagonal length and .|zi −z j| is the absolute 
+depth diﬀerence between the two objects. Only p airs satisfying this constraint 
+are retained.
+For each selected pair.(i, j), we compute their union bounding box and extract 
+the corresponding region from a sliding 16-frame buﬀer to construct a short video 
+clip. If one object becomes occluded or undetected, the clip is truncated at the 
+last reliable observation. When the valid interval is shorter than required, the 
+most recent v alid frame is repeated to maintain a ﬁxed input length. Using short 
+temporal sequences instead of a single frame encourages p redicates to stabilize
+based on recurring structural patterns rather than instantaneous geometric noise.
+Spatiotemporal Predicate Reﬁnement with W orld-Model. From each 
+16-frame union-crop clip, we extract temporal representations that encode struc-
+tural regularities and spatiotemporal context, which serve as evidence for pred-
+icate reﬁnement. We freeze the pretrained V-JEPA 2 backbone and attach a 
+lightweight probe network consisting of two fully connected la yers. The probe 
+is trained on the training split of each dataset to predict relation distributions. 
+Giv en the temporal representation, the MLP produces predicate probabilities
+.pWM(ri→j) over predicate classes deﬁned in the target dataset [ 13,42]. 
+Rather than directly applying frame-wise predictions, we accumulate them 
+at the class-pair level. For each.(cs,co) pair, relation distributions are aggregated 
+over time to obtain a stabilized relational prior.PWM(r|c s,co). During inference, 
+this prior is estimated without accessing ground-truth relations and is updated 
+solely from model predictions. This temporal accumulation suppresses transient 
+mispredictions and reinforces consistently supported predicates. In parallel, we 
+compute the visually aggregated relation distribution by summing per-frame
+logits:
+.Pvis(r|i, j) = Softmax
+⎛
+⎝
+t∈Tij
+t(r|i, j)
+⎞
+⎠ . (9) 
+We estimate edge uncertainty via the entropy o f .Pvis. The world-model prior 
+is injected only when this entropy exceeds a predeﬁned threshold, indicating 
+relational ambiguity. The ﬁnal distribution is obtained via uncertainty-aw are
+additive fusion:
+.Pnew(r|i, j)∝P vis(r|i, j)+α ij PWM(r|c s,co), (10) 
+where .αij is activated only under high uncertainty. The result is normalized 
+to produce a valid probability distribution. This design complements missing 
+relation probabilities while avoiding overrides of strong visual and geometric
+evidence.
+
+=== PAGE 11 ===
+DeWorldSG 11
+5 Experiments 
+Datasets. We evaluate DeWorldSG on the 3DSSG [ 42] and ReplicaSSG [ 13] 
+benchmarks. 3DSSG extends 3RScan [ 41] with 3D semantic scene graph anno-
+tations, comprising 1,482 real-world RGB-D scans of 478 indo or environments 
+with instance-level annotations and directional relationships. ReplicaSSG [ 13] 
+augments the Replica dataset [ 38] with relational annotations and adopts the 
+Visual Genome [23] object category system to enable zero-shot transfer learning. 
+It uses 7 s cenes for validation and 11 s cenes for testing.
+Evaluation Metrics. We follow the evaluation protocol used in prior 3D 
+Semantic Scene Graph work [10,13,21,42,44–46]. We report Object Recall, Pred-
+icate Recall, Relationship Recall, and mRecall to account for class imbalance. 
+Object Recall measures the fraction of ground-truth object instances that are 
+correctly localized and classiﬁed. Predicate Recall measures the f raction of cor-
+rectly predicted predicates among detected object pairs. Relationship Recall 
+measures the fraction of correctly predicted subject-predicate-objecttriplets for
+connected object pairs.
+Baselines. We compare DeWorldSG against representative existing 3D SSG 
+generation methods. These include method s that explicitly utilize 3D geometry
+information [42,44,45] and lifting-based methods that ﬁrst estimate a 2D scene 
+graph and then extend it into 3D space [10,13,21,46]. All methods are evaluated 
+under the same label mapping and evaluation criteria to ensure fair comparison.
+Implementation Details. All experiments including training, evaluation, and 
+visualization are conducted on a single NVIDIA R TX A6000 GPU with 48 GB of 
+memory. Following [13], we apply a conﬁdence threshold of 0.7 for object ﬁltering 
+and retain only the top 10 relationships per frame. In the DR stage (Eq. ( 1), 
+Eq. ( 2)), we set .τ=0.05 , . =1e−3 , .γbase = 0.03, . α = 10, and . β = 0.02. 
+During global graph merging, we use a Hellinger distance threshold of .δg =0.7 , 
+and a class distance threshold of .δc =0.8 . The uncertainty-based relation fusion 
+coeﬃcient is set to .αij =0.5 , and the entropy threshold is set to 1.0. For more 
+details, please refer to the Supplemen tary Material.
+5.1 Quantitative Results 
+We evaluate DeWorldSG on the 3DSSG benchmark, and rep ort the results in 
+Table1. DeWorldSG outperforms prior state-of-the-art across all metrics, achiev-
+ing +77.4% improvement in Relation Recall, +20.2% improvement in Object 
+Recall, and + 23.2% improvement in Predicate Recall. Notably, poin tcloud-
+based methods [42,44,45] typically excel at relational reasoning due to explicit 
+3D geometry. We surpass these methods leveraging only depth-guided lifting 
+and temporal relation accumulation, without scene-level point-cloud inference. 
+Moreover, under class-balanced mRecall, DeWorldSG demonstrates robust 3D
+
+=== PAGE 12 ===
+12 S.-Y. Kim et al.
+T able 1. Performance comparison of 3D SSG generation methods on t he 3DSSG 
+dataset. Note that MonoSSG [44] supports RGB inputs, the reported results are based 
+on predictions using dense reconstruction f rom RGB-D sequences.
+Method Input Modality Recal l (%)mRecal l (%) Rel. Obj. Pred. Obj. Pred. 
+IMP [46] RGB-D 19.7 49.5 20.9 34.7 13.8 
+VGFM [10] RGB 19.6 50.0 20.4 34.8 11.0 
+3DSSG [42] Point Cloud 12.9 37.4 22.0 26.2 14.4 
+SGFN [45] RGB-D 22.0 51.6 27.5 37.7 24.0 
+Kim [21] RGB-D 9.1 59.0 7.1 51.0 8.0 
+MonoSSG [44] RGB-D 23.3 53.8 28.4 43.8 26.6 
+FROSS [13] RGB-D 27.9 62.4 33.0 63.8 18.0 
+DeWorldSG (Ours) RGB-D50.2 75.0 57.3 70.6 36.0 
+T able 2. Performance comparison using predicted camera trajectories from the Repli-
+caSSG dataset and ground-truth camera trajectories as inputs. ‘w/o GT Pose’ d enotes 
+the DeWorldSG version utilizing trajectories estimated by ORB-SLAM3 [ 5]. 
+Method Recal l (%)mRecal l (%) Rel. Obj. Pred. Obj. Pred. 
+FROSS [13] 22.3 26.1 27.8 28.8 20.4 
+Ours38.2 35.4 45.3 38.1 27.3 
+FROSS [13] w/o GT Pose 22.7 25.8 27.2 27.7 20.1 
+Ours w/o GT P ose37.4 33.8 42.8 37.6 26.9 
+scene graph generation despite severe class imbalance. On ReplicaSSG Table 2, 
+DeWorldSG substantially outperforms the baseline model, gaining +71.3% in 
+relationship, +35.6% in Object Recall, and +62.9% in Predicate Recall. These 
+results indicate that DeWorldSG’s incremental merging and spatiotemporal rela-
+tion aggregation strategy across consecutive frames mitigate the isolation of 
+objects and relations that commonly arises in single-frame inference, thereby 
+improving scene-level relational consistency . 
+
+=== PAGE 13 ===
+DeWorldSG 13  
+Fig. 4. Qualitative  comparison of 3D SSG generation results on ReplicaSSG. (Zoom  
+for details) 
+5.2 Qualitative Results 
+Fig. 5. 3D  SSG results under the same 
+camera viewpoint  without  (left)  and  
+with (right) Dual-Domain Reﬁnement 
+(DR). The red r ectangle highlights the 
+unstable object position. (Color ﬁgure 
+online) 
+Figure 4 qualitatively compares DeWorldSG’s 
+predictions against  the  previous  S  oTA 
+method FROSS  [ 13] on  ReplicaSSG.  
+DeWorldSG produces  more  consistent  
+object nodes  and  spatial  exten  ts via  
+depth-reﬁned 3D  Gaussians  (see  Fig.  5), 
+and forms  semantically  coherent  relation  
+graphs through  temporal  evidence  accu-
+mulation from  world models.  In  contrast, 
+FROSS frequently  exhibits  failure  cases  
+in which  the  same  object  is  redundantly  
+instantiated or object locations are inaccu-
+rately pro jected, leading to overly dense or 
+incorrectly connected relation edges. Addi-
+tional qualitative  c  omparisons are  pro-
+vided in the Supplementary Material. 
+5.3 Ablation Study 
+We analyze DeWorldSG’s key components through four conﬁgurations as p re-
+sented in Table 3. The baseline model (a), which uses only 2D scene graph lifting 
+without additional  reﬁnemen  t, yields  the  lowest  pe  rformance across  all  met-
+
+=== PAGE 14 ===
+14 S.-Y. Kim et al. 
+T able 3. Ablation results on the 3DSSG benchmark. We evaluate four conﬁgurations 
+by progressively enabling instance mask-based depth distribution extraction, Dual-
+Domain Depth Reﬁnement (DR), predicate reﬁnement with wo rld-model, and D INOv2 
+[30]-based reﬁnement . 
+Model Instance Mask DR World Model DINOv2 Recal l (%)mRecal l (%) Rel. Obj. Pred. Obj. Pred. 
+(a)✗✗ ✗– 28.5 63.4 33.4 64.3 20.5 
+(b)✓✗ ✗– 40.3 71.7 46.7 68.1 26.3 
+(c)✓✓ ✗– 47.8 74.6 52.970.830.1 
+(d)✓✓–✓49.5 74.6 56.6 69.5 33.7 
+(e) ✓✓ ✓–50.2 75.0 57.370.636.0 
+rics. Adding box-conditioned instance masking module (b) showed overall per-
+formance improvements across all metrics, conﬁrming that mask-guided depth 
+sampling stabilizes 3D Gaussian estimation for both localization and relation 
+reasoning. Subsequently, the dual-domain depth reﬁnement module (c) further 
+boosts performance by removing depth noise a nd ﬂying pixels. This validates 
+the reliability of using spatial and depth ﬁltering for global merging. Conﬁgu-
+ration (d) replaces the V-JEPA 2 video world-model prior with DINOv2 [ 30] 
+while keeping the same probe-training and relation-injection pipeline. This set-
+ting isolates the eﬀect of the temporal world-model prior from generic pretrained 
+visual representations. Although the DINOv2 baseline yields modest predicate 
+gains, DeWorldSG’s full temporal accum ulation achieves stronger relation per-
+formance, demonstrating that spatiotemporal evidence collection provides more 
+informativ e cues for relation inference than static image-level represen tations. 
+To assess camera pose robustness, we replace ground-truth poses with ORB-
+SLAM3 [5] estimated poses on ReplicaSSG and report the results in Table 2. 
+Our model maintains a strong performance (89.2% of GT-pose Object Recall 
+and 87.6% Relationship Recall), conﬁrming stable graph generation under pose 
+noise typical of online AR/robotics s ystems. 
+5.4 Runtime 
+We analyze DeWorldSG’s runtime in the same environment as Sect. 5. T h e 
+results are averaged over 14,400 frames from four test scenes in the ReplicaSSG 
+dataset to assess practical online feasibility. Module-speciﬁc runtime results show 
+that the object detection and instance processing stage takes an average of 4.42 
+ms per frame, relation inference 7.28 ms, and global 3D SSG merging 2.23 ms per 
+frame. The main computational overhead comes from SAM-based mask s egmen-
+tation (25.26 ms) and relation reﬁnement process (69.39 ms). Overall, the full 
+pipeline has an average latency of 108.53 ms per frame, demonstrating p ractical 
+feasibility for incremental 3D scene graph updates i n interactive settings. 
+
+=== PAGE 15 ===
+DeWorldSG 15  
+5.5 Limitations 
+Fig. 6.Failure  case  caused  by  
+inconsistent 2D ob ject classiﬁcation 
+across frames. 
+DeWorldSG relies  on  a  2D  object  detec-
+tor for  object  class  prediction,  which  can  
+propagate frame-level recognition errors into 
+the constructed  3D  scene  graph. As  shown 
+in Fig.  6, when  the  same  physical  object  
+(e.g., a  table)  receives  inconsistent  labels  
+across frames  (e.g.,  bench),  the  system  
+may treat  them  as  distinct  instances  dur-
+ing graph construction, creating duplicated 
+nodes and fragmented relational structures. 
+Such inconsistencies  are  more  likely  under  
+partial o cclusion or large viewpoint changes. 
+Future work  could  address  this  through  
+cross-frame semantic  consistency  mech  a-
+nisms or more robust 2D o bject detectors. 
+6 Conclusion 
+We presented DeWorldSG, a framework for generating spatio-temporally coher-
+ent 3D semantic scene graphs from RGB-D sequences. By explicitly modeling  
+instance-level depth  distributions  and  leveraging  world-model  priors  for  rela-
+tional reasoning, DeWorldSG enables stable object representation and consistent 
+relation inference under noisy observations. Extensive e xperiments demonstrate 
+state-of-the-art performance  on  3D  SSG  benchmarks  and  show that  our  app-
+roach maintains r obust graph construction even without g round-truth camera 
+p oses. 
+Beyond benchmark  improvements, DeWorldSG provides  a  practical  foun-
+dation for 3D scene understanding in embodied  systems. The ability to incre-
+mentally construct structured scene representations opens new opportunities for 
+applications such as robotic perception, embodied AI agents, and spatially-aware 
+AR systems that require reliable reasoning over objects and their relationships. 
+We believe  that  integrating  probabilistic  geometric  modeling  with  predictive  
+world-model priors represents a promising direction toward scalable and inter-
+active 3D scene understanding in real-world environments. 
+Acknowledgements. I  would  like  to  extend  my  sincere  gratitude  to  all  of  my  co-
+authors for  their  invaluable  contributions  to  this  manuscript.  The  ﬁgures  in  this  
+paper were  designed  using  resources  from  Flaticon.com.  This  paper  was  supported  
+by Korea Institute for Advancement of Technology(KIAT) grant funded by the Korea 
+Government(MOTIE) (RS-2025-02304167,  HRD  Program  for  Industrial  Innovation). 
+This work was supported  by the  IITP  (Institute  of  Information  &  Comm  unications 
+
+=== PAGE 16 ===
+16 S.-Y. Kim et al. 
+Technology Planning & Evaluation)-ITRC (Information Technology Research Center) 
+grant funded by the Korea government(Ministry of Science and ICT)(IITP-2026-RS-
+2024-00436398). This work was supported by Institute of Information & Communica-
+tions Technology Planning & Evaluation (IITP) g rant funded by the Korea govern-
+ment(MSIT) (RS-2026-25523396, Core Technology Developmen t for Immersive C on-
+tent). 
+References 
+1. Assran, M., et al.: V-JEPA 2: self-supervised video models enable understanding, 
+prediction and planning (2025). arXiv preprin t arXiv:2506.09985 
+2. Bardes, A., et al.: V-JEPA: latent video prediction for visual representation learn-
+ing ( 2023) 
+3. Booker, M., Byrd, G., Kemp, B., Schmidt, A., Rivera, C.: EmbodiedRAG: dynamic 
+3D scene graph retrieval for eﬃcient and scalable robot task planning (2024). arXiv 
+preprin t arXiv:2410.23968 
+4. B¨ uchner, M., et al.: Articulated 3D scene graphs for open-wo rld mobile manipula-
+tion (2026). arXiv preprin t arXiv:2602.16356 
+5. Campos, C., Elvira, R., Rodr´ ıguez, J.J.G., Montiel, J.M., Tard´ os, J.D.: ORB-
+SLAM3: an accurate open-source library for visual, visual-inertial, and multimap 
+slam. IEEE Trans. Rob. 37(6), 1874–1890 (2021) 
+6. Chen, D., et al.: VL-JEPA: joint embedding predictive arch itecture for vision-
+language (2025). arXiv preprin t arXiv:2512.10942 
+7. Crouse, D.F., Willett, P., Pattipati, K., Svensson, L.: A look at gaussian mixture 
+reduction algorithms. In: 14th International Conference on Information F usion, pp. 
+1–8. IEEE (2011) 
+8. Elskhawy, A., Li, M., Navab, N., Busam, B.: PRISM-0: a predicate-rich scene graph 
+generation framework f or zero-shot open-vocabulary tasks (2025). arXiv preprin t 
+arXiv:2504.00844 
+9. Engelbracht, T., Zurbr¨ ugg, R., Pollefeys, M., Blum, H., Bauer, Z.: SpotLight: 
+robotic scene understanding through interaction and aﬀordance detection. In: 2025 
+IEEE-RAS 24th International Conference on Humanoid Robots (Humanoids), pp. 
+1–8. IEEE (2025) 
+10. Gay, P., Stuart, J., Del Bue, A.: Visual graphs from motion (VGFM): scene 
+understanding with object geometry reasoning. In: Asian Conference on Computer 
+Vision, pp. 330–346. Springer (2018) 
+11. Gilmer, J., Schoenholz, S.S., Riley, P.F., Vinyals, O., Dahl, G.E.: Neural message 
+passing for quantum chemistry. In: International conference on machine learning, 
+pp. 1263–1272. PMLR (2017) 
+12. Gu, Q., et al.: ConceptGraphs: open-vocabulary 3D scene graphs for perception 
+and planning. In: 2024 IEEE In ternational Conference on Robotics and Automation 
+(ICRA), pp. 5021–5028. IEEE (2024) 
+13. Hou, H.Y., Lee, C.Y., Sonogashira, M., Kawanishi, Y.: FROSS: faster-than-real-
+time online 3D semantic scene graph generation from RGB-D images. In: P roceed-
+ings of the IEEE/CVF International Conference on C omputer Vision, pp. 28818– 
+28827 (2025) 
+14. Hu, W., Wen, X., Li, X., Wang, G.: DSG-World: learning a 3D Gaussian world 
+model from dual state videos (2025). arXiv preprin t arXiv:2506.05217 
+
+=== PAGE 17 ===
+DeWorldSG 17 
+15. Huang, Z., Wu, X., Zhong, F., Zhao, H., Nießner, M., Lasenby, J.: LiteReality: 
+graphics-ready 3D scene reconstruction from RGB-D scans. In: Advances in Neural 
+Information Processing Systems ( 2025) 
+16. Hughes, N., Chang, Y., Carlone, L.: Hydra: a real-time spatial perception system 
+for 3D scene graph construction a nd optimization. In: Proceedings of Robotics: 
+Science and Systems ( 2022) 
+17. Im, J., Nam, J., Park, N., Lee, H., Park, S.: EGTR: extracting graph from trans-
+former for scene graph generation. In: Proceedings of the IEEE/CVF Conference 
+on Computer Vision and Pattern Recognition, pp. 24229–24238 (2024) 
+18. Kim, B., Kim, T., Lee, J., Joo, H.: Dexterous world models (2025). a rXiv preprin t 
+arXiv:2512.17907 
+19. Kim, S.Y., Kim, D., Cho, W., Song, H., Kang, S., Woo, W.: SceneLinker: composi-
+tional 3D scene generation via semantic scene graph from RGB sequences (2026). 
+arXiv preprint arXiv:2602.02974 
+20. Kim, S., Kim, D., Son, T., Woo, W.: RealityCrafter: user-guided editable 3D scene 
+generation from a single image in mixed reality. In: Adjunct Proceedings of the 
+38th A nnual ACM Symposium on User Interface Software and T echnology, pp. 1– 
+3 (2025) 
+21. Kim, U.H., Park, J.M., Song, T.J., Kim, J.H.: 3-D scene graph: a sparse and seman-
+tic representation of physical environments for intelligent agents. IEEE Trans. 
+Cybe rn. 50(12), 4921–4933 (2019) 
+22. Kipf, T.N., Welling, M.: Semi-supervised classiﬁcation with graph conv olutional 
+networks (2016). arXiv preprin t arXiv:1609.02907 
+23. Krishna, R., et al.: Visual genome: connecting language and vision using crowd-
+sourced d ense image annotations. Int. J. Comput. V ision 123(1), 32–73 (2017) 
+24. LeCun, Y., et al.: A path towards autonomous machine intelligence version 0 .9. 2, 
+2022-06-27. Open Rev. 62(1), 1–62 (2022) 
+25. Lee, J., et al.: ImaginateAR: AI-assisted in-situ authoring in augmented reality. 
+In: Proceedings of the 38th Annual ACM Symposium o n User Interface Software 
+and Tec hnology, pp. 1–21 (2025) 
+26. Liu, J., et al.: EverywhereAR: a visual authoring system for creating adaptive AR 
+game scenes. IEEE Trans. Visual C omput. Graph. (2025) 
+27. Lv, W., Zhao, Y., Chang, Q., Huang, K., Wang, G., Liu, Y.: RT-DETRv2: improved 
+baseline with bag-of-freebies for real-time detection transformer (2024). arXiv 
+preprin t arXiv:2407.17140 
+28. Miao, R., Jia, Q., Sun, F.: Long-term robot manipulation task planning with scene 
+graph a nd semantic knowledge. Rob. Intell. Autom. 43(1), 12–22 (2023) 
+29. Murrugarra-Llerena, J., Kirsten, L.N., Zeni, L.F., Jung, C.R.: Probabilistic 
+intersection-over-union for training and evaluation of orient ed object detectors. 
+IEEE Trans. Image Pro cess. 33, 671–681 (2024) 
+30. Oquab, M., et al.: DINOv2: learning robust visual features without supervision 
+(2023). arXiv preprin t arXiv:2304.07193 
+31. ¨Ozsoy, E., Czempiel, T., ¨Ornek, E.P., Eck, U., Tombari, F., Navab, N.: Holistic 
+or domain modeling: a semantic scene graph approach. Int. J. Comput. Assist. 
+Radiol. Surg. 19(5), 791–799 (2024) 
+32. Pham, Q.P., Nguyen, K.T., Ngo, L.C., Do, T., Song, D., Hy, T.S.: TESGNN: 
+temporal equivariant scene graph neural networks f or eﬃcient and robust multi-
+view 3D scene understanding (2024). arXiv preprin t arXiv:2411.10509 
+33. Ravi, N., et al.: SAM 2: segment anything in images and videos. arXiv preprint 
+arXiv:2408.00714 (2024) 
+
+=== PAGE 18 ===
+18 S.-Y. Kim et al. 
+34. Rosinol, A., et al.: Kimera: from SLAM to spatial perception with 3D dynamic 
+scene graphs. Int. J. Rob. Res. 40(12–14), 1510–1546 (2021) 
+35. Saxena, S., et al.: GraphEQA: using 3D semantic scene graphs for real-time embo d-
+ied question answering (2024). arXiv preprin t arXiv:2412.14480 
+36. Singh, K.P., Salvador, J., Weihs, L., Kembhavi, A.: Scene graph contrastive learn-
+ing for embodied navigation. In: Proceedings of the IEEE/CVF International Con-
+ference on C omputer Vision, pp. 10884–10894 (2023) 
+37. Song, Y., et al.: Scene-driven multimodal knowledge graph construction for embod-
+ied AI. IEEE Trans. Knowl. Data Eng. 36 (11), 6962–6976 (2024) 
+38. Straub, J., et al.: The replica dataset: a digital replica o f indoor spaces (2019). 
+arXiv preprin t arXiv:1906.05797 
+39. Tahara, T., Seno, T., Narita, G., Ishikawa, T.: Retargetable AR: context-aware 
+augmented reality in indoor scenes based on 3D scene graph. In: 2020 IEEE Interna-
+tional Symposium on Mixed and Augmented Reality A djunct (ISMAR-Adjunct), 
+pp. 249–255. IEEE (2020) 
+40. Tateno, K., Tombari, F., Navab, N.: Real-time and scalable incremental segmenta-
+tion on dense slam. In: IEEE/RSJ International Conference o n Intelligent Robots 
+and Systems (IRO S), pp. 4465–4472. IEEE (2015) 
+41. Wald, J., Avetisyan, A., Navab, N., Tombari, F., Nießner, M.: RIO: 3D object 
+instance re-localization in changing indoor environments. In: Proceedings of the 
+IEEE/CVF International Conference on Computer Vision, pp. 7658–7667 (2019) 
+42. Wald, J., Dhamo, H., Navab, N., Tombari, F.: Learning 3D semantic scene graphs 
+from 3D indoor reconstructions. In: P roceedings of the IEEE/CVF Conference on 
+Computer Vision and Pattern Recognition, pp. 3961–3970 (2020) 
+43. Wang, Z., Cheng, B., Zhao, L., Xu, D., Tang, Y., Sheng, L.: VL-SAT: visual-
+linguistic semantics assisted training for 3D semantic scene graph prediction in 
+poin t cloud. In: Proceedings of the IEEE/CVF Conference on C omputer Vision 
+and Pattern Recognition, pp. 21560–21569 (2023) 
+44. Wu, S.C., Tateno, K., Navab, N., Tombari, F.: Incremental 3D semantic scene 
+graph prediction from RGB sequences. In: P roceedings of the IEEE/CVF Confer-
+ence on Computer Vision and Pattern Recognition, pp. 5064–5074 (2023) 
+45. Wu, S.C., Wald, J., Tateno, K., Navab, N., Tombari, F.: SceneGraphFusion: incre-
+mental 3D scene graph prediction from RGB-D sequences. In: Pro ceedings of the 
+IEEE/CVF Conference on Computer Vision and Pattern Recognition, pp. 7515– 
+7525 (2021) 
+46. Xu, D., Zhu, Y., Choy, C.B., Fei-Fei, L.: Scene graph generation by iterative mes-
+sage passing. In: Proceedings of the IEEE Conference on Computer Vision and 
+P attern Recognition, pp. 5410–5419 (2017) 
+47. Yan, Z., et al.: Dynamic open-vocabulary 3D scene graphs for l ong-term language-
+guided mobile manipulation. IEEE Rob. Autom. Lett. (2025) 
+48. Yang, Y., et al.: MindJourney: test-time scaling with world mo dels for spatial 
+reasoning (2025). arXiv preprin t arXiv:2507.12508 
+49. Yang, Z., et al.: MMGDreamer: mixed-modality graph for geometry-controllable 
+3D indoor scene generation. In: Proceedings of the AAAI Conference on Artiﬁcial 
+Intelligence, v ol. 39, pp. 9391–9399 (2025) 
+50. Zhai, G., et al.: EchoScene: indoor scene generation via information echo over 
+scene graph diﬀusion. I n: European Conference on Computer Vision, pp. 167–184. 
+Springer (2024) 
+51. Zhai, G., et al.: CommonScenes: generating commonsense 3D indoor scenes with 
+scene graph diﬀusion. In: Adv ances in Neural Information Processing Systems, v ol. 
+36, pp. 30026–30038 (2023) 
+
+=== PAGE 19 ===
+DeWorldSG 19 
+52. Zhang, Y., et al.: Concerto: joint 2D-3D self-supervised learning emerges spatial 
+representations (2025). arXiv preprin t arXiv:2510.23607 
+53. Zhao, Y., et al.: DETRs beat YOLOs on real-time object detection. In: Proceedings 
+of the I EEE/CVF Conference on Computer Vision and P attern Recognition, pp. 
+16965–16974 (2024) 

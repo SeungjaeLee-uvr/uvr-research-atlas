@@ -1,0 +1,1030 @@
+
+=== PAGE 1 ===
+Visuo-Tactile Feedback with Hand Outline Styles
+for Modulating Affective Roughness Perception
+Minju Baeck , Y oonseok Shin , Dooyoung Kim , Hyunjin Lee , Sang Ho Y oon* and Woontack Woo*
+Fig. 1: Overview of the visuo-tactile system that modulates affective roughness perception via fingertip vibrations and hand-outline
+visuals, using Line style (None, Line, Curve–slow/fast, Sharp–slow/fast ) and Color (Red, White, Blue, Green ).
+Abstract—We propose a visuo-tactile feedback method that combines virtual hand visualization and fingertip vibrations to modulate
+affective roughness perception in VR. While prior work has focused on object-based textures and vibrotactile feedback, the role of visual
+feedback on virtual hands remains underexplored. Our approach introduces affective visual cues including line shape, motion, and
+color applied to hand outlines, and examines their influence on both affective responses (arousal, valence) and perceived roughness.
+Results show that sharp contours enhanced perceived roughness, increased arousal, and reduced valence, intensifying the emotional
+impact of haptic feedback. In contrast, color affected valence only, with red consistently lowering emotional positivity. These effects
+were especially noticeable at lower haptic intensities, where visual cues extended affective modulation into mid-level perceptual ranges.
+Overall, the findings highlight how integrating expressive visual cues with tactile feedback can enrich affective rendering and offer
+flexible emotional tuning in immersive VR interactions.
+Index Terms—Multimodal feedback, Affective computing, Roughness perception, Vibrotactile feedback, Affective visual feedback,
+Visuo-tactile feedback
+1 I NTRODUCTION
+In immersive Virtual Reality (VR), affective responses play a key role
+in enhancing user experience, engagement, and presence. By incorpo-
+rating emotional elements, VR can better simulate real-life experiences,
+impacting areas such as learning, design, and emotional well-being.
+However, conventional VR feedback relies on straightforward visual
+cues or direct collision-based vibrations that simply indicate something
+occurred, lacking the emotional depth necessary for rich and expressive
+interactions. Valence (pleasant to unpleasant) and arousal (calm to
+intense) are key affective dimensions [18,35] that facilitate emotionally
+adaptive interactions in VR. In this study, we use the arousal–valence
+model proposed by Scherer [11]. Designing affective feedback based
+on the arousal–valence model enables more nuanced, emotionally reso-
+nant, and context-aware experiences in VR, enhancing immersion and
+allowing systems to adapt to users’ emotional states.
+• Minju Baeck, Yoonseok Shin is with KAIST UVR Lab. E-mail: {minjubaeck,
+sys7498}@kaist.ac.kr
+• Dooyoung Kim, Hyunjin Lee is with KAIST KI-ITC ARRC. E-mail:
+{dooyoung.kim, clairehj517}@kaist.ac.kr
+• * Sang Ho Yoon is with KAIST HCI Tech Lab, and Woontack Woo is with
+KAIST UVR Lab and KAIST KI-ITC ARRC. They are the corresponding
+authors. E-mail: {sangho, wwoo}@kaist.ac.kr
+Manuscript received xx xxx. 201x; accepted xx xxx. 201x. Date of Publication
+xx xxx. 201x; date of current version xx xxx. 201x. For information on
+obtaining reprints of this article, please send e-mail to: reprints@ieee.org.
+Digital Object Identifier: xx.xxxx/TVCG.201x.xxxxxxx
+Emotional responses play a crucial role in interactions with objects,
+particularly with tactile feedback. Roughness is a key perceptual at-
+tribute in tactile texture perception [15, 19], and emotional responses to
+roughness naturally emerge [10]. Fingertip vibration is highly sensi-
+tive [16], and research on vibrotactile roughness perception has been
+actively explored [4, 20]. Humans process information through multi-
+ple sensory channels, with visual and tactile stimuli often interacting
+to enhance or complement each other [12, 17]. Previous research on
+roughness perception has discovered that visual feedback can modulate
+the perceived roughness perception [40, 43].
+In affective computing, visual parameters such as color, shape, and
+motion are known to impact emotional perception [25, 31, 47]. For
+instance, red can induce arousal and urgency, while blue or green
+evoke calmness or safety [23, 39]. While prior work has investigated
+the emotional effects of visual cues in general VR environments (e.g.,
+pain modulation [27]), the role of visual feedback in shaping affective
+roughness perception remains underexplored.
+Despite these insights, design guidelines for emotion-inducing vir-
+tual environments are still limited [9]. However, prior research has
+shown that emotions can be effectively evoked by combining multiple
+sensory modalities, such as vision and touch. While these modalities
+can be perceived independently, their combination may produce emer-
+gent or synergistic effects that are not predictable from each modality
+alone. Designing multimodal feedback is essential not only for en-
+hancing emotional immersion and perceptual consistency, but also for
+compensating for limitations in resource-constrained VR settings. This
+motivates the need for systematic investigations into how visual and
+tactile cues interact to shape emotional experience in VR environments.
+arXiv:2508.13504v1  [cs.HC]  19 Aug 2025
+
+=== PAGE 2 ===
+We propose a visuo-tactile feedback method that integrates expres-
+sive hand-centered visual cues with fingertip vibrotactile feedback to
+modulate affective roughness perception during hand–object interac-
+tion (see Fig. 1). Specifically, we designed visual feedback cues that
+directly map to valence and arousal by modifying hand outline proper-
+ties in real time. We focused on two affective visual parameters: Line
+Style (shape and motion) and Color, which were overlaid on the virtual
+hand during the interaction. Line style represents waveform sharpness
+and movement dynamics, while Color reflects affective associations
+grounded in prior studies.
+We hypothesized that such hand-centered affective visual feedback
+combined with vibrotactile stimuli could enhance or modulate users’
+emotional responses to roughness beyond what tactile feedback alone
+can provide. To validate this, we conducted two user studies: 1) a
+preliminary study to identify vibrotactile patterns representing distinct
+roughness levels and their affective associations, and 2) a main study
+examining how Line Style and Color, when paired with haptic stimuli,
+influence affective responses (valence, arousal) and perceived rough-
+ness. This approach aims to enrich affective and sensory experiences
+in VR through visuo-tactile integration.
+To guide this investigation, we pose the following research questions:
+• RQ1. How do Line Style and vibrotactile feedback shape affective
+responses (valence, arousal) and perceived roughness?
+• RQ2. How does Color influence affective responses (valence,
+arousal) and roughness perception when paired with haptic feed-
+back?
+Overall, our main contributions are as follows. First, we propose a
+visuo-tactile feedback method that combines virtual hand outline vi-
+sualization with fingertip vibrations to modulate affective roughness
+perception during hand–object interaction in VR, focusing on valence
+and arousal. This approach shifts the focus from object-centered tex-
+ture rendering to hand-centered visual feedback, allowing for more
+expressive emotional modulation. Second, our empirical findings show
+that both Line styles and vibrotactile stimuli significantly influence per-
+ceived roughness, arousal, and valence, while Color primarily affects
+valence. These effects are amplified when visual cues are integrated,
+compared to tactile-only feedback. Third, we offer design insights
+on how expressive hand-outline cues can be used to deliver affective
+feedback, guiding the development of emotionally adaptive multimodal
+feedback systems in immersive environments.
+2 R ELATED WORK
+2.1 Immersive Affective VR Experience
+VR is increasingly recognized as a powerful medium for inducing and
+assessing rich emotional experiences, particularly within the framework
+of appraisal theory [28]. This is largely due to VR’s ability to generate a
+strong sense of presence, allowing users to safely experience emotions
+such as anxiety and relaxation in controlled environments [34]. To
+effectively support such affective interactions, the Circumplex Model
+of Affect is commonly used to evaluate emotional states along two key
+dimensions: arousal and valence [35].
+Affective computing allows VR to adjust to how users feel, help-
+ing to keep them more engaged and making the overall experience
+more effective [26]. Since VR is no longer just about watching but
+also about interacting, it’s more important than ever to design emo-
+tional experiences that happen during those interactions. Such affective
+response design plays a critical role in narrative or task-driven VR sce-
+narios, ranging from stress-inducing training [42], to therapeutic relax-
+ation [32], and immersive experiences such as entertainment and virtual
+tourism [6, 22]. Although previous research has examined emotional
+responses to passive touch or simply viewing virtual environments and
+social contexts [14, 32, 41], affective experiences during active object
+exploration in virtual environments remain largely underexplored. This
+study investigates how visual modulation affects affective responses
+when vibrotactile roughness is presented in object–hand interactions.
+2.2 Vibrotactile Feedback for Roughness and Emotion
+Vibrotactile cues, particularly variations in frequency, intensity, and
+waveform, have been widely used to simulate different levels of sur-
+face texture [1, 4]. High-frequency or irregular vibrations are typically
+associated with coarse textures, while low-frequency, smooth vibra-
+tions represent softer or smoother surfaces [20]. Previous research has
+explored how vibrotactile feedback can be mapped to the perceived
+roughness of textured surfaces, aiming to simulate tactile sensations
+based on texture information.
+Beyond texture perception, affective haptics has explored how vi-
+bration parameters influence emotional experiences such as arousal
+and valence [2, 47, 49]. For instance, increasing the perceived rough-
+ness of vibrotactile textures tends to elicit higher arousal and lower
+valence [37, 49]. In contrast to traditional unimodal haptic approaches,
+this study investigates how augmenting fingertip vibrotactile feedback
+with visual cues affects both emotional responses and roughness per-
+ception, aiming to expand the expressive potential of tactile interaction
+through cross-modal enhancement.
+2.3 Crossmodal Visuo-Tactile Interaction
+Visual feedback has been shown to modulate roughness perception.
+For instance, pseudo-haptic effects from oscillating visual pointers en-
+hanced perceived roughness even without changes in tactile input [43],
+and task-irrelevant visual motion was found to influence roughness
+during active touch [40]. Vibrotactile stimuli can crossmodally asso-
+ciate with visual features such as color and contour. For instance, high
+roughness vibrations are frequently perceived as warm and dark in
+color and are associated with heightened arousal and pleasure [29],
+highlighting the close relationship between touch, vision, and emotion.
+In affective computing, visual parameters such as color [33, 46],
+motion [25], and shape (e.g., curvature or angularity) [25,44] are widely
+used to convey emotional tone. Curved visuals often signal calmness or
+positivity, while sharp or erratic forms suggest tension or urgency [25].
+Colors are consistently mapped to levels of valence and arousal [39,50].
+Visual representations in immersive environments can modulate both
+tactile and emotional perception by influencing how users align sensory
+input with their virtual body. For example, even skin color can alter
+pain sensitivity, such as red lowering heat pain thresholds [27]. This
+highlights the power of visual cues in shaping experience and presence
+in VR [30, 36]. Moreover, visual features like color and motion can
+directly evoke emotion [44], and their combination with haptic cues
+expands the affective design space [47].
+These findings suggest that visual cues applied to the virtual hand
+could similarly influence how users perceive and emotionally respond
+to tactile experiences. Building on this, our study investigates whether
+affective visual cues on the hand can modulate emotional roughness
+perception when paired with fingertip vibrotactile input.
+3 M ETHOD
+This study proposes a method to modulate emotional roughness percep-
+tion by combining fingertip vibrotactile patterns with visual feedback,
+such as Line Style and Color. We examine how visual hand cues
+influence affective roughness perception in VR.
+3.1 Tactile Feedback Design for Roughness
+This section details the design of a vibrotactile system using the Tact-
+Glove DK2 [7], aimed at simulating different levels of roughness per-
+ception during hand-object interaction in VR. This glove supports linear
+resonant actuator (LRA) based vibrotactile feedback and hand tracking,
+which allows natural hand-object interaction while ensuring accurate
+feedback in various settings.
+Previous work showed that roughness perception increases with
+higher vibrotactile intensity and vibratory energy [21]. Here, we
+adjusted both stimulus intensity and on-duration to generate distin-
+guishable levels of perceived roughness, and validated whether these
+differences were perceptible through the TactGlove DK2. According
+to manufacturer specifications, the TactGlove DK2 uses LRAs with
+a resonant frequency of 170Hz and delivers approximately 1G peak
+acceleration at 100% intensity. Based on these constraints, we selected
+
+=== PAGE 3 ===
+two intensity levels: 10% (low), approximating a light mobile vibration,
+and 80% (high), a strong smartwatch alert, were chosen to reflect a
+perceptual range of vibrotactile strength. To accommodate the 40ms
+timing constraint of the TactGlove DK2, we varied the on-duration
+across four values—5ms, 20ms, 30ms, and 40ms—to modulate the
+total vibratory exposure per cycle.
+To simulate real-world tactile sensations during hand–object contact,
+vibrotactile stimuli were delivered simultaneously to the index, middle,
+and ring fingers. Eight vibrotactile conditions were created by combin-
+ing two intensity levels with four durations. To verify whether these
+parameters could reliably convey differences in perceived roughness,
+we conducted a preliminary user study. (see Sec. 4). Results confirmed
+that participants could clearly distinguish roughness levels across these
+stimuli, confirming their suitability for the main study. Sec. 4.
+3.2 Affective Visual Feedback Design
+To modulate affective perception of roughness during hand–object
+interaction in VR, we introduced animated hand outlines that deliver
+emotional cues without interfering with task performance. Rather
+than modifying the hand’s shape or surface texture, we adopted a
+less obstructive, transparent black virtual hand [45], and focused on
+modulating its outline using Line Style and Color.
+This approach builds on findings that visual fidelity is not essential
+for agency or ownership [3, 24], and on prior research showing that
+motion, curvature, and color can shape emotional perception [25,33,39,
+44, 46]. We therefore designed two core visual parameters: Line Style,
+which combines shape and motion; and Color, applied independently.
+This separation enables both individual and combined evaluation of
+how dynamic outlines and chromatic cues influence affective roughness.
+Specifically, we adapted the Quick Outline Unity asset1 to support real-
+time modulation synchronized with fingertip vibrotactile feedback. An
+overview of the visual stimuli used in the study is presented in Fig. 2.
+3.2.1 Design of Affective Line Style Feedback
+We defined hand outline styles based on the combination of spatial form
+(None, Line, Curve, Sharp) and temporal motion (Static, Slow, Fast).
+Line style was implemented by modifying the position of each vertex
+as a function of the time-varying parameter t, resulting in dynamic
+deformations synchronized with the animation timeline.
+t = tesw (1)
+where te represents the accumulated elapsed time since the beginning
+of the unity scene. sw denotes the wave speed, determining the temporal
+frequency and dynamism of the animated outline. To ensure perceptual
+clarity and consistent affective expression across visual styles, wave
+speeds were empirically calibrated through a pilot study. Different
+Line styles required different speed values due to the inherent temporal
+characteristics of their deformation functions. Therefore, sw was tuned
+per style to match perceptual salience and emotional impression, rather
+than applying a uniform value across conditions. Each Line Style is
+described below to clarify its visual and temporal properties.
+None No visual outline was rendered. The None condition served as
+a baseline to assess tactile feedback in isolation. This baseline condition
+allowed us to evaluate tactile feedback without visual influence.
+Line This style represents a static outline with no temporal modu-
+lation. It is implemented by setting sw = 0.0, effectively disabling all
+time-dependent deformation. This condition serves as a baseline to iso-
+late the visual impact of outline presence and color without introducing
+motion cues.
+Curve A smooth, pulsating outline was implemented using a
+smoothed value noise function to produce continuous, organic defor-
+mation. The noise is defined as:
+curveNoise(x)
+= (1 − s(frac(x))) · h(⌊x⌋) +s(frac(x)) · h(⌊x⌋ + 1) (2)
+1https://assetstore.unity.com/packages/tools/
+particles-effects/quick-outline-115488
+Fig. 2: Visual feedback stimuli. (a) Line Style : None, Line, Curve
+(Slow/Fast), Sharp (Slow/Fast). (b) Color: Static Line Style with White,
+Blue, Green, or Red outlines.
+where h(x) is a pseudo-random hash function, s(x) is a smoothing
+interpolation, and frac(x) extracts the fractional part ofx. This generates
+smoothly varying noise between points.
+The deformation offset is calculated as:
+x′ = px f +t, y′ = 1.2py f +t (3)
+ocurve = 12 S(curveNoise(x′)2 + curveNoise(y′)2) (4)
+where px, py are vertex positions, f is wave frequency, andS is a scaling
+factor. Values are squared to enhance dominant features, and a slight
+vertical multiplier introduces asymmetry for more natural motion. This
+outline was designed to suggest pleasant or soft roughness. To differen-
+tiate emotional intensity, we implemented two variants: Slow and Fast,
+using distinct wave speeds of sw = 2.0 and sw = 10.0, respectively.
+Sharp A jagged, fluctuating outline was generated using a sawtooth
+waveform:
+sharpNoise(x) =2(frac(x) − 0.5) (5)
+which produces a repeating ramp from −1 to 1.
+The deformation offset is:
+x′ = px f +t, y′ = py f +t (6)
+osharp = 12 S(sharpNoise(x′) +sharpNoise(y′)) (7)
+This style visually conveys tension or discomfort, aligning with tactile
+impressions of roughness. As with the Curve style, we defined two
+versions: Slow and Fast, using different wave speeds of sw = 0.25 and
+sw = 2.0 to modulate the temporal intensity of deformation.
+3.2.2 Design of Affective Color Feedback
+To incorporate affective modulation into tactile experiences, we selected
+Red, Green, Blue, and White based on prior research demonstrating
+their significant effects on valence and arousal [39, 50].Red has been
+shown to evoke negative valence and high arousal, often associated
+with urgency or irritation. In contrast, Green and White are typically
+linked to higher valence and moderate arousal, conveying feelings of
+safety, balance, and neutrality. Blue is generally perceived as calming
+and pleasant, associated with positive valence and lower arousal. These
+affective color properties were used to guide users’ emotional interpre-
+tation of tactile roughness, particularly when overlaid on hand outlines
+during interaction. An overview of the corresponding visual conditions
+and parameters is provided in Tab. 1.
+
+=== PAGE 4 ===
+Table 1: Stimulus types determined by combinations of Line Style and
+Color variables. Line Style varies by waveform and speed in gray, and
+Color is applied to the static Line style.
+Visual Line Style sw Color
+Line Style
+(6 types)
+None –
+GrayLine 0.0Curve_(Slow/Fast) 2.0 / 10.0
+Sharp_(Slow/Fast) 0.25 / 2.0
+Color
+(4 types) Line 0.0 Red, GreenBlue, White
+4 P RELIMINARY STUDY: H APTIC ROUGHNESS
+This chapter presents a preliminary study aimed at identifying vibro-
+tactile stimuli that evoke reliably distinguishable levels of roughness.
+The study empirically validates the parameter design introduced in
+Chapter 3 and selects representative low, medium, and high roughness
+conditions for the main study.
+4.1 Apparatus
+The experiment used the TactGlove DK2 by bHaptics, which delivers
+fingertip vibrotactile feedback through LRA motors. Stimuli were de-
+signed and calibrated using the bHaptics Designer tool. The haptic
+glove supported hand tracking and communicated via Bluetooth. The
+VR environment was built in Unity and operated on a Meta Quest 3
+headset. Fig. 3 illustrates the system setup, where visual hand outline
+animation and vibrotactile feedback via TactGlove DK2 are triggered
+upon virtual hand–object contact using Meta Quest 3. Feedback per-
+sisted for up to 3 seconds or until the hand left the object, at which
+point all feedback was deactivated.
+4.2 Participants and Procedure
+A total of 10 participants (six male, four female), aged between 24 and
+30 years (M = 28.1), took part in the study. All were right-handed, with
+limited experience using haptic gloves (fewer than five times). Two had
+no prior experience with VR devices.
+Participants completed two blocks, each containing all eight vibro-
+tactile stimuli in a randomized order. A one-minute break was provided
+between blocks. Each stimulus triggered a vibration lasting up to
+three seconds when participants touched a virtual object with their
+palm. A moving bar guided hand movement at a constant speed of
+0.17 m/s, and participants could repeat the interaction as needed. To
+mask glove motor noise, Bose QC noise-canceling headphones playing
+white noise were used. No visual feedback was provided—only haptic
+sensations were evaluated. After perceiving each stimulus, participants
+rated arousal and valence (on a 9-point scale) and perceived roughness
+(1–100) using an on-screen slider interface. Affective responses were
+measured using the Self-Assessment Manikin (SAM) [8], which uses
+pictorial 9-point Likert scales (1 = low/negative, 9 = high/positive) for
+Fig. 3: System setup showing visual feedback (animated sharp hand
+outlines) and vibrotactile feedback during hand–object interaction using
+VR headset and haptic glove.
+Fig. 4: (a) Roughness scores across haptic stimuli. (b) Valence–arousal
+plot for haptic stimuli, color-coded by roughness level.
+arousal and valence. The session lasted approximately 10 minutes. The
+study was approved by the IRB, and all participants provided informed
+consent. No monetary compensation was provided.
+4.3 Results
+We excluded the first trial from analysis to minimize potential effects
+of unfamiliarity or initial adjustment. We used data from the second
+trial for all analyses. Fig. 4 shows that higher roughness levels are
+associated with increased arousal and decreased valence.
+Perceived roughness. The eight vibrotactile stimuli were catego-
+rized into three levels of perceived roughness— Low, Medium, and
+High—based on equal-interval binning of their mean roughness ratings.
+This classification was used to analyze how visual feedback modulates
+tactile perception across distinct haptic intensities. Tab. 2 summarizes
+the mean and standard deviation of roughness, valence, and arousal
+ratings for each condition.
+Arousal. The mean arousal scores varied across haptic condi-
+tions. The high roughness conditions showed high arousal values,
+with I80_D30 (M = 1.8, SD = 1.40), I80_D20 (M = 1.5, SD = 1.58),
+and I80 (M = 1.5, SD = 1.58). In contrast, the low roughness conditions
+resulted in lower arousal, including I10_D30 (M = -2.1, SD = 1.52),
+I10_D5 (M = -2.9, SD = 0.57), I10_D20 (M = -1.6, SD = 1.58), and
+I10 (M = -1.8, SD = 1.23). The Medium roughness condition (I80_D5)
+showed a near-neutral arousal level (M = -0.2, SD = 1.32).
+Valence. Valence scores were generally higher for Low roughness
+stimuli, such as I10_D30 (M = 2.1, SD = 1.79), I10_D20 (M = 1.2, SD
+= 2.04), I10 (M = 0.8, SD = 1.69), and I10_D5 (M = 0.6, SD = 2.37).
+In contrast, High roughness stimuli exhibited lower valence, including
+I80_D30 (M = -1.9, SD = 1.45), I80_D20 (M = -1.2, SD = 1.81), and
+I80 (M = -1.3, SD = 1.42). The Medium roughness condition (I80_D5)
+produced a neutral valence score (M = 0.0, SD = 1.33).
+4.4 Discussion
+The preliminary study identified a set of vibrotactile stimuli that evoke
+distinguishable levels of perceived roughness, while also revealing
+meaningful differences in affective responses. The classification into
+Low, Medium, and High roughness based on mean ratings allowed us
+to select representative stimuli for the main study.
+Table 2: Mean (SD) of Roughness (R), Valence (V), and Arousal (A)
+across each Haptic Condition, and Valence–Arousal Profile
+Haptic R Mean (SD) V Mean (SD) A Mean (SD) V–A Profile
+I80_D20 69.0 (16.2) -1.2 (1.81) 1.5 (1.58) Negative V , High A
+I80_D30 68.7 (17.0) -1.9 (1.45) 1.8 (1.40) Negative V , High A
+I80 61.1 (7.84) -1.3 (24.8) 1.5 (1.58) Negative V , High A
+I80_D5 52.2 (21.3) 0.0 (1.33) -0.2 (1.32) Neutral V , Neutral A
+I10_D20 27.9 (12.8) 1.2 (2.04) -1.6 (1.58) Positive V , Low A
+I10_D30 26.2 (16.0) 2.1 (1.79) -2.1 (1.52) Positive V , Low A
+I10_D5 25.4 (19.0) 0.6 (2.37) -2.9 (0.57) Positive V , Low A
+I10 22.8 (10.9) 0.8 (1.69) -1.8 (1.23) Positive V , Low A
+Note. Color : roughness (green: low, yellow: medium, red: high). I10/I80 = 10%/80%
+intensity; D5–D30 = 5–30 ms duration; no suffix = 40 ms. V–A Profile = mean valence and
+arousal classification.
+
+=== PAGE 5 ===
+High-intensity, short-duration conditions (e.g., I80_D30, I80_D20)
+were consistently perceived as rougher and evoked higher arousal but
+lower valence, suggesting they were interpreted as more intense and less
+pleasant. This trend aligns with previous research indicating that higher
+levels of perceived roughness are often associated with more negative
+emotional responses. Conversely, low roughness stimuli (e.g., I10_D30,
+I10_D20) were associated with lower roughness and arousal, but higher
+valence, indicating a more subtle and pleasant tactile experience.
+Interestingly, one mid-level stimulus (I80_D5) yielded neutral scores
+for both arousal and valence, supporting its suitability as a medium-
+roughness reference in the subsequent study. These findings align with
+prior research showing that increased vibrotactile intensity and temporal
+sharpness enhance perceived roughness and emotional arousal [38, 49].
+The absence of visual cues in this study ensured that the reported effects
+were driven purely by tactile stimulation, establishing a controlled
+foundation for assessing crossmodal modulation in the main study.
+We selected three stimuli with clearly different levels of roughness
+and affective response and used them as the Low (I10_D30), Medium
+(I80_D5), and High (I80_D30) haptic conditions in the visuo-tactile
+integration experiment.
+5 M AIN STUDY : V ISUO -TACTILE FEEDBACK
+This study investigates whether the integration of vibrotactile and affec-
+tive visual cues (Line Style and Color) influences affective responses
+(valence, arousal) as well as perceived roughness.
+5.1 Stimuli
+We examined the effects of two different conditions ( Line Style ,
+Color) in combination with three levels of vibrotactile roughness (Low,
+Medium, High), selected from our preliminary study based on perceived
+roughness and affective profiles (see Tab. 3).
+Table 3: Selected Haptic Stimuli and Valence–Arousal Profiles
+Roughness Level Stimulus Valence–Arousal Profile
+RL (Low) I10_D30 Positive valence, Low arousal
+RM (Medium) I80_D5 Neutral valence, Neutral arousal
+RH (High) I80_D30 Negative valence, High arousal
+Line Style included six levels (e.g., None, Line, Curve, Sharp, each
+with slow/fast variants), resulting in 18 conditions (3 Haptic × 6 Line
+Style). Color included four levels (Red, Blue, Green, White), applied
+only to the Line condition, forming 12 conditions (3 Haptic × 4 Color).
+To systematically examine the contribution of each visual factor,
+the study was divided into two visual conditions. . The Line Style
+condition tested the combination of Line Style and Haptic (18 stimuli),
+while the Color condition tested the combination of Color and Haptic
+(12 stimuli). For clarity, we refer to the selected haptic stimuli using
+the following abbreviations: RH (Roughness High), RM (Roughness
+Medium), and RL (Roughness Low).
+5.2 Participants and Procedure
+We omitted the methods common to the preliminary study for brevity.
+A total of 24 participants (12 male, 12 female; age 19–34, M = 25.2)
+took part in the study. All but one were right-handed. Ten had prior
+VR experience, and all but one had limited exposure to haptic gloves
+(fewer than five uses). None had participated in the preliminary study.
+All participants completed both visual conditions: the Line Style
+condition and the Color condition, each consisting of three trials. In
+the Line Style condition, participants were presented with 18 stimuli
+(3 Haptic × 6 Line Styles) per trial; in the Colors condition, 12 stimuli
+(3 Haptic × 4 Color) were shown per trial. The stimulus order was
+randomized for each trial and participant. The order of the two visual
+conditions was counterbalanced across participants to minimize order
+effects. Each condition was completed in full before proceeding to
+the next, and a one-minute rest was provided between trials. The
+study protocol was approved by the institutional review board, and all
+participants provided informed consent. Each trial took approximately
+4 minutes, and the entire experiment lasted about 45 minutes. Each
+participant was compensated with approximately USD 10.
+5.3 Apparatus
+We used the same apparatus and system setup as in the preliminary
+study, including the TactGlove DK2 for vibrotactile feedback and a
+Unity-based VR environment on the Meta Quest 3 (see Fig. 3).
+The interaction procedure followed the same setup as in the pre-
+liminary study: participants stroked a virtual object with their palm,
+triggering up to 3 seconds of vibrotactile feedback. A moving bar
+guided their hand at a constant speed (.17m /s), and participants could
+repeat the interaction freely. To mask glove motor noise, participants
+wore noise-canceling headphones playing white noise. After each stim-
+ulus, participants rated arousal (1–9), valence (1–9), and perceived
+roughness (1–100) using an on-screen slider. Affective responses were
+measured using the Self-Assessment Manikin (SAM) [8].
+We analyzed statistical data using RStudio(version 4.4.1). The
+Shapiro–Wilk test was performed to assess the normality of the data.
+For variables that violated normality assumptions, we employed the
+aligned rank transform (ART) procedure using the ARTool pack-
+age [48]. Repeated-measures ANOV As were conducted to examine
+main and interaction effects with a significance threshold of α = .05.
+For significant main or interaction effects, post hoc pairwise com-
+parisons were conducted using Bonferroni-adjusted t-tests for both
+normally distributed and ART-transformed data. For ART-transformed
+data, the pairwise t-tests were performed on estimated marginal means
+(EMMs) via the emmeans package.
+5.3.1 Condition I: Haptic × Line Style
+The Shapiro–Wilk test indicated significant deviations from normality
+(all p < .05) for arousal, valence, and roughness scores, prompting the
+use of non-parametric ART ANOV A. Fig. 5 visualizes the main effects
+of Haptic roughness and Line Style on average arousal, valence, and
+perceived roughness.
+Valence. Valence was significantly reduced by both high roughness
+haptic stimuli and sharp line styles, indicating that these cues indepen-
+dently contributed to negative affective responses. The results revealed
+significant main effects ofHaptic (F2,1255 = 62.35, p < .001, η2p = .09)
+and Line style (F5,1255 = 10.50, p < .001, η2p = .04), but no significant
+interaction effect between the two factors ( F10,1255 = .41, p = .943,
+η2p < .001). Post-hoc comparisons were conducted independently for
+each main effect using pairwise t-tests with Bonferroni correction: one
+for the Haptic conditions and one for theLine Style conditions. The high
+roughness haptic condition (RH; M = −.83, SD = 1.88) elicited signifi-
+cantly lower valence ratings than both the low roughness (RL; M = .37,
+SD = 1.70, t(1255) =−10.94, p < .001, d = .62) and medium rough-
+ness conditions (RM; M = .05, SD = 1.80, t(1255) =−7.41, p < .001,
+d = .42). The RL condition also led to significantly higher valence
+than the RM condition (t(1255) =3.53, p < .01, d = .20). For the
+Line Style conditions, both sharp_slow (M = −.58, SD = 1.92) and
+sharp_fast (M = −.49, SD = 1.95) elicited significantly lower va-
+lence than curve_slow (M = .06, SD = 1.87), curve_fast (M = .06,
+SD = 1.81), and line(M = .23, SD = 1.76). For sharp_slow , this
+difference was significant for curve_fast (t(1255) =4.43, p < .001,
+d = .25), curve_slow (t(1255) =4.28, p < .001, d = .24), and line
+(t(1255) =5.86, p < .001, d = .33). For sharp_fast, it was also sig-
+nificant for curve_fast (t(1255) =3.74, p < .01, d = .21), curve_slow
+(t(1255) =3.59, p < .01, d = .20), and line (t(1255) =5.17, p < .001,
+d = .29). Additionally, sharp_slow resulted in significantly lower va-
+lence than the none condition (M = −.09, SD = 1.74, t(1255) =3.35,
+p = .012, d = .19). Other pairwise comparisons were not significant
+(all p > .05; t(1255) range: .15–2.66, d range: .01–.15).
+Arousal. Arousal was significantly influenced by both Haptic
+roughness and visual Line Style, with high roughness (RH) conditions
+and sharp outlines leading to elevated emotional activation. Results
+revealed significant main effects for both Haptic stimuli (F2,1255 =
+550.06, p < .001, η2p = .47) and Line Style (F5,1255 = 19.33, p <
+.001, η2p = .05), with no significant interaction ( F10,1255 = .64, p =
+
+=== PAGE 6 ===
+Fig. 5: Effects of Haptic and Line Style on affective responses and perceived roughness: (a) Line plot showing mean arousal and valence across
+Haptic conditions (RL, RM, RH). (b) Box plots of arousal and valence acrossLine Style. (c) Mean perceived roughness by Haptic. (d) Mean perceived
+roughness by Line Style. Significance: * p < .05, **p < .01, ***p < .001.
+.780, η2p = .00). Post-hoc pairwise t-tests with Bonferroni correction
+were conducted separately for each main factor, namelyHaptic and Line
+Style. The high roughness haptic condition (RH; M = 1.21, SD = 1.88)
+elicited significantly higher arousal than both the low roughness (RL;
+M = −1.83, SD = 1.70, t(1255) =33.09, p < .001, d = 1.87) and
+medium roughness(RM; M = −.47, SD = 1.80, t(1255) =18.51, p <
+.001, d = 1.04) conditions. Additionally, arousal in the RM condition
+was significantly higher than in the RL condition (t(1255) =−14.58,
+p < .001, d = 0.82). Regarding Line Style, both sharp_fast (M = .17,
+SD = 1.95) and sharp_slow (M = .04, SD = 1.92) elicited significantly
+higher arousal than line (M = −.79, SD = 1.76; sharp_fast: t(1255) =
+−6.52, p < .001, d = .37; sharp_slow: t(1255) =−5.70, p < .001,
+d = .32), none (M = −.89, SD = .14; sharp_fast: t(1255) =−7.85,
+p < .001, d = .44; sharp_slow: t(1255) =−7.03, p < .001, d = .40),
+and curve_fast (M = −.43, SD = 1.81; sharp_fast: t(1255) =−4.95,
+p < .001, d = .28; sharp_slow: t(1255) =−4.14, p < .001, d = .23).
+Similarly, curve_slow (M = −.29, SD = 1.87) resulted in significantly
+higher arousal than none (t(1255) =4.23, p < .001, d = .24) but sig-
+nificantly lower arousal than sharp_fast (t(1255) =−3.62, p < .001,
+d = .20). The differences between the other conditions were not sta-
+tistically significant (all p > .05; t(1255) range: .82–2.90, d range:
+.05–.16).
+Perceived Roughness Perceived roughness was significantly shaped
+by both Haptic roughness and Line Style, with sharper visual contours
+and stronger haptic stimuli leading to higher roughness ratings. Re-
+sults showed significant main effects ofHaptic stimuli (F2,1255 = 906.8,
+p < .001, η2p = .59) and Line Style (F5,1255 = 5.95, p < .001, η2p = .02),
+while the interaction was not significant ( F10,1255 = .90, p = .53,
+η2p < .00). To explore these main effects, post-hoc pairwise t-tests
+with Bonferroni correction were conducted independently for the Hap-
+tic and Line Style conditions. The high roughness haptic condition (RH;
+M = 59.4, SD = 19.9) elicited significantly higher roughness ratings
+than both the medium roughness(RM; M = 37.8, SD = 19.4, t(1255) =
+24.02, p < .001, d = 1.36) and low roughness (RL; M = 22.4, SD =
+15.1, t(1255) =45.14, p < .001, d = 2.55) conditions. Additionally,
+the RM condition also produced significantly higher roughness ratings
+than the RL condition (t(1255) =−21.13, p < .001, d = 1.19). For
+the Line Style conditions, both sharp_slow (M = 42.3, SD = 24.4) and
+sharp_fast (M = 42.1, SD = 23.6) yielded significantly higher rough-
+ness ratings than none (M = 38.6, SD = 24.2; sharp_slow: t(1255) =
+−4.34, p < .001, d = .25; sharp_fast: t(1255) = −4.04, p < .001,
+d = .23), line (M = 37.4, SD = 23.5; sharp_slow: t(1255) =−4.77,
+p < .001, d = .27; sharp_fast: t(1255) =−4.47, p < .001, d = .25),
+and curve_fast (M = 39.2, SD = 23.9; sharp_slow: t(1255) =−3.58,
+p < .01, d = .20; sharp_fast: t(1255) = −3.28, p = .02, d = .19).
+Differences between other line styles were not statistically significant
+(all p > .05; t range: −2.87–1.90, d range: −.08–.05).
+5.3.2 Condition II: Color × Haptic
+The Shapiro–Wilk test indicated significant deviations from normality
+(all p < .05) for arousal, valence, and roughness scores, prompting the
+use of non-parametric ART ANOV A. We summarize the key outcome
+measures in Fig. 6 (a–c), which visualizes the effects of Haptic and
+Color on affective responses and perceived roughness.
+5.4 Results
+Valence. Both Haptic roughness and Color significantly modulated
+valence, with RH stimuli and Red leading to lower valence ratings.
+The results revealed significant main effects of Haptic (F2,829 = 91.61,
+p < .001, η2p = .18) and Color (F3,829 = 14.32, p < .001, η2p = .05),
+but no significant interaction effect between the two factors (F6,829 =
+.94, p = .943, η2p < .001). To follow up on the main effects, pairwise
+t-tests with Bonferroni correction were independently conducted for the
+Haptic and Color conditions. The RH Haptic condition (M = −1.00,
+SD = 1.76) elicited significantly lower valence ratings than both theRL
+(M = .82, SD = 1.59; t(829) =−13.43, p < .001, d = .93) and RM
+(M = .15, SD = 1.75; t(829) =−8.16, p < .001, d = .57) conditions.
+The RL condition also led to significantly higher valence than the RM
+condition (t(829) =5.27, p < .001, d = .37). For the Color conditions,
+the Red condition (M = −.52, SD = 1.87) elicited significantly lower
+valence than the Green (M = .16, SD = 1.83; t(829) = 5.37, d =
+.37), Blue (M = .16, SD = 1.88; t(829) =−5.40, d = .37), and White
+(M = .16, SD = 1.78; t(829) =−5.28, d = .37) conditions, all p <
+.001. Differences among the other Color pairs were not statistically
+significant (all p > .05; t(829) = .02–.11, d = .00–.01).
+Arousal. Arousal was strongly modulated by haptic roughness
+levels, whereas Color showed no significant effect. Results showed
+significant main effect of Haptic on arousal was observed ( F2,829 =
+515.30, p < .001, η2p < .55), while the main effect of Color (F3,829 =
+1.7, p = .165, η2p < .00) and no significant interaction was found
+between Haptic and Color conditions (F6,829 = 1.02, p = .411, η2p <
+.00). To further explore the main effect of Haptic, pairwise t-tests
+with Bonferroni correction were conducted among its levels. Post-hoc
+pairwise comparisons with Bonferroni correction showed that the RH
+condition (M = 1.38, SD = 1.56) elicited significantly higher arousal
+than both the RM (M = −.47, SD = 1.63; t(829) =17.98, p < .001,
+d = 1.25) and the RL condition ( M = −1.96, SD = 1.39; t(829) =
+32.02, p < .001, d = 2.23). Additionally, the RM condition yielded
+significantly higher arousal than the RL condition (t(829) =−14.05,
+p < .001, d = .97). No significant differences were observed between
+the Color conditions (all p > .05; t: .03–1.96, d: .02–.14).
+Perceived Roughness. Perceived roughness was robustly modu-
+lated by haptic feedback, while Color had no discernible effect. A
+significant main effect of Haptic on perceived roughness was found
+(F2,829 = 534.78, p < .001, η2p = .62), while neither the main effect
+of Color (F3,829 = 2.06, p = .104, η2p < .01) nor the interaction effect
+
+=== PAGE 7 ===
+Fig. 6: Effects of Haptic and Color on affective responses and perceived roughness: (a) Line plot of mean arousal and valence by Haptic. (b) Bar
+plot of perceived roughness by Haptic. (c) Box plots of arousal and valence by Color. (d) and (e) show scatter plots of valence and arousal across
+Haptic × Line Style and Haptic × Color, respectively. Significance: *p < .05, **p < .01, ***p < .001.
+(F6,829 = .59, p = .736, η2p < .01) was significant. Bonferroni-adjusted
+pairwise t-tests were subsequently used to compare the levels of the
+Haptic condition. The RH condition (M = 61.7, SD = 20.8) elicited
+significantly higher roughness ratings than both the RM (M = 41.9,
+SD = 20.2; t(829) =16.91, p < .001, d = 1.17) and RL (M = 24.0,
+SD = 14.0; t(829) =35.78, p < .001, d = 2.48) conditions. Addition-
+ally, the RM condition yielded significantly higher ratings than the RL
+condition (t(829) =−18.87, p < .001, d = 1.31). Differences between
+color conditions were not statistically significant (all p > .05; t(829)
+range = .34–2.43, d range = .02–.17).
+6 D ISCUSSION
+Building on the key findings, we further discuss how the independent
+effects of visual and haptic modalities can inform affective interaction
+design in immersive environments.
+Independent Contributions of Visual and Haptic Feedback. The
+absence of interaction effects in both Haptic × Line Style and Haptic
+× Color conditions indicates that visual and haptic feedback operated
+independently in shaping affective experience and perceived rough-
+ness. Sensory modalities do not always integrate; instead, they are
+weighted by contextual reliability [13]. For example, task-relevant or
+more salient inputs tend to dominate [5]. In our case, strong haptic
+cues may reduced reliance on visual cues, explaining the observed inde-
+pendence. This modality separation supports flexible design, allowing
+context-aware modulation of each channel. Haptic feedback, particu-
+larly roughness intensity, consistently modulated arousal and roughness
+perception while also influencing valence. Meanwhile, visual Line
+Style significantly affected all three measures (valence, arousal, and
+roughness), and color influenced valence only. This suggests that visual
+and haptic cues acted additively rather than synergistically.
+From a design perspective, this independence provides flexibility:
+developers can selectively target emotional or perceptual outcomes
+by manipulating either the visual or haptic channel without requiring
+multimodal congruency. For example, rough haptic stimuli can be used
+to reliably increase arousal regardless of visual feedback, while soft or
+curved visuals can be used to enhance valence.
+Visual Amplification under Limited Haptic Output. Although
+statistical interaction effects were absent, compensatory patterns under
+low haptic intensity suggest that visual–haptic interplay may emerge
+under certain conditions. This may reflect modality dominance, where
+participants prioritized strong and reliable haptic cues. In contrast,
+when haptic input was weaker, visual feedback played a greater com-
+pensatory role. This aligns with prior research on sensory reliability
+and crossmodal weighting [5, 13]. As illustrated in Fig. 6 (d–e), visual
+feedback such as sharp contours and red color extends the range of
+valence responses especially when paired with low or medium intensity
+haptic stimuli. For instance, in the Haptic × Line Style condition, sharp
+contours at the medium haptic level reached valence zones overlap-
+ping higher-intensity haptic effects. Similarly, curved and line styles
+maintained more positive valence across a wider range of tactile inten-
+sities. This suggests that when haptic output is weak, visual feedback
+compensates by amplifying or sustaining affective modulation.
+In the Haptic × Color condition, red was the only color to signifi-
+cantly lower valence beyond the mid-range cluster formed by green,
+blue, and white, again highlighting how visual cues can diversify
+emotional tone when tactile input alone is insufficient. These results
+demonstrate that visual feedback is particularly valuable in moderate
+or constrained tactile conditions, enabling designers to shape valence
+outcomes more flexibly through visual augmentation. Such crossmodal
+balancing can be leveraged to maintain emotional expressiveness in
+mobile, lightweight, or power-limited VR systems.
+Not All Visual Cues Are Equal: Line Style vs. Color. The
+results show that line style had a broader and more robust impact than
+color. Curved and line styles were associated with higher valence,
+while sharp styles led to higher arousal and roughness perception. In
+contrast, color influenced only valence, with no significant effects on
+arousal or perceived roughness. These findings highlight the expressive
+potential of visual contour design for affective and tactile modulation in
+virtual interaction. Designers may consider prioritizing line-based hand
+feedback for richer multimodal control, while using color primarily as
+a valence-oriented adjustment layer.
+Modality-Specific Sensitivity. Our findings suggest that users are
+more sensitive to affective and perceptual changes introduced by haptic
+stimuli than visual ones. While vibrotactile feedback significantly
+influenced valence, arousal, and perceived roughness, visual feedback
+exhibited differentiated effects depending on its form. This modality-
+specific responsiveness suggests prioritizing haptic feedback when
+designing emotionally or perceptually rich experiences, with visual
+cues serving a complementary or expressive role.
+6.1 Design Implications for Affective Feedback in Immer-
+sive Interaction
+This work presents an initial design approach that positions the avatar
+as an expressive medium to expand affective feedback in immersive
+multimodal interfaces. Our study moves beyond single-modality feed-
+back by examining how visuo-haptic cues modulate affective roughness
+perception. While Dozio et al. [9] highlight the emotional role of multi-
+sensory cues in VR, they do not address how avatars can be intentionally
+designed as affective channels. Our approach uses hand-centered visual
+feedback to expand the affective design space, framing the avatar as a
+
+=== PAGE 8 ===
+Fig. 7: Application examples of visual feedback for affective modulation: (a) Grasping objects in horror VR using sharp contours and red tones to
+enhance tension; (b) Adjusting hand outlines to convey tactile qualities and emotional cues; (c) Context-driven visual feedback design (e.g., horror vs.
+calming environments).
+dynamic emotional interface during interaction.
+Based on the results, we propose several design considerations for
+integrating affective visual cues with tactile feedback in immersive
+interfaces. Affective feedback is crucial for shaping users’ emotional
+interpretation of tactile interactions in immersive environments. In emo-
+tionally sensitive or narrative-driven scenarios, the ability to flexibly
+modulate valence and arousal is critical for designing adaptive inter-
+faces. Our findings suggest that line styles have a broader influence on
+perceived roughness, arousal and valence than color. Each visual factor
+evokes distinct emotional outcomes, making careful selection essential
+for intended affective modulation.
+Line styles such as sharp significantly increase both arousal and
+perceived roughness, making them effective for scenarios requiring
+urgency or heightened attention. In contrast, line or curve styles pro-
+mote higher valence and lower arousal, supporting calmer interactions.
+Color serves primarily as a valence modulator; red consistently reduced
+valence and is best reserved for signaling tension or alert, while blue,
+green, and white are better suited for inducing positive emotional tones.
+Haptic intensity is a key driver of arousal, with stronger stimuli
+evoking higher levels and providing a primary means of emotional
+control. However, when haptic output is limited, visual contours can
+compensate by conveying texture or amplifying emotional tone. For
+instance, pairing low-intensity haptics with sharp visuals can effectively
+expand the emotional range of interaction.
+In dynamic contexts such as gaming or training simulations, de-
+signers can manipulate both haptic intensity and visual contour to
+match varying emotional demands. Sharp visuals combined with high-
+intensity feedback are effective for conveying stress or urgency, whereas
+smooth visuals and low-intensity haptics are ideal for therapeutic or
+relaxation content. In emotionally neutral or flexible contexts, curve-
+based styles offer a balanced approach, slightly raising arousal while
+maintaining positive valence.
+Overall, these results support a multi-layered feedback strategy; use
+haptics to broadly control arousal, and visual cues to fine-tune valence
+within that range. This approach enables adaptive emotional interaction
+under hardware constraints and supports expressive design in various
+VR applications, such as product exploration, education, simulation,
+and therapy.
+6.2 Application Scenarios
+In terms of practical applications, these findings offer valuable guid-
+ance for designing emotionally adaptive experiences across diverse
+immersive contexts. In therapeutic VR, smooth visual contours (such as
+curves or lines), combined with soft haptic feedback, can reduce anxiety
+and promote emotional comfort. Conversely, intraining and simulation
+systems, sharp visual feedback paired with high-intensity vibrations
+can simulate urgency, enhance realism, and support decision-making in
+high-stakes environments.
+In gaming and horror VR, as illustrated in Fig. 7 (a), line styles and
+color can be used to evoke either positive or negative affect when grasp-
+ing virtual objects. Sharp contours and intense haptic cues heighten
+arousal and tension, deepening the sense of immersion. For virtual
+product interaction, as shown in Fig. 7 (b), designers can modulate per-
+ceived material roughness and affective tone within the same arousal
+range using visual contours. This helps users form emotional im-
+pressions of material properties during digital prototyping or online
+shopping. Additionally, as shown in Fig. 7 (c), designers can tailor
+visual styles to match the content’s context. For example, using sharp,
+red visuals to evoke fear, while other visual combinations can support
+calming effects. These combinations allow for intentional modulation
+of arousal and valence in line with the narrative or experiential goals.
+Importantly, visual expression is not always beneficial. Visual feed-
+back tends to elevate arousal, which may not be desirable in every
+scenario. For content aimed at relaxation or low-stimulus interaction,
+minimizing visual feedback or removing it altogether can help suppress
+unnecessary arousal. Alternatively, using curve styles may slightly
+raise arousal without disrupting immersion, offering a gentle emotional
+lift. These examples demonstrate how combining visual and tactile
+design cues allows designers to shape emotional tone and perceptual
+clarity in context-specific and user-sensitive ways.
+6.3 Limitations and Future Work
+While this study demonstrates the independent contributions of visual
+and haptic cues to affective roughness perception, several directions
+remain for future exploration. First, we used only the Line contour to
+isolate color effects, as it did not differ significantly from the None
+condition. This limited the exploration of color–contour interactions.
+Future work would combine color with other contour types to gain a
+fuller understanding of multimodal affect.
+In addition, we focused on a limited set of visual (line shape, color)
+and haptic (intensity, duration) parameters. Future work may broaden
+the design space by incorporating other affective cues such as motion,
+brightness, frequency, or texture (e.g., softness). The spatial placement
+of visual cues (e.g., on hand vs. object) and the mapping of realistic
+material textures may also impact affective interpretation.
+Although no interaction effects were found, future work should
+investigate whether such effects emerge under different contexts or
+stimulus conditions. We also did not consider individual or cultural dif-
+ferences. Future studies should include diverse participants to support
+culturally adaptive designs.
+Lastly, although we focused on the emotional effects of color (e.g.,
+valence modulation), color can also convey contextual meanings, such
+as temperature (red/blue) or safety cues (red/green). Future research
+should examine how such symbolic meanings interact with affective
+cues. Additionally, the roles of embodiment and dominance remain
+underexplored; studying how visuo-haptic feedback affects body own-
+ership and control could yield further insights. Evaluating this approach
+in ecologically valid VR contexts such as training, therapy, or gaming
+may reveal broader design implications for affective interfaces.
+
+=== PAGE 9 ===
+7 C ONCLUSION
+This study proposes a method to modulate emotional roughness percep-
+tion by combining fingertip vibrotactile patterns with visual feedback,
+such as Line Style and color. We examine how visual hand cues influ-
+ence affective roughness perception in VR. Results show that visual
+and tactile modalities independently modulate user experience, with no
+observed interaction effects. For visual effects, Line Style influenced
+valence, arousal, and perceived roughness, with sharp styles increasing
+arousal and roughness while lowering valence. Color affected only
+valence, with Red producing the strongest reduction. These results
+suggest visual feedback can be selectively tuned to target specific emo-
+tional or perceptual outcomes. Interestingly, when roughness was low,
+visual changes primarily modulated arousal and valence within the mid-
+dle range. In contrast, under high roughness stimuli, tactile feedback
+became more dominant, reducing the influence of visual modulation on
+arousal and valence. These findings indicate that visual and tactile cues
+act additively, providing flexibility in affective interface design where
+each modality can be independently tuned. Even with constrained
+tactile feedback, visual–tactile integration supports richer emotional
+experiences and expands design potential for immersive content.
+ACKNOWLEDGMENTS
+This work was partly supported by the Institute of Informa-
+tion & Communications Technology Planning & Evaluation(IITP)-
+ITRC(Information Technology Research Center) grant funded by the
+Korea government(MSIT)(IITP-2025-RS-2024-00436398) and Insti-
+tute of Information & communications Technology Planning & Eval-
+uation (IITP) grant funded by the Korea government (MSIT) (No.
+RS-2024-00397663, Real-time XR Interface Technology Development
+for Environmental Adaptation) and Institute of Information & commu-
+nications Technology Planning & Evaluation (IITP) under the meta-
+verse support program to nurture the best talents (IITP-2025-RS-2022-
+00156435) grant funded by the Korea government(MSIT).
+REFERENCES
+[1] T. Ahmaniemi, J. Marila, and V . Lantz. Design of dynamic vibrotactile
+textures. IEEE Transactions on Haptics, 3(4):245–256, 2010. 2
+[2] Akshita, H. Alagarai Sampath, B. Indurkhya, E. Lee, and Y . Bae. Towards
+multimodal affective feedback: Interaction between visual and haptic
+modalities. In Proceedings of the 33rd Annual ACM Conference on
+Human Factors in Computing Systems, pp. 2043–2052, 2015. 2
+[3] F. Argelaguet, L. Hoyet, M. Trico, and A. Lécuyer. The role of interaction
+in virtual embodiment: Effects of the virtual hand representation. In 2016
+IEEE virtual reality (VR), pp. 3–10. IEEE, 2016. 3
+[4] S. Asano, S. Okamoto, and Y . Yamada. Vibrotactile stimulation to increase
+and decrease texture roughness. IEEE Transactions on Human-Machine
+Systems, 45(3):393–398, 2014. 1, 2
+[5] S. Badde, K. T. Navarro, and M. S. Landy. Modality-specific attention
+attenuates visual-tactile integration and recalibration effects by reducing
+prior expectations of a common source for vision and touch. Cognition,
+197:104170, 2020. 7
+[6] A. Bayro and H. Jeong. Advancing arousal and valence prediction in
+virtual reality through sentiment analysis integration. In 2024 IEEE 48th
+Annual Computers, Software, and Applications Conference (COMPSAC),
+pp. 2077–2082. IEEE, 2024. 2
+[7] bHaptics Inc. TactGlove DK2. https://www.bhaptics.com/
+tactsuit/tactglove-dk2/, 2025. 2
+[8] M. M. Bradley and P. J. Lang. Measuring emotion: the self-assessment
+manikin and the semantic differential. Journal of behavior therapy and
+experimental psychiatry, 25(1):49–59, 1994. 4, 5
+[9] N. Dozio, F. Marcolin, G. W. Scurati, L. Ulrich, F. Nonis, E. Vezzetti,
+G. Marsocci, A. La Rosa, and F. Ferrise. A design methodology for
+affective virtual reality. International journal of human-computer studies,
+162:102791, 2022. 1, 7
+[10] K. Drewing, C. Weyel, H. Celebi, and D. Kaya. Feeling and feelings:
+Affective and perceptual dimensions of touched materials and their con-
+nection. In 2017 IEEE World Haptics Conference (WHC) , pp. 25–30.
+IEEE, 2017. 1
+[11] A. Dzedzickis, A. Kaklauskas, and V . Bucinskas. Human emotion recog-
+nition: Review of sensors and methods. Sensors, 20(3):592, 2020. 1
+[12] M. O. Ernst and M. S. Banks. Humans integrate visual and haptic informa-
+tion in a statistically optimal fashion. Nature, 415(6870):429–433, 2002.
+1
+[13] M. O. Ernst and H. H. Bülthoff. Merging the senses into a robust percept.
+Trends in cognitive sciences, 8(4):162–169, 2004. 7
+[14] D. Gabana, L. Tokarchuk, E. Hannon, and H. Gunes. Effects of valence
+and arousal on working memory performance in virtual reality gaming.
+In 2017 Seventh International Conference on Affective Computing and
+Intelligent Interaction (ACII), pp. 36–41. IEEE, 2017. 2
+[15] G. A. Gescheider, S. J. Bolanowski, T. C. Greenfield, and K. E. Brunette.
+Perception of the tactile texture of raised-dot patterns: A multidimensional
+analysis. Somatosensory & motor research, 22(3):127–140, 2005. 1
+[16] F. Gonzalez, F. Gosselin, and W. Bachta. Analysis of hand contact areas
+and interaction capabilities during manipulation and exploration. IEEE
+transactions on haptics, 7(4):415–429, 2014. 1
+[17] S. Guest and C. Spence. What role does multisensory integration play
+in the visuotactile perception of texture? International Journal of Psy-
+chophysiology, 50(1-2):63–80, 2003. 1
+[18] H. Gunes and B. Schuller. Categorical and dimensional affect analysis in
+continuous input: Current trends and future directions. Image and Vision
+Computing, 31(2):120–136, 2013. 1
+[19] M. Hollins and S. J. Bensmaïa. The coding of roughness. Canadian
+Journal of Experimental Psychology/Revue canadienne de psychologie
+expérimentale, 61(3):184, 2007. 1
+[20] M. Hollins, S. J. Bensmaïa, and S. Washburn. Vibrotactile adaptation
+impairs discrimination of fine, but not coarse, textures. Somatosensory &
+motor research, 18(4):253–262, 2001. 1, 2
+[21] M. Hollins, A. Fox, and C. Bishop. Imposed vibration influences perceived
+tactile smoothness. Perception, 29(12):1455–1465, 2000. 2
+[22] K. Jung, S. Kim, S. Oh, and S. H. Yoon. Hapmotion: motion-to-tactile
+framework with wearable haptic devices for immersive vr performance
+experience. Virtual Reality, 28(1):13, 2024. 2
+[23] N. Kaya and H. H. Epps. Relationship between color and emotion: A
+study of college students. College student journal, 38(3):396–405, 2004.
+1
+[24] K. Kilteni, R. Groten, and M. Slater. The sense of embodiment in virtual
+reality. Presence: Teleoperators and Virtual Environments, 21(4):373–387,
+2012. 3
+[25] M. Lockyer and L. Bartram. Affective motion textures. Computers &
+Graphics, 36(6):776–790, 2012. 1, 2, 3
+[26] J. Marín-Morales, C. Llinares, J. Guixeres, and M. Alcañiz. Emotion
+recognition in immersive virtual reality: From statistics to affective com-
+puting. Sensors, 20(18):5163, 2020. 2
+[27] M. Martini, D. Perez-Marcos, and M. V . Sanchez-Vives. What color is my
+arm? changes in skin color of an embodied virtual arm modulates pain
+threshold. Frontiers in human neuroscience, 7:438, 2013. 1, 2
+[28] B. Meuleman and D. Rudrauf. Induction and profiling of strong multi-
+componential emotions in virtual reality. IEEE Transactions on Affective
+Computing, 12(1):189–202, 2018. 2
+[29] I. Neto, I. Soares, A. Paiva, and H. Nicolau. Investigating crossmodal
+correspondences between vibrotactile stimuli, colour, and emotions. Inter-
+national Journal of Human-Computer Studies, p. 103459, 2025. 2
+[30] E. Normand, C. Pacchierotti, E. Marchand, and M. Marchal. How different
+is the perception of vibrotactile texture roughness in augmented versus
+virtual reality? In Proceedings of the 30th ACM Symposium on Virtual
+Reality Software and Technology, pp. 1–10, 2024. 2
+[31] M. Omata, K. Moriwaki, X. Mao, D. Kanuka, and A. Imamiya. Affective
+rendering: Visual effect animations for affecting user arousal. In 2012
+International Conference on Multimedia Computing and Systems , pp.
+737–742. IEEE, 2012. 1
+[32] V . G. Prabhu, C. Linder, L. M. Stanley, and R. Morgan. An affective
+computing in virtual reality environments for managing surgical pain and
+anxiety. In 2019 IEEE International Conference on Artificial Intelligence
+and Virtual Reality (AIVR), pp. 235–2351. IEEE, 2019. 2
+[33] R. J. Rajae-Joordens. The effects of colored light on valence and
+arousal: Investigating responses through subjective evaluations and
+psycho-physiological measurements. In Sensing emotions: The impact of
+context on experience measurements, pp. 65–84. Springer, 2011. 2, 3
+[34] G. Riva, F. Mantovani, C. S. Capideville, A. Preziosa, F. Morganti, D. Vil-
+lani, A. Gaggioli, C. Botella, and M. Alcañiz. Affective interactions using
+virtual reality: the link between presence and emotions. Cyberpsychology
+& behavior, 10(1):45–56, 2007. 2
+[35] J. A. Russell. A circumplex model of affect. Journal of personality and
+
+=== PAGE 10 ===
+social psychology, 39(6):1161, 1980. 1, 2
+[36] M. V . Sanchez-Vives and M. Slater. From presence to consciousness
+through virtual reality. Nature reviews neuroscience, 6(4):332–339, 2005.
+2
+[37] H. Seifi and K. E. Maclean. A first look at individuals’ affective ratings
+of vibrations. In 2013 World Haptics Conference (WHC), pp. 605–610.
+IEEE, 2013. 2
+[38] Y . Shetty, S. Mehta, D. Tran, B. Soni, and T. McDaniel. Emotional
+response to vibrothermal stimuli. Applied Sciences, 11(19):8905, 2021. 5
+[39] H.-J. Suk and H. Irtel. Emotional response to simple color stimuli. Kansei
+Engineering International, 7(2):181–188, 2008. 1, 2, 3
+[40] Y . Suzuishi, S. Hidaka, and S. Kuroki. Visual motion information modu-
+lates tactile roughness perception. Scientific Reports, 10(1):13929, 2020.
+1, 2
+[41] P. Sykownik and M. Masuch. The experience of social touch in multi-user
+virtual reality. In Proceedings of the 26th ACM Symposium on Virtual
+Reality Software and Technology, pp. 1–11, 2020. 2
+[42] A. Talamo, S. Marocco, F. Presaghi, V . Vitale, L. Tripodi, S. Cedrone, and
+L. Di Natale. The impact of immersive visualization on engagement and
+emotions elicitation. Proceedings DOI, 29:31, 2023. 2
+[43] Y . Ujitoko, Y . Ban, and K. Hirota. Modulating fine roughness perception of
+vibrotactile textured surface using pseudo-haptic effect.IEEE Transactions
+on Visualization and Computer Graphics, 25(5):1981–1990, 2019. 1, 2
+[44] D. Valtchanov and M. Hancock. Enviropulse: Providing feedback about
+the expected affective valence of the environment. In Proceedings of the
+33rd Annual ACM Conference on human factors in computing systems, pp.
+2073–2082, 2015. 2, 3
+[45] L. V oisard, A. Hatira, M. Sarac, M. Kersten-Oertel, and A. U. Batmaz.
+Effects of opaque, transparent and invisible hand visualization styles on
+motor dexterity in a virtual reality based purdue pegboard test. In 2023
+IEEE International Symposium on Mixed and Augmented Reality (ISMAR),
+pp. 723–731. IEEE, 2023. 3
+[46] L. Wilms and D. Oberfeld. Color and emotion: effects of hue, saturation,
+and brightness. Psychological research, 82(5):896–914, 2018. 2, 3
+[47] G. Wilson and S. A. Brewster. Multi-moji: Combining thermal, vibro-
+tactile & visual stimuli to expand the affective range of feedback. In
+Proceedings of the 2017 CHI Conference on Human Factors in Computing
+Systems, pp. 1743–1755, 2017. 1, 2
+[48] J. O. Wobbrock, L. Findlater, D. Gergle, and J. J. Higgins. The aligned
+rank transform for nonparametric factorial analyses using only anova
+procedures. In Proceedings of the SIGCHI conference on human factors
+in computing systems, pp. 143–146, 2011. 5
+[49] Y . Yoo, T. Yoo, J. Kong, and S. Choi. Emotional responses of tactile icons:
+Effects of amplitude, frequency, duration, and envelope. In 2015 IEEE
+World Haptics Conference (WHC), pp. 235–240. IEEE, 2015. 2, 5
+[50] Z. Zhang, R. Héron, E. Lecolinet, F. Detienne, and S. Safin. Visualtouch:
+Enhancing affective touch communication with multi-modality stimulation.
+In 2019 International Conference on Multimodal Interaction, pp. 114–123,
+2019. 2, 3

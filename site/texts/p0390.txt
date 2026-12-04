@@ -1,0 +1,30 @@
+
+=== PAGE 1 ===
+M. Chang et al. (Eds.): Edutainment 2011, LNCS 6872, p. 1, 2011. 
+© Springer-Verlag Berlin Heidelberg 2011 
+Hybrid Document Matching Method for 
+Page Identification of Digilog Books 
+Jonghee Park and Woontack Woo 
+GIST U-VR Lab, 
+Gwangju, 500-712, S. Korea 
+{jpark,wwoo}@gist.ac.kr  
+Abstract. Digilog Books  are AR (Augmented Reality) books, which provide 
+additional information by visual, haptic, auditory, and olfactory senses. In this 
+paper, we propose an accurate and adaptive feature matching method based on a 
+page layout for the Digilog Books. While previous Digilog Books attached vis-
+ual markers or matched natural features extracted from illustrations for page 
+identification, the proposed method divides input images, captured by camera, 
+into text and illustration regions us ing CRLA (Constrained Run Length Algo-
+rithm) according to the page layouts. We apply LLAH (Locally Likely Ar-
+rangement Hashing) and FAST+SURF (FAST features using SURF descriptor) 
+algorithm to appropriate region in order to get a high matching rate. In addition, 
+it merges matching results from both areas using page layout in order to cover 
+large area. In our experiments, the proposed method showed similar matching 
+performance with LLAH in text documents and FAST+SURF in illustrations. 
+Especially, the proposed method showed 15% higher matching rate than LLAH 
+and FAST+SURF in the case of documents that contain both text and illustra-
+tion. We expect that the proposed method would be applicable to identifying 
+various documents for diverse applications such as augmented reality and  
+digital library. 
+Keywords: Document matching, augmented reality, Digilog Book, page  
+identification. 

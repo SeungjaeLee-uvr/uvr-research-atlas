@@ -1,0 +1,38 @@
+
+=== PAGE 1 ===
+Seamless Interactions between Real and Virtual Environments 
+ 
+Sejin Oh, Youngho Lee and Woontack Woo 
+ 
+GIST U-VR Lab. 
+Gwangju, 500-712, S.Korea 
+{sejinoh, ylee, wwoo}@gist.ac.kr 
+ 
+Abstract 
+ 
+With rapid development of hardware and software, virtual reality (VR) systems are applied to various areas, such as 
+remote meetings, games, and virtual heritage systems, etc. However, most VR systems simply focus on controlling 
+the virtual e nvironment acc ording t o e xplicit com mands i nputted by u sers. M oreover, t hey do n ot co nsider bi-
+directional i nteractions t hat refl ect t he c hanges i n virtual en vironment t o real e nvironment, an d vice ve rsa. 
+Accordingly, it makes users perceive seams between real and virtual environments, and thus diminishes immersion 
+effects. 
+This paper presents the framework that supports seamless interactions between real and virtual environments by 
+exploiting context. It allows to share the context between real and virtual environments by dynamically generating 
+configurations bet ween se nsors a nd ser vices i n t he t wo real ms. Acc ordingly, i t c hanges virtual environment 
+according to the context  generated in r eal environment, and als o reflects any changes in the  virtual environment to 
+the real environment. Therefore, users hallucinate the virtual environment as p rolongation of the real environment, 
+and t hus t hey seam lessly int eract with both realms. The proposed framework co nsists of  t hree com ponents; 
+ContextPublisher forming dynamic configurations for context sharing, ConfigurationManager managing conditions 
+for the configurations and ContextSubscriber receiving the needed context from other sensors or services. 
+In order to evaluate usefulness of the proposed framework, we implemented virtual heritage system by exploiting 
+the framework. It allowed participants to naturally experience the system with PDA by changing the virtual heritage 
+environment according t o c ontext generated from the PD A. Additionally, it also made  se rvices show ada ptive 
+responses s uitable f or t he c ontext i n t he virtual e nvironment. Th us, t he sy stem show ed h ow u ser c an seam lessly 
+interact with the two environments according to the context. Furthermore, we presented usefulness of the framework 
+through quantitative and qualitative experiments of the system. Therefore, we exp ect that the proposed framework 
+can be f oundations for naturally appl ying VR sy stems, e.g. , virtual e ducations, virtual sy stem-based i nteractive 
+entertainments and so on, to everyday life. 
+ 
+ 
+Fig.1. Seamless context sharing in the implemented virtual heritage system 
+ 

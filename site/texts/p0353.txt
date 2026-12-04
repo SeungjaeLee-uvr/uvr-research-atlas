@@ -1,0 +1,995 @@
+
+=== PAGE 1 ===
+ORIGINAL ARTICLE
+IMAF: in situ indoor modeling and annotation
+framework on mobile phones
+Hyejin Kim • Gerhard Reitmayr • Woontack Woo
+Received: 31 October 2011 / Accepted: 8 March 2012 / Published online: 7 April 2012
+/C211 Springer-Verlag London Limited 2012
+Abstract The widespread use of smart phones with GPS
+and orientation sensors opens up new possibilities for
+location-based annotations in outdoor environments.
+However, a completely different approach is required for
+indoors. In this study, we introduce IMAF, a novel indoor
+modeling and annotation framework on a mobile phone.
+The framework produces a 3D room model in situ with ﬁve
+selections from user without prior knowledge on actual
+geometry distance or additional apparatus. Using the
+framework, non-experts can easily capture room dimen-
+sions and annotate locations and objects within the room
+for linking virtual information to the real space represented
+by an approximated box. For registering 3D room model to
+the real space, an hybrid method of visual tracking and
+device sensors obtains accurate orientation tracking result
+and still achieves interactive frame-rates for real-time
+applications on a mobile phone. Once the created room
+model is registered to the real space, user-generated
+annotations can be attached and viewed in AR and VR
+modes. Finally, the framework supports object-based space
+to space registration for viewing and creating annotations
+from different views other than the view that generated the
+annotations. The performance of the proposed framework
+is demonstrated with achieved model accuracy, modeling
+time, stability of visual tracking and satisfaction of anno-
+tation. In the last section, we present two exemplar appli-
+cations built on IMAF.
+Keywords Interactive modeling /C1 Visual rotation
+tracking /C1 Mobile phone AR /C1 Real and virtual space
+1 Introduction
+Augmented reality (AR) applications require accurate
+registration of virtual information to locations in real space.
+One approach to obtain and create such registered infor-
+mation for general location-based services is to enable end-
+users to create and register virtual information within an
+AR application. With the availability of smart phones
+capable of running location-based AR applications and the
+rise of AR browsers, such as Layar [19] and Wikitude [14],
+a larger group of users can contribute to the information
+accessible in such systems, similar to other user-generated
+content systems, including Flickr, Youtube, and Wikipedia.
+Previous work on creating annotations in mobile AR
+applications focused on outdoor environments, because of
+the availability of a ubiquitous tracking solution in the form
+of GPS combined with orientation sensors. Wither et al.
+[22, 21] presented an outdoor annotation system using aerial
+photographs and wearable system which made combined
+use of position, orientation, camera and user input data
+sources. As an annotation work on mobile phone, AR
+browsers such as Junaio [ 12] enable users to locate 3D
+objects and information tags at GPS locations and re-posi-
+tion them on a virtual ground plane relative to his or her
+H. Kim
+Gwangju Institute of Science and Technology,
+Gwangju 500-712, South Korea
+e-mail: hjinkim@gist.ac.kr
+G. Reitmayr
+Graz University of Technology, Inffeldg. 16,
+8010 Graz, Austria
+e-mail: reitmayr@icg.tugraz.at
+W. Woo ( &)
+Graduate School of Culture Technology,
+Korea Advanced Institute of Scienece and Technology,
+Daejeon 305-701, South Korea
+e-mail: wwoo@kaist.ac.kr
+123
+Pers Ubiquit Comput (2013) 17:571–582
+DOI 10.1007/s00779-012-0516-3
+
+=== PAGE 2 ===
+current location. For more accurate annotation placements,
+Langlotz et al. [ 10] demonstrated annotation authoring
+using panoramic images of the user’s surrounding. How-
+ever, researchers so far have focused mostly on outdoor
+annotations, while indoor scenarios were overlooked.
+In this study, we present IMAF, a novel indoor modeling
+and annotation framework on a mobile phone (Fig. 1). The
+framework allows non-expert users to quickly capture room
+dimensions and annotate locations and objects within the
+room for linking virtual information to the real space rep-
+resented by the room model. Without knowing actual geo-
+metrical distances of a room, a user can make 3D room
+model as a box within ﬁve selections in situ somewhere
+around the center of the room. Then, the created room
+model is registered to real space and the user is able to
+interact with the overlaid model for marking-up locations
+and objects in the room. As a result, real and virtual spaces
+are linked consistently to generate, augment with, and
+maintain real objects and virtual information in both spaces.
+To build such a framework on a mobile device, we
+require relative estimation of the device pose within the
+room. General approaches may rely on ﬁxed and installed
+infrastructure limiting the mobility of such a system.
+Alternatives include visual SLAM systems that simulta-
+neously build a model of the room and track the camera
+location. However, such approaches are not yet robust
+enough with the limited processing power of mobile
+devices [9]. Therefore, we restrict the motion of the user to
+a pure rotation around a ﬁxed camera center, similar to
+work by Wagner et al. [ 20]. This approximation is good
+enough to model the motion of a user standing in one spot
+and panning around the room to capture the relevant
+environment. The motion is tracked with a combination of
+a visual tracker that builds a keyframe-based map of the
+environment and orientation sensors on the device to make
+the system more robust.
+Overall, we make the following contributions to the area
+of modeling and annotation systems for mobile AR. We
+present a simple, yet interactive system for creating 3D
+room models and annotations on real objects and locations
+within the room. These locations represent links to virtual
+content through mark-up created by the user. In order to ﬁnd
+actual geometric distances, typical modeling methods
+measure the data about the scene directly and use these data
+ofﬂine for 3D modeling. By comparison with this method,
+our modeling solution is based on simple and quick inter-
+action, to do on the site modeling without additional devi-
+ces. To support accurate registration of the created models
+to the real space, we developed a fast and efﬁcient visual
+orientation tracking approach with improved accuracy
+compared with purely sensor-based approaches. Finally, we
+extend annotation method for space to space registration
+based on a local coordinates of an object. This enables users
+to ﬂexibly change the location or stay at a ﬁxed location
+during the modeling process for viewing and creating
+annotations.
+The rest of the study is organized as follows. Section 2
+reviews related works on annotation and tracking on
+mobile phones. Section 3.1 describes the overall frame-
+work and Sect. 3.2 presents detail description of room
+modeling and our tracking solution for registering the
+created model to real space. Section 3.3 illustrates anno-
+tation method for linking the two spaces and object-based
+space registration. Finally, Sect. 4 presents evaluations of
+the proposed framework and Sect. 5 shows possible
+applications followed by conclusions in Sect. 6.
+2 Related work
+2.1 Tracking
+Camera pose tracking in unknown environments became
+accessible for augmented reality with the ground-breaking
+work of Davison et al. [ 1] in monocular simultaneous
+localization and mapping (SLAM). Later on the ﬁlter-based
+approach was superseded by a parallel tracking and map-
+ping approach, described by Klein and Murray [ 8], which
+employs a separate thread for global optimization of the
+environment structure and camera poses using bundle
+Fig. 1 Overview of indoor modeling and annotation framework
+572 Pers Ubiquit Comput (2013) 17:571–582
+123
+
+=== PAGE 3 ===
+adjustment. This approach updates the map of the environ-
+ment only for a small number of keyframes that are selected
+from the live stream. On mobile phones, the computational
+requirements of bundle adjustment have so far hindered a
+widespread use of SLAM to track the device [9].
+Pure orientation tracking poses a simpler problem as
+there are only 3 degrees of freedom for the camera orien-
+tation and the images in the video stream are related
+through planar homographies. This reduces the estimation
+problem to one where only the orientation of keyframes
+needs to be estimated and the environment can be mapped
+through a single panoramic image. Both the ﬁlter-based
+SLAM approach [ 15] and, more recently, the keyframe-
+based approach [ 2, 11] have been used to estimate pan-
+oramas and track cameras for camera orientation only. On
+mobile phones, a simpler approach was demonstrated [ 20]
+that relies on accurate tracking to ﬁll in a panoramic map
+without the potential to update the map with a global
+optimization. Recently, a keyframe-based commercial
+panorama mapping application for mobile phones was
+demonstrated as well [ 13].
+Our orientation tracking approach is similar to the
+approach of Lovegrove et al. [ 11] but tracks interest points
+instead of aligning the full input images. This combination
+allows for optimization of the maps in contrast to [ 20]b u t
+retains the computational efﬁciency of sparse measure-
+ments by only matching a small number of interest points
+(around 100) per frame.
+2.2 Annotation
+Creating annotations in mobile AR became possible in
+outdoor environemnts thanks to usage of GPS and orien-
+tation sensors. Wither et al. [ 22, 21] proposed using aerial
+photographs and wearable system combined with position,
+orientation, camera and use input device for accurately
+annotating 3D features in outdoor environments with
+simple interaction reducing user burden. With availability
+of smart phones capable of running GPS and orientation
+sensors, AR browsers such as Layar [ 19], Wikitude [ 14],
+and Junaio [ 12] appeared as typical smart phone applica-
+tions using this kind of location-based approach in outdoor
+environments. However, they can provide only loosely
+geo-tagged virtual contents positioned using sensors. Pan-
+oramic images based annotation approach [ 10] enables
+users to annotate their surrounding scene more accurately.
+However, aforementioned approaches do not support reg-
+istration of indoor 3D scene with virtual information. In
+order to link real space with virtual content in indoor scene,
+Kim et al. [ 6] demonstrated object-based method for real
+and virtual space linkage, but it required an initial object.
+Scene modeling combined with a tracking solution
+makes it possible to place virtual object in 3D environment
+interactively. Freeman et al. [ 3] introduced interactive
+modeling using Augmented Reality Toolkit and Mixed
+Reality Toolkit and object appearance tracking using the
+created model information. Hengel et al. [ 4] described
+interactive image-based modeling using the PTAM system
+[8]. Simon [18] introduced in situ 3D sketching method for
+modeling polyhedral scenes by aligning the world axes to
+match a photo. Since these approaches do not consider
+mobile phone settings, a simpler modeling approach
+combined with a tracking solution for mobile phone is
+needed.
+Our interactive indoor modeling and annotation
+approach makes a room model approximated as a cube
+primitive, instead of complex shapes for modeling indoor
+environments. The modeling combined with pure orienta-
+tion tracker for registration of 3D indoor scene and virtual
+content enables operating on a mobile phone and allows
+non-expert users to create models of their environment and
+contribute mark-up representations to an online AR
+platform.
+3 Indoor modeling and annotation framework
+3.1 Framework overview
+This section gives a short overview of the properties and
+the work ﬂow in our framework. The framework uses a
+number of assumptions to enable simple use and operation.
+Firstly, most rooms can be approximated with boxes. Our
+framework models a room as a 3D box, thus only a mini-
+mal number of measurements are necessary to enter the
+room dimensions (see Sect. 3.2.1). Furthermore, it assumes
+pure rotational motion of the camera (see Sect. 3.2.2)
+because capturing from a single point is easier and faster
+than walking around the room. Finally, most objects are
+either standing on the ﬂoor, next to a wall or attached to a wall.
+Therefore, locations in the room are marked up at the surfaces
+of the box which allows easy modeling of objects standing on
+the ﬂoor or mounted on the walls (see Sect.3.3).
+Figure 2 illustrates the concept of our framework. The
+user starts by standing at a ﬁxed location in the room,
+somewhere around the center. The full workﬂow then
+consists of the following four steps (see Fig. 3):
+1. Interactive room modeling The dimensions of the room
+are measured by pointing the device at horizontal edges of
+the room walls and selecting them. Based on the user’s
+height, the distance to the wall is computed. Overall, one
+measurement per wall is required, plus an additional
+measurement to set the ceiling height (see Fig.2a).
+2. Real and virtual space registration The created room
+model is registered to real space with a camera pose
+Pers Ubiquit Comput (2013) 17:571–582 573
+123
+
+=== PAGE 4 ===
+estimated by using the generated keyframes in visual
+rotation tracker. Additionally, the framework provides
+accurate orientation tracking by combining visual
+rotation tracker and orientation sensors.
+3. Marking-up and annotating locations and objects The
+user is able to deﬁne locations and 2D planar objects
+by sketching out a rectangle on the screen while
+pointing the device at the location. This rectangle
+represents links to virtual content. The user also
+annotates the real objects with virtual information such
+as 3D models, text tags or captures the appearance
+with a texture (see Fig. 2b).
+4. Object-based real and virtual space registration The
+marked-up 2D objects are used for registering virtual
+space model to the real space. Then, users can look
+around the room from any position based on visible 2D
+objects in AR mode and navigate the 3D room model
+in virtual reality (VR) mode.
+In the following sections, we describe these steps in detail.
+3.2 Room modeling and tracking
+3.2.1 Interactive room modeling
+Lines versus corners Commercial interactive ﬂoor plan
+application for mobile phones [ 17] exploits corners in a
+room to make a 2D blueprint. However, corners are usually
+occluded in many rooms, or only virtual due to the box
+approximation, as shown in Fig. 4a, b. Therefore, we
+considered common horizontal edges formed between the
+ﬂoor/ceiling and walls as a basic interaction features for
+room modeling (see Fig. 4c, d).
+Room modeling We assume that users know their
+operating height h1 from ground to mobile device and enter
+the value for initialization. When users press start button
+with the direction of gravity aligned to the -z axis, our
+tracking solution starts to estimate the camera orientation
+R relative to user’s initial reference pose. The estimated
+camera pose is used to register a created 3D room model in
+(1)
+(2)
+(3)
+(4)
+(5) real space
+virtual space
+(a)
+real and virtual
+ space registration
+(b)
+Fig. 2 Concept diagram of
+indoor modeling and annotation
+framework. a Room modeling.
+b Room modeling with
+annotation
+3 degree of freedom tracking
+Room modeling Space registration
+Object-based space 
+registrationAnnotation modeling
+New model
+Existing model
+1) 2)
+3) 4)
+Fig. 3 The workﬂow implemented in the framework. While model-
+ing the room ( 1), the user’s orientation is continously tracked ( 2).
+Once the room is completed, other objects can be annotated ( 3).
+Annotated objects can ﬁnally also be recognized to allow arbitrary
+viewpoints (4)
+Fig. 4 Corners of real rooms are often obstructed ( top), therefore we
+propose to select wall edges as salient features ( bottom). a Corner
+case 1: occluded. b Corner case 2: virtual corner. c Line case 1: ﬂoor
+edge. d Line case 2: ceiling edge
+574 Pers Ubiquit Comput (2013) 17:571–582
+123
+
+=== PAGE 5 ===
+the real space for interactive modeling. The visual tracking
+algorithm is described in more detail in Sect. 3.2.2.
+The algorithm of measuring the dimensions of a room is
+shown in Fig. 5. A user standing in a ﬁxed position looks at
+a horizontal edge of the walls and selects them. At this
+moment, the framework computes a distance d1 like
+d1 ¼ h1 tana1: ð1Þ
+Here, h1 is user’s operating height which is initialized at
+the start and an angle a1 can be computed as
+cos a1 ¼ fw /C1 gj fw jj g j : ð2Þ
+g denotes the gravity vector, (0, 0, - 1). fw is forward
+vector with respect to the reference coordinate system
+obtained from device’s gravity sensor and can be obtained
+from
+fw ¼ R/C01ð0; 0; /C01ÞT ; ð3Þ
+where, R-1 is inverse of current camera rotation.
+Computing d1 while rotating and looking at the rest of
+three walls can reveal the dimensions of ﬂoor (width and
+length) for 3D room model. So, in order to get a height ( h1
+? h2) of the room, a user needs to point at a ceiling edge of
+the wall. Then the hight h2 is computed as
+h2 ¼ d2tana2 : ð4Þ
+Here, d2 is considered to be the same distance as d1 because
+both are parallel lines. The angle a2 becomes p - a1.
+3.2.2 Tracking
+In order to register the created 3D room model to the real
+space, the framework estimates the pose of the mobile
+device with respect to the current room. Due to the limited
+processing power of mobile devices, the pose estimation is
+restricted to a pure rotation around a ﬁxed position of the
+camera center.
+The framework uses two modalities to estimate orien-
+tation, a visual rotation tracker and the orientation sensors
+embedded in the device consisting of 3D linear acceler-
+ometer, 3D magnetic compass and 3D gyroscopes. In the
+following, we describe these two systems and their inte-
+gration in more detail.
+3.2.2.1 Visual rotation tracker The visual rotation
+tracker starts generating a map of the environment
+consisting of keyframes Ci, which contain an orientation
+Ri mapping from the ﬁrst keyframe C0 to the keyframe
+Ci, an image pyramid of images created by repeatedly
+half-sampling the keyframe image, and a set of interest
+point locations { pi,j}. Furthermore, the device’s orien-
+tation Rg with respect to gravity of the initial key-
+frame C0 is obtained from device’s gravity sensors.
+Therefore, the tracker estimates the rotation Rt of current
+timestamp t and full rotation R becomes Rt /C1 Rg relative
+to gravity.
+The map is represented as a set of keyframes and
+point correspondences without estimating the 3D loca-
+tions of these points. This approach is similar to recent
+work Lovegrove et al. [ 11], but our approach uses only
+sparse 2D–2D correspondences, not full template
+matching.
+Tracking The device camera delivers video frames at a
+resolution of 640 9 480 RGB pixels. The images are half
+sampled and color-converted to a 320 9 240 intensity
+image It. As a new input frame It arrives, the tracking
+system creates a keyframe Ct from it by creating the image
+pyramid. Furthermore, it estimates a prior orientation ^Rt
+through a simple motion model taking the last two orien-
+tations into account
+^Rt ¼ expSO3 12 logSO3ðRt/C01 /C1 R/C01t/C02Þ/C18/C19 /C1 Rt/C01: ð5Þ
+Here, exp SO3ðÞ and log SO3() denote the exponential map
+and its inverse for the group of 3D rotations SO(3).
+For each keyframe Ci, we calculate a 2D warp homog-
+raphy Hi from the keyframe to the new input frame as
+Hi ¼ K /C1 ^Rt /C1 R/C01i /C1 K/C01; ð6Þ
+where K is the linear camera calibration matrix. For mobile
+phones, a linear model is good enough, because radial
+distortion artifacts are already removed in the image cap-
+ture hardware. All interest points pi,j are transformed into
+the input frame using Hi and checked for visibility. For any
+visible interest point pi,j, a patch of ﬁxed size (e.g., 8 9 8)
+h1
+h2
+d1
+d2 (= d1)
+1
+2
+User
+Fig. 5 Room modeling algorithm setup with user’s operating height
+Pers Ubiquit Comput (2013) 17:571–582 575
+123
+
+=== PAGE 6 ===
+is warped from the keyframe image Ci into the input frame,
+and matched against a neighborhood of the projected
+location using normalized cross correlation (NCC). The
+match location with the maximal score is stored as the
+correspondence qi,j for the interest point pi,j.
+Finally, the reprojection error of all interest points with a
+correspondence is minimized in a non-linear Gauss-New-
+ton estimation, yielding the rotation estimate ^Rt of the input
+frame. The reprojection error for a single correspondence is
+deﬁned as
+ei;jð ^RtÞ¼k qi;j /C0 projðK /C1 ^Rt /C1 R/C01i /C1 K/C01 /C1 pi;jÞk2; ð7Þ
+projððxyz ÞT Þ¼ xz yz/C18/C19 T : ð8Þ
+The ﬁnal rotation estimate Rt is then the minimizer of the
+sum of all reprojection errors
+Rt ¼ arg min
+R
+X
+ði;jÞ
+ei;jðRÞ; for pi;j visible: ð9Þ
+The search and optimization are applied iteratively to
+multiple levels of the input keyframe starting with a ﬁxed
+starting level (e.g., the 80 9 60 image). Because we only
+assume camera rotation, the scale between the input keyframe
+and the stored keyframes does not change and we can search
+on the same level in the stored keyframes. This coarse-to-ﬁne
+procedure allows the tracking system to cope with faster
+motion, despite limited search radii at every level.
+Tracking quality Tracking quality is determined as the
+ratio of tracked features versus visible features on each
+level. If the ratio falls below a certain threshold (e.g., 30
+%), the system will not consider the frame as a new key-
+frame. If it falls further below a second threshold (e.g., 10
+%) then tracking is considered to have failed. The system
+will then attempt to recover from the tracking failure using
+a recovery mechanism described below.
+Keyframe generation The visual tracking results in a
+new pose Rt for the current input frame Ct. If the pose was
+well tracked, then the new input frame is considered as a
+new keyframe. The system computes the minimum angle a
+between the frame’s principal axis and all stored key-
+frames’ principal axes. The angle ai between one keyframe
+Ci and the input frame Ct can be computed as
+cosðaiÞ¼ð 001 ÞRt /C1 R/C01i
+0
+0
+1
+0
+@
+1
+A: ð10Þ
+If the minimum angle a exceeds some threshold (e.g.,
+set to 1/3 of the camera’s ﬁeld of view) then a new
+keyframe Cn is created from the input frame with the new
+rotation Rn = Rt. The system also computes a set of
+interest points for the new keyframe in a coarse-to-ﬁne
+fashion [9]. First, on a ﬁxed level in the pyramid (e.g., the
+80 9 60 image) Harris interest points are detected. Then
+the locations of these interest points are projected into the
+lower levels of the pyramid and the maximum Harris
+response in a neighborhood around the detected point is
+located. If there is a maximal response within the window,
+the interest point is accepted for this level and projected
+into the next lower one. This ensures that the interest points
+are trackable on all levels and reduces the effort of
+computing interest points on the full image.
+Recovery When tracking the current input frame fails,
+the system attempts to recover by matching the input frame
+against the set of known keyframes. In a ﬁrst step, the input
+frame is matched on the smallest scale stored for each
+keyframe (a 40 9 30 pixel image) using zero sum of
+squared differences (ZSSD). The best matching keyframe
+is then further reﬁned using a template tracking-based
+orientation estimation similar to the approach by Love-
+grove et al. [ 11]. If the resulting RMS pixel difference
+drops below a set threshold, the resulting orientation is
+used to initialize visual tracking for the next frame.
+3.2.2.2 Sensor-based orientation estimates The second
+input modality is an orientation estimated from the device’s
+internal sensors measuring linear acceleration, the mag-
+netic ﬁeld and 3D rotational velocity. We used libraries in
+the device SDK to obtain an integrated orientation estimate
+from these sensors. The accuracy of the estimate depends
+largely on the inﬂuence of external magnetic disturbances
+but is usually quite consistent in a ﬁxed location. We are
+only using it as a relative orientation estimation by com-
+puting the relative rotation from a ﬁxed starting orientation
+to the current orientation.
+In general, the system relies on the visual rotation
+tracker for the most accurate estimate. However, if the
+visual tracking fails as indicated by a bad tracking result,
+the motion is updated from relative pose estimates from the
+device’s sensors. A state engine models the behavior within
+the two modes and the transitions between the two (see
+Fig. 6), similar to the work by Schall et al. [ 16].
+In state 1, the visual tracker is operating correctly and no
+information from the device motion sensors is used. At
+every frame, the current rotation Rs given by the device
+1: Visual 
+Tracking
+2: Sensor 
+Motion
+T2: failure
+T3: recovery T4: failure
+T1: ok
+Fig. 6 The state engine combining visual and sensor-based orienta-
+tion estimates. Transitions are triggered by success or failure in visual
+tracking and recovery
+576 Pers Ubiquit Comput (2013) 17:571–582
+123
+
+=== PAGE 7 ===
+sensors is stored in a reference rotation Rref. If the visual
+tracker fails, the system switches to state 2.
+In state 2, the system updates the current orientation
+R by combining the last rotation Rt estimated by the visual
+tracker with the relative rotation measured by the device
+sensors as
+R ¼ Rs /C1 R/C01ref /C1 Rt /C1 Rg: ð11Þ
+Here, we assume that the sensor reference coordinate sys-
+tem is aligned with the camera coordinate system which is
+achieved through an independent calibration step.
+New image frames are not tracked directly, but only
+recovery is attempted to allow the visual tracker to con-
+tinue. If recovery is successful, the system switches back to
+state 1 and uses the visual tracker again from the next
+image onwards.
+3.3 Annotation and object-based pose estimation
+3.3.1 Annotation
+When the created 3D room model is registered with the
+real space, the user can mark up locations and objects by
+sketching out a rectangle on the screen while pointing the
+device to create annotation using text, images or 3D
+models. Then, this rectangle plays a role as a glue to link
+real space and virtual space by storing a texture of the
+location and the initial pose for space to space registration.
+Table 1 shows attributes that are managed when marking-
+up and annotating. We exploit the concept of linking real
+objects and virtual object with their identiﬁcation and
+transformation as described by Kim et al. [ 7].
+The framework computes 3D rays for the corners of a
+2D on-screen rectangle and intersects the rays with the
+walls, ﬂoor and ceiling of the room to identify the surface
+the rectangle should belong to. The closest intersection
+along the ray deﬁnes the surface the rectangle should live
+on. During the interaction, a preview of the resulting
+rectangle on the ﬁnal surface is shown. Finally, the global
+coordinate of the rectangle are computed. The annotated
+rectangle deﬁnes a local coordinate system to place 3D
+objects and text annotations in. This local coordinate sys-
+tem is aligned with gravity so that 3D objects are always
+placed in a reasonable orientation. Thus, for rectangles on
+the wall, the plane of the rectangle is aligned with the
+z direction, while for a rectangle on the ﬂoor, the plane is
+aligned with the ( x, y) plane of the world coordinate
+system.
+The appearance of the area deﬁned by the rectangle is
+also captured in the framework as a texture for later ren-
+dering of the model. It can further be replaced with other
+images to modify the appearance in the AR view of the
+annotated location.
+3.3.2 Object-based pose estimation
+The texture of marked-up objects is also used to generate a
+local binary pattern code for object detection. The local
+binary pattern code is a descriptor consisting the pattern of
+image intensity in the rectangle area as described in Jang
+et al.’s work [ 5]. We use the descriptor to detect an
+annotated object in the live view frame and estimate the
+camera pose from the object rectangle, using the objects
+local coordinate frame to register the system with the real
+space.
+Figure 7 shows how the annotated object is used for real
+and virtual space registration. G is global coordinate frame
+where the user performed room modeling and L is local
+Table 1 Attributes of marking-up and annotation
+Attributes
+Marking-up locations Identiﬁcation
+Global coordinates
+Local coordianates
+Global to local coordinate transformation
+Texture
+Marking-up objects Identiﬁcation
+Global coordinates
+Local coordianates
+Global to local coordinate transformation
+Texture
+LBP (Local Binary Pattern) code
+ROI (Region of Interest) coordinates
+Annotation Identiﬁcation of marked-up locations
+or objects
+Identiﬁcation of virtual information
+Linked transformation
+G: Global coordinate
+L: Local coordinate
+C: Camera coordinate
+Local to Camera Transformation
+Global to Local Transformation
+Global to Camera Transformation
+Fig. 7 Annotated object-based real and virtual space registration
+Pers Ubiquit Comput (2013) 17:571–582 577
+123
+
+=== PAGE 8 ===
+coordinate frame of the annotated object. Now, the user can
+move their location to C with the object visible and obtain
+the camera pose in the object local coordinate frame. Then,
+the framework computes pose of camera in global coor-
+dinates and uses it for rendering of the 3D room model and
+other virtual information. After initializing an object-based
+pose with the computed pose, further tracking estimates
+again the user’s orientation around this new pose as
+described in Sect. 3.2.2.
+The framework also supports a virtual reality (VR) view
+to inspect the results of room modeling, location marking-
+up and content annotation. The VR mode provides an
+exocentric viewpoint of the scene giving an overview of
+the model that contrasts with the egocentric viewpoint of
+the AR mode. Users can navigate in VR mode by rotating
+the view around the center position and zooming in and out
+of the model.
+4 Experiments
+In this section, we evaluate the performance of modeling,
+tracking and annotation for accuracy, time, stability and
+user satisfaction. We implemented the proposed framework
+on iPhone 4, which has cameras and internal sensors such
+as accelerometer and gyroscope to run experiments on an
+art gallery testbed (5 m 9 2.5 m 9 13.5 m). For the
+experiment, we recruited 10 participants between the age
+of 27 and 34 (2 women, 8 men). First of all, we measured
+each participants’ working height and used the measured
+value to initialize user’s operating height h1. We also
+measured the actual dimensions of testbed with a tape
+measure to use it as the baseline. Participants were given
+two tasks. The ﬁrst task was to model the 3D room by
+capturing the dimensions of the room, approximated as a
+box. All participants were given three practice trials for
+room modeling to learn the user interface. In actual task,
+we measured the accuracy of the modeled room dimen-
+sions against the baseline, the elapsed modeling time and
+the tracking status during the modeling for stability. The
+second task was to annotate three types of virtual infor-
+mation on the wall and the ﬂoor of the testbed.
+4.1 Modeling accuracy
+In order to check how accurate the created models are, we
+compared the dimensions of a user-created room model
+against the ground truth. Figure 8 shows the results for all
+users. The user-created model differs on average from 7.6
+to 11 % for different dimensions from the actual mea-
+surements of the room. These differences can be explained
+by the fact that our participants’ motion during the mod-
+eling process was quite varied. Our room modeling
+algorithm assumes that user’s operating height h1 can be
+kept during the task, but in reality, the operating height
+changed with many users. While our system restricts the
+camera motion to a pure rotation around a camera center
+(as depicted in Fig. 9a), most participants follow human-
+centered motion (as depicted in Fig. 9b). Table 2 shows
+comparison of camera-centered motion by U4 and U9 and
+the human-centered motion by the rest of users. The
+human-centered motion was much more prone to errors in
+modeling. Different variations in user motion cause inac-
+curacy in obtaining angles a1 and a2 for yawing and d1 for
+pitching.
+Fig. 8 Relative difference of the user-created room model geometry
+against the baseline. Averages are represented with conﬁdence
+interval (95 %)
+camera
+mobile phone
+Pitch rotation Yaw rotation
+(a)
+Pitch rotation
+ Yaw rotation
+mobile phone
+camera
+(b)
+Fig. 9 Camera-centered rotation and human-centered rotation.
+a Camera-centered rotation. b Human-centered rotation
+578 Pers Ubiquit Comput (2013) 17:571–582
+123
+
+=== PAGE 9 ===
+4.2 Modeling time
+To demonstrate the feasibility of room modeling by novice
+users, we measured the total elapsed time for capturing
+dimensions of room for modeling. Figure 10 shows the
+completion time of each participants. The average time is
+65 s. An exception was participant U9, who took much
+more time in modeling to produce accurate dimensions of
+the room. Overall, we observed that most participants
+could create 3D room model as a box around 1 min.
+4.3 Tracking stability
+Figure 11 shows keyframes (white lines) generated and
+used in visual rotation tracker in our framework. Our
+framework with room-level modeling and tracking runs at
+interactive frame-rates on mobile phone. And as we
+mentioned in Sect. 3.2.2, our tracking solution combining
+visual rotation tracker and orientation sensors on the device
+has four transitions. T1 and T2 mean when visual tracking
+successes and fails, respectively. T2 also causes switching
+to sensor-based orientation estimate state. T3 and T4 mean
+when recovery of visual tracking successes and fails. While
+T3 leads to switching visual tracking engine, T4 results in
+missing camera pose. In order to check out stability of our
+tracker, we measured the frequency of these transitions
+during room-level modeling process. Table 3 shows the
+results. In case of U7, there was recovery failure transitions
+(T4) in 94 frames, which is about 15 % of overall frames.
+During experiments, we observed that U7 moved at a high
+speed compared with other users. However, when failure in
+tracker occurs, users were able to revisit previous frames
+and move toward new frames for obtaining accurate cam-
+era pose. As a result, the overall modeling time of U7 falls
+in similar range compared with others. For the rest of
+participants who was not so hasty for the room-level
+modeling task, the tracking failure (T4) occurs within 2 %
+of overall frames. This concludes that our tracking solution
+is stable even with the novice users.
+4.4 Annotation satisfaction
+To evaluate effectiveness and satisfaction of the resulting
+annotation and modeling, we asked the users to annotate
+virtual information such as text, images or 3D models and
+view annotations in AR and VR views. After this task, we
+Table 2 Mean modeling errors for two groups of participants
+x (width) y (height) z (length)
+U4,9 1.99 7.23 5.08
+U1-3, U5-8, U10 10.14 12.24 13.65
+Fig. 10 Room modeling time
+ Fig. 11 Keyframes generated and used in our visual rotation tracker
+Table 3 The frequency of
+tracking state transition (# of
+frames)
+T1 T2 T3 T4 Sum T1 rate (%)
+U1 697 2 2 13 714 97.62
+U2 737 1 1 0 739 99.73
+U3 488 4 4 15 511 95.50
+U4 452 0 0 0 452 100
+U5 754 4 4 3 765 98.56
+U6 803 1 1 0 805 99.75
+U7 521 5 5 94 625 83.36
+U8 348 0 0 0 348 100
+U9 1239 2 2 0 1243 99.68
+U10 460 2 2 2 466 98.71
+Pers Ubiquit Comput (2013) 17:571–582 579
+123
+
+=== PAGE 10 ===
+used a semi-structured interview to collect user feedback.
+As shown in Fig. 12, many participants were satisﬁed that
+they can annotate on the wall or ﬂoor effectively. In sat-
+isfaction scale of 5 (5 being the highest), both wall anno-
+tations (4.4) and ﬂoor annotations (4.6) were appreciated
+by users. Also, all participants agreed that the created
+dimensions of room and annotation results are realistic and
+consistent in real and virtual spaces in regard to dimension
+ratio and positions of annotations. Especially, many par-
+ticipants acknowledged that watching annotated results by
+switching AR and VR mode helps understanding room
+structure and annotated locations in egocentric and exo-
+centric views.
+0
+1
+2
+3
+4
+5
+Satisfaction of wall
+annotation
+Satisfaction of floor
+annotation
+Consistency of real
+and virtual spaces
+Scales
+Fig. 12 Average user satisfaction on annotation and modeling
+Fig. 13 An art gallery annotation application. An art gallery manager
+creates gallery room model and annotates it ( top and middle row ).
+Visitors take a look around the gallery room ( bottom row ). Their
+location is recognized using the captured texture and estimated from
+the local coordinate frame of the object. a Room modeling. b Real
+and virtual space registration. c Created virtual room model.
+d Annotation by marking-up locations. e Annotation by marking-up
+objects. f Virtual space with annotations. g Object detection and pose
+initialization. h Object-based space registration. i Virtual space
+showing user’s new position
+580 Pers Ubiquit Comput (2013) 17:571–582
+123
+
+=== PAGE 11 ===
+5 Applications
+We used our framework in two applications: an art gallery
+annotation and virtual furniture planner. Figure 13 illus-
+trates an art gallery application. First of all, an art gallery
+manager creates 3D room model corresponding to real
+gallery room like Fig. 13a and the created virtual room
+model is shown in Fig. 13c. Then the created 3D room
+model is registered to the real space as shown in Fig. 13b.
+Next, the manager can annotate an object and generate the
+object-based initial pose (see Fig. 13e) as well as anno-
+tating virtual information like 3D sculpture (see Fig. 13d).
+The manager also conﬁrms the annotations reﬂected in
+virtual room space as shown in Fig. 13f. After that, visitors
+can exploit an object as an initial start position by detecting
+picture and initializing a pose in Fig. 13g. They can take a
+look around the gallery room registered with 3D room
+model in AR mode by using 3 degrees of freedom tracker
+for viewing contents as in Fig. 13h. This object-based
+space registration also can be veriﬁed by showing the
+visitor’s initial pose with white triangular pyramid in
+Fig. 13i.
+Figure 14 shows another application demonstrating a
+virtual furniture planner. Before purchasing new furniture
+for the room, we can virtually place new pieces in the real
+room in AR mode and check if the placement is appro-
+priate. Furthermore, we can also review the layout in the
+VR mode from different exocentric view points and share it
+with friends through social networks.
+The aforementioned applications can be readily exten-
+ded to allow other users to annotate the real room, which
+already has the corresponding virtual room model, with
+user-generated contents and share it by using the ﬂow as
+shown in Fig. 15. Manager mode has similar steps to that
+of Fig. 13. The manager generates 3D room model and
+then the created virtual room model is registered to the real
+room as internal process. The manager also performs
+annotation modeling, which means that objects can be
+annotated, as initial annotation. Then, the created 3D room
+model and annotation data are formatted as the concept of
+real objects, virtual objects and link representation and
+transmitted to a DB as described by Kim et al. [ 7]. Then as
+shown in end-user mode, other user selects current location
+through location check-in. Then, the system loads a cor-
+responding 3D room model and annotation data from the
+DB and registers the data to the real space. Now, the user
+can create new annotations that are saved back to the DB
+for sharing with other users. Figure 16 shows some
+examples of end-user generated annotations.
+6 Conclusion
+This study presented a simple and quick indoor modeling
+and annotation framework on a mobile phone for further
+Fig. 14 A virtual furniture planner application. After capturing the
+room dimensions ( a), various virtual items of furniture are placed in
+the environment ( b). The virtual model can be used as a plan or
+shared with friends (c). A 2D plan from the 3D model can be used for
+shopping or planning ( d)
+DB
+Manager mode
+End-user mode
+Room modeling
+Location check-in
+DB loading
+Data transmission
+who hkim when 2012-02-12 09:56:17
+where DIC3Hall what_type LoI
+what_description_url ftp://.../RealContents/Env_Map_DIC3Hall.txt
+Space registration
+Annotation 
+modeling
+Space registration
+User generated 
+annotation
+Data transmission
+internal process
+manual operation 
+Fig. 15 The application ﬂow to support end-user generated
+annotations
+Fig. 16 Examples of end-user generated annotations
+Pers Ubiquit Comput (2013) 17:571–582 581
+123
+
+=== PAGE 12 ===
+use in ubiquitous augmented reality applications. The
+simplicity is obtained by restricting the possible models to
+simpler shapes, but the models are expressive enough to be
+useful for creating content for indoor environments. We
+also evaluated the proposed framework for accuracy, time,
+stability and user satisfaction. From the evaluation, we
+found out that modeling accuracy is affected by different
+variations in user motion, but average relative difference is
+from 6 to 11 % from the baseline. We conﬁrmed and
+checked the modeling average time, 65 s to be reasonably
+fast for novice users. Our tracking solution with interactive
+modeling motion was stable causing less than 2 % failure
+overall. Finally, many participants were satisﬁed with
+annotation results and consistency of real and virtual
+spaces.
+For future work, we will consider supporting more user
+friendly motion and improving modeling accuracy with
+reﬁnement. Also, to register spaces in an arbitrary position,
+we will extend our framework to integrate multiple maps of
+environments.
+Acknowledgments This research was supported by KOCCA/MCST
+CT R&D Program 2011 and NRF/MEST Global Frontier R&D Pro-
+gram on ‘ ‘Human-centered Interaction for Coexistence’’ (NRF-M1AX
+A003-2011-0028361).
+References
+1. Davison A (2003) Real-time simultaneous localisation and mapping
+with a single camera. In: Proceedings of ninth IEEE international
+conference on computer vision, 2003, pp 1403–1410. doi: 10.
+1109/ICCV.2003.1238654
+2. DiVerdi S, Winter J, Ho ¨llerer T (2008) Envisor: online envi-
+ronment map construction for mixed reality. In: Virtual reality
+conference (VR), 2008 IEEE, pp 19–26. doi: 10.1109/VR.2008.
+4480745
+3. Freeman R, Steed A (2006) Interactive modelling and tracking
+for mixed and augmented reality. In: Proceedings of ACM virtual
+reality software and technology, pp 61–64. doi: 10.1145/1180495.
+1180508
+4. Hengel A, Hill R, Ward B, Dick A (2009) In situ image-based
+modeling. In: 8th IEEE international symposium on mixed and
+augmented reality (ISMAR 2009), pp 107–110. doi: 10.1109/
+ISMAR.2009.5336482
+5. Jang Y, Woo W (2011) Stroke-based semi-automatic region of
+interest detection algorithm for in situ painting recognition. In:
+The 14th international conference on human-computer interaction
+(HCII 2011), pp 167–176. doi: 10.1007/978-3-642-22024-1
+6. Kim H, Woo W (2010) Real and virtual worlds linkage through
+cloud-mobile convergence. In: 2010 Cloud-Mobile Convergence
+for virtual reality workshop (CMCVR), pp 10–13. doi: 10.1109/
+CMCVR.2010.5560607
+7. Kim H, Yoon H, Choi A, Baek W, Lee I, Kim D, Woo W (2011)
+Data markup representation for mixed reality contents. In: The
+international AR standard meeting 2011
+8. Klein G, Murray D (2007) Parallel tracking and mapping for
+small AR workspaces. In: 6th IEEE and ACM international
+symposium on mixed and augmented reality, 2007 (ISMAR
+2007), pp 13–16. doi: 10.1109/ISMAR.2007.4538852
+9. Klein G, Murray D (2009) Parallel tracking and mapping on a
+camera phone. In: 8th IEEE international symposium on mixed
+and augmented reality, 2009 (ISMAR 2009), pp 83–86. doi:
+10.1109/ISMAR.2009.5336495
+10. Langlotz T, Mooslechner S, Zollmann S, Degendorfer C, Re-
+itmayr G, Schmalstieg D (2011) Sketching up the world: in situ
+authoring for mobile augmented reality. Pers Ubiquit Comput
+Online First.
+11. Lovegrove S, Davison A (2010) Real-time spherical mosaicing
+using whole image alignment. In: Proceedings of the 11th
+European conference on computer vision conference on computer
+vision: part III, pp 73–86. doi: 10.1007/978-3-642-15558-1
+12. Metaio. Junaio (2011) http://www.junaio.com. Accessed 20 Sept
+2011
+13. Microsoft. Photosynth iPhone (2011)http://photosynth.net/capture.asp.
+Accessed 20 Sept 2011
+14. Mobilizy. Wikitude (2009) http://www.wikitude.org. Accessed
+20 Sept 2011
+15. Montiel J, Davison A (2006) A visual compass based on SLAM.
+In: Proceedings 2006 IEEE international conference on robotics
+and automation, 2006 (ICRA 2006), pp 1917–1922. doi: 10.1109/
+ROBOT.2006.1641986
+16. Schall G, Wagner D, Reitmayr G, Taichmann E, Wieser M,
+Schmalstieg D, Hofmann-Wellenhof B (2009) Global pose esti-
+mation using multi-sensor fusion for outdoor augmented reality.
+In: 8th IEEE international symposium on mixed and augmented
+reality, 2009 (ISMAR 2009), pp 153–162. doi: 10.1109/ISMAR.
+2009.5336489
+17. Sensopia. MagicPlan iPhone (2011) http://wwe.sensopia.com/
+english/support.htm. Accessed 20 Sept 2011
+18. Simon G (2010) In situ 3D sketching using a video camera as an
+interaction and tracking device. In: 31st annual conference of the
+European association for computer graphics—Eurographics 2010
+19. sprxmobile. Layar Reality Browse (2010) http://www.layar.com/.
+Accessed 20 Sept 2011
+20. Wagner D, Mulloni A, Langlotz T, Schmalstieg D (2010) Real-
+time panoramic mapping and tracking on mobile phones. In:
+IEEE Virtual reality conference (VR), 2010, pp 211–218. doi:
+10.1109/VR.2010.5444786
+21. Wither J, DiVerd S, Ho ¨llerer T (2006) Using aerial photographs
+for improved mobile AR annotation. In: 5th IEEE/ACM inter-
+national symposium on mixed and augmented reality, 2006 (IS-
+MAR 2006), pp 159–162. doi: 10.1109/ISMAR.2006.297808
+22. Wither J, Cofﬁn C, Ventura J, Ho ¨llerer T (2008) Fast annotation
+and modeling with a single-point laser range ﬁnder. In: 7th IEEE/
+ACM international symposium on mixed and augmented reality,
+2008 (ISMAR 2008), pp 65–68. doi: 10.1109/ISMAR.2008.463
+7326
+582 Pers Ubiquit Comput (2013) 17:571–582
+123

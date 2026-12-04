@@ -1,0 +1,1115 @@
+
+=== PAGE 1 ===
+Sharing Roughness with Hand-Outline Visualization
+to Reduce Sensory Asymmetry in VR Collaboration
+Minju Baeck , Y oonseok Shin , Hyunjin Lee , Boram Y oon , Sang Ho Y oon* and Woontack Woo*
+Figure 1: Study overview. (a) Preliminary studies validating line shape and motion as visual cues for roughness. (b) Asymmetric haptic
+collaboration setup with a haptic user (HU) and a non-haptic user (NU). (c) Main study visibility modes:Off(no visualization),H(on the
+HU’s hand),N(on the NU’s hand), andBoth(on both hands).
+Abstract—In collaborative VR, asymmetric access to haptic hardware creates a critical information gap: tactile evidence remains
+private to the haptic user, hindering the shared understanding needed for joint decision-making. While prior work has explored
+crossmodal sensory cues in virtual environments, it remains unclear how such cues should be designed for asymmetric collaboration,
+where collaborators receive information through different modalities. In our setting, the haptic user feels roughness through fingertip
+vibration, whereas the non-haptic user relies on vision alone. To reduce this asymmetry, we propose externalizing an object’s tactile
+state through a glanceable hand-outline visual proxy. Specifically, we examine whether abstract visual roughness cues based on
+line shape and motion can encode three discrete roughness levels for both haptic and non-haptic users. Two preliminary studies
+establish a shared visual semantics by identifying visually distinguishable cues for non-haptic users and validating their visuo-haptic
+correspondence for haptic users. In a main study of a collaborative sorting task, showing this visualization on both users’ hands
+significantly reduced completion time relative to a no-visualization baseline. Moreover, NU-side cue visibility was associated with higher
+confidence and perceived contribution for the non-haptic user. These findings show that hand-anchored abstract visual cues provide a
+lightweight means of externalizing object tactile state, reducing information asymmetry without compromising social presence.
+Index Terms—Asymmetric Collaboration, Collaborative Virtual Reality, Sensory Asymmetry, Roughness Perception, Tactile Visualiza-
+tion
+1 INTRODUCTION
+Virtual Reality (VR) enables users to collaborate through direct interac-
+tion with virtual objects. Recent advances in consumer haptic gloves
+and hand tracking enrich this process by conveying properties such as
+roughness, surface condition, and other interaction-related tactile sensa-
+tions. In collaborative VR, haptic feedback has been shown to enhance
+immersion, teamwork, and task performance [34, 38, 43]. This capa-
+bility is especially valuable in collaborative scenarios such as design
+review, material or finish comparison, interactive product experiences,
+and haptic playtesting, where collaborators inspect virtual objects and
+• Minju Baeck, Yoonseok Shin is with KAIST UVR Lab. E-mail: {minjubaeck,
+sys7498}@kaist.ac.kr
+• Hyunjin Lee, Boram Yoon is with KAIST PMRC. E-mail: {clairehj517,
+boram.yoon1206}@kaist.ac.kr
+• * Sang Ho Yoon is with KAIST HCI Tech Lab, and Woontack Woo is with
+KAIST UVR Lab and KAIST KI-ITC ARRC. They are the corresponding
+authors. E-mail: {sangho, wwoo}@kaist.ac.kr
+Manuscript received xx xxx. 202x; accepted xx xxx. 202x. Date of Publication
+xx xxx. 202x; date of current version xx xxx. 202x. For information on
+obtaining reprints of this article, please send e-mail to: reprints@ieee.org.
+Digital Object Identifier: xx.xxxx/TVCG.202x.xxxxxxx
+need a shared reference for coarse tactile qualities. In such scenarios,
+the goal is often not detailed tactile replication, but rapid discrimination
+and discussion of coarse tactile qualities. In practice, however, not all
+collaborators have access to haptic hardware. As a result, task-relevant
+tactile information may only be available to limited users, creating an
+asymmetric collaboration setting. We use asymmetric collaboration to
+refer to collaborative VR settings in which users have unequal access
+to devices, roles, or task-relevant information [7, 39].
+This asymmetry is especially problematic when collaborators jointly
+assess tactile qualities such as roughness or surface condition. While
+the haptic user can directly access these cues, the non-haptic user must
+infer them through observation or conversation. When tactile informa-
+tion is only available to one partner in asymmetric VR collaboration,
+an information gap can emerge, potentially leading to unequal par-
+ticipation, reduced shared control, and miscommunication [7]. One
+possible way to address this gap is to externalize object-related tac-
+tile information through visual cues. In collaborative settings, visual
+cues have been widely studied for reducing ambiguity and supporting
+communication [6, 17, 21].
+Tactile perception is shaped by multisensory integration, and tactile
+qualities may therefore be conveyed not only through haptic hardware
+arXiv:2608.29040v1  [cs.HC]  29 Aug 2026
+
+=== PAGE 2 ===
+but also through perception-driven visual cues that bias or support sen-
+sory interpretation [8, 31]. In Extended Reality (XR) interaction, the
+virtual hand can serve as a natural channel for such cues while also
+enhancing immersion and presence [33]. Prior work has used hand-
+related visual cues in VR, including color, abstract form, and motion, to
+represent affective and interaction-related sensory information such as
+thermal, pain, and force cues [21, 23, 25], as well as material qualities
+such as roughness and slipperiness [3,37]. Among tactile object proper-
+ties [40], roughness is a fundamental and perceptually salient attribute,
+making it a suitable target for studying how tactile information can be
+externalized and shared. Extending this work from individual sensory
+modulation to asymmetric collaboration, we investigate whether hand-
+centered roughness cues can externalize task-relevant tactile state for
+shared use between collaborators.
+In collaborative settings, the issue is not only how information is
+encoded, but also who has access to it. Prior work in collaborative VR
+suggests that access to visual information can influence coordination,
+performance, and participation balance [17, 18, 34, 48]. This raises the
+possibility that cue visibility is itself an important collaboration design
+variable. In particular, whether the cue is shown to the haptic user,
+the non-haptic user, both users, or neither user may shape access to
+task-relevant tactile information and participation during collaboration.
+In this paper, we use roughness as a representative tactile prop-
+erty during hand–object interaction to study how object-related tactile
+information can be externalized for shared use in asymmetric collab-
+oration. Rather than aiming for high-fidelity tactile reproduction, we
+support rapid comparison and shared understanding through a glance-
+able, contact-situated cue that conveys coarse categories such as smooth,
+medium, and rough. To this end, we externalize coarse roughness infor-
+mation through hand-anchored visual proxies whose shape and motion
+convey three roughness levels.
+To realize this approach, we address two questions: whether a hand-
+anchored cue is visually distinguishable to non-haptic users while re-
+maining aligned with the haptic user’s tactile state, and how its visibility
+affects asymmetric collaboration. We therefore conduct two prelimi-
+nary studies to establish a shared visual–haptic roughness mapping for
+the main study, followed by a main study comparing four cue-visibility
+configurations:Off(the cue is shown to neither user),H(the cue is
+shown only on the haptic user’s hand),N(the cue is shown only on
+the non-haptic user’s hand), andBoth(the same cue is shown on both
+users’ hands). Across all conditions, the cue externalizes the haptic
+user’s current tactile state.
+The contributions of this work are threefold:
+1. A lightweight hand-anchored visualization methodfor asymmet-
+ric haptic collaboration that externalizes object roughness through
+dynamic hand-outline cues, restoring shared access to task-relevant
+tactile information without additional hardware.
+2. A validated visual–haptic roughness mappingfor sharing task-
+relevant coarse roughness, established through two studies of visual
+discriminability and visuo-haptic correspondence.
+3. An empirical account of cue placement in asymmetric collabora-
+tion, showing how non-haptic-user cue visibility shapes efficiency,
+participation, and workload equity, and informing tactile-state visu-
+alization design in collaborative VR.
+2 RELATEDWORK
+2.1 Asymmetric Collaboration and Haptic Experience
+Asymmetry is a recurring challenge in collaborative VR systems. Prior
+work has shown that differences in devices, viewpoints, representations,
+and interaction capabilities shape information access and participation
+across collaborators [7,21,22,29,36,49]. Collaborative VR and virtual-
+world systems have been used for design review and spatial design
+communication, enabling stakeholders to inspect, discuss, and revise
+design alternatives in shared 3D environments [24, 30]. However, these
+systems primarily support visual and spatial communication; how tac-
+tile material states such as roughness can be shared under uneven haptic
+access remains less explored. Across a range of collaborative contexts,
+prior work has also explored multi-user haptic systems that share object
+properties such as roughness or weight, as well as learning and training
+systems that support shared haptic experience [42, 46]. Such haptic
+sharing has been shown to benefit task performance and social pres-
+ence [27, 32, 34, 39], demonstrating the collaborative value of sharing
+object-related haptic information. However, these systems typically
+assume that multiple users have direct haptic access. In contrast, we
+focus on asymmetric collaboration in which only one user has haptic
+access. Prior work has rarely examined how object properties can be
+shared under unequal haptic access, or how non-haptic collaborators
+can access that information.
+2.2 Roughness as a Crossmodal Attribute
+Roughness is a fundamental tactile attribute that, although primarily
+conveyed through touch, can also be shaped by visual cues [8, 14, 28].
+In haptics research, roughness is often rendered through vibrotactile
+stimulation, as the fingertip is highly sensitive to vibration and vari-
+ations in stimulation parameters can produce distinct roughness lev-
+els [2, 3, 10, 15]. Prior work further suggests that roughness can be
+evoked through crossmodal cues rather than only through physical
+simulation [31]. For example, perceived roughness can be modulated
+by visual motion and contour shape [3, 5, 37, 41].
+While some VR haptics research aims for high-fidelity tactile repro-
+duction, practical interaction may also be supported by a small number
+of perceptually distinguishable levels. Prior work suggests that haptic
+perception can exhibit categorical structure, such that continuous tactile
+variation may be perceived as a small number of discrete perceptual
+groups [9]. Related studies further show that visuo-haptic integration
+can support meaningful roughness distinctions even with only two
+underlying haptic levels, and that pseudo-haptic feedback can convey
+tactile-like texture properties through distinguishable levels without
+haptic devices [11, 35]. Together, these findings motivate our focus on
+coarse, perceptually separable roughness categories rather than detailed
+tactile replication. However, it remains unclear whether crossmodal
+cues can support asymmetric collaboration, rather than only individual
+perception, across users with different sensory access.
+2.3 Externalizing Haptic States through Shared Visual
+Cues
+Collaborative VR research suggests that shared visual cues can support
+coordination by exposing otherwise implicit partner states. Prior work
+has explored sharing eye gaze, hand gestures, pointers, and sketches to
+enrich nonverbal communication and task coordination [6,17,18]. Kim
+et al. visualized a worker’s hand force for a remote expert and showed
+that making this hidden state visible improved awareness of collaborator
+force and object weight, while also increasing social presence [21].
+Related work on collaborative manipulation similarly suggests that
+effective coordination depends not only on access to one’s own actions,
+but also on access to collaborators’ interaction states [20, 45].
+However, two issues remain underexplored in asymmetric haptic
+collaboration: whether tactile-state cues are interpretable to non-haptic
+users, and how access to those cues should be distributed across collab-
+orators. These questions matter because visualization design in collab-
+orative VR can shape both social presence and collaboration outcomes:
+avatar visibility affects social presence, with its effects on coordination
+and performance depending on task context [45,49], while task-specific
+cues such as hand-force visualization can improve awareness of task-
+relevant interaction states [21]. In VR, the virtual hand provides a
+natural channel for such cues while also supporting immersion and
+presence [33]. Prior work has used hand-related visual cues, includ-
+ing color, form, and motion, to represent sensory information such as
+thermal, pain, force, roughness, and slipperiness [3,21,23,25,37]. Com-
+pared with detached textual or numeric readouts, hand-anchored cues
+can present tactile information in a contact-situated and perceivable
+form, making them suited for in-situ distribution during collaboration.
+3 TRANSLATINGHAPTICCUES INTOVISUALCUES
+The preliminary studies establish the visual–haptic roughness code
+used in the main collaborative study. For brevity, we use HU to denote
+
+=== PAGE 3 ===
+Figure 2: Study setup for preliminary studies. (a) Non-haptic users
+discriminate visual roughness cues. (b) Haptic users verifying their
+alignment with vibrotactile feedback.
+the haptic user and NU to denote the non-haptic user. To mitigate infor-
+mation asymmetry in haptic hardware-asymmetric VR collaboration,
+we externalize the HU’s tactile information through hand-anchored
+cues. Before the main study (see Sec. 4), we first validate this channel
+through two research questions (see Fig. 2).
+3.1 Design Space of Roughness
+Our scenario targets rapid roughness discrimination rather than detailed
+tactile reproduction. For the haptic user, we used fingertip vibrotactile
+feedback, as the fingertip is highly sensitive to vibration and vibrotactile
+parameters can convey distinct roughness levels [2, 3, 10, 15]. To com-
+municate roughness to non-haptic users from a crossmodal perspective,
+we adopted a perception-driven design approach, which suggests that
+tactile qualities in virtual interfaces can be evoked through perceptual
+cues [31]. Based on this perspective, we designed the visualization
+around two cue dimensions for conveying coarse roughness during
+hand–object contact:Line ShapeandMotion. We then ask whether
+these cues are visually distinguishable to the NU and whether they can
+be meaningfully mapped to perceived roughness by the HU.
+RQ1-1.Can the non-haptic user (NU) reliably discriminate the pro-
+posed cue variants?
+RQ1-2.Can the haptic user (HU) consistently map these cues to
+perceived tactile roughness?
+3.1.1 Hand-Outline Visualization for Roughness
+To visually convey roughness to non-haptic users during hand–object
+interaction in VR, we adopted an animated hand outline as a visual
+proxy for roughness information. Prior work by Baeck et al. usedLine
+ShapeandMotionas abstract visual parameters in visuo-tactile feed-
+back to study affective responses to roughness-related stimulation [3].
+At the same time, earlier crossmodal findings suggest that both line
+shape and visual motion can influence roughness impressions, making
+them plausible candidates for visual roughness representation [5,37,41].
+Because Baeck et al. examined these parameters in combination with
+vibrotactile feedback, we adopted the same parameterization ofLine
+ShapeandMotionto test whether it could also support roughness dis-
+crimination through visual cues alone. We considered both dimensions
+because their combination offered a plausible way to represent multiple
+roughness levels rather than a single binary contrast. Specifically, we
+combinedLine Shape(Curve,Sharp) withMotion(Static,Slow,Fast),
+yielding six visualization conditions plus aNonebaseline (see Tab. 1).
+We chose the hand as the visualization channel because it naturally
+anchors hand–object interaction and remains visible to both users. To
+reduce distraction, we used a translucent gray hand representation [44],
+consistent with prior work suggesting that high visual fidelity is not
+required for agency or body ownership [1, 19]. The resulting outline
+remains contact-situated, glanceable, and minimally intrusive.
+Implementation.We implemented these styles using a modified
+version of the Quick Outline Unity asset1, applying separate shaders to
+the outline and the fill. The outline shader introduced time-dependent
+1https://assetstore.unity.com/packages/tools/
+particles-effects/quick-outline-115488
+Table 1: Visual conditions byLine ShapeandMotion. Parentheses
+denote shader wave-speed sw; Static applied no time-dependent defor-
+mation.
+Line Shape Motion (s w) Color
+None – –
+Curve Static / Slow (2.0) / Fast (10.0) Gray
+Sharp Static / Slow (0.25) / Fast (2.0) Gray
+Figure 3: Visual roughness feedback stimuli:None, andLine shape
+(curve,sharp) combined withMotion(static,slow,fast).
+variations in vertex positions, parameterized by a shader wave-speed
+parameter (sw) and a shape function. Following Baeck et al. [3], Tab. 1
+reports the sw values for the Slow/Fast settings; Static applied no
+time-dependent deformation. Because Curve and Sharp used different
+deformation functions, sw values are style-specific and not directly
+comparable across line shapes.
+3.1.2 Tactile Feedback Design for Roughness
+Our collaboration scenario focuses on an asymmetric setting in which
+one user wears a vibrotactile glove while the other has no haptic access.
+For tactile feedback, we adopted the same vibrotactile parameterization
+as Baeck et al. [3], using the bHaptics TactGlove DK2 [4] to deliver
+stimulation. Stimuli were applied simultaneously to the index, middle,
+and ring fingers to approximate tactile sensations during hand–object
+contact. Following prior findings that roughness perception increases
+with vibrotactile intensity and on-duration [16], Baeck et al. combined
+two bHaptics intensity settings (10 and 80) with four on-durations (5,
+20, 30, and 40ms), yielding eight conditions. Their preliminary study
+confirmed that these conditions were distinguishable. Based on these
+validated results, we adopted three representative levels (Low: I10_D30,
+Middle: I80_D5, High: I80_D30) as tactile conditions without an
+additional pilot study. The TactGlove DK2 uses LRA actuators with a
+170 Hz resonant frequency and 1G peak acceleration at 100% intensity.
+I10/I80 denote bHaptics Designer intensity settings of 10 and 80 on a
+0–100 scale, not vibration frequencies, and D5/D30 denote vibration
+on-durations of 5 ms and 30 ms.
+3.2 Preliminary Study 1: Visual Discriminability for Non-
+haptic Users
+Preliminary Study 1 tested whether the candidate visual cues were
+sufficiently distinguishable to serve as shared roughness labels for the
+main study. To addressRQ1-1, we first tested whether non-haptic users
+can reliably discriminate the proposed visual cue variants with brief,
+glanceable viewing, which is a prerequisite for using the cue as a shared
+tactile-state signal in collaboration.
+Stimulus.Seven visual conditions were created by combiningLine
+Shape(curve,sharp) andMotion(static,slow,fast), along with a None
+baseline (see Fig. 3). The VR environment was built in Unity 6000.1.f1
+and run on a Meta Quest 3 headset. In theslowandfastconditions, the
+outline animated continuously at different speeds, whereas in thestatic
+condition, it remained fixed, presenting only thecurveorsharpshape
+without motion.
+Participants and Procedure.Sixteen participants (7 male, 9 female;
+age 23–34 years, M = 27.6) took part in the study. Most had extensive
+VR experience, with 14 having used VR devices more than 10 times;
+only two reported fewer than five experiences. When participants
+touched a block, an outline appeared around the hand.
+
+=== PAGE 4 ===
+Figure 4: System setup. a) Non-haptic user judging roughness from
+hand–outline visualizations (A/B test). b) Haptic user with VR headset
+and TactGlove DK2; contact with a virtual object triggers simultaneous
+fingertip vibrotactile and visual feedback.
+Table 2: Non-discriminable pairs in Preliminary Study 1. Win rates
+include Wilson 95% CIs (n=48).
+Pair Win rate [95% CI] Decision
+curve_slowvs.curve_static0.50 [0.36, 0.64]Equivalent
+curve_fastvs.curve_static0.60 [0.46, 0.73]Inconclusive
+Participants completed four blocks in a single session. Each block
+consisted of 21 trials covering all unordered pairs of the seven con-
+ditions (
+ 7
+2
+
+=21 ), with randomized trial order and left/right A–B
+placement. As shown in Fig. 4-(a), two stimuli were presented simulta-
+neously in each trial. Participants indicated which stimulus appeared
+rougher (A or B). In the final block, they additionally rated the per-
+ceived roughness of both stimuli on a 1–100 scale (higher = rougher)
+and reported their confidence in each judgment on a 5-point Likert scale
+(1 = not confident, 5 = very confident). The study was approved by
+the IRB, and all participants provided informed consent. Participants
+received approximately $8 USD.
+Analysis.We analyzed seven visual stimuli: sixLine Shape × Mo-
+tioncombinations and thenonebaseline. For all 21 unordered pairs
+(
+ 7
+2
+
+), A/B sides were collapsed and exact binomial tests against chance
+(H0 :p=0.5 ) were performed with Holm correction; Wilson 95% CIs
+are reported. Practical equivalence was assessed with two one-sided
+tests (TOST) with a ROPE of ±0.15, classifying each pair asDiscrim-
+inable(Holm p< .05),Equivalent(both TOST p< .05), orInconclu-
+sive. We then fit a Bradley–Terry (BT) model to the collapsed win–loss
+counts, applying a 0.5 continuity correction for near-unanimous pairs.
+We report ability parameters β (log-odds, larger = rougher) with Wald
+95% CIs and normalized strengths s=exp(β)/ ∑exp(β). Fig. 5 visu-
+alizes the BT estimates sorted by roughness, with a dashed reference
+at β=0 and color-coding for High/Middle/Low;noneis treated as a
+baseline. Final-block roughness ratings were analyzed with a Friedman
+test across stimuli, and confidence was summarized descriptively at the
+pairwise-judgment level.
+Results.Across the 21 pairs, 19 differed from chance after Holm
+correction, indicating robust visual discriminability. As summarized
+in Tab. 2,Sharpvariants were consistently judged rougher thanCurve
+variants and theNonebaseline. Within-family differences were clearer
+forSharpthan forCurve: the only two non-discriminable pairs both
+occurred within theCurvefamily.
+The BT model placed all stimuli on a common latent roughness scale:
+sharp_fast > sharp_slow > sharp_static > curve_fast > curve_static
+> curve_slow > none(see Fig. 5). Final-block roughness ratings
+further supported the BT-based ordering. A Friedman test showed
+a significant effect of stimulus, χ2(6) =81.08, p< .001, Kendall’s
+W=.845 , with mean ratings following the same order as the BT
+estimates (see Fig. 5). Descriptively, confidence was high overall
+(M=4.11/5 ), but lower for within-Curvecomparisons ( M=2.90/5 )
+than for other pairs (M=4.32/5 ), consistent with weaker separability
+among curved styles.
+Based on these results, we grouped the visual stimuli
+into three roughness tiers while treatingnoneas a baseline:
+High={sharp_fast,sharp_slow}, Middle={sharp_static,curve_fast},
+Figure 5: Preliminary Study 1 results. Left: BT ability estimates with 95%
+CIs. Right: final-block mean roughness ratings (1–100; higher = rougher)
+with SE error bars. Colors indicate BT -based roughness tiers;noneis
+treated as a baseline.
+Table 3: Visual tiers and candidate pools with corresponding vibrotactile
+feedback levels.
+Roughness level Visual tiers (BT-
+based)
+Visual candidate
+pool
+Vibrotactile feed-
+back
+High sharp_fast,
+sharp_slow
+sharp_fast,
+sharp_slow,
+sharp_static
+I80_D30
+Middle sharp_static,
+curve_fast
+sharp_slow,
+sharp_static,
+curve_fast
+I80_D5
+Low curve_static,
+curve_slow
+curve_fast,
+curve_static,
+curve_slow
+I10_D30
+and Low={curve_static,curve_slow}. To account for weaker separa-
+bility among theCurve-family stimuli near the Middle–Low boundary,
+Preliminary Study 2 used overlapping candidate pools for haptic–visual
+matching (see Tab. 3).
+Summary.These results show that contour sharpness was the domi-
+nant visual cue for perceived roughness, while motion further modu-
+lated roughness in a shape-dependent manner.
+3.3 Preliminary Study 2: Visuo-Haptic Correspondence for
+Haptic Users
+To addressRQ1-2, Preliminary Study 2 identified the visual cue that
+best matched each of the three vibrotactile roughness levels used by
+the HU in the main study. This validated a three-level visuo–haptic
+mapping for externalizing coarse roughness in a form interpretable to
+a non-haptic partner. We therefore treated each visual–haptic pairing as
+a distinct combined condition rather than comparing visual or haptic
+cues in isolation.
+Stimulus.Vibrotactile feedback used the three levels defined in
+Sec. 3.1.2: Low=I10_D30, Middle=I80_D5, High=I80_D30. These
+fixed haptic levels were paired with the visual candidate pools from
+Sec. 3.2 (see Tab. 3). Haptic stimuli were designed in bHaptics De-
+signer and delivered through the bHaptics TactGlove DK2 via Blue-
+tooth. All other software and hardware configurations followed Sec. 3.2,
+including the visual stimulus designs; the overall system setup is illus-
+trated in Fig. 4-(b).
+Participants and Procedure.Sixteen participants (10 male, 6
+female; age range = 22–34 years, M=28.2 ) took part in the study.
+All were right-handed and had not participated in Sec. 3.2. Most had
+extensive VR experience (15 had used VR devices more than 10 times),
+while haptic-glove experience was more limited: seven had used them
+fewer than five times, four had used them 5–10 times, and five had used
+them more than 10 times.
+Participants completed four blocks, each containing the same nine
+visual–haptic pairings (3 haptic levels × 3 visual candidates; Tab. 3)
+in randomized order. On each trial, touching a virtual object triggered
+up to 3 s of vibrotactile feedback with simultaneous visual feedback.
+A moving bar guided participants to maintain a consistent hand speed
+
+=== PAGE 5 ===
+Table 4: MatchScore, perceived roughness, and confidence by level and
+visual. Values are mean (SD). Background colors map roughness scores
+to levels (Low = green, Middle = blue, High = red).
+Level Visual MatchScore Perceived roughness Confidence
+High
+sharp_fast6.20(1.15) 81.96 (10.68) 4.43 (0.61)
+sharp_slow5.84 (1.22) 81.08 (13.13) 4.28 (0.80)
+sharp_static5.61 (1.34) 79.22 (11.85) 4.14 (0.72)
+Middle
+sharp_slow5.18(1.41) 54.51 (17.81) 4.14 (0.69)
+curve_fast4.82 (1.47) 39.71 (19.89) 4.04 (0.75)
+sharp_static4.67 (1.44) 49.61 (19.08) 4.04 (0.77)
+Low
+curve_fast5.04(1.34) 14.31 (7.72) 4.28 (0.75)
+curve_slow4.92 (1.61) 13.16 (6.43) 4.20 (0.72)
+curve_static4.69 (1.99) 12.59 (7.30) 4.20 (0.75)
+Table 5: Final visuo–haptic mapping used in the main study.
+Roughness level Visual style Haptic pattern
+Highsharp_fast I80_D30
+Middlesharp_slow I80_D5
+Lowcurve_fast I10_D30
+0.04 m/s, and repetitions were permitted. After each stimulus, par-
+ticipants rated (i)visual–haptic match(1 = not at all, 7 = perfectly
+matches), (ii)perceived roughness(1–100, higher = rougher), and (iii)
+confidence(1 = not confident, 5 = very confident). Sessions lasted 20
+minutes. The study was approved by the IRB, and participants provided
+informed consent. Participants received approximately $8 USD.
+Results.Because the visual candidates differed by haptic level,
+we treated the nine visual–haptic pairings as a single within-subject
+factor and applied Friedman tests. Condition significantly affected
+MatchScore( χ2(8) =35.20 , p< .001 , W=0.28 ) andPerceived
+Roughness( χ2(8) =120.00, p< .001, W=0.94 ), but notConfidence
+(χ 2(8) =12.70,p=.122,W=0.10).
+As summarized in Tab. 4, the highestMatchScorefor each haptic
+level was obtained bysharp_fastfor High,sharp_slowfor Middle,
+andcurve_fastfor Low. Perceived roughness ratings also followed
+the intended order, increasing monotonically from Low ( M≈13 ) to
+Middle (M≈45 ) and High (M≈80 ). Confidence remained moderate
+to high across conditions (M=4.0–4.4/5), supporting the consistency
+of these judgments.
+Post-task interviews suggested that participants judged visual–haptic
+matching primarily by edge sharpness, motion speed, and temporal con-
+gruence between vibration and visual motion. Participants associated
+sharper and faster-moving cues with higher roughness; for example, P8
+noted that the surface felt rougher when the visual cue “moved quickly
+or had sharper edges.” Static variants scored lower because they felt
+less aligned with rhythmic vibration (P1, P10). For Middle,curve_fast
+offered a suitable speed cue but appeared too soft, explaining its lower
+match score thansharp_slow.
+Following the selection rule based onMatchScoreand roughness
+ratings, we selectedsharp_fast(High),sharp_slow(Middle), and
+curve_fast(Low) as the final mappings (see Tab. 5). Together, these
+results established the three-level visuo–haptic roughness mapping used
+to externalize the HU’s tactile state in the main study.
+3.4 Summary of Findings
+Together, the preliminary studies establish a compact visual–haptic
+mapping for externalizing coarse roughness in the main collaborative
+task, rather than validating realistic haptic rendering.
+(1) Visual discriminability for non-haptic users (RQ1-1).Non-
+haptic users reliably differentiated the cue variants: sharp contours
+were judged rougher than curved contours, while motion modulated
+perceived roughness in a shape-dependent manner.
+(2) Visuo–haptic correspondence for haptic users (RQ1-2).Hap-
+tic users aligned the visual candidates with the three vibrotactile rough-
+ness levels, with contour sharpness serving as the primary cue and
+motion helping differentiate selected mappings. Roughness judgments
+Table 6: What each role experiences on their own hand. We toggle cue
+rendering on the HU’s and/or NU’s hand (self-anchored view); both can
+also observe the partner’s hand.
+Condition HU’s hand NU’s hand
+OffHaptic only None
+HHaptic + visual cue None
+NHaptic only Visual cue only
+BothHaptic + visual cue Visual cue only
+followed the intended ordering, indicating that the cue can externalize
+coarse roughness in an interpretable form.
+(3) Parameter selection for the main visualization.Across the
+preliminary studies, contour sharpness emerged as the dominant cue and
+motion provided a secondary cue. We therefore selected shape–motion
+combinations that yielded separable Low/Middle/High mappings while
+accounting for weaker separability within the curved family.
+With these prerequisites established, the main study (Sec. 4) evalu-
+ates who receives the externalized tactile-state cue by toggling whether
+it is rendered on the HU’s and/or NU’s hand.
+4 EVALUATINGCUEVISIBILITY INASYMMETRICCOLLABORA-
+TION
+Having established a shared visual vocabulary for roughness, we next
+examine who should receive the externalized tactile cue in asymmetric
+collaboration. Specifically, we ask whether collaboration benefits arise
+from reducing the non-haptic user’s (NU) information disadvantage
+by showing the haptic user’s (HU) tactile-state cue on the NU’s hand,
+and whether additionally showing the cue on the HU’s hand provides
+further benefits through self-feedback.
+To test this, we use a 2×2 placement design that toggles whether
+the hand-anchored cue encoding the HU’s tactile state is shown on
+the HU’s hand and/or the NU’s hand. This yields four conditions:Off
+(neither),H(HU only),N(NU only), andBoth(both). Here,Offserves
+as a no-cue baseline,Ntests NU-side cue placement,Hisolates HU-
+side self-feedback, andBothtests whether shared placement provides
+benefits beyond NU-only placement.
+RQ2.In asymmetric haptic collaboration, how does placing a hand-
+anchored visual proxy for an object’s tactile state on the non-haptic
+user’s and/or haptic user’s hand influence task performance, collabora-
+tion quality, and social presence?
+4.1 Independent Variables
+We manipulatedRoleandModeas independent variables (see Tab. 6).
+The collaboration setting wasasymmetric–haptic: in each pair, one
+participant wore a vibrotactile glove (haptic user, HU) while the other
+did not (non-haptic user, NU). Thus,Rolehad two levels:HUandNU
+(see Fig. 1-(b)).
+Modespecifies where the hand-outline visualization is rendered
+during object contact. Although both collaborators can observe each
+other’s hands, our manipulation determines whether the cue is rendered
+on the HU’s hand and/or the NU’s hand (i.e., first-person, self-anchored
+visibility). This yields four modes (see Fig. 1-(c)):Off(no visualiza-
+tion),H(visualization on HU only),N(visualization on NU only), and
+Both(visualization on both users). Feedback was triggered only when
+a hand touched a cube and reflected the cube’s assigned roughness
+level. The HU received vibrotactile feedback during contact, and the
+hand-outline visualization (when enabled) was rendered accordingly.
+4.2 Study Design and Procedure
+We fixed the visuo–haptic mapping (see Tab. 5) and studied 24
+asymmetric-haptic HU–NU dyads (48 participants) performing a collab-
+orative roughness-sorting task. Demographics and prior experience are
+summarized in Tab. 7. The study was approved by an IRB. Participants
+provided informed consent and completed a demographic questionnaire.
+Before the main task, the experimenter performed calibration checks
+for headset fit, hand tracking, network connection, and HU vibrotac-
+tile output. Participants then practiced cube grabbing and three-level
+
+=== PAGE 6 ===
+Table 7: Participant summary (N=48; 24 HU–NU pairs).
+Measure Details
+Demographics and pairing
+Participants 48 (23 female, 25 male)
+Age (years) 20–35 (M=27.4,SD=3.3)
+Assignment 24 pairs (HU–NU), random pairing
+Acquaintance None (all pairs unacquainted)
+Pair genders 9 F–M (37.5%), 8 M–M (33.3%), 7 F–F (29.1%)
+Handedness 2 left-handed (HU); all others right-handed
+Prior experience (counts out of 24 per role)
+VR/AR Low/Mid/High: HU 9/4/11; NU 11/4/9
+Bare-hand Low/Mid/High: HU 15/3/6; NU 19/0/5
+Haptic glove Low/Mid/High: HU 22/0/2
+Note.Low=0–4 uses; Mid=5–10; High>10.
+roughness discrimination with visuo–haptic feedback. The study was
+conducted in a shared physical room of approximately 8.04 m× 6.70 m.
+The HU and NU stood in separate, non-overlapping stationary play
+areas of approximately 2.68 m × 2.23 m, positioned diagonally apart
+and separated by a physical partition for safety. Dyads communicated
+using natural voice in the shared room.
+Each dyad then greeted each other in VR and completed the main
+task under four visualizationModeconditions. To reduce practice and
+fatigue effects, we counterbalanced the order of the fourModeblocks
+across dyads using a Latin-square schedule. EachModewas adminis-
+tered as a block with two trials. In each trial, nine visually identical
+cubes were randomly assigned to three roughness levels with either a
+1–4–4 or 3–4–2 distribution (Low/Middle/High). After pressingStart,
+the dyad collaboratively sorted the cubes into the three labeled zones
+and pressedFinishwhen satisfied. After eachModeblock, participants
+completed questionnaires and took a short break before proceeding.
+The task had no time limit, and dyads were encouraged to move and
+communicate freely. After completing four modes, participants were
+interviewed separately to rank the modes and reflect on their collabo-
+rative experience, avoiding mutual influence between partners. Each
+session lasted 75 minutes, and participants received $15 USD.
+4.3 Implementation and Setup
+To support multiuser interaction, the system was implemented in Unity
+6000.1.6f1 using Netcode for GameObjects (NGO), which synchro-
+nized shared object states, interaction events, and outline-cue visibility
+across clients. Because the outline shader differed between standalone
+Quest and PC execution, two Meta Quest 3 headsets were connected to
+separate PCs via Meta Quest Air Link. Both PCs were on the same lo-
+cal network for synchronized interaction and experimenter monitoring,
+and each had 64 GB RAM and an RTX 4090-class GPU.
+As in the preliminary studies, stimuli were delivered through the
+bHaptics TactGlove DK2, and the VR environment was built in the
+same Unity version. The main study used three HU vibrotactile patterns:
+Low=I10_D30, Middle=I80_D5, and High=I80_D30. I10/I80 denote
+normalized bHaptics intensity settings, not frequencies, and D5/D30
+denote 5 ms and 30 ms vibration on-durations. Feedback targeted the
+index, middle, and ring fingertips using the TactGlove DK2. Fig. 6
+shows the main study setup and sorting workspace. The HU wore a
+vibrotactile glove, whereas the NU interacted with bare hands. Dyads
+communicated by voice in the shared room. In the sorting workspace,
+dyads classified nine visually identical cubes from the unsorted object
+area into Low/Mid/High zones.
+4.4 Dependent Variables
+We evaluated the following dependent variables. All Likert-type items
+used a 7-point scale (1 = strongly disagree, 7 = strongly agree). (i)Task
+performance: total completion time and success rate. Success rate
+was computed for each trial as the mean of the correct-classification
+rates for the Low, Middle, and High roughness levels. (ii)Interac-
+tion measures: total cube grasp time perRole. (iii)Social presence:
+Networked Minds [12], using 24 adapted items across four subscales
+(co-presence, attentional allocation, perceived message understand-
+ing, perceived behavioral interdependence). (iv)Perceived workload:
+Figure 6: Main study setup and sorting task. (a) Setup of the haptic user
+(HU) and non-haptic user (NU). (b) Sorting workspace with nine cubes,
+an unsorted object area, and Low/Mid/High sorting areas. Examples of
+cue placement on the HU’s and NU’s virtual hands are shown in Fig. 1(c).
+Table 8: Questionnaires for collaboration rating (10 items across 4 sub-
+scales).
+NASA–TLX [13], reported as raw overall workload (RTLX) and sub-
+scale scores. (v)Collaboration ratings: 10 custom items across
+four dimensions (Confidence, Teamwork Quality, Contribution, Part-
+ner Expression Trust), adapted from established teamwork measures
+(see Tab. 8). (vi)Post-study interview: participants ranked the four
+visualizationModeconditions and reflected on their collaborative expe-
+rience. Interviews were conducted separately to avoid mutual influence
+between partners.
+5 RESULTS
+We analyzed the data using RStudio (version 4.4.1). Normality was as-
+sessed with the Shapiro–Wilk test. For objective measures (Completion
+Time, Success Rate), we treatedMode(Off,H,N,Both) as a within-
+subject factor and conducted one-way repeated-measures ANOV As.
+When normality was violated, we applied the non-parametric Fried-
+man test instead. Post-hoc comparisons were performed using paired-
+samples t-tests (or Wilcoxon signed-rank tests when normality was
+violated), with Bonferroni-adjusted p-values. As violations of normal-
+ity were frequent, we report only non-parametric results.
+For subjective measures and Total Cube Grasp Time, we used a
+mixed factorial design withMode(within-subjects) andRole(between-
+subjects: HU = Haptic User, NU = Non-haptic User). Data were
+analyzed with the Aligned Rank Transform (ART) for factorial non-
+parametric analysis (α=.05 ) following Wobbrock et al. [47]. Post-hoc
+comparisons used emmeans pairwise comparisons with Tukey correc-
+tion. Effect sizes were reported as Kendall’sW for Friedman tests, r for
+Wilcoxon signed-rank tests, partial eta squared (η2p) for ART ANOV As,
+and Cohen’s d for post-hoc comparisons. Internal consistency was
+assessed using Cronbach’s α. Inferential statistics are summarized in
+Tab. 9. Below, we focus on significant patterns and interpretation.
+5.1 Objective Measures
+Task performance results are shown in Fig. 7, and inferential statistics
+summarized in Tab. 9. Overall, the visualization improved sorting
+efficiency without reducing accuracy, while cue placement shifted
+which partner handled and interpreted tactile-state evidence.
+
+=== PAGE 7 ===
+Table 9: Summary of main-study inferential statistics.M= main effect ofMode;R= main effect ofRole;I=Mode × Roleinteraction. Only significant
+effects and key post-hoc patterns are shown; non-significant effects are omitted unless central to interpretation.
+Measure Significant effects Main pattern
+Completion timeM:χ 2(3) =14.6,p=.002,W=.20 Both<Off (p=.006)
+Success rate n.s. Accuracy remained high
+Total cube grasp timeI:F(3,346) =2.82,p=.039,η 2p =.024 H/N role reversal (p=.004)
+Overall workloadM:F(3,126) =3.35,p=.021,η 2p =.074;I:F(3,126) =5.12,p=.002,η 2p =.109 Both<H; largest HU–NU gap in Off
+Temporal demandM:F(3,126) =4.79,p=.003,η 2p =.10 H>Both, N
+PerformanceM:F(3,126) =4.03,p=.009,η 2p =.09 Both>Off
+EffortI:F(3,126) =3.58,p=.016,η 2p =.08 Off: HU>NU
+Mental / Physical /
+Frustration
+n.s. No reliable effects
+ConfidenceM:F(3,138) =13.59,p< .001,η 2p =.23;R:F(1,46) =15.82,p< .001,η 2p =.26;I:
+F(3,138) =10.48,p< .001,η 2p =.19
+Off < N, Both; NU confidence highest in N/Both
+ContributionM:F(3,138) =10.15,p< .001,η 2p =.18;R:F(1,46) =24.47,p< .001,η 2p =.35;I:
+F(3,138) =31.32,p< .001,η 2p =.41
+Off<N, Both; NU contribution highest in
+N/Both
+Partner expression trustR:F(1,46) =12.49,p=.001;I:F(3,138) =3.19,p=.026 NU>HU; no within-role mode differences
+Teamwork quality n.s. No reliable effects
+Social presence n.s. Stable across conditions
+Figure 7: Task performance results. (a) Completion time. (b) Success
+rate, defined as the mean correct-classification rate across the three
+roughness levels. (c) Total cube grasp time. (Red M: significant main
+effect ofMode; I: significant interaction effect)
+Completion Time and Success Rate.Completion time differed by
+Mode, withBoth( M=38.19 s, SD=11.57 ) significantly faster than
+Off( M=49.83 s, SD=18.75 ). In contrast, success rate did not differ
+across modes and remained high ( M=91.0 –95.1%). These results
+indicate that visualization improved task efficiency without reducing
+sorting accuracy.
+Total Cube Grasp Time per Trial.Total Cube Grasp Time showed
+only a significantMode × Roleinteraction, with no main effects of
+either factor. The role pattern reversed betweenHandN: grasp time
+was longer for the HU inH(HU/NU: 13.27(6.96)/10.01(3.58) s), but
+longer for the NU inN(HU/NU: 9.38(3.50)/10.63(4.04) s; values are
+M(SD)). This suggests that cue placement shifted which partner more
+actively handled and interpreted the cubes.
+5.2 Subjective Measures
+5.2.1 Task Load
+Task-load results suggest that tactile-state visualization reduced work-
+load imbalance and improved perceived task performance without
+increasing other workload dimensions.
+Overall workload.Overall workload showed a significant effect of
+Modeand a significantMode × Roleinteraction (see Tab. 9). Post-hoc
+tests for theModeeffect showed that workload was lower inBoththan
+inH( p=.045 ; HU/NU mean scores: 43.27/42.55 vs. 48.86/46.54).
+For the interaction, the HU–NU workload gap was largest inOff, where
+HUs reported higher workload than NUs (M=49.88 , SD=14.63 vs.
+M=37.77 , SD=17.64 ); this gap was significantly greater than inBoth,
+H, andN(all p≤.020 ; see Fig. 8-(a)). No other post-hoc comparisons
+were significant.
+NASA–TLX Subscales.Temporal Demand and Performance
+showed significant effects ofMode. For Temporal Demand, post-hoc
+tests showed thatHwas higher thanBoth( p=.004 ) andN( p=.015 );
+descriptively,Hshowed higher HU/NU mean scores ( 52.14/46.23)
+thanBoth( 38.45/34.23) andN( 41.36/34.55). For Performance,Both
+was rated significantly higher thanOff( p=.007 ; HU/NU mean scores:
+78.64/80.64 vs. 71.77/62.55), whileHshowed a marginally higher
+score thanOff( p=.050 ; 81.05/76.36 vs. 71.77/62.55). Effort showed
+a significantMode × Roleinteraction, with no main effects of either
+factor: HUs reported higher effort than NUs only inOff( M=52.77 ,
+SD=23.73 vs. M=40.32 , SD=29.39 , p≤.036 ). Mental Demand,
+Physical Demand, and Frustration showed no reliable effects.
+5.2.2 Collaboration Ratings
+Collaboration ratings indicate that cue placement affected confidence
+and contribution, especially for NUs, rather than general teamwork
+quality. The composite scale showed acceptable reliability (Cronbach’s
+α=.80 ), with subscale reliabilities ranging from acceptable to excel-
+lent (α=.71 –.95). Results are shown in Fig. 8-(b), and inferential
+statistics are summarized in Tab. 9.
+Confidence and Contribution.Confidence and Contribution
+showed significant effects ofMode,Role, and their interaction. For
+confidence, ratings averaged across roles were lower inOffthan in
+NandBoth(see Tab. 9). HUs maintained relatively high confidence
+across modes (M=5.52 –6.15), whereas NU confidence varied more
+strongly with cue placement: it was lowest inOff( M=3.23 ), higher
+inH(M=4.88), and highest inN(M=5.90) andBoth(M=5.96).
+Similarly, contribution ratings averaged across roles were lower in
+Offthan inNandBoth. NU contribution was lowest inOff( M=
+3.51), higher inH( M=4.92 ), and highest inN( M=5.79 ) andBoth
+(M=6.13 ). Mean contribution was higher for HUs inOffandH, but
+higher for NUs inNandBoth. These patterns suggest that NU-side cue
+visibility narrowed role differences in confidence and shifted perceived
+contribution toward NUs.
+Partner Expression Trust and Teamwork Quality.Partner Ex-
+pression Trust showed a significant effect ofRoleand a significant
+Mode × Roleinteraction (see Tab. 9). NUs reported higher trust than
+HUs overall, and this role difference was significant in all fourMode
+conditions (all p< .05); however, neither role differed across modes.
+Teamwork Quality showed no reliable effects.
+5.2.3 Social Presence
+Social presence remained stable across cue placements, while prefer-
+ences favoredBothand highlighted NU-side cue visibility.
+Networked Minds Social Presence (NM).The composite NM
+score showed excellent reliability (Cronbach’s α=.93 ), with accept-
+able to excellent subscale reliabilities ( α=.83 –.86). Social pres-
+ence showed no significant effects ofMode,Role, or their interaction
+(see Tab. 9). Ratings were similar across conditions (HU/NU means:
+Both 5.78/5.92,H 5.79/5.93,N 5.72/5.63,Off 5.70/5.59), suggest-
+ing that hand-outline visualization did not substantially affect perceived
+social presence (Fig. 8-(c)).
+
+=== PAGE 8 ===
+Figure 8: Results for (a) overall workload (RTLX) and NASA-TLX subscales, (b) collaboration ratings, (c) social presence (NM) and (d) preference.
+(Red R and M: significant main effect ofModeandRole; I: significant interaction effect)
+Preference.After the experiment, HUs and NUs ranked the four
+visualization methods. Rankings were converted into weighted scores
+(4–1) and percentages (see Fig. 8-(d)). For both roles,Bothwas most
+preferred, followed byN,H, andOff.
+6 DISCUSSION
+Overall, our results suggest that the value of tactile-state visualization
+in asymmetric collaboration lies less in reproducing haptic sensation
+than in restoring shared access to otherwise unavailable object-related
+tactile information. Cue placement shaped not only task completion
+time, but also how confidently and actively the non-haptic user (NU)
+could participate in the joint decision process. We position this work
+as an initial investigation of roughness visualization as a coarse shared
+reference for collaborative material judgment, rather than as a fidelity-
+oriented haptic rendering technique.
+Task-relevant hand cues improved efficiency without harming so-
+cial presence.For example, Sasaki and Igarashi [34] found that avatar
+representation improved social presence but not task performance or
+effort, showing that additional visual information is not inherently ben-
+eficial. In contrast, showing the cue on both hands reduced completion
+time relative toOff, while social presence remained stable across condi-
+tions. This contrast reflects a functional difference between the two cue
+types: avatar representations mainly support interpersonal awareness,
+whereas our hand-anchored roughness cue provided directly usable tac-
+tile evidence for joint decision-making. In this sense, the cue improved
+collaboration not by increasing social salience, but by making task-
+relevant information more accessible. A key implication is that tactile
+visualization for asymmetric collaboration should prioritize actionable
+information access over dense or high-fidelity sensory replication.
+NU-side placement reduced information asymmetry and pro-
+moted active participation.The results indicate that placing the cue
+on the NU’s hand reduced the NU’s information disadvantage and sup-
+ported more active involvement in the task. When the cue appeared
+on the NU’s hand, the NU had an additional source of task-relevant
+evidence beyond observing the HU’s actions or discussing the cube ver-
+bally; the visual proxy itself could support roughness judgment. This
+interpretation is consistent with the higher confidence and perceived
+contribution observed inNandBoththan inOff. The workload pattern
+also supports this account: inOff, the HU bore a greater interpretive bur-
+den than the NU, whereas this imbalance was reduced once tactile-state
+information became visually accessible. The grasp-time interaction
+provides additional behavioral evidence. InH, grasp time was longer
+when the HU held the cube, whereas inN, grasp time increased when
+the NU held it, suggesting that NU-side placement supported the NU in
+becoming an active interpreter of object-related tactile state. Together,
+these findings suggest that, when only one collaborator has direct haptic
+access, placing the cue on the deprived partner’s hand is an effective
+way to restore agency and rebalance participation.
+Shared placement showed complementary benefits.Both showed
+a favorable overall pattern: it was the most preferred condition for both
+roles, reduced completion time relative to Off, and produced lower
+workload than H. However, we found no clear performance advantage
+of Both over N; thus, these results do not establish the universal superi-
+ority of bilateral placement. One possible explanation is that HU-side
+visualization provided self-feedback that helped align felt roughness
+with its visual externalization, while NU-side visualization restored
+access to tactile-state information. In this sense, shared placement
+may support both access recovery and mutual grounding. Nevertheless,
+different contexts may favor different placements: Off may preserve
+visual clarity, H may support HU self-confirmation, N may support
+NU access with less visual duplication, and Both may provide a shared
+reference but introduce clutter or occlusion in visually dense tasks.
+Cue placement should be treated as a collaboration policy rather
+than a rendering choice.Taken together, the performance, workload,
+confidence, contribution, preference, and grasp-time results suggest
+that cue placement did not merely alter how information was displayed;
+it changed how information was distributed and used within the collab-
+oration. InOff, tactile information remained available only to the HU.
+InN, access was partially restored to the NU. InBoth, the cue became
+a shared reference that supported both access recovery and alignment.
+The placement decision therefore shaped who could act on tactile evi-
+dence, who took a more active role during object handling, and how
+the interpretive burden was distributed across collaborators. From a
+design perspective, this means that hand-specific cue placement should
+be considered a collaboration policy that structures participation and
+information flow, rather than a purely perceptual rendering parameter.
+Abstract visual cues can support collaborative tactile judgment.
+Our findings suggest that collaborative tactile support does not neces-
+sarily require detailed tactile replication. Even metaphorical visual cues
+can be sufficient when they provide rapidly interpretable distinctions
+between coarse tactile categories during interaction. In our case, the
+hand-anchored cue did not reproduce texture in a physically faithful
+way; instead, it offered an abstract visual proxy that allowed collabora-
+tors to distinguish roughness categories and use them for joint decision-
+making. Importantly, our preliminary studies showed that this abstract
+representation was visually interpretable to non-haptic users (Sec. 3.2)
+and meaningfully aligned with roughness perception when combined
+with haptic input for haptic users (Sec. 3.3). This suggests that abstract
+cross-modal cues can serve as valid collaborative representations of
+tactile state, and provides a concrete example of how cross-modal cue
+interpretation may be established for asymmetric collaboration. More
+broadly, these results suggest that tactile visualizations for asymmetric
+collaboration may be most effective when they emphasize immediacy,
+interpretability, and coordination support.
+
+=== PAGE 9 ===
+Use Cases.These implications are especially relevant to tasks that
+require quick, categorical judgments rather than precise material verifi-
+cation. Unlike numeric or bar-style readouts, our hand-anchored cue
+supports peripheral, contact-situated perception of coarse tactile states.
+This makes it well suited to early-stage material screening, remote
+comparison of finishes, online product experience, and haptic playtest-
+ing, where collaborators need shared tactile understanding rather than
+identical tactile fidelity. Accordingly, the approach is likely most useful
+during early selection and comparison rather than final verification.
+7 LIMITATIONS ANDFUTUREWORK
+This study has several limitations. First, the experiment involved
+only dyads with fixed asymmetric roles; scaling to larger groups, role-
+switching, or heterogeneous devices remains open. Second, we focused
+on line shape and motion speed as visual proxies for roughness, and
+it remains unclear how well this approach generalizes to other tactile
+qualities such as stickiness, softness, or compliance. Third, the study
+was conducted in a controlled laboratory setting with specific hardware,
+so future work should examine ecological validity in more realistic col-
+laborative scenarios. Fourth, cue placement may be context-dependent;
+future work should test whether the benefits ofBoth,H, orNchange
+with object size, visual clutter, or task complexity. Fifth, dyads com-
+municated through natural voice, but we did not systematically record
+or code verbal exchanges; future work should examine how verbal
+communication interacts with cue placement and social presence [26].
+Finally, we did not directly test whether HUs and NUs formed identical
+subjective roughness percepts for each object; our claim is limited
+to task-level shared use of the cue during collaborative sorting. Fu-
+ture work should measure pair-level perceptual agreement and explore
+multimodal extensions such as auditory feedback.
+8 CONCLUSION
+We presented a dynamic hand–outline visualization for conveying
+roughness in asymmetric VR collaboration. Building on preliminary
+studies, our results confirmed that contour sharpness was the dominant
+visual cue for roughness, while motion modulated perceived roughness
+in a shape-dependent manner, supporting three discrete visual–haptic
+mappings. Our main study further showed that the presence and place-
+ment of roughness hand-outline visualizations improved collaboration
+efficiency, redistributed workload, and enhanced the confidence and
+contribution of non-haptic users, while maintaining overall accuracy.
+These findings demonstrate that abstract roughness visualizations can
+reduce sensory asymmetry and support more balanced participation
+in VR collaboration. This work introduces a novel approach to tactile
+visualization and offers design implications for multimodal feedback
+in collaborative VR. Our findings show that such feedback can reduce
+sensory asymmetry, foster mutual understanding, and promote equi-
+table participation, key to effective collaboration. Future work should
+extend these visualizations to finer tactile qualities, multi-user contexts,
+and applications such as education, training, and design review.
+DISCLOSURE ONGENAI USAGE
+In accordance with IEEE guidelines, we disclose that ChatGPT was
+used to generate icon assets, reflect user images in the teaser figure,
+and assist with English editing/proofreading. All scientific content,
+experimental design, implementation, data analysis, and conclusions
+were developed and verified by the authors.
+ACKNOWLEDGMENTS
+This work was supported by the Institute of Information & Commu-
+nications Technology Planning & Evaluation (IITP) under the ITRC
+Program (IITP-2026-RS-2024-00436398) and the Virtual Convergence
+Support Program to Nurture the Best Talents (IITP-2022(2026)-RS-
+2022-00156435), both funded by the Korea government (MSIT), and
+by the Korea Institute for Advancement of Technology (KIAT) grant
+funded by the Korean government (MOTIE) (RS-2025-02304167, HRD
+Program for Industrial Innovation).
+REFERENCES
+[1] F. Argelaguet, L. Hoyet, M. Trico, and A. Lécuyer. The role of interaction
+in virtual embodiment: Effects of the virtual hand representation. In2016
+IEEE virtual reality (VR), pp. 3–10. IEEE, 2016. 3
+[2] S. Asano, S. Okamoto, and Y . Yamada. Vibrotactile stimulation to increase
+and decrease texture roughness.IEEE Transactions on Human-Machine
+Systems, 45(3):393–398, 2014. 2, 3
+[3] M. Baeck, Y . Shin, D. Kim, H. Lee, S. H. Yoon, and W. Woo. Visuo-tactile
+feedback with hand outline styles for modulating affective roughness
+perception.arXiv preprint arXiv:2508.13504, 2025. 2, 3
+[4] bHaptics Inc. TactGlove DK2. https://www.bhaptics.com/
+tactsuit/tactglove-dk2/, 2025. 3
+[5] O. Blazhenkova and M. M. Kumar. Angular versus curved shapes: Corre-
+spondences and emotional processing.Perception, 47(1):67–89, 2018. 2,
+3
+[6] R. Bovo, D. Giunchi, M. Alebri, A. Steed, E. Costanza, and T. Heinis.
+Cone of vision as a behavioural cue for vr collaboration.Proceedings of
+the ACM on human-computer interaction, 6(CSCW2):1–27, 2022. 1, 2
+[7] V . Bréhault, E. Dubois, A. Prouzeau, and M. Serrano. A systematic
+literature review to characterize asymmetric interaction in collaborative
+systems. InProceedings of the 2025 CHI Conference on Human Factors
+in Computing Systems, CHI ’25, art. no. 704, 19 pp. Association for
+Computing Machinery, New York, NY , USA, 2025. doi: 10.1145/3706598
+.3713129 1, 2
+[8] N. Di Stefano and C. Spence. Roughness perception: A multisen-
+sory/crossmodal perspective.Attention, Perception, & Psychophysics,
+84(7):2087–2114, 2022. 2
+[9] N. Gaißert, S. Waterkamp, R. W. Fleming, and I. Bülthoff. Haptic categor-
+ical perception of shape, 2012. 2
+[10] F. Gonzalez, F. Gosselin, and W. Bachta. Analysis of hand contact areas
+and interaction capabilities during manipulation and exploration.IEEE
+transactions on haptics, 7(4):415–429, 2014. 2, 3
+[11] S. Günther, J. Rasch, D. Schön, F. Müller, M. Schmitz, J. Riemann et al.
+Smooth as steel wool: Effects of visual stimuli on the haptic perception of
+roughness in virtual reality. InProceedings of the 2022 CHI Conference
+on Human Factors in Computing Systems, pp. 1–17, 2022. 2
+[12] C. Harms and F. Biocca. Internal consistency and reliability of the net-
+worked minds measure of social presence, 2004. 6
+[13] S. G. Hart and L. E. Staveland. Development of nasa-tlx (task load index):
+Results of empirical and theoretical research. InAdvances in psychology,
+vol. 52, pp. 139–183. Elsevier, 1988. 6
+[14] M. A. Heller. Visual and tactual texture perception: Intersensory coopera-
+tion.Perception & psychophysics, 31(4):339–344, 1982. 2
+[15] M. Hollins, S. J. Bensmaïa, and S. Washburn. Vibrotactile adaptation
+impairs discrimination of fine, but not coarse, textures.Somatosensory &
+motor research, 18(4):253–262, 2001. 2, 3
+[16] M. Hollins, A. Fox, and C. Bishop. Imposed vibration influences perceived
+tactile smoothness.Perception, 29(12):1455–1465, 2000. 3
+[17] A. Jing, K. May, B. Matthews, G. Lee, and M. Billinghurst. The impact of
+sharing gaze behaviours in collaborative mixed reality.Proceedings of the
+ACM on Human-Computer Interaction, 6(CSCW2):1–27, 2022. 1, 2
+[18] A. Khokhar, C. W. Borst, M. I. J. Ami, and N. Heidarikohol. Enhancing
+collaborative dataset exploration in vr: The impact of gaze visualization on
+tutors’ spatial guidance and communication. In2025 IEEE Conference on
+Virtual Reality and 3D User Interfaces Abstracts and Workshops (VRW),
+pp. 596–603. IEEE, 2025. 2
+[19] K. Kilteni, R. Groten, and M. Slater. The sense of embodiment in virtual
+reality.Presence: Teleoperators and Virtual Environments, 21(4):373–387,
+2012. 3
+[20] H. Kim and J.-M. Park. Providing dual awareness using multimodal
+cues for collaborative manipulation in virtual environments.International
+Journal of Human–Computer Interaction, 40(12):3298–3312, 2024. 2
+[21] H.-i. Kim, B. Yoon, S. Y . Oh, and W. Woo. Visualizing hand force with
+wearable muscle sensing for enhanced mixed reality remote collaboration.
+IEEE Transactions on Visualization and Computer Graphics, 29(11):4611–
+4621, 2023. 1, 2
+[22] S. Kim, G. Lee, W. Huang, H. Kim, W. Woo, and M. Billinghurst. Evalu-
+ating the combination of visual communication cues for hmd-based mixed
+reality remote collaboration. InProceedings of the 2019 CHI conference
+on human factors in computing systems, pp. 1–13, 2019. 2
+[23] M. Kocur, L. Jackermeier, V . Schwind, and N. Henze. The effects of avatar
+and environment on thermal perception and skin temperature in virtual
+
+=== PAGE 10 ===
+reality. InProceedings of the 2023 CHI Conference on Human Factors in
+Computing Systems, pp. 1–15, 2023. 2
+[24] P. Koutsabasis, S. V osinakis, K. Malisova, and N. Paparounas. On the value
+of virtual worlds for collaborative design.Design Studies, 33(4):357–390,
+2012. 2
+[25] M. Martini, D. Perez-Marcos, and M. V . Sanchez-Vives. What color is my
+arm? changes in skin color of an embodied virtual arm modulates pain
+threshold.Frontiers in human neuroscience, 7:438, 2013. 2
+[26] C. Merz, C. Wienrich, and M. E. Latoschik. Does voice matter? the
+effect of verbal communication and asymmetry on the experience of
+collaborative social xr. In2024 IEEE international symposium on mixed
+and augmented reality (ISMAR), pp. 1127–1136. IEEE, 2024. 9
+[27] C. S. Nam, J. Shu, and D. Chung. The roles of sensory modalities in
+collaborative virtual environments (cves).Computers in Human Behavior,
+24(4):1404–1417, 2008. 2
+[28] S. Okamoto, H. Nagano, and Y . Yamada. Psychophysical dimensions of
+tactile perception of textures.IEEE Transactions on Haptics, 6(1):81–93,
+2012. 2
+[29] T. Piumsomboon, A. Dey, B. Ens, G. Lee, and M. Billinghurst. The effects
+of sharing awareness cues in collaborative mixed reality.Frontiers in
+Robotics and AI, 6:5, 2019. 2
+[30] A. Prabhakaran, A.-M. Mahamadu, L. Mahdjoubi, and P. Boguslawski.
+Bim-based immersive collaborative environment for furniture, fixture and
+equipment design.Automation in Construction, 142:104489, 2022. 2
+[31] M. Ricci, A. Scarcelli, P. Losciale, and A. Di Roma. Perception-driven
+design approach: Towards interaction design for simulating and evoking
+tactile properties via digital interfaces. InInternational Conference on
+Human-Computer Interaction, pp. 89–101. Springer, 2024. 2, 3
+[32] E.-L. Sallnäs, K. Rassmus-Gröhn, and C. Sjöström. Supporting presence
+in collaborative environments by haptic force feedback.ACM Transactions
+on Computer-Human Interaction (TOCHI), 7(4):461–476, 2000. 2
+[33] M. V . Sanchez-Vives and M. Slater. From presence to consciousness
+through virtual reality.Nature reviews neuroscience, 6(4):332–339, 2005.
+2
+[34] G. Sasaki and H. Igarashi. Exploring remote collaborative tasks: the
+impact of avatar representation on dyadic haptic interactions in shared
+virtual environments.IEEE Transactions on Visualization and Computer
+Graphics, 2025. 1, 2, 8
+[35] Y . Sato, T. Hiraki, N. Tanabe, H. Matsukura, D. Iwai, and K. Sato. Modify-
+ing texture perception with pseudo-haptic feedback for a projected virtual
+hand interface.IEEE Access, 8:120473–120488, 2020. 2
+[36] J.-E. Shin, B. Yoon, D. Kim, H.-I. Kim, and W. Woo. The effects of
+device and spatial layout on social presence during a dynamic remote
+collaboration task in mixed reality. In2022 IEEE international symposium
+on mixed and augmented reality (ISMAR), pp. 394–403. IEEE, 2022. 2
+[37] Y . Suzuishi, S. Hidaka, and S. Kuroki. Visual motion information modu-
+lates tactile roughness perception.Scientific Reports, 10(1):13929, 2020.
+2, 3
+[38] B. Tian, Y . Zheng, Z. Zhuang, H. Luo, Y . Zhang, and D. Wang. Group
+haptic collaboration: Evaluation of teamwork behavior during vr four-
+person rowing task.IEEE Transactions on Haptics, 17(3):384–395, 2023.
+1
+[39] W. Tong, M. Xia, K. K. Wong, D. A. Bowman, T.-C. Pong, H. Qu et
+al. Towards an understanding of distributed asymmetric collaborative
+visualization on problem-solving. In2023 IEEE Conference Virtual Reality
+and 3D User Interfaces (VR), pp. 387–397. IEEE, 2023. 1, 2
+[40] C. Tymms, E. P. Gardner, and D. Zorin. A quantitative perceptual model
+for tactile roughness.ACM Transactions on Graphics (TOG), 37(5):1–14,
+2018. 2
+[41] Y . Ujitoko, Y . Ban, and K. Hirota. Modulating fine roughness perception of
+vibrotactile textured surface using pseudo-haptic effect.IEEE Transactions
+on Visualization and Computer Graphics, 25(5):1981–1990, 2019. 2, 3
+[42] S. Van Damme, F. Van de Velde, M. J. Sameri, F. De Turck, and M. T.
+Vega. A haptic-enabled, distributed and networked immersive system
+for multi-user collaborative virtual reality. InProceedings of the 2nd
+International Workshop on Interactive eXtended Reality, pp. 11–19, 2023.
+2
+[43] K. P. Venkatraj, W. Meijer, M. Perusquía-Hernández, G. Huisman, and
+A. El Ali. Shareyourreality: Investigating haptic feedback and agency in
+virtual avatar co-embodiment. InProceedings of the 2024 CHI Conference
+on Human Factors in Computing Systems, pp. 1–15, 2024. 1
+[44] L. V oisard, A. Hatira, M. Sarac, M. Kersten-Oertel, and A. U. Batmaz.
+Effects of opaque, transparent and invisible hand visualization styles on
+motor dexterity in a virtual reality based purdue pegboard test. In2023
+IEEE International Symposium on Mixed and Augmented Reality (ISMAR),
+pp. 723–731. IEEE, 2023. 3
+[45] Z. Wang, X. Li, J. Huang, Y . Jin, Y . Chen, and D. Zhang. Effects of avatar
+visibility and perspective on social presence and performance in dynamic
+vr collaboration tasks.IEEE Transactions on Visualization and Computer
+Graphics, 2025. 2
+[46] M. Webb, M. Tracey, W. Harwin, O. Tokatli, F. Hwang, R. Johnson et
+al. Haptic-enabled collaborative learning in virtual reality for schools.
+Education and Information Technologies, 27(1):937–960, 2022. 2
+[47] J. O. Wobbrock, L. Findlater, D. Gergle, and J. J. Higgins. The aligned
+rank transform for nonparametric factorial analyses using only anova
+procedures. InProceedings of the SIGCHI conference on human factors
+in computing systems, pp. 143–146, 2011. 6
+[48] B. Yoon, H.-i. Kim, S. Y . Oh, and W. Woo. Evaluating remote virtual
+hands models on social presence in hand-based 3d remote collaboration.
+In2020 IEEE International Symposium on Mixed and Augmented Reality
+(ISMAR), pp. 520–532. IEEE, 2020. 2
+[49] B. Yoon, J.-e. Shin, H.-i. Kim, S. Y . Oh, D. Kim, and W. Woo. Effects of
+avatar transparency on social presence in task-centric mixed reality remote
+collaboration.IEEE transactions on visualization and computer graphics,
+29(11):4578–4588, 2023. 2

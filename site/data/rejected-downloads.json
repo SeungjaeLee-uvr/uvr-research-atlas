@@ -1,0 +1,614 @@
+[
+  {
+    "id": "p0034",
+    "title": "Hand-Guided Object Tracking Using Hand-Object Consistency",
+    "url": "https://ceur-ws.org/Vol-4081/paper16.pdf",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.18,
+      "title_position": 2051,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0034_2025_Hand-Guided_Object_Tracking_Using_Hand-Object_Consistency.pdf"
+  },
+  {
+    "id": "p0148",
+    "title": "GeoACT: Augmented Control Tower using Virtual and Real Geo-spacial Data",
+    "url": "https://ixdea.org/wp-content/uploads/IxDEA_art/48/48_7.pdf",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.15,
+      "title_position": 1077,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0148_2021_GeoACT_Augmented_Control_Tower_using_Virtual_and_Real_Geo-spacial_Data.pdf"
+  },
+  {
+    "id": "p0190",
+    "title": "깊이 정보 재구성 및 물체의 사전 지식에 기반한 물체를 쥔 손의 자세 추적",
+    "url": "https://www.kci.go.kr/kciportal/resources/kci_data_filed.pdf",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.069,
+      "title_position": 10,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0190_2019_.pdf"
+  },
+  {
+    "id": "p0229",
+    "title": "Ontology-based mobile augmented reality in cultural heritage sites: information modeling and user study",
+    "url": "https://pro.europeana.eu/files/Europeana_Professional/Share_your_data/Technical_requirements/EDM_Documentation/EDM_Primer_130714.pdf",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.0562,
+      "title_position": 18,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0229_2017_Ontology-based_mobile_augmented_reality_in_cultural_heritage_sites_information_modeling_and_use.pdf"
+  },
+  {
+    "id": "p0292",
+    "title": "Mirror mirror: an on-body clothing design system",
+    "url": "https://link.springer.com/content/pdf/10.1007/s11192-015-1594-6.pdf?error=cookies_not_supported&code=b2fefcb6-8131-4d0d-b582-cc311f0e084a",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.175,
+      "title_position": 758,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0292_2015_Mirror_mirror_an_on-body_clothing_design_system.pdf"
+  },
+  {
+    "id": "p0336",
+    "title": "Designing AR Game Enhancing Interactivity between Virtual Objects and Hand for Overcoming Space Limit",
+    "url": "https://link.springer.com/content/pdf/10.1007/978-3-319-07464-1.pdf?error=cookies_not_supported&code=d7f032ec-7408-4ecd-afb8-10b68ceb45e8",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.0795,
+      "title_position": 164,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0336_2014_Designing_AR_Game_Enhancing_Interactivity_between_Virtual_Objects_and_Hand_for_Overcoming_Space.pdf"
+  },
+  {
+    "id": "p0445",
+    "title": "Foundation of a New Digital Ecosystem for u-Content: Needs, Definition, and Design",
+    "url": "https://link.springer.com/content/pdf/10.1007/978-3-642-22024-1.pdf?error=cookies_not_supported&code=08ecd391-95fa-4510-931c-a1eaf52da37c",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.0149,
+      "title_position": 1,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0445_2011_Foundation_of_a_New_Digital_Ecosystem_for_u-Content_Needs_Definition_and_Design.pdf"
+  },
+  {
+    "id": "p0574",
+    "title": "Widget-Based Simulator for Testing Smart Space",
+    "url": "https://link.springer.com/content/pdf/10.1007/978-3-642-11245-4.pdf?error=cookies_not_supported&code=6f1d2d1f-c1a6-4248-baf3-3367ff60848b",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.05,
+      "title_position": 2,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0574_2009_Widget-Based_Simulator_for_Testing_Smart_Space.pdf"
+  },
+  {
+    "id": "p0580",
+    "title": "Multi-layer Based Authoring Tool for Digilog Book",
+    "url": "https://link.springer.com/content/pdf/10.1007/978-3-642-04052-8.pdf?error=cookies_not_supported&code=6e1c8606-4168-41f5-9646-30956455d8c8",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.0238,
+      "title_position": 1,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0580_2009_Multi-layer_Based_Authoring_Tool_for_Digilog_Book.pdf"
+  },
+  {
+    "id": "p0515",
+    "title": "Smart Itinerary Recommendation Based on User-Generated GPS Trajectories",
+    "url": "https://link.springer.com/content/pdf/10.1007/978-3-642-16355-5.pdf?error=cookies_not_supported&code=0a8f96e8-a9d9-43d5-ae3a-fd72eaee9853",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.0317,
+      "title_position": 2,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0515_2010_Smart_Itinerary_Recommendation_Based_on_User-Generated_GPS_Trajectories.pdf"
+  },
+  {
+    "id": "p0594",
+    "title": "Adaptive Lip Feature Point Detection Algorithm for Real-Time Computer Vision-Based Smile Training System",
+    "url": "https://link.springer.com/content/pdf/10.1007/978-3-642-03364-3.pdf?error=cookies_not_supported&code=6e6bafb8-2bac-4a68-a934-a35ab055e80d",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.0111,
+      "title_position": 1,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0594_2009_Adaptive_Lip_Feature_Point_Detection_Algorithm_for_Real-Time_Computer_Vision-Based_Smile_Traini.pdf"
+  },
+  {
+    "id": "p0688",
+    "title": "Enhanced Framework for a Personalized User Interface based on a Unified Context-aware Application Model for Virtual Environments",
+    "url": "https://globals.ieice.org/assets/pdf/Indonesia.pdf",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.0541,
+      "title_position": 801,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0688_2007_Enhanced_Framework_for_a_Personalized_User_Interface_based_on_a_Unified_Context-aware_Applicati.pdf"
+  },
+  {
+    "id": "p0588",
+    "title": "Context-Based Decision Making Method for Physiological Signal Analysis in a Pervasive Sensing Environment",
+    "url": "https://link.springer.com/content/pdf/10.1007/978-3-642-02298-2.pdf?error=cookies_not_supported&code=3a87850f-9eeb-4fa4-af99-d53f90065442",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.0217,
+      "title_position": 2,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0588_2009_Context-Based_Decision_Making_Method_for_Physiological_Signal_Analysis_in_a_Pervasive_Sensing_E.pdf"
+  },
+  {
+    "id": "p0744",
+    "title": "Tangible media control system for intuitive interactions with multimedia contents",
+    "url": "https://globals.ieice.org/assets/pdf/Indonesia.pdf",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.0972,
+      "title_position": 21,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0744_2006_Tangible_media_control_system_for_intuitive_interactions_with_multimedia_contents.pdf"
+  },
+  {
+    "id": "p0745",
+    "title": "Registration of partial 3D point clouds acquired from a multi-view camera for indoor scene reconstruction",
+    "url": "https://globals.ieice.org/assets/pdf/Indonesia.pdf",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.0556,
+      "title_position": 801,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0745_2006_Registration_of_partial_3D_point_clouds_acquired_from_a_multi-view_camera_for_indoor_scene_reco.pdf"
+  },
+  {
+    "id": "p0746",
+    "title": "A Framework for Virtual Reality with Tangible Augmented Reality-based User Interface",
+    "url": "https://globals.ieice.org/assets/pdf/Indonesia.pdf",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.0548,
+      "title_position": 661,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0746_2006_A_Framework_for_Virtual_Reality_with_Tangible_Augmented_Reality-based_User_Interface.pdf"
+  },
+  {
+    "id": "p0748",
+    "title": "Framework for Personalized User Interface by Sharing User-Centric Context between Real and Virtual Environments",
+    "url": "https://globals.ieice.org/assets/pdf/Indonesia.pdf",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.0412,
+      "title_position": 168,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0748_2006_Framework_for_Personalized_User_Interface_by_Sharing_User-Centric_Context_between_Real_and_Virt.pdf"
+  },
+  {
+    "id": "p0758",
+    "title": "u-Contents: New Kinds of Realistic and Affective Contents in Ubiquitous Smart Space",
+    "url": "http://icserv.gist.ac.kr/mis/publications/data/2006/paper04.pdf",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.4286,
+      "title_position": 4035,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0758_2006_u-Contents_New_Kinds_of_Realistic_and_Affective_Contents_in_Ubiquitous_Smart_Space.pdf"
+  },
+  {
+    "id": "p0760",
+    "title": "Context-aware collaborative media services for ubiHome",
+    "url": "http://icserv.gist.ac.kr/mis/publications/data/2006/KAISTworkshop2006_YOh.pdf",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.0208,
+      "title_position": 3,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0760_2006_Context-aware_collaborative_media_services_for_ubiHome.pdf"
+  },
+  {
+    "id": "p0767",
+    "title": "Panoramic 3D Reconstruction of an Indoor Scene Using A Multi-view Camera",
+    "url": "http://icserv.gist.ac.kr/mis/publications/data/2006/fcv.pdf",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.0328,
+      "title_position": 0,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0767_2006_Panoramic_3D_Reconstruction_of_an_Indoor_Scene_Using_A_Multi-view_Camera.pdf"
+  },
+  {
+    "id": "p0796",
+    "title": "A 3D Vision-based Interaction Method with a Simplified Hand Model",
+    "url": "http://icserv.gist.ac.kr/mis/publications/data/2005/mlee_fcv.pdf",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.0182,
+      "title_position": 1,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0796_2005_A_3D_Vision-based_Interaction_Method_with_a_Simplified_Hand_Model.pdf"
+  },
+  {
+    "id": "p0765",
+    "title": "Bare Hand Interface for Interaction in the Video See-Through HMD Based Wearable AR Environment",
+    "url": "https://link.springer.com/content/pdf/10.1007/11872320.pdf?error=cookies_not_supported&code=0c2bff88-12aa-4021-86e1-0b08856574f2",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.0125,
+      "title_position": 1,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0765_2006_Bare_Hand_Interface_for_Interaction_in_the_Video_See-Through_HMD_Based_Wearable_AR_Environment.pdf"
+  },
+  {
+    "id": "p0795",
+    "title": "A Context-Based Storytelling with a Responsive Multimedia System (RMS)",
+    "url": "https://link.springer.com/content/pdf/10.1007/11590361.pdf?error=cookies_not_supported&code=38dfae00-032f-4c16-a2f0-f60e008b4eb8",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.0169,
+      "title_position": 1,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0795_2005_A_Context-Based_Storytelling_with_a_Responsive_Multimedia_System_RMS.pdf"
+  },
+  {
+    "id": "p0794",
+    "title": "Dream of Mee-Luck: Aspiration for a New Dawn",
+    "url": "https://link.springer.com/content/pdf/10.1007/11590361.pdf?error=cookies_not_supported&code=870b109d-7be6-4072-8a40-5a426f2768f9",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.0286,
+      "title_position": 3,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0794_2005_Dream_of_Mee-Luck_Aspiration_for_a_New_Dawn.pdf"
+  },
+  {
+    "id": "p0790",
+    "title": "Collaborative billiARds: Towards the Ultimate Gaming Experience",
+    "url": "https://link.springer.com/content/pdf/10.1007/11558651.pdf?error=cookies_not_supported&code=ad5d4a09-b502-473a-897c-964ed2b8a1ea",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.0357,
+      "title_position": 2,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0790_2005_Collaborative_billiARds_Towards_the_Ultimate_Gaming_Experience.pdf"
+  },
+  {
+    "id": "p0792",
+    "title": "A Unified Application Service Model for ubiHome by Exploiting Intelligent Context-Awareness",
+    "url": "https://link.springer.com/content/pdf/10.1007/11526858.pdf?error=cookies_not_supported&code=f08ec844-c316-4445-8ab4-f245a0ddb356",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.025,
+      "title_position": 2,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0792_2005_A_Unified_Application_Service_Model_for_ubiHome_by_Exploiting_Intelligent_Context-Awareness.pdf"
+  },
+  {
+    "id": "p0815",
+    "title": "Conflict Management for Media Services by exploiting Service History and User Preference",
+    "url": "https://ceur-ws.org/Vol-149/paper08.pdf",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.6883,
+      "title_position": 42,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0815_2005_Conflict_Management_for_Media_Services_by_exploiting_Service_History_and_User_Preference.pdf"
+  },
+  {
+    "id": "p0789",
+    "title": "A Multi-view Camera Tracking for Modeling of Indoor Environment",
+    "url": "https://link.springer.com/content/pdf/10.1007/b104114.pdf?error=cookies_not_supported&code=d4f0d306-1211-4606-b365-9ecb73390306",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.0185,
+      "title_position": 1,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0789_2005_A_Multi-view_Camera_Tracking_for_Modeling_of_Indoor_Environment.pdf"
+  },
+  {
+    "id": "p0791",
+    "title": "Physiological Sensing and Feature Extraction for Emotion Recognition by Exploiting Acupuncture Spots",
+    "url": "https://link.springer.com/content/pdf/10.1007/11573548.pdf?error=cookies_not_supported&code=8c8f76f2-27aa-4c34-ae13-6c0ff9c5984b",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.0112,
+      "title_position": 0,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0791_2005_Physiological_Sensing_and_Feature_Extraction_for_Emotion_Recognition_by_Exploiting_Acupuncture.pdf"
+  },
+  {
+    "id": "p0793",
+    "title": "Responsive Multimedia System for Virtual Storytelling",
+    "url": "https://link.springer.com/content/pdf/10.1007/11581772.pdf?error=cookies_not_supported&code=1b9560f6-1409-4c01-883a-0b770ab75617",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.0208,
+      "title_position": 3,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0793_2005_Responsive_Multimedia_System_for_Virtual_Storytelling.pdf"
+  },
+  {
+    "id": "p0854",
+    "title": "vr-UCAM: Unified Context-aware Application Module for Virtual Reality",
+    "url": "http://icserv.gist.ac.kr/mis/publications/data/2004/vrUCAM.pdf",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.0169,
+      "title_position": 1,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0854_2004_vr-UCAM_Unified_Context-aware_Application_Module_for_Virtual_Reality.pdf"
+  },
+  {
+    "id": "p0850",
+    "title": "ubiTrack: Infrared-based User Tracking System for Indoor Environments",
+    "url": "http://icserv.gist.ac.kr/mis/publications/data/2004/GIST_ubiTrack_sjung_camera_ready_published.pdf",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.0167,
+      "title_position": 1,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0850_2004_ubiTrack_Infrared-based_User_Tracking_System_for_Indoor_Environments.pdf"
+  },
+  {
+    "id": "p0847",
+    "title": "Scalable Stereo Video Coding for Heterogeneous Environments",
+    "url": "https://link.springer.com/content/pdf/10.1007/b103343.pdf?error=cookies_not_supported&code=cf800c10-686f-4a70-8003-6a77f05d408e",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.0377,
+      "title_position": 2,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0847_2004_Scalable_Stereo_Video_Coding_for_Heterogeneous_Environments.pdf"
+  },
+  {
+    "id": "p0877",
+    "title": "The Interactive Dancing Floor: The Smart Floor plays Music",
+    "url": "http://icserv.gist.ac.kr/mis/publications/data/2003/%EC%9D%B4%EC%8A%B9%ED%97%8C-DancingFloor(WIAMIS03).pdf",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.0204,
+      "title_position": 3,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0877_2003_The_Interactive_Dancing_Floor_The_Smart_Floor_plays_Music.pdf"
+  },
+  {
+    "id": "p0878",
+    "title": "Tangible Media Player with embedded RF tags",
+    "url": "http://icserv.gist.ac.kr/mis/publications/data/2003/%EC%9E%A5%EC%84%B8%EC%9D%B4-TMP(HCII03).pdf",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.0541,
+      "title_position": 1,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0878_2003_Tangible_Media_Player_with_embedded_RF_tags.pdf"
+  },
+  {
+    "id": "p0879",
+    "title": "2.5D Video Avatar for Networked VRPhoto System",
+    "url": "http://icserv.gist.ac.kr/mis/publications/data/2003/%EC%84%9C%EC%98%81%EC%A0%95-NetworkedVRPhotoSystem(HCII03).pdf",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.0256,
+      "title_position": 3,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0879_2003_2_5D_Video_Avatar_for_Networked_VRPhoto_System.pdf"
+  },
+  {
+    "id": "p0881",
+    "title": "Digital Message Sharing System in Public Places",
+    "url": "http://icserv.gist.ac.kr/mis/publications/data/2003/%EC%9E%A5%EC%84%B8%EC%9D%B4-cPostIT(ubicomp03).pdf",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.0732,
+      "title_position": 1,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0881_2003_Digital_Message_Sharing_System_in_Public_Places.pdf"
+  },
+  {
+    "id": "p0882",
+    "title": "I-NEXT: An Interactive Networked Expression eXperience Testbed",
+    "url": "http://icserv.gist.ac.kr/mis/publications/data/2003/%ED%99%8D%EB%8F%99%ED%91%9C-INEXT(vsmm03).pdf",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.0185,
+      "title_position": 3,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0882_2003_I-NEXT_An_Interactive_Networked_Expression_eXperience_Testbed.pdf"
+  },
+  {
+    "id": "p0848",
+    "title": "Projection-Based Registration Using Color and Texture Information for Virtual Environment Generation",
+    "url": "https://link.springer.com/content/pdf/10.1007/b104114.pdf?error=cookies_not_supported&code=8b09a6fd-6265-40f8-8d96-d6fc1061fba6",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.0225,
+      "title_position": 2,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0848_2004_Projection-Based_Registration_Using_Color_and_Texture_Information_for_Virtual_Environment_Gener.pdf"
+  },
+  {
+    "id": "p0846",
+    "title": "Manipulating Multimedia Contents with Tangible Media Control System",
+    "url": "https://link.springer.com/content/pdf/10.1007/b99837.pdf?error=cookies_not_supported&code=1132e210-5c05-4b98-abc1-4692c714fb72",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.0167,
+      "title_position": 1,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0846_2004_Manipulating_Multimedia_Contents_with_Tangible_Media_Control_System.pdf"
+  },
+  {
+    "id": "p0849",
+    "title": "A Unified Application Service Model for ubiHome by Exploiting Intelligent Context-Awareness",
+    "url": "https://link.springer.com/content/pdf/10.1007/11526858.pdf?error=cookies_not_supported&code=cf1f2ec9-b90c-4ef8-ac23-82a56f8013bd",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.025,
+      "title_position": 2,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0849_2004_A_Unified_Application_Service_Model_for_ubiHome_by_Exploiting_Intelligent_Context-Awareness.pdf"
+  },
+  {
+    "id": "p0892",
+    "title": "A Statistical Approach for Recognizing Emotion from Dance Sequence",
+    "url": "https://www.koreascience.or.kr/article/CFKO200211921315562.pdf",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.0345,
+      "title_position": 2,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0892_2002_A_Statistical_Approach_for_Recognizing_Emotion_from_Dance_Sequence.pdf"
+  },
+  {
+    "id": "p0895",
+    "title": "Image Segmentation Using Multi-Scale Color Clustering For Image Retrieval Systems",
+    "url": "http://icserv.gist.ac.kr/mis/publications/data/2001/%EA%B9%80%EC%84%B8%ED%99%98-image%20segmentation.pdf",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.0423,
+      "title_position": 1,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0895_2001_Image_Segmentation_Using_Multi-Scale_Color_Clustering_For_Image_Retrieval_Systems.pdf"
+  },
+  {
+    "id": "p0900",
+    "title": "Emotion Analysis from Dance Performance Using Time-delay Neural Networks",
+    "url": "http://icserv.gist.ac.kr/mis/publications/data/2000/%EC%9A%B0%EC%9A%B4%ED%83%9D-%EA%B0%90%EC%A0%95%EB%B6%84%EC%84%9D(JCIS-CVPRIP00).pdf",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.0159,
+      "title_position": 3,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0900_2000_Emotion_Analysis_from_Dance_Performance_Using_Time-delay_Neural_Networks.pdf"
+  },
+  {
+    "id": "p0884",
+    "title": "cPost-it: Context-Based Information Sharing System",
+    "url": "https://link.springer.com/content/pdf/10.1007/b94349.pdf?error=cookies_not_supported&code=7880f42e-5343-453e-bf5d-c9adf529411e",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.0233,
+      "title_position": 0,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0884_2003_cPost-it_Context-Based_Information_Sharing_System.pdf"
+  },
+  {
+    "id": "p0874",
+    "title": "Ubi-UCAM: A Unified Context-Aware Application Model",
+    "url": "https://link.springer.com/content/pdf/10.1007/3-540-44958-2.pdf?error=cookies_not_supported&code=1be7b8e4-6f08-4743-bccf-aadcd175316c",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.0233,
+      "title_position": 1,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0874_2003_Ubi-UCAM_A_Unified_Context-Aware_Application_Model.pdf"
+  },
+  {
+    "id": "p0845",
+    "title": "Emotion Recognition from Dance Image Sequences Using Contour Approximation",
+    "url": "https://link.springer.com/content/pdf/10.1007/b98738.pdf?error=cookies_not_supported&code=d3294943-28c4-44c4-87c4-ac57751fe6d5",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.0455,
+      "title_position": 1,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0845_2004_Emotion_Recognition_from_Dance_Image_Sequences_Using_Contour_Approximation.pdf"
+  },
+  {
+    "id": "p0883",
+    "title": "User Identification Using User?",
+    "url": "https://link.springer.com/content/pdf/10.1007/11596448.pdf?error=cookies_not_supported&code=66100465-e736-40e1-a33b-46b8a518b2d4",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.037,
+      "title_position": 3,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0883_2003_User_Identification_Using_User.pdf"
+  },
+  {
+    "id": "p0875",
+    "title": "Reliable Real-Time Transport of Stereo Video for Immersive Media Communication",
+    "url": "https://link.springer.com/content/pdf/10.1007/3-540-45036-X.pdf?error=cookies_not_supported&code=63be3346-96fb-4512-9f92-c70fdd199fa7",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.0147,
+      "title_position": 3,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0875_2003_Reliable_Real-Time_Transport_of_Stereo_Video_for_Immersive_Media_Communication.pdf"
+  },
+  {
+    "id": "p0876",
+    "title": "CESUE: A Cooking Education System in ubiHome Environment",
+    "url": "https://link.springer.com/content/pdf/10.1007/3-540-45036-X.pdf?error=cookies_not_supported&code=024919cf-16a0-41f6-958c-d37d4be5e2fb",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.0417,
+      "title_position": 2,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0876_2003_CESUE_A_Cooking_Education_System_in_ubiHome_Environment.pdf"
+  },
+  {
+    "id": "p0889",
+    "title": "Multimodal Gumdo Game: The Whole Body Interaction with an Intelligent Cyber Fencer",
+    "url": "https://link.springer.com/content/pdf/10.1007/3-540-36228-2.pdf?error=cookies_not_supported&code=adfb9596-262e-463e-aaea-9e220e647ad5",
+    "validation": {
+      "passed": false,
+      "longest_title_fraction": 0.0286,
+      "title_position": 2,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "file": "pdfs/p0889_2002_Multimodal_Gumdo_Game_The_Whole_Body_Interaction_with_an_Intelligent_Cyber_Fencer.pdf"
+  }
+]

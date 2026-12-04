@@ -1,0 +1,222 @@
+
+=== PAGE 1 ===
+Fast Texture Transfer for XR Avatars via Barycentric UV Conversion
+Hail Song*
+KAIST UVR Lab
+Seokhwan Y ang†
+KAIST UVR Lab
+Woontack Woo‡
+KAIST UVR Lab
+KAIST KI-ITC ARRC
+1.18s
+0.8s
+4193s
+10550s
+FATE
+Baseline
+[4]
+Ours
+Monocular Video FLAME Head
+SMPL-X Full Body
+Body texture
+Animate
+&
+Render
+Barycentric
+UV
+Conversion 
+(B)(A)
+4193s
+10550s
+1.18s
+0.8s
+4193s
+10550s
+Figure 1: (A) Comparison of texture transfer results: baseline [1] vs. ours. (B) Application to selfie-based full-body avatar generation
+using FATE [6] and our method.
+ABSTRACT
+We present a fast and efficient method for transferring facial tex-
+tures onto SMPL-X–based full-body avatars. Unlike conventional
+affine-transform methods that are slow and prone to visual artifacts,
+our method utilizes a barycentric UV conversion technique. Our ap-
+proach precomputes the entire UV mapping into a single transfor-
+mation matrix, enabling texture transfer in a single operation. This
+results in a speedup of over 7000x compared to the baseline, while
+also significantly improving the final texture quality by eliminat-
+ing boundary artifacts. Through quantitative and qualitative eval-
+uations, we demonstrate that our method offers a practical solu-
+tion for personalization in immersive XR applications. The code is
+available online.1
+Index Terms: Avatar reconstruction, Full body avatar
+1 I NTRODUCTION
+Avatars in XR environments play a crucial role in conveying a user’s
+identity and enabling communication within virtual spaces. In par-
+ticular, avatars that closely resemble the real user enhance both im-
+mersion and presence, thereby shaping the overall quality of the
+user experience. Recent studies aimed at faithfully reproducing a
+user’s appearance [6, 5, 4] build upon the parametric head model
+FLAME [2] and the full-body model SMPL-X [3]. While existing
+research has successfully enabled realistic avatar representation for
+*e-mail: hail96@kaist.ac.kr
+†e-mail: ysshwan147@kaist.ac.kr
+‡e-mail: wwoo@kaist.ac.kr
+1Project page: https://github.com/hailsong/FastFLAME2SMPLX
+heads and full bodies individually, integrating these for detailed fa-
+cial expression and full-body animation simultaneously faces limi-
+tations. Specifically, these methods often entail lengthy processing
+times, which hinder their practical applicability.
+In this work, we consider a scenario in which a selfie video
+captured by the user is used to extract facial textures and com-
+posite them onto an SMPL-X–based full-body avatar in near real
+time. The conventional per-face affine-transform approach [1] at
+the mesh-triangle level suffers from high computational cost, with
+processing time growing as the number of triangles increases.
+To address this limitation, we introduce a barycentric UV con-
+version technique that consolidates the mapping from triangle coor-
+dinates to UV coordinates into a single matrix operation. Further-
+more, to demonstrate the practical utility of texture transfer from
+a head model to a full-body model, we propose a pipeline that
+leverages a video-based head model reconstruction method [6] in
+conjunction with our approach. Through a round-trip conversion,
+where we transform SMPL-X texture to FLAME and then back to
+SMPL-X, we quantitatively compared image loss and processing
+time. Our method demonstrated over 7000 times faster texture con-
+version speed and achieved higher similarity to the original image
+compared to the baseline.
+2 M ETHOD
+Our method for transferring face textures consists of two main
+stages, as detailed in algorithm 1. First, in a pre-computation stage,
+we build a complete sampling map that defines the geometric trans-
+formation between the source and target UV spaces. Second, in the
+transfer stage, we use this map to transform the texture in a single,
+high-speed operation.
+In the first stage (pre-computation), we establish the mapping us-
+ing barycentric coordinates. The process begins with a pre-defined
+vertex correspondence map ( M) that links the facial vertices be-
+tween the source and target models. For any given pixel ( ptgt ) in
+arXiv:2508.19518v1  [cs.GR]  27 Aug 2025
+
+=== PAGE 2 ===
+Algorithm 1: Fast Texture Transfer via Pre-computed
+Barycentric Map
+Input: Source texture Tsrc, Target UV verticesVtgt , Vertex
+correspondence map M
+Output: Target texture Ttgt
+/* Stage 1: Pre-computation of a per-pixel
+sampling map ( Smap ) */
+1 foreach triangle △tgt in Vtgt do
+2 Find corresponding vertices for △tgt from M to form
+source triangle △src;
+3 foreach pixel p tgt within △tgt do
+4 Calculate barycentric coordinates (α, β , γ) of ptgt
+with respect to △tgt ’s vertices;
+5 psrc ← α · △src.vertex[0] +β · △src.vertex[1] +γ ·
+△src.vertex[2];
+// Store the source coordinate
+6 Smap (ptgt ) ← psrc;
+/* Stage 2: Texture Transfer */
+7 Ttgt ← H(Tsrc)
+8 return Ttgt ;
+the target UV map, we first identify its containing triangle ( △tgt )
+and compute its barycentric coordinates (α, β , γ). Using the map
+M, we find the corresponding triangle (△src) in the source UV map
+and calculate the precise source coordinate ( psrc). This mapping
+from each target pixel to a source coordinate is stored in our sam-
+pling map, Smap.
+In the second stage (texture transfer), this pre-computed map en-
+ables extremely high performance. The entire complex mapping
+process is consolidated, allowing the texture transfer to be executed
+as a single, efficient sampling operation. This is equivalent to a ma-
+trix multiplication across the whole image: Ttgt = H(Tsrc), where
+H represents the transformation defined by Smap. This approach is
+significantly more efficient than conventional methods that perform
+individual affine transformations for each triangle. In our primary
+scenario, areas outside the face are seamlessly blended with a mean
+texture to ensure a natural appearance.
+3 E XPERIMENTS AND RESULTS
+We conducted experiments to evaluate our texture transfer method
+based on two key criteria: processing time to measure efficiency
+and image similarity to assess the quality of the converted textures.
+Image similarity was measured using a round-trip conversion
+process. First, an original SMPL-X UV texture map was con-
+verted to a FLAME UV texture map using each algorithm. This
+FLAME texture was then immediately converted back into the
+SMPL-X UV space. The resulting texture was compared against
+the original SMPL-X texture to measure any degradation. Dur-
+ing the FLAME-to-SMPL-X reverse conversion, the body part of
+the texture was populated with the original SMPL-X body texture,
+since the FLAME model only contains facial data.
+The comparison was quantified using four standard image sim-
+ilarity metrics: L1 distance, Structural Similarity Index (SSIM),
+Peak Signal-to-Noise Ratio (PSNR), and Learned Perceptual
+Image Patch Similarity (LPIPS). For our evaluation, we used
+FLAME2SMPLX [1] as the baseline method. Both our method
+and the baseline approach were executed on a system equipped
+with a single RTX 3090 GPU, 128GB of RAM, and an Intel Core
+i9-10980XE CPU. For the experiment, the SMPL-X and FLAME
+texture maps were processed at resolutions of 4096 ×4096 and
+2048 × 2048, respectively.
+The results of our experiments are summarized in Table 1. Our
+Method Time ↓ L1 ↓ SSIM ↑ PSNR ↑ LPIPS ↓
+Baseline [1] 14743 s 0.016 0.75 31.02 0.456
+Ours 1.98 s 0.002 0.98 42.93 0.017
+Table 1: Performance comparison on the round-trip texture transfer
+task (SMPL-X → FLAME → SMPL-X). Our method significantly out-
+performs the baseline in both processing speed and texture quality.
+method demonstrates a dramatic improvement in both processing
+time and conversion quality. It achieves a speedup of over 7000x
+compared to the FLAME2SMPLX baseline while also significantly
+outperforming it across all image similarity metrics (L1, SSIM,
+PSNR, and LPIPS). The baseline’s lower quality scores are fur-
+ther exacerbated by noticeable visual artifacts that appear along
+the facial boundary seams, an issue our method avoids. This in-
+dicates that our method not only runs faster but also maintains a
+much higher degree of fidelity to the original texture. Figure 1 (A)
+qualitatively demonstrates that our method produces significantly
+higher-quality texture transfers, particularly around facial bound-
+aries, compared to the baseline. The one-time pre-computation
+stage for generating the UV grid takes approximately 9.77 seconds
+for SMPL-X to FLAME and 13.12 seconds for FLAME to SMPL-
+X. Once the UV grid is generated and cached, the texture transfer
+itself takes only 0.80 seconds for SMPL-X to FLAME and 1.18
+seconds for the reverse direction, allowing for significantly faster
+processing during subsequent conversions.
+Additionally, we present qualitative results to demonstrate a use-
+case scenario: generating a facial avatar from a selfie video and
+then creating a full-body avatar based on it. Figure 1 (B) shows the
+rendered result after acquiring a facial texture using FATE [6] and
+subsequently converting it to a full-body texture with our method.
+This demonstrates that by combining our method with existing head
+and full-body avatar generation pipelines, we can significantly ac-
+celerate the creation of personalized avatars that reflect a user’s real
+appearance.
+ACKNOWLEDGMENTS
+This work was supported by the National Research Council of Sci-
+ence & Technology (NST) grant by the Korea government (MSIT)
+(No. CRC21014) and the MSIT(Ministry of Science and ICT),
+Korea, under the Graduate School of Metaverse Convergence sup-
+port program(IITP-2022(2025)-RS-2022-00156435) supervised by
+the IITP(Institute for Information & Communications Technology
+Planning & Evaluation)
+REFERENCES
+[1] https://github.com/CvHadesSun/FLame2SMPLX. 1, 2
+[2] T. Li, T. Bolkart, M. J. Black, H. Li, and J. Romero. Learning a model
+of facial shape and expression from 4D scans. ACM Transactions on
+Graphics, (Proc. SIGGRAPH Asia), 36(6):194:1–194:17, 2017. 1
+[3] G. Pavlakos, V . Choutas, N. Ghorbani, T. Bolkart, A. A. Osman,
+D. Tzionas, and M. J. Black. Expressive body capture: 3d hands, face,
+and body from a single image. In Proceedings of the IEEE/CVF con-
+ference on computer vision and pattern recognition , pp. 10975–10985,
+2019. 1
+[4] H. Song. Toward realistic 3d avatar generation with dynamic 3d gaus-
+sian splatting for ar/vr communication. In 2024 IEEE Conference
+on Virtual Reality and 3D User Interfaces Abstracts and Workshops
+(VRW), pp. 869–870. IEEE, 2024. 1
+[5] H. Song, B. Yoon, W. Cho, and W. Woo. Rc-smpl: Real-time cu-
+mulative smpl-based avatar body generation. In 2023 IEEE Interna-
+tional Symposium on Mixed and Augmented Reality (ISMAR) , pp. 89–
+98. IEEE, 2023. 1
+[6] J. Zhang, Z. Wu, Z. Liang, Y . Gong, D. Hu, Y . Yao, X. Cao, and H. Zhu.
+Fate: Full-head gaussian avatar with textural editing from monocular
+video. In Proceedings of the Computer Vision and Pattern Recognition
+Conference, pp. 5535–5545, 2025. 1, 2

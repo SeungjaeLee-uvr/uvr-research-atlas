@@ -1,0 +1,339 @@
+
+=== PAGE 1 ===
+A. Fred et al. (Eds.): SSPR&SPR 2004, LNCS 3138, pp. 547–555, 2004. 
+© Springer-Verlag Berlin Heidelberg 2004 
+Emotion Recognition from Dance Image Sequences 
+Using Contour Approximation 
+Hanhoon Park1, Jong-Il Park1, Un-Mi Kim2, and Woontack Woo3 
+1 Department of ECE, Hanyang Univ., Haengdang-dong 17, Seongdong-gu, Seoul, Korea 
+hanuni@mr.hanyang.ac.kr, jipark@hanyang.ac.kr 
+2 Department of Dance,Hanyang Univ., Haengdang-dong 17, Seongdong-gu, Seoul, Korea 
+kimunmi@hanyang.ac.kr 
+3 U-VR Lab., K-JIST, Oryong-dong, Puk-gu, Kwangju, Korea 
+wwoo@kjist.ac.kr 
+Abstract. We present a novel approach that e xploits shape context to recognize 
+emotion from monocular dance image sequences. The method makes use of 
+contour information as well as region-ba sed shape information. The procedure 
+of the method is as follows. First, we compute binary silhouette images and its 
+bounding box from dance images. Next, we extract the quantitative features that 
+represent the quality of the motion of a dance. Then, we find meaningful low-
+dimensional structures, removing redundant  information but retaining essential 
+information possessing high discriminati on power, of the features using SVD 
+(Singular Value Decomposition). Finally, we classify the low-dimensional fea-
+tures into predefined emotional categories using TDMLP (Time Delayed Multi-
+Layer Perceptron). Experimental results demonstrate the validity of the pro-
+posed method.  
+1   Introduction 
+For the last couple of years many researchers have focused on recognizing human 
+emotion to achieve a more efficient and natural human-computer interface. The emo-
+tion recognition methods that extract emoti onal information from speeches or facial 
+expressions have been extensively inves tigated [12-15]. However, gesture-based 
+methods have been less explored except for a method that uses physiological signals 
+[16]. This may be due to the fact that gestures are much too high dimensional, dy-
+namic and ambiguous to analyze and recognize exactly.  
+Among some interesting exceptions are the following. To analyze the dynamically 
+changing human motion, Kojima et al. defined “rhythm points” that means the time 
+of the start and the end of a motion, so that the whole motion could be represented as 
+the collection of partial motions (a unit of motion) with a period [10]. Wilson et al. 
+also tried to identify temporal aspects of gesture [11]. They proposed a method that 
+detects candidate rest states and gestur e phases from gestures spontaneously gener-
+ated by a person telling a story. Kojima’s and Wilson’s method are appropriate for 
+analyzing a simple or well-regulated motion such as small baton-like movement. In 
+
+=== PAGE 2 ===
+548      Hanhoon Park et al. 
+general, however, human motions (especially in case of dance in this paper) are not 
+so simple so we cannot easily determine the start/end of a unit of motion or rest state. 
+Thus, their promising methods do not seem to be applicable to general human mo-
+tions. In addition, these methods only aims at analyzing human motion but does not 
+pay attention to emotions. 
+Recently, some methods that can rec ognize human emotion from modern dance 
+image sequence have been intr oduced [3-6]. Dance is the most universal way of ex-
+pressing human emotion. To represent th e high-dimensional and dynamic change of 
+gestures, these methods simplified the dynamic dance to the movement of rectangle 
+surrounding human body and exploited several features related to the motion of rec-
+tangle using Laban’s effort theory [9]. Then  they analyzed the f eatures and tried to 
+find the relationship between the features and human emotion. They showed satisfac-
+tory results in most cases. However, they were confronted with difficulties in some 
+cases. For example, when the bounding box associated with a human motion is the 
+same as that associated with another one , they cannot discriminate the differences 
+between the two human motions.  
+To resolve the problem mentioned above, th is paper presents a method of exploit-
+ing new shape information for representing human motion. Note that the previous 
+methods focus on only region-based shape information – the features such as bound-
+ing box or centroid etc. belong to the regi on-based shape information – but we addi-
+tionally use the contour-based shape information, i.e. the number of dominant points 
+on the boundary of human body. Thus our met hod can discriminate the subtle differ-
+ence between the shape of human motion that have the same bounding box informa-
+tion.  
+The number of the computed dominant points can explain how complex or star-
+like human motion is and thus be regarded as  a contour-based shape descriptor [1]. It 
+cannot explain the details of the shape context of human motion. However, it may 
+suffice to utilize rough contour information because we do not aim to answer the 
+question to "what is the gesture he/she ha s just made?" but to catch the overall mood 
+i.e. emotion.  
+The structure of this paper is as follows: In Section 2, we briefly describe the over-
+view of emotion recognition system. The contour approximation algorithm used in 
+our method is presented in Section 3. We then demonstrate the result of a variety of 
+experiments in Section 4. We conclude in Section 5.  
+2   Overview of the Emotion Recognition System 
+It is not easy to directly extract high-level (and qualitative) information like emotion 
+from low-level (and quantitative) data like human motion. Recently, however, efforts 
+to extract human emotion from dance have been made. Many researchers thought that 
+it would be easier to recognize emotion from dance than from ordinary human 
+motions because dance is what fully expresses human emotion.  
+
+=== PAGE 3 ===
+Emotion Recognition from Dance Image Sequences Using Contour Approximation      549 
+Some introduced Laban’s movement theory [9] to represent emotional dance quan-
+titatively. Suzuki et al. [3] and Camurri et al. [6] presente d a methodology for map-
+ping dance into emotional categories that represent human emotion based on the 
+Laban’s theory for the first time. Suzuki et al. and Camurri et al. had shown the pos-
+sibility of directly recognizing human em otion from dance image sequences. Woo et 
+al. proposed a method that nonlinearly maps dance into emotional categories and 
+emphasized the importance of flow1 by introducing the Time Delayed Multi-Layer 
+Perceptron (TDMLP) [4]. Recently, we exte nded the work of Woo et al. and pro-
+posed a statistical approach that recognizes  the human emotion faster and more accu-
+rately [5].  
+ 
+Fig. 1. Overview of emotion recognition system. The system directly maps low-level features 
+extracted from dance images into predefined emotional categories. 
+/G3
+Fig. 2. Object segmentation. This shows the resu lt of applying the background subtraction and 
+the shadow elimination to an image. Refer to [7] for more details. 
+Table 1. Features extracted from binary images. 
+The aspect ratio of rectangle H/W 
+The coordinate of centroid (C x, Cy) 
+The coordinate of the center of rectangle (R x, Ry) 
+The silhouette area S s 
+The rectangle area S r 
+The velocity of each feature f(.) 
+The acceleration of each feature g(.) 
+f(xn) = xn-xn-1, g(xn)=xn-2*xn-1+xn-2 
+                                                           
+1  Flow means the temporal variation of human moti on, which is one of the factors that Laban 
+adopted to quantitatively represent human motion. 
+
+=== PAGE 4 ===
+550      Hanhoon Park et al. 
+Figure 1 shows the overview of our previous system [5]. First, the background and 
+shadow in dance images are eliminated using the difference keying and normalized 
+difference keying technique se parately and then binary silhouette images and their 
+bounding box are computed (Figure 2). Next, th e features representing the quality of 
+the motion of a dance are extract ed (Table 1). These features are related to the factors 
+i.e. space, time, weight, flow that Laban adopted to find out effort2 from human mo-
+tion. That is, Laban thought that they c ould quantitatively represent something (it 
+may be emotion here) included in human motion. Next, Singular Value Decomposi-
+tion (SVD) is applied to the extracted featur es and then the low-dimensional features 
+associated with large eigen- value are selected. This has an effect of discriminating 
+noisy information from the reliable features. Finally, the low-dimensional features are 
+classified into predefined emotional space using TDMLP.  
+3   Emotion Recognition Using Contour Approximation 
+While the features (Table 1) used in our previous system could be easily computed in 
+real-time and showed a good performance, there was difficulty in discriminating 
+between similar but contextually different human motions as shown in Figure 3. 
+Therefore, we need to find new features to resolve this problem. In this paper, we 
+compute the dominant points on the boundary of the silhouette area to represent hu-
+man motion more exactly. To do this, we introduce the number of the dominant 
+points as a new feature.  
+ 
+Fig. 3. Similar but contextually different moti ons. With only a bounding box, we cannot dis-
+criminate between two motions.  
+We use the Teh-Chin’s algorithm [2] to detect the dominant points because it has 
+shown reliable results even if the object is dynamically scaled or changed. The Teh-
+Chin algorithm is as follows: A measure of significance, e.g. curvature must be de-
+termined over some region of support. Howe ver, there is rarely a sound basis for 
+choosing region of support. The chord length and the perpendicular distance can 
+provide a basis for choosing the appropriate region of support. And the measure of 
+                                                           
+2  Laban asserted that human motion include one ’s temper or propensity. In other words, hu-
+man beings express themselves and transmit something (Laban called it effort) rising form 
+their hearts through performing a motion. 
+
+=== PAGE 5 ===
+Emotion Recognition from Dance Image Sequences Using Contour Approximation      551 
+significance of each point is determined by using the neighbori ng points within the 
+extent of the region of support. The measure of significance and the region of support 
+of each point are then used to guide the se lection of points to be  removed. The points 
+remaining after the removal process are the dominant points. 
+Now we can figure out that the dominant points are those points that have a sig-
+nificant change of curvature. This mean s that an object that has many dominant 
+points is star-like; on the other hand, an object that has few dominant points is circu-
+lar. The number of dominant points represents the shape complexity of an object. Fig. 
+4 shows this relationship. The shape of an object has something to do with space in 
+Laban’s theory. 
+ 
+Fig. 4. Dominant point detection on real and synt hetic images. The number of dominant points 
+is associated with the complexity of the object. 
+ 
+Fig. 5. The difference of the number of dominant points between similar but contextually dif-
+ferent motions. In the left, a little motion of her left leg gave rise to more dominant points. 
+To exactly discriminate the similar but contextually different human motions, we 
+must be able to describe the shape of the motions in detail. To do so, we will have to 
+use the coordinates of respective dominant points. As mentioned earlier, however, we 
+only need to use the number of dominant poi nts because our aim is to catch the over-
+all mood included in the motion of a dance. As shown in Fig. 5, the difference be-
+tween similar but contextually different human motions can be detected easily even if 
+we only use the number of dominant points. Notice that we could not discriminate the 
+difference between similar but contextua lly different human motions using the 
+bounding box information in Fig. 3. 
+
+=== PAGE 6 ===
+552      Hanhoon Park et al. 
+4   Experiments and Results 
+To obtain experimental sequences, we cap tured the dance motion from 4 professional 
+dancers using a video camera (Cannon MV1). The dancers freely performed the vari-
+ous movements of a dance related to pre-defined emotional categories ( happy, sur-
+prise, angry, sad) within a given period of time. Fig. 6 shows the examples of dance 
+images. 
+ 
+ 
+Fig. 6. Dance images. Each dancer performed the movements of a dance freely to express her 
+emotion. 
+We eliminated the background and shadow  of each frame in sequence and ex-
+tracted binary images using the method previously explained. As shown in Table 2, 
+we extracted 21 (7+7+7) features (of which we used in our previous method [5], we 
+made Ss and S r into one, i.e. ratio between them, and added N d as a new one) repre-
+senting dancing motion and applied SVD to  them. We calculated the contribution 
+coefficients (see Appendix) for 12 eigen-vectors having large eigen-values and ex-
+tracted 12 features weighted with the c ontribution measure of every frame. Finally, 
+we buffered 24 weighted features with one delay and exploited them as the input of 
+the TDMLP. Then the TDMLP learned to map the weighted  features to predefined 
+emotional categories ( happy, surprise, angry, sad) and was tested (= used) to recog-
+nize the emotion that an arbitrary dan ce image sequences represents. The TDMLP 
+consists of 24 input nodes, 96 hidden nodes,  and 4 output nodes. For more details 
+about the experimental environments, refer to [5]. 
+Table 2. Features used in the proposed method. 
+The aspect ratio of rectangle H/W 
+The coordinate of centroid (C x, Cy) 
+The coordinate of the center of rectangle (R x, Ry) 
+The ratio between silhouette area and rectangle area S s/Sr 
+The number of dominant points on boundary N d 
+The velocity of each feature f(.) 
+The acceleration of each feature g(.) 
+f(xn) = xn-xn-1, g(xn)=xn-2*xn-1+xn-2 
+
+=== PAGE 7 ===
+Emotion Recognition from Dance Image Sequences Using Contour Approximation      553 
+Table 3. Recognition rate inside the training sequence. 
+Output
+Input Happy Surprised Angry Sad 
+Happy 88%(79%)3 2%(11%) 10%(8%) 0%(2%) 
+Surprised 2%(3%) 80%(78%) 12%(11%) 6%(8%) 
+Angry 12%(23%) 4%(0%) 84%(70%) 0%(7%) 
+Sad 0%(0%) 12%(7%) 2%(1%) 86%(92%) 
+Table 4. Recognition rate outside the training sequence. 
+Output
+Input Happy Surprised Angry Sad 
+Happy 75%(52%) 14%(16%) 11%(24%) 0%(8%) 
+Surprised 14%(16%) 70%(76%) 11%(0%) 5%(8%) 
+Angry 14%(14%) 15%(12%) 60%(64%) 11%(10%) 
+Sad 0%(0%) 11%(4%) 2%(2%) 87%(94%) 
+ 
+Table 3 and 4 shows the cross-recognition rate of four emotions to the dance im-
+age sequences inside and outside the traini ng sequence respectively. In Table 3, we 
+trained with sequences from all four dancers and tested with sequences again from all 
+dancers. In Table 4, we tried to train with three dancers and test with the 4 th dancer. 
+The proposed method shows improved perform ance (higher and balanced recognition 
+rate) than our previous system both inside and outside the training sequence. It is 
+clear that this improvement results from using the new contour-based shape informa-
+tion, i.e. N d because we used the same features excepted for this information in our 
+previous method. Significantly, the proposed system can discriminate between some 
+differences (e.g. the difference between happy and surprise in Table 3) that the previ-
+ous method could not.  
+5   Conclusion 
+We have presented a new approach for recognizing human emotion from dance im-
+age sequence. A key characteristic of our a pproach is the use of contour-based shape 
+information together with region-based sh ape information. Thus our method could 
+recognize the difference between similar but  contextually different human motions 
+that have the same bounding box informati on. Consequently, our method noticeably 
+improved the performance of emotion recognition compared with the previous ones 
+that only use the region-based shape information. 
+It was confirmed that r ecognizing human emotion usi ng not physical entities but 
+approximated features based on Laban’s th eory is feasible and shows acceptable 
+performance (above 70% recognition rate in outside the training sequence). 
+                                                           
+3  A parenthesized value presents the result of our previous method [5]. 
+
+=== PAGE 8 ===
+554      Hanhoon Park et al. 
+Currently, we are continuing this line of research by trying to recognize human 
+emotions from traditional dance performance that are a little bit different from mod-
+ern ones. 
+Acknowledgement 
+This work was supported by the research fund of Hanyang University (HY-2002-T). /G71
+References 
+1. Kim, Y.-S.: Shape Descriptor for Content- Based Image Retrieval. Ph.D. dissertation, Han-
+yang University. (2000) 
+2. Teh, C.-H., Chin, R.T.: On the Detection of Dominant Points on Digital Curves. IEEE 
+Transactions on Pattern Analysis and Machine Intelligence, vol.11, no.8. (1989) 859-872 
+3. Suzuki, R., Iwadate, Y., Inoue, M., Woo, W.: MIDAS: MIC Interactive Dance System. 
+IEEE Intl Conf. on Systems, Man and Cybernetics, vol.2. (2000) 751-756 
+4. Woo, W., Park, J.-I., Iwadate, Y.: Emotion Analysis from Dance Performance Using Time-
+Delay Neural Netwroks. Proc. of CVPRIP’00, vol.2. (2000) 374-377 
+5. Park, H., Park, J.-I., Kim, U.-M., Woo, W. : A Statistical Approach for Recognizing Emo-
+tion from Dance Sequence. Proc. of ITC-CSCC’02, vol.2. Thailand (2002) 1161-1164 
+6. Camurri, A., Ricchetti, M., Trocca, R.: Eyew eb-toward gesture and affect recognition in 
+dance/music interactive system. Proc. IEEE Multimedia Systems. (1999) 
+7. Kim, N., Woo, W., Tadenuma, M.: Photo-rea listic Interactive Virtual Environment Genera-
+tion Using Multiview Cameras. Proc. of SPIE PW-EI-VCIP’01, vol.4310. (2001) 
+8. Open Source Computer Vision Library. http://www.intel.com 
+9. Laban, R.: Modern Educational Dance.  Trans-Atlantic Publications. (1988)  
+10. Kojima, K., Otobe, T., Hironaga, M., Nag ae, S.: A Human Motion Analysis Using the 
+Rhythm. Proc. of IWRHIC’00, Japan. (2000) 190-193 
+11. Wilson, A., Bobick, A., Cassell, J.: Temporal  Classification of Natural Gesture and Appli-
+cation to Video Coding. Proc. of CVPR’97. (1997) 948-954 
+12. Fuji, R., Matsumoto, K., Mitsuyoshi, S., Ga i, L.: Researches on th e emotion measurement 
+system. Proc. of ICSMC’03, vol.2. (2003) 1666-1672 
+13. Cohen, I., Sebe, N., Cozman, F., Cirelo, M ., Huang, T.: Learning Bayesian Network Classi-
+fier for Facial Expression Recognition using both Labeled and Unlabe led Data. Proc. of 
+CVPR’03, vol.1. (2003) 595-601 
+14. Lee, K., Xu, Y.: Real-time Estimation of F acial Expression Intensity. Proc. of ICRA’03, 
+vol.2. (2003) 2567-2572 
+15. Cowie, R., Douglas-Cowie, E., Tsapatsoulis , N., Votsis, G., Kollias,  S., Fellenz, W., Tay-
+lor, J.G.: Emotion Recognition in Human-Co mputer Interaction. IEEE Signal Processing 
+Magazine. (2001) 32-80 
+16. Picard, R., Vyzas, E., Healey, J.: Toward M achine Emotional Intelligence: Analysis of Af-
+fective Physiological State. IEEE Transac tion on Pattern Analysis and Machine Intelli-
+gence, vol.23, no.10. (2001) 1175-1191 
+
+=== PAGE 9 ===
+Emotion Recognition from Dance Image Sequences Using Contour Approximation      555 
+Appendix: Contribution Coefficient Vector 
+In case of extracting n features from the dance sequence having m frames, we apply 
+SVD to the measurement matrix F that has m×n features as its elements: 
+TVUF Σ=  
+The r eigen-vectors ( u1, u2, …, ur) associated with large eigen-values are repre-
+sented by linear combination of the feature vectors (f1, f2, …, fn). That is: 
+.
+,
+,
+21
+22221
+11211
+n21r
+n212
+n211
+fffu
+fffu
+fffu
+rnrr
+n
+n
+ααα
+ααα
+ααα
++++=
++++=
++++=
+/G22
+/G23/G23
+/G22
+/G22
+ 
+This is rewritten as follows: 
+,,,2,1 rifor /G22== ii F
+u  
+Here, we call /G68i contribution coefficient vector and it’s solved as follows: 
+.)( 1 ii uFFF
+ TT −=  

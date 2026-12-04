@@ -1,0 +1,905 @@
+
+=== PAGE 1 ===
+Vis Comput (2014) 30:417–429
+DOI 10.1007/s00371-013-0865-6
+ORIGINAL ARTICLE
+Vision-based all-in-one solution for augmented reality
+and its storytelling applications
+Kiyoung Kim · Noh-young Park · Woontack Woo
+Published online: 6 September 2013
+© Springer-Verlag Berlin Heidelberg 2013
+Abstract In this paper, we propose a vision-based all-in-
+one solution for augmented reality where users want to ex-
+ploit unknown 3D objects in their systems. In our solution,
+we facilitate two time-consuming off-line processes: obtain-
+ing information, such as keyframes and keypoints, for real-
+time tracking of unknown 3D targets, and estimating local
+coordinates with a scale for accurate registration of virtual
+content. The proposed solution only requires images with
+minimal interactions. The users do not need to know about
+3D markerless tracking in depth. At the end, we propose a
+framework for AR miniatures systems to verify the effec-
+tiveness of our solution. As a result, all developed systems
+worked in real-time, more than 25 fps, and showed reliable
+registration even in severe viewpoint changes. Our demon-
+stration videos are available in the supplemental materials.
+Keywords Augmented reality · Markerless tracking ·
+Miniature · Framework · Storytelling
+Electronic supplementary material The online version of this article
+(doi:10.1007/s00371-013-0865-6) contains supplementary material,
+which is available to authorized users.
+K. Kim
+Qualcomm Austria Research Center GmbH, Vienna, Austria
+e-mail: kiyoungk@qti.qualcomm.com
+N.-y. Park · W. Woo (B)
+KAIST UVR Lab., Daejeon, South Korea
+e-mail: wwoo@kaist.ac.kr
+N.-y. Park
+e-mail: nypark@kaist.ac.kr
+1 Introduction
+Augmented Reality (AR) on 3D objects is a very attractive
+interface for virtual storytelling systems. Especially, the ex-
+isting miniatures in many museums can effectively provide
+invisible stories or functionalities by adding AR content.
+The development of AR systems requires a set of the reli-
+able and convenient methods. For example, 3D markerless
+tracking has played an important role to realize the AR sys-
+tems on natural target objects, such as books [15, 24, 26] and
+miniatures [16]. However, they have rarely been exploited in
+actual AR systems compared to conventional maker-based
+methods [ 8, 14, 27] because of technical challenges and
+the lack of the accessibility for nonspecialists, especially, in
+handling nonplanar targets.
+As one of the main technical challenges to using un-
+known nonplanar target objects, it is a highly tedious pro-
+cess to resolve 3D structure recovery and scale ambiguity
+with consideration of the required data for real-time track-
+ing [ 25]. Therefore, it is not easy to set local coordinates
+that are essential for virtual content registration and author-
+ing. These become even more difﬁcult for users developing
+systems with large and complex targets [ 16]. Thus, the all-
+in-one solution like the one suggested by J. Pilet et al. [ 23]
+for planar objects is also demanding in nonplanar targets.
+Our contribution, as shown in Fig. 1, is to propose an all-
+in-one solution that overcomes the technical challenges in
+developing AR systems using 3D natural objects. Our solu-
+tion facilitates the tedious processes of structure recovery of
+the nonplanar objects for real-time markerless tracking and
+local coordinates with a scale parameter estimation for accu-
+rate registration. First, we use a multiview-based 3D recon-
+struction with a video or photos taken around the target ob-
+ject to get essential data for tracking, such as 3D positions of
+keypoints and keyframes. We use the multicore-based real-
+time tracking by detection [ 15] that includes constructing
+
+=== PAGE 2 ===
+418 K. Kim et al.
+Fig. 1 The overview of the proposed solution exploited in the AR sto-
+rytelling system working on the miniature. ( a) A user takes a video
+around the target object. We automatically select keyframes from
+the given video. Some keyframes (1 st,1 5 th,2 3 rd,3 2 nd among 42
+keyframes) are shown in ( b). The 3D positions of keypoints and the
+poses of keyframes are reconstructed in ( c). ( d) The user sets local
+coordinates upon the object by collecting keypoints laid on the same
+planar surface. ( e) 3D CAD model referring to the blueprint of the
+miniature is aligned to handle occlusions and shadows between real
+and virtual contents. (f) The user can do the authoring based on the 3D
+space having the local coordinates. At the end, the synthesized images
+(AR view) are shown in (g), (h), and (i)
+kd-trees per keyframe and one vocabulary tree for scalable
+and reliable tracking. Second, we set up local coordinates
+by ﬁtting keypoints selected from the planar surface of the
+object based on the reconstructed keypoint up to scale. Then
+the scale—the ratio between real and virtual units—is iter-
+atively estimated by referring to a basic virtual model. The
+representative basic model is a CAD model of the object.
+We propose a framework for miniature-based AR sto-
+rytelling systems based on the proposed solution. As a re-
+sult, the 3D designers could make AR systems with minimal
+knowledge about 3D markerless tracking. Images or videos
+only were required so that the designers could test the track-
+ing stability and performance of the unknown 3D target ob-
+jects immediately. The authoring of 3D content proceeded
+in parallel with the tracking test, which saved much time in
+a collaboration with other designers. The framework and the
+implemented systems were integrated with virtools,1 a pop-
+ular 3D virtual reality authoring tool. It helped the designers
+to enrich their systems with abundant inherited features of
+the engines and to redistribute them more easily. At the end,
+we measured the performance of these AR storytelling sys-
+tems to show the effectiveness of the proposed solutions and
+the framework.
+13DVIA Virtools, http://www.3ds.com/products/3dvia/3dvia-virtools/.
+
+=== PAGE 3 ===
+Vision-based all-in-one solution for augmented reality and its storytelling applications 419
+This paper is organized as follows. We introduce the
+further related works and the summary of the approach in
+Sect. 2. Then the proposed solution and the miniature-based
+AR framework with its implementation notes are explained
+in Sects. 3 and 4. Experimental results within AR story-
+telling systems are shown in Sect.5. We give our design and
+authoring recommendations in Sect. 6. Finally, we conclude
+the paper in Sect. 7.
+2 Background
+2.1 Further related work
+In this section, we review representative noncommercial re-
+lated works that tried to apply the markerless tracking meth-
+ods to AR applications. In particular, we introduce how they
+obtained a local coordinates including an origin and a scale
+value for registration.
+As an earlier work, I. Skrypnyk and D. Lowe [ 25]p r o -
+posed the method to use an image-based 3D reconstruction
+and scale-invariant feature transform (SIFT) [ 20] feature-
+based tracking. This work is most similar to ours. Several
+objects, such as a book and a cup, were successfully demon-
+strated in virtual content augmentation. They obtained a lo-
+cal origin by clicking a point on the reference image of the
+object. Then the local coordinates were adjusted manually
+with the help of two-view constraints. The scale parameter
+was aligned with the unit of the virtual content.
+J. Pilet et al. [23] proposed an all-in-one solution,BazAR,
+that allows users to calibrate a camera online and track
+an object, by using classiﬁcation-based detection by track-
+ing [ 18]. They also provided the solution for illumination
+estimation and robust tracking with multiple cameras. Lo-
+cal coordinates were determined at once according to the
+normal vector of the plane object. Although their system is
+a good programming-level framework to develop real-time
+plane-based AR systems, further extensions should be con-
+sidered to use it for non-planar-based systems.
+Recently, R. Castle and D. Murray [ 3, 4] proposed a
+parallel tracking and mapping (PTAM) [17]-based recogni-
+tion and localization approach that could be useful for static
+objects. The local coordinates were obtained via the plane
+ﬁtting with points on the object. Our tracking framework
+is similar with [ 6, 13] in terms of using 3D reconstructed
+points data and the two-step keypoint matching scheme in
+the detection process. Our work shows how to integrate
+the tracking algorithms for practical applications with fea-
+sible solutions. Some works have tried to modeling an en-
+tire scene [ 12] or an object [ 2] based on PTAM. The lo-
+cal coordinates seem to be set by following PTAM’s ini-
+tial coordinates from a dominant plane. As a dense points-
+based method in D. Gallup et al. [11], multiple planes on the
+scene for stereo are extracted from the reconstructed points
+using plane hypothesis-based RANSAC followed by post-
+processing including graph-cut.
+2.2 Summary of the approach
+Our main contribution is to propose a uniﬁed solution that
+enables 3D markerless tracking of unknown objects for AR
+systems. We propose the framework utilizing the proposed
+solution with AR storytelling systems, which shows the ef-
+fectiveness of the proposed approach in practical. The sum-
+mary appears below.
+– 3D tracking data for markerless tracking We provide a
+straightforward approach requiring only camera intrinsic
+parameters and images or videos. We extract keyframes
+for reliable tracking with simple criteria. We organize the
+tracking components to provide real-time performance.
+Our tracking is faster than early detection by tracking
+methods [18, 25] because we use the efﬁcient implemen-
+tation of the multicore-based approach in our previous
+work [ 15] that runs the frame-to-frame tracking on the
+foreground thread and the detection on the background
+thread.
+– Local coordinates Our approach, an extension of [ 16]’s
+work, proves to be more interactive than the passive
+method [ 11, 17] because we allow users to choose the
+speciﬁc points for plane ﬁtting from multiple views. The
+users can set any origin they want. The scale is also ob-
+tained in real-world units. The consistent scale allows eas-
+ier overlay of additional 3D models.
+– Miniature-based AR framework We designed the frame-
+work based on our solution. The proposed solution was
+seamlessly integrated with the virtual reality authoring
+tool. The framework showed real-time performance in
+various AR storytelling systems. It provided a rapid de-
+velopment environment collaborating with 3D designers.
+3 Proposed solution
+3.1 Obtaining tracking data via 3D reconstruction
+Our problem in tracking the target object is that the essen-
+tial feature information, such as feature descriptors and 3D
+coordinates of features, for camera pose estimation is un-
+known. We acquire this information from several images or
+video streams taken around the target object. We apply SIFT
+features for image matching and multiview image-based 3D
+reconstruction for 3D positions of features.
+We select keyframes from the given images. It is more
+efﬁcient to use keyframes instead of using all given images.
+We use a simple and fast criteria to extract keyframes. Let
+
+=== PAGE 4 ===
+420 K. Kim et al.
+us assume that the ﬁrst image is the ﬁrst keyframe. We ex-
+tract SIFT features from all images. Then, we ﬁnd the close
+images to the ﬁrst keyframe in terms of the mean pixel dis-
+tance Ld of the matched features. We reject the images that
+are too far or too close by using Eq. (1).
+Thl <L d(Ik,Ij ) = 1Mk,j
+Mk,j∑
+p=1
+‖fk,p − fj,p‖ < Thh (1)
+where Mk,j is the number of the matched features be-
+tween two images Ik,Ij and Euclidean distance is used for
+fk,p,fj,p features. Typically, we choose 10 pixels for Thl
+and 40 pixels for Thh. Then we select the image as a new
+keyframe that has the highest number of the matched fea-
+tures among the remaining images that pass the Eq. (1) con-
+dition. Outliers in initial matches are simply rejected by us-
+ing the Fundamental matrix, i.e., epipolar constraint. We add
+keyframes by repeating this process step by step.
+After we get the keyframes, the next step is a reconstruc-
+tion that recovers 3D positions of SIFT features. The ﬁrst
+two keyframes are chosen to build the initial structure by
+triangulating features. If this fails, we try again with another
+two keyframes until the reconstructed points are reliable and
+not converged. Afterward, we update the structure step by
+step with the remaining keyframes. Finally, a sparse bun-
+dle adjustment [19] is applied to get optimal structures and
+motions whenever the structure is updated. Let us assume
+that keypoints are SIFT features that are successfully recon-
+structed.
+At the end, we obtain 3D positions of keypoints for each
+keyframe. We construct kd-tree per keyframe for fast match-
+ing in tracking. Thus, our data structure for 3D tracking in-
+cludes kd-trees, 3D positions of keypoints, and keyframes.
+Note that this process does not need to be done online. It is
+straightforward for users.
+3.2 Local coordinates for registration
+So far, we recover the structure of the object up to 3D points.
+However, we only have the world coordinate system that is
+usually identical to the ﬁrst camera coordinates. This is not
+intuitive and is not desirable for augmentation. We need the
+origin and the local coordinates laid onto the target object.
+The relationship is illustrated in Fig. 2.
+From the viewpoint of 3D keypoints, the problem is to
+ﬁnd the 3D transformation Tw,l =
+(Rt
+01
+)
+that changes 3D
+keypoints Xw in the world coordinates to Xl in the local co-
+ordinates as shown in Eq. ( 2). Otherwise, it is to ﬁnd T −1w,l ,
+the transformation between two coordinates. R and t are ro-
+tation and translation matrices. We also have to consider the
+scale value λ because the image-based 3D reconstruction is
+done up to scale in Sect. 3.1.
+Xl = λTw,lXw (2)
+Fig. 2 Relationship between world (camera) and local (object) coordi-
+nates. The local coordinates are necessary to augment 3D models onto
+the target object
+We denote T −1w,l = (R∗ t∗01 ). We ﬁrst compute R∗ =
+(r1 r2 r3) where rk is kth 3 × 1 column vector. For that,
+we select N (more than 3) keypoints p1···N on the same
+plane in multiple keyframes. Then we compute the plane
+equation to ﬁnd potential local coordinates with the singular
+value decomposition (SVD) method. The RANdom Sample
+Consensus (RANSAC)-based [9] approach is applied to ﬁnd
+parameters (a,b,c,d) that minimize the distance between
+the point and the plane as shown in Eq. (3).
+N∑
+i=1
+d(pi), d(pi) = |api,x + bpi,y + cpi,z + d|√a2 + b2 + c2 (3)
+A ss h o w ni nF i g .2, we can assume the normal vector
+of the target object as z-axis vector. This leads to the nor-
+mal vector (a,b,c) T as a potential r3 because the ﬁrst cam-
+era coordinate is usually [I 0]. Note that we normalize the
+obtained parameters (
+√
+a2 + b2 + c2 = 1). Then two key-
+points are chosen to compute potential r1 and r2. Any vec-
+tor v formed from two keypoints on the plane, i.e., v =
+pi − pj (i ⁄= j) can be chosen as r1 = v‖v‖ after normaliza-
+tion. The last r2 is determined by r3 × r1.N e x t ,w es e tt h e
+initial t∗ = 1N ∑Ni=1 pi as a center of the user-selected key-
+points.
+At last, we ﬁnd λ using a known measurement of the
+structures. We measure the physical distance dm of the tar-
+get object in mm unit and ﬁnd the corresponding distance
+dv in the keyframe in pixel unit. Then we obtain λ = dvdm ,aratio between two different units. The overall procedure is
+summarized in Algorithm 1.
+This procedure gives the initial values for registration.
+Overlaying the axis or the reference model is mandatory
+for further reﬁnement. We can check the augmented results
+from at least the viewpoints of the extracted keyframes. If
+the referential model is similar to the real shape of the tar-
+get, then we can use it to handle occlusions and shadows in
+AR applications. In our miniature applications, we used 3D
+CAD models for this purpose.
+
+=== PAGE 5 ===
+Vision-based all-in-one solution for augmented reality and its storytelling applications 421
+Algorithm 1 Pseudo-code for the proposed user-assisted it-
+erative process to ﬁnd the local coordinates on the target ob-
+ject and the scale parameter for 3D virtual model registration
+1: User-selected keypoints U = p1,...,p N
+2: Scale factor λ, 3D transformation matrix T −1w,l
+3: while check visual registration result with
+λiter,R ∗iter,T ∗iter
+do
+4: Randomly select keypoint subset Siter from U
+5: (a,b,c,d) T ← plane-ﬁtting-minimize-Equation 3
+(Siter)
+6: r3 ← normalization((a,b,c) T )
+7: r1 ← normalization(pi − pj ,(i ⁄= j))
+8: r2 ← r3 × r1
+9: R∗iter = (r1,r 2,r 3),T ∗iter = 1N ∑Ni=1 pi
+// Scale parameter
+10: (u1,u 2) ← user-selected-point(Ki )
+11: dm = measurement-physical-distance((u1,u 2))
+12: dv = corresponding-distance-in-
+reconstruction((u1,u 2))
+13: λiter = dvdm
+14: iter++
+15: end while
+Fig. 3 Overall ﬂowchart of real-time 3D markerless tracking by detec-
+tion. The foreground thread is for tracking and the background thread
+is for detection
+3.3 Real-time 3D markerless tracking
+We extend the algorithm exploited in [15] based on the cam-
+era tracking data obtained in Sect. 3.1.I n[ 15], the detection
+and the feature tracking run in parallel on each thread for
+real-time performance as shown in Fig. 3. We explain the
+approach by focusing on the changes.
+We explain the detection process. In Sect. 3.1,w e
+construct kd-tree per keyframe obtained from the 3D re-
+construction. Afterward, SIFT feature descriptors of each
+keyframe is inserted in the vocabulary tree [ 22]. When the
+camera image is given, we extract SIFT features and send
+the descriptors to the vocabulary tree to ﬁnd the similar
+keyframes up to 2. Then feature matching is performed us-
+ing kd-trees of the found keyframes step by step. Geometric
+veriﬁcation using the epipolar constraint is applied for re-
+jecting outliers.
+It is enough to use only kd-tree without keyframe search-
+ing in the detection if the object has fewer than about
+30 keyframes according to our experience. In particular, it
+shows very fast detection speed. However, kd-tree requires
+a lot of memory and yields fewer inliers especially when
+many keyframes and keypoints are obtained in the recon-
+struction. The two-step approach for feature matching that
+uses a vocabulary tree followed by the kd-tree is slower than
+the kd-tree-only approach, but it still provides real-time per-
+formance.
+Once the detection is done, we track the detected key-
+points and compute the 6 DOF pose of the camera. We
+select 5 points from the detected keypoints randomly and
+use P-n-P algorithm [ 10] to recover the camera pose repre-
+sented by rotation R and translation t matrices, respectively.
+The RANSAC-based approach is used for robust estima-
+tion. At the end, the camera pose is reﬁned by applying the
+Levenberg–Marquardt (LM) nonlinear optimization scheme
+to Eq. (4) with currently tracked points. Note that we set the
+maximum iteration number to 10 for real-time performance
+in practice.
+argmin
+R,t
+∑
+x∈tracked point
+‖‖αx − K(R t)p‖‖ (4)
+where x are image points of keypoint p. K is a camera
+intrinsic matrix. α is a scale factor. To use the obtained
+camera pose in augmentation, we adjust it by multiplying
+the transformation obtained from Sect. 3.2, i.e., (R t)ﬁnal =
+(R t)currentT −1w,l . Relocalization is resolved because the de-
+tection process runs on the background thread whenever the
+camera image is shared.
+4 AR framework for miniatures and implementation
+notes
+We now show the framework exploiting the proposed so-
+lution. We applied it to implement AR storytelling sys-
+tems working on miniatures. We could make the rough
+CAD models because the blueprints of most miniatures were
+available. These CAD models were used as referential mod-
+els to check registration results as explained in Sect.3.2.W e
+
+=== PAGE 6 ===
+422 K. Kim et al.
+Fig. 4 Overall ﬂowchart of the proposed framework consisting of “of-
+ﬂine” and “online” processes. In the ofﬂine stage, the main task is to
+collect tracking data, such as 3D positions and related keyframes and
+the 3D CAD model is aligned to handle occlusions, shadows, and col-
+lisions. In the online stage, the markerless tracking runs and the preau-
+thored interaction for a user are considered
+Fig. 5 Example of overlaying the 3D CAD model using the proposed
+GUI-based tool; ( a) Brush tool for keypoints collection; the selected
+keypoints are marked as green color, ( b) the CAD model registration
+with an initial local coordinates, and (c) registration result after adjust-
+ing the values of scale, translation, and rotation (Z-axis direction only)
+manually
+could handle the occlusions and the shadows by overlaying
+the CAD models.
+The reason why we choose the miniatures is that they
+are most common in museums or heritage sites; however,
+their uses are limited if they can display only the original
+physical content. Thus, we want to increase the recyclabil-
+ity by adding relevant stories so that many visitors can get
+another experience from them. In this sense, our solution is
+well-suited for this purpose. We observed that any minia-
+tures having reasonable textures could be tracked in real-
+time. We provide the ﬁnal AR view through a hand-held or
+large display device.
+4.1 AR framework
+The framework as shown in Fig. 4 consists of an ofﬂine
+and an online process. In the ofﬂine process, we obtain
+the required data for target object tracking as explained in
+Sect. 3.1. Local coordinates and a scale parameter are ob-
+tained as explained in Sect. 3.2. Once the local coordinates
+are determined, we overlay the CAD model of the target
+miniature. Then we reﬁne the coordinates with a manual
+G U Ia ss h o w ni nF i g .5 to reduce the visual gaps. This pro-
+cess should be considered because we use a rough CAD
+model and usually the miniature is not made exactly by fol-
+lowing its blueprint. Next, the preliminary authoring can be
+performed in the commercial 3D editing tools. In this step,
+we normally set the initial conditions of virtual models. For
+example, the scales, the positions, and the behaviors of vir-
+tual characters are determined by referring the basic CAD
+model. Mostly the output of this process is not optimal in
+practice, therefore, after verifying the augmented results, it
+is enhanced by doing the authoring repeatedly.
+In the online stage, we synthesize the camera image with
+the 3D contents authored in advance. This is done by com-
+puting a camera pose, output of the camera tracker, in real-
+
+=== PAGE 7 ===
+Vision-based all-in-one solution for augmented reality and its storytelling applications 423
+Fig. 6 Screen capture of our
+virtools modules. Camera
+capturing (Camera Video)a n d
+tracking module (Init, Track,
+GetTrans) are integrated to
+virtools as building blocks
+time as explained in Sect. 3.3. We provide the minimum in-
+teraction interface that manipulates the overall augmented
+scene on the ﬂy.
+4.2 Implementation notes
+Camera: The camera for tracking in the online stage does
+not need to be the same one used in the ofﬂine reconstruction
+process. However, in our experience, a camera with a wide
+lens gave more stable results when the users move and rotate
+the camera quickly. The lens distortion and the focal length
+should be considered before designing the story.
+Integration: Figure 6 shows the snapshots of our solu-
+tion integrated with the virtual reality authoring virtools. In
+particular, the modules ofonline process, such as camera in-
+terface and tracking, are shown. The 2, 3, and 4 steps are
+in the loop, which means that they are consequently called
+whenever a new camera image is captured
+1. PTM-Init loads tracking data (3D keypoints, keyframes,
+SIFT descriptors) and the transformation matrix obtained
+in the ofﬂine process. In our implementation, all data pro-
+duced in the ofﬂine stage are saved into ﬁles. We need to
+load those data. It should be called just once in the begin-
+ning.
+2. PGR-Camera captures the raw image from the connected
+camera. The raw image is kept as texture, which is used
+for tracking and rendering the background of AR view.
+3. PTM-Track extracts and detects the SIFT features (GPU-
+based implementation [ 28]) in the background thread.
+Then it computes and updates the camera 6 DOF pose
+in the tracking thread as explained in Sect. 3.3.
+4. PTM-GetTrans returns the current camera pose obtained
+from PTM-Track to the virtools. The virtools uses this
+pose with the local coordinates to synthesize the virtual
+models.
+5 Experimental results
+We implemented the proposed framework on a typical
+modern PC. A Fireﬂy MV USB-type camera 2 with 4 mm
+2Point Grey Research, http://www.ptgrey.com.
+Table 1 Summary of hardware, software, and dependencies used in
+our implementation
+Component Speciﬁcation
+Hardwares CPU Quad-core 2.94 GHz
+Graphic Card NVidia GTX 285
+Hand-held AR
+Display
+7i n c h
+FleaMV Camera 4 mm lens, 60 FPS
+Softwares 3D Modeler OpenCV , GPUSIFT,
+3D Tracker
+Virtools Building
+Blocks
+Virtools SDK
+lens was used. It provides 640 × 480 pixel image resolu-
+tion up to 60 frames per second (FPS). A modern GPU-
+supported graphic card was used to accelerate SIFT feature
+extraction [ 28]. We used Open Computer Vision Library
+(OpenCV)3 to implement the 3D tracking and reconstruc-
+tion algorithms as well. As an AR display, the 7-inch hand-
+held display device, which has a touch-screen sensor, was
+used and the camera was attached to the backside of it so
+that the user could get AR views by moving the display.
+Table 1 shows the summary of the hardware and the soft-
+ware dependencies in our implementation. Figure 7 shows
+the snapshots of the hardware we used in one of the systems
+built by the proposed framework.
+Figure 8 shows the snapshots of three miniatures: Minia-
+ture I (Palace), II (Temple), and III (Town) used in AR sto-
+rytelling systems. We made them by referring to Korean
+heritage sites. The corresponding virtual CAD models were
+made according to the blueprints of the heritage sites. Note
+that it is not necessary to make all real structures into virtual
+models because the structures related to the designed story
+are few in the real world. The miniatures are listed in or-
+der of their physical size and the complexity of virtual mod-
+els. Miniature III (Town), the largest one, took one month
+for one designer to prepare the physical one and the virtual
+3Open Computer Vision Library, OpenCV , http://opencv.
+willowgarage.com.
+
+=== PAGE 8 ===
+424 K. Kim et al.
+models. However, it took just less than one hour to prepare
+the tracking data.
+Table 2 shows the statistics of the tracking data obtained
+from the ofﬂine stages of each miniature. In particular,
+Miniature III (Town) showed the largest values in the num-
+ber of keyframes, keypoints, and SIFT descriptors because
+Fig. 7 Handheld device for viewing the augmented content. The cam-
+era was attached to the backside of the display. A big display was also
+connected for sharing the experience with other users
+its size is largest among the miniatures. Figure 9 shows the
+rendered keyframes and keypoints of each miniature. In vir-
+tual content, we prepared about 65, 80, and 100 MB contents
+for each miniature system. The main contents are charac-
+ter animations with the related sound. The amount of the
+memory without the optimization of the data structure is
+also shown. It includes SIFT features, kd-tree, keypoints,
+keyframes, and so on.
+We measured the overall performance of the system. For
+that, we analyzed the free movements as shown in Fig. 10
+over 200 frames with each miniature. Camera trajectories
+Table 2 Tracking data of each miniature obtained from the proposed
+ofﬂine stage
+Miniature I Miniature II Miniature III
+(Palace) (Temple) (Town)
+Num. of
+keyframes
+23 42 82
+Num. of
+keypoints
+2,110 4,458 11,668
+Num. of SIFT
+descriptors
+10,370 24,039 80,157
+(Avg. Num. per
+keypoint)
+(4.9) (5.3) (6.8)
+Avg.
+reprojection
+error (Pixels)
+0.4552 0.4841 0.5267
+Used Memory
+(KByte)
+42,224 66,480 108,640
+Fig. 8 Physical size of
+(a) Miniature I (Palace),
+(b) Miniature II (Temple), and
+(c) Miniature III (Town). The
+height of each miniature is less
+than 300 mm. The
+corresponding CAD models
+made by a designer are shown
+in (d), (e), and (f)
+
+
+=== PAGE 9 ===
+Vision-based all-in-one solution for augmented reality and its storytelling applications 425
+Fig. 9 Visualization of the keyframes and keypoints obtained; (a) Miniature I, (b) Miniature II, and (c) Miniature III
+Fig. 10 Results of overall performance evaluation. Recovered camera
+trajectory (red dots) during real-time tracking and point clouds ( blue
+dots) on each miniature. System frame rate considering all compo-
+nents and time for each component (note that some components work
+in a multi-threaded manner); Miniature I ( a)a n d(d), Miniature II (b)
+and (e), Miniature III (c)a n d(f)
+(red dots) and the reconstructed points (blue dots) are visu-
+alized in a 3D space as shown in Fig. 10(a), (b), and (c).
+Given these data, we measured the overall frame rates of the
+systems as shown in Fig. 10(d), (e), and (f). The frame rates
+were between 20 and 40. Down-peaks mean not the reduc-
+tion of the performance but the moment of changing the sce-
+
+=== PAGE 10 ===
+426 K. Kim et al.
+Fig. 11 Visualization (lines) of the inlier matches in Miniature II while
+the augmentation was stable. The points in a camera image are con-
+nected with the keypoints in the relevant 4 keyframes for various view-
+points, such as (a) normal, (b) tilted, (c) partially occluded, (d)f a r ,a n d
+(e) close cases. ( f)–(h) shows the content augmentation results from
+severely tilted, close, and far viewpoints
+narios by the user. According to our observations, the over-
+all frame rate was mainly determined by three components:
+camera frame rendering, camera tracking, and 3D content
+rendering. So we also examined the possession rate of each
+component as shown in Fig. 10(g), (h), and (i). The ren-
+dering time of camera frame seems almost constant around
+4 ms. The tracking time was less than 15 ms for all cases,
+even in Miniature III. However, we observed that the ren-
+dering time for 3D content was largely affected by the num-
+ber of visible 3D augmented models. Thus, it is important to
+consider possible viewpoint changes by the user with rele-
+vant 3D models to guarantee real-time performance in large-
+scale applications.
+Figure 11 shows the matches of inliers at a few frames
+in the Miniature II sequence. We selected the representa-
+tive 4 keyframes for the matches visualization. The matches
+for the keypoints related to those 4 keyframes were drawn.
+Our framework allowed the tracking by detection even in
+various challenging viewpoints. For example, it was reli-
+able against severely tilted and partially occluded cases as
+s h o w ni nF i g .11(b) and (c). It could also handle extremely
+far and close positions, which were not explored in the train-
+ing stage, as shown in Fig. 11(d) and (e), respectively. The
+augmentation results are shown in Fig. 11(f), (g), and (h)
+from the challenging viewpoints. As the obtained matches
+were enough to obtain good camera poses, the augmenta-
+tion was stable.
+Figure 12 shows the snapshots of our storytelling sys-
+tems. One of the beneﬁts in our solution is the capability of
+handling occlusions and shadows with the help of the reg-
+istered CAD models. Virtual shadows of the characters are
+
+=== PAGE 11 ===
+Vision-based all-in-one solution for augmented reality and its storytelling applications 427
+Fig. 12 Snapshots of the implemented storytelling systems. Shadows
+of the augmented characters and occlusions between the miniature and
+the augmented models are shown. ( a) Miniature I, ( b) Miniature II,
+and (c) Miniature III. Videos of each system are available in the sup-
+plemental materials
+Fig. 13 Basic authoring task to locate the teapot onto the deﬁned po-
+sition. (a) the initial position and (b) the ﬁnal position
+Fig. 14 Pilot study results (a) average completion time for the author-
+ing task and the corresponding registration errors in (b) translation and
+(c) rotation
+shown in all ﬁgures, and the pagoda occluded by the real
+wall in the miniature is shown in Fig. 12(b).
+We performed a pilot study on the effects of the authoring
+with the proposed real-time tracking. The participants were
+3 females and 2 males with no knowledge on the proposed
+tracking. We trained them in advance so that they can be
+familiar with the functionalities. The task was to position
+the augmented teapot exactly on the predeﬁned miniature
+area as shown in Fig. 13. We prepared two sets of the test
+conditions.
+Figure 14 shows the measurement results with two sets
+<A1, B1> and <A2, B2>. “A” is without tracking support
+and “B” is with tracking support. Note that the participants
+could freely move the camera during the authoring in “B.”
+We observed that the users completed their tasks about 10 %
+faster with tracking support. The accuracy of the registra-
+tion, represented by the translation and the rotation errors,
+was signiﬁcantly improved in “B” as shown in Fig. 14(b)
+and (c). The users could zoom in and out many times to ver-
+ify the registration results during the authoring, which was a
+main reason for the accuracy improvement.
+6 Design and authoring recommendations
+We summarize here design recommendations obtained from
+our system developments.
+Miniature Design and Reconstruction . Textures of the tar-
+get miniatures heavily affect the results of 3D reconstruc-
+tion, real-time detection, and tracking. As recent track-
+ers [17, 18, 25] do, variable textures provide strong features
+to reconstruct and track. Thus, if it is necessary we need to
+modify the textures of the miniatures so that 3D keypoints
+can be distributed evenly in advance. It is recommended to
+avoid homogeneous textures. And taking keyframes as many
+as possible from various viewpoints enhances the detection
+reliability, including relocalization.
+No CAD Models (blueprint). Our system required CAD
+models to handle the occlusions and the collisions between
+real and virtual models. They can enhance AR experience,
+but the CAD models are not mandatory for every cases. As
+an alternative way, we can use basic models, such as cubes
+and planes, instead of the CAD models, onto the local co-
+ordinates. Afterward, we insert and adjust the virtual struc-
+ture for the occlusions iteratively. This process is very time-
+consuming, but it is useful for the miniatures with simpli-
+ﬁed structure. In our case, not many virtual structures were
+
+=== PAGE 12 ===
+428 K. Kim et al.
+required. We believe that one of the best ways to resolve the
+problem is to use dense reconstruction methods followed by
+mesh decimation.
+Authoring with real-time tracking. One of the beneﬁts from
+real-time tracking-supported authoring is to adjust AR con-
+tent by investigating tracking capability on the ﬂy. Although
+the proposed method of the reconstruction and the track-
+ing works reliably for various viewpoints, there could be
+ill-conditioned cases, such as extremely zoomed-in and out
+or less textured (keypoints) in certain locations. We need to
+ﬁnd out the run-time characteristics of the target miniatures
+in terms of tracking while we do the authoring. This infor-
+mation affects the overall storytelling ﬂow.
+In addition, the real-time tracking is useful to resolve a
+few ambiguities when 3D content is augmented. The am-
+biguities mainly come from the use of a real camera. One
+of them is a scale of the 3D content. For example, when
+we see the virtual characters augmented on the miniature,
+their scales should be consistent for better visualization. The
+scale from the real measurement of the miniature is not al-
+ways preferred because it can make the augmentation too
+small or too large in practice, which results in a poor experi-
+ence. In our case, we could ﬁnd the good scale as shown in
+Fig. 12 (we used a bigger scale than the real measurement.),
+which provided adequate visualization from the most view-
+points, by checking the augmentation results iteratively. The
+other ambiguity is in organizing behaviors of the content,
+such as animations of the characters including collisions be-
+tween virtual and real objects. There were many cases that
+the content in VR became poor after integrating with real
+camera images. These cannot be veriﬁed only within the VR
+authoring tools.
+7 Conclusions and future work
+We presented the key methods for realizing 3D markerless
+AR on unknown nonplanar targets followed by introduc-
+ing the framework working with miniatures. We introduced
+three key technologies: the multiview image-based 3D re-
+construction for real-time tracking, user-assisted 3D align-
+ment between keypoint clouds, and known geometric vir-
+tual models for occlusions and shadows. In the experiments,
+we developed storytelling on the miniature and it success-
+fully worked in real-time. As future work, we will consider
+lighting estimation to enhance the realism as in [1]. The real-
+time dense reconstruction approach like [21] will be applied
+to render more detailed shadows and handling occlusions
+and collisions. Then a sophisticated local coordinates esti-
+mation method like [11] can be used for more precise ﬁtting.
+We did the pilot study on the authoring with real-time track-
+ing, however, additional usability tests should be followed.
+We expect the system can be enhanced by adopting exist-
+ing methods such as [ 7] for natural interaction with virtual
+characters and [5] for sharing user experiences.
+Acknowledgements This work was supported by the Global Fron-
+tier R&D Program on ⟨Humancentered Interaction for Coexistence ⟩
+funded by the National Research Foundation of Korea grant funded by
+the Korean Government (MSIP) (NRF-2010-0029751). And also this
+work was supported by the DigiLog Miniature Augmented Reality Re-
+search Program funded by KAIST Research Foundation.
+References
+1. Aittala, M.: Inverse lighting and photorealistic rendering for aug-
+mented reality. Vis. Comput.26, 669–678 (2010)
+2. Bastian, J., Ward, B., Hill, R., Van Den Hengel, A., Dick, A.: In-
+teractive modelling for AR applications. In: IEEE/ACM Interna-
+tional Symposium on Mixed and Augmented Reality, pp. 199–205
+(2010)
+3. Castle, R., Murray, D.: Keyframe-based recognition and localiza-
+tion during video-rate parallel tracking and mapping. Image Vis.
+Comput. 29(8), 524–532 (2011)
+4. Castle, R.O., Murray, D.W.: Object recognition and localization
+while tracking and mapping. In: IEEE/ACM International Sym-
+posium on Mixed and Augmented Reality, pp. 179–180 (2009)
+5. Correia, N., Romero, L.: Storing user experiences in mixed reality
+using hypermedia. Vis. Comput. 22(12), 991–1001 (2006)
+6. Dong, Z., Zhang, G., Jia, J., Bao, H.: Keyframe-based real-time
+camera tracking. In: IEEE International Conference on Computer
+Vision, Miami, USA, pp. 1538–1545 (2009)
+7. Egges, A., Papagiannakis, G., Magnenat-Thalmann, N.: Presence
+and interaction in mixed reality environments. Vis. Comput.23(5),
+317–333 (2007)
+8. Fiala, M.: ARTag, a ﬁducial marker system using digital tech-
+niques. In: IEEE Conference on Computer Vision and Pattern
+Recognition, vol. 2, pp. 590–596 (2005)
+9. Fischler, M.A., Bolles, R.C.: Random sample consensus:
+a paradigm for model ﬁtting with applications to image analy-
+sis and automated cartography. Commun. ACM 24(6), 381–395
+(1981)
+10. Moreno-Noguer, F., Lepetit, V ., Fua, P.: Accurate non-iterative
+o(n) solution to the pnp problem. In: IEEE International Confer-
+ence on Computer Vision, Rio de Janeiro, Brazil, pp. 1–8 (2007)
+11. Gallup, D., Frahm, J.M., Pollefeys, M.: Piecewise planar and non-
+planar stereo for urban scene reconstruction. In: IEEE Interna-
+tional Conference on Computer Vision, pp. 1418–1425 (2010)
+12. Van den Hengel, A., Hill, R., Ward, B., Dick, A.: In situ image-
+based modeling. In: IEEE/ACM International Symposium on
+Mixed and Augmented Reality, pp. 107–110 (2009)
+13. Irschara, A., Zach, C., Frahm, J.M., Bischof, H.: From structure-
+from-motion point clouds to fast location recognition. In: IEEE
+International Conference on Computer Vision, Miami, USA,
+pp. 2599–2606 (2009)
+14. Kato, H., Billinghurst, M.: Marker tracking and HMD calibra-
+tion for a video-based augmented reality conferencing system.
+In: IEEE/ACM International Workshop on Augmented Reality,
+pp. 85–94 (1999)
+15. Kim, K., Lepetit, V ., Woo, W.: Scalable real-time planar targets
+tracking for digilog books. Vis. Comput. 26, 1145–1154 (2010)
+16. Kim, K., Park, Y ., Woo, W.: Digilog miniature: real-time immer-
+sive, and interactive ar on miniatures. In: Proceedings of the 9th
+ACM SIGGRAPH Conference on Virtual-Reality Continuum and
+Its Applications in Industry, VRCAI ’10, pp. 161–168. ACM, New
+York (2010)
+
+=== PAGE 13 ===
+Vision-based all-in-one solution for augmented reality and its storytelling applications 429
+17. Klein, G., Murray, D.: Parallel tracking and mapping for small AR
+workspaces. In: IEEE/ACM International Symposium on Mixed
+and Augmented Reality, pp. 83–86 (2007)
+18. Lepetit, V ., Lagger, P., Fua, P.: Randomized trees for real-time key-
+point recognition. In: Proceedings of the Conference on Computer
+Vision and Pattern Recognition, pp. 775–781 (2005)
+19. Lourakis, M.A., Argyros, A.: SBA: a software package for generic
+sparse bundle adjustment. ACM Trans. Math. Softw. 36(1), 1–30
+(2009)
+20. Lowe, D.G.: Distinctive image features from scale-invariant key-
+points. Int. J. Comput. Vis. 60(2), 91–110 (2004)
+21. Newcombe, R., Davison, A.: Live dense reconstruction with a sin-
+gle moving camera. In: IEEE International Conference on Com-
+puter Vision, pp. 1498–1505 (2010)
+22. Nister, D., Stewenius, H.: Scalable recognition with a vocabulary
+tree. In: IEEE Conference on Computer Vision and Pattern Recog-
+nition, pp. 2161–2168 (2006)
+23. Pilet, J., Geiger, A., Lagger, P., Lepetit, V ., Fua, P.: An all-
+in-one solution to geometric and photometric calibration. In:
+IEEE/ACM International Symposium on Mixed and Augmented
+Reality, pp. 69–78 (2006)
+24. Scherrer, C., Pilet, J., Fua, P., Lepetit, V .: The haunted book.
+In: International Symposium on Mixed and Augmented Reality,
+pp. 163–164 (2008)
+25. Skrypnyk, I., Lowe, D.: Scene modelling, recognition and tracking
+with invariant image features. In: IEEE/ACM International Sym-
+posium on Mixed and Augmented Reality, pp. 110–119 (2004)
+26. Taketa, N., Hayashi, K., Kato, H., Noshida, S.: Virtual pop-up
+book based on augmented reality. In: Symposium on Human Inter-
+face 2007, Held as Part of HCI International 2007. Lecture Notes
+in Computer Science, pp. 475–484. Springer, Berlin (2007)
+27. Wagner, D., Schmalstieg, D.: Artoolkitplus for pose tracking on
+mobile devices. In: Proceedings of 12th Computer Vision Winter
+Workshop (CVWW’07), pp. 139–146 (2007)
+28. Wu, C.: SiftGPU: A GPU: a GPU implementation of
+scale invariant feature transform (SIFT) (2007). http://cs.unc.
+edu/~ccwu/siftgpu
+Kiyoung Kim received his B.S. in
+the Department of Computer Sci-
+ence from the Chung-Ang Univer-
+sity, Seoul, Korea, in 2003 and his
+M.S. in the Department of Infor-
+mation and Communications (DIC)
+from the Gwangju Institute of Sci-
+ence and Technology (GIST),
+Gwangju, Korea, in 2004. In 2012,
+he received Ph.D. in DIC from
+GIST. The work regarding this pa-
+per was done while he pursued his
+Ph.D. Now he works for Qualcomm
+Research Austria Research Center
+GmbH. His research interests in-
+clude 3D computer vision for augmented reality, 3D object tracking,
+computer graphics, and HCI.
+Noh-young Park received the B.S.
+degree in Computer Engineering
+from the Korea Aerospace Univer-
+sity (KAU), Seoul, Korea, in 2011.
+He is working toward the MS de-
+gree in Graduate School of Cul-
+ture and Technology (GSCT), Ko-
+rea Advanced Institute of Science
+and Technology (KAIST), Daejeon,
+Korea. His research interests in-
+clude 3D computer vision-based ob-
+ject tracking, Augmented Reality
+(AR), and human computer interac-
+tion (HCI).
+Woontack Woo received his B.S.
+in Electronics Engineering from
+Kyungpook National University in
+1989 and his M.S. in Electron-
+ics and Electrical Engineering from
+POSTECH in 1991. In 1998, he re-
+ceived his Ph.D. in Electrical Engi-
+neering Systems from University of
+Southern California (USC). In 1999,
+as an invited researcher, he joined
+Advanced Telecommunications Re-
+search (ATR), Kyoto, Japan. From
+2001 to 2012, he served as a Pro-
+fessor in the School of Information
+and Communications (SIC) and Di-
+rector of Culture Technology Institute (CTI) at Gwangju Institute of
+Science and Technology (GIST), Gwangju, Korea. Since 2012, he is
+a Professor in the Graduate School of Culture Technology (GSCT) at
+Korea Advanced Institute of Science and Technology (KAIST), Dae-
+jeon, Korea. His research interests include 3D Computer Vision for
+ubiComp, HCI, DigiLog X, Context-Aware Mixed and Augmented
+Reality (CAMAR), Culture Technology (CT), etc.

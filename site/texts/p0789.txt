@@ -1,0 +1,399 @@
+
+=== PAGE 1 ===
+A Multi-view Camera Tracking for Modeling of
+Indoor Environment
+Kiyoung Kim and Woontack Woo
+GIST U-VR Lab.
+Gwangju 500-712, S.Korea
+{kkim,wwoo}@gist.ac.kr
+Abstract. In this paper, we propose a method to track a multi-view
+camera for modeling indoor environment without calibration patterns.
+A multi-view camera is more convenient for modeling background or
+objects in speed and usage than expensive 3D scanner. However it re-
+quires a good initial pose and motion of a multi-view camera because
+the initial pose has an eﬀect on overall accuracy. Thus, we use structural
+constraints of a multi-view camera and coplanar calibration pattern to
+provide a good initial poses. Then, we estimate camera motion by cal-
+culating rigid-body transformation between corresponding 3D points in
+each point clouds set. Finally we perform bundle adjustment in order to
+optimize all poses of the camera. Since it gives absolute camera motion in
+a room without scene constraints, the proposed technique is more useful
+than conventional pose estimation for modeling indoor environment. The
+proposed method can be used to accurately augment virtual objects.
+1 Introduction
+Camera calibration is the process that determines the relation between a world
+coordinate system and a camera coordinate system [1]. The relation is repre-
+sented by camera parameters, and enables us to rectify images and reconstruct
+3D background [2]. Especially, the pose of a camera including position and ori-
+entation plays an important role in registering initial point clouds for modeling
+indoor environment with a multi-view camera [3].
+Many researchers have proposed various camera calibration algorithms in
+order to obtain camera parameters accurately. Tsai proposed two-step optimiza-
+tion algorithm that exploits an accurate non-coplanar pattern called Tsai’s grid
+[1]. It is known as the ﬁrst algorithm to consider radial coeﬃcient of a lens distor-
+tion. However, a precise right angle pattern is required to get the correct results.
+Zhang [4], Sturm [5], etc., overcame this constraint by using homograpies of
+several images (more than three). Zhang proposed a ﬂexible calibration method
+with a coplanar pattern for a desktop vision system (DVS) [4]. Calibration can
+be done by capturing feature points in a coplanar pattern at diﬀerent positions.
+However, it requires several images in order to obtain accurate results [4].
+The process of obtaining extrinsic parameters, which determine pose of a
+camera, with calibration patterns is inconvenient in modeling of indoor environ-
+ment. The accuracy of camera poses largely depends on how precise calibration
+K. Aizawa, Y. Nakamura, and S. Satoh (Eds.): PCM 2004, LNCS 3331, pp. 288–297, 2004.
+c© Springer-Verlag Berlin Heidelberg 2004
+
+=== PAGE 2 ===
+A Multi-view Camera Tracking for Modeling of Indoor Environment 289
+pattern is. Practically, it is diﬃcult to make a calibration pattern with the re-
+quired precision. In fact, it is more diﬃcult than camera calibration because it
+uses only one image [6].
+In this paper, we propose a method to track a multi-view camera for mod-
+eling of indoor environment without calibration patterns. Since the initial pose
+of a multi-view camera has an eﬀect on overall accuracy, we use structural con-
+straints of a multi-view camera to iteratively optimize an initial pose of a camera
+with known calibration pattern. This gives the absolute camera position in the
+indoor environment. Based on the initial position, we estimate camera motion
+by calculating rigid-body transformation between corresponding 3D points in
+each point clouds set. Finally, we apply bundle adjustment in order to optimize
+all poses of the camera. Thus, we can know the absolute motion of the camera
+in a room.
+The proposed method provides a good initial pose with respect to a user-
+deﬁned orientation in indoor environment. Since it only uses point clouds, it
+does not need calibration pattern to track a multi-view camera. It is useful for
+registration in an indoor environment object modeling, and it can be used to
+accurately augment virtual objects.
+This paper is organized as follows: Camera model and the rigid-body trans-
+formation are introduced in Chapter 2. The method to ﬁnd the initial pose and
+estimate motion by using 3D homographies is explained in Chapter 3. Then we
+show the experimental results of a proposed method in Chapter 4. We present
+the conclusion and future work in Chapter 5.
+2 Camera Model and Rigid-Body Transformation
+In a world coordinate system, a point, M =[ X,Y,Z ]T , is projected onto m =
+[u, v]T in image plane by projection matrix P following simple pinhole camera
+model. Projection matrix consists of the product between intrinsic parameters
+and extrinsic parameters [2]. It is 3 × 4 matrix which has 11 degree of freedom.
+α
+
+
+u
+v
+1
+
+ = P
+
+
+X
+Y
+Z
+1
+
+,P = A [Rt ] (1)
+where, α is an arbitrary scale factor, R i sa3 × 3 rotation matrix and t =
+[tx,t y,t z]T is 3 × 1 translation matrix. [Rt] is a transformation matrix between
+a world coordinate system to a camera coordinate system. A is a special matrix
+composed of intrinsic parameters which shape is as follows.
+A =
+
+
+−fku fku coth θu 0
+0 −fk vsin θ v0
+00 1
+
+ (2)
+where, f is a focal length, ku and kv are horizontal and vertical scale factors,
+respectively. (uo,vo) is a principal point where z axis meets image plane. θ
+
+=== PAGE 3 ===
+290 K. Kim and W. Woo
+represents the angle between X and Y axis in retinal plane. In practice, θ is
+almost 90 degree, thus fkucot θ becomes 0 and sin θ has 1 value, ideally. In
+the 3D space, camera motion can be represented as sequential transformations.
+Change of coordinate system in the 3D space can be rigid-body transformation,
+4 × 4 homography. Its homogeneous representation is shown in equation (3).
+Lj = Hi→jLi =
+[
+Ri→j ti→j
+01
+]
+Li (3)
+where, Hi→j indicates a homography including rotation and translation matrices
+which transform Li coordinate system to Lj coordinate system.
+3 Pose Optimization and Motion Estimation
+3.1 Initial Pose Optimization
+We introduce the pose optimization method of a multi-view camera. The pro-
+posed method uses structure constraints of a multi-view camera. Coplanar pat-
+tern is used in determining orientation of a world coordinate system. Practically,
+the pose estimation with general calibration algorithm using coplanar pattern
+makes considerable errors. We found that the reconstructed shape of a multi-
+view camera with general camera calibration methods is much diﬀerent from its
+original one shown in Fig. 1 (a), (b). We propose the optimization algorithm
+reducing those errors and overall procedure is shown in Fig. 1 (c). A multi-view
+camera is an extension of a general stereo camera. It has more than 2 lenses
+in one camera body. Generally, the poses of those lenses are determined with a
+small displacement error through lens alignment process in the factory. Initial
+(a)
+ (b)
+ (c)
+Fig. 1. Calibration error and overall procedure for optimizing poses of inner lenses (a)
+original shape of camera (3 lenses: top, left, right) (b) reconstructed shape of camera
+by general camera calibration (c) overall procedure for reducing calibration errors
+
+=== PAGE 4 ===
+A Multi-view Camera Tracking for Modeling of Indoor Environment 291
+Fig. 2. Multi-view camera structure and displacement of inner lenses
+displacements, then, were tested by using several calibration algorithms. Finally,
+manufacturers provide optimal intrinsic parameters and baselines so that it is
+possible to give disparity map. The important thing we focus on is that the
+distance among lenses are preserved whenever the camera is moving. We use
+displacement error including translation and rotation error as a cost function
+shown in equation (4).
+Rerror =
+L−1∑
+i=0,i⁄=j
+‖ri,j − Ri,j‖,T error =
+L−1∑
+i=0,i⁄=j
+‖Gi,j − Si,j‖
+/bracehtipupleft /bracehtipdownright/bracehtipdownleft /bracehtipupright
+E = Rerror + αTerror
+(4)
+where, L denotes combination number between lenses. α is a scale factor. Gi,j
+and Ri,j are ideal translation and rotation matrix between ith lens and jth lens,
+respectively. Si,j and ri,j is experimental translation and rotation matrix ob-
+tained by camera calibration between ith lens and jth lens. Rerror is quaternion
+operation.
+Fig. 2 shows a displacement of a multi-view camera.Ti and Tj is extrinsic pa-
+rameters matrix of ith and jth lenses, respectively. And, Di→j is transformation
+matrix between each lens in a camera coordinate system.Wi→j is transformation
+matrix between each lens in a world coordinate system.
+Since the displacement of each lens is preserved in a world coordinate system,
+we can estimate extrinsic parameters of other lenses if we know the extrinsic
+parameter of a reference lens.
+[
+´Lj = Wi→j ´Li
+~Tj = TiWi→j
+]
+,W i→j =
+[
+RTi −RTi ti
+01
+]
+Di→j (5)
+where, Di→j is ideal transformation including [Rt] in a camera coordinate sys-
+tem. [Riti] is extrinsic parameters matrix ofith lens. We deﬁne the homography
+between ith lens and jth lens as Wi→j.
+When all lenses are located on the same plane and theirZ-axis directions are
+parallel, Di→j can be represented as the simple form which has only translation
+
+=== PAGE 5 ===
+292 K. Kim and W. Woo
+values.
+Wi→j =
+[
+RTi −RTi ti
+01
+]
+Di→j =
+[
+RTi −RTi ti
+01
+][
+I3×3 −IT3×3ti→j
+01
+]
+(6)
+After estimating extrinsic parameters of other lenses, an overall optimization
+which minimizes calibration error must be performed. A cost function used in
+here is shown in equation (7).
+~E =
+L−1∑
+i=0
+‖TiWiX − TjX‖, OptimizeTi =
+[
+Ri ti
+01
+]
+(7)
+where, Tj is the transformation matrix of jth lens obtained by general camera
+calibration. TiWi represents estimated Tj, and X is the feature point in a world
+coordinate system. The proposed method is especially robust when the distance
+between the calibration pattern and a camera is far.
+3.2 Direct Computation of Motion
+The motion of a multi-view camera can be represented by rigid-body transforma-
+tion. We calculate 4× 4 homographies, called rigid-body transformation matrix,
+by using corresponding points of each point clouds without any calibration pat-
+tern. Overall ﬂow of algorithm is shown in Fig. 3. In Fig. 3, Ai and Bi are the
+2D corresponding points in each image. We can get depth values of Ai and Bi
+because we have several lenses. Since a multi-view camera cannot guarantee a
+perfect disparity map, we need the process to eliminate invalid points from the
+corresponding point set. Then, we get full 3D corresponding points from two im-
+ages. Using these matched points, we can calculate rigid-body transformation.
+We exploit direct technique proposed by K.Arun to calculate homography [7].
+(a)
+ (b)
+Fig. 3. Overall procedure to obtain 4 × 4 homography
+We exploit direct technique proposed by K.Arun to calculate homography
+[7]. Given two point clouds {ai,b i} in 3D, 4 × 4 homography including rotation
+
+=== PAGE 6 ===
+A Multi-view Camera Tracking for Modeling of Indoor Environment 293
+matrix and translation vector between each point cloud can be achieved through
+following steps. We use Levenberg − Marquat non-linear optimization method
+to reﬁne the results.
+Step 1. Compute centers of each point cloud and vectors.
+ai = 1N
+N∑
+i=0
+ai, ~ai = ai − ai,bi = 1N
+N∑
+i=0
+bi, ~bi = bi − bi (8)
+Step 2. Compute H matrix.
+H =
+∑
+i
+
+ ~ai,x~bi,x ~ai,x~bi,y ~ai,x~bi,z~ai,y~bi,x ~ai,y~bi,y ~ai,y~bi,z
+~ai,z~bi,x ~ai,z~bi,y ~ai,z~bi,z
+
+ (9)
+Step 3. Compute the SV D(Singular Value Decomposition) of H = USV T .
+Step 4. Find R = VU T and Compute Det(R)=1 .
+Step 5. Find t =( b − R · ~a).
+Step 6. Minimize R and t by using Levenberg − Marquat
+Error = ‖(R · ai + t) − bi‖2 (10)
+We obtain the [Rt] matrix through above procedure without calibration pat-
+terns. The last step is called bundle adjustment [10]. In this step, we optimize
+all poses of cameras using the cost function deﬁned in equation (11).
+~E =
+L−1∑
+i=0
+‖TiWiX − TjX‖, OptimizeTi =
+[Ri ti
+01
+]
+(11)
+where, M is the total number of images taken from a multi-view camera,aj,i,b j,i
+is corresponding points between ith and jth point clouds.
+4 Experimental Results and Analysis
+We use digiclops, IEEE 1394 multi-view camera, to obtain images and point
+clouds. Digiclops exploits CCD sensor, ICX 084AK, and its focal length is 6mm
+[8]. Especially, it has 3 lenses on the same plane, shown in Fig. 4(a), and its Z
+axis direction is parallel. Initially, we perform a Tsai’s camera calibration with
+the non-coplanar pattern to achieve intrinsic parameters of each lens exactly. Fig.
+4 shows the structure of digiclops and the calibration pattern. The calibration
+pattern gives orientation of a world coordinate system and feature points.
+The displacement error function ofdigiclops deﬁned in Chapter 3.1 is shown
+in (12). If we get optimized extrinsic parameters, then error is almost 0.
+{Terror = ‖Sr,t − Gr,t‖ + ‖St,l − Gt,l‖ + ‖Sr,l − Gr,l‖
+Rerror = ‖Rt − Rr‖ + ‖Rr − Rl‖ + ‖Rl − Rt‖ (12)
+
+=== PAGE 7 ===
+294 K. Kim and W. Woo
+(a)
+ (b)
+Fig. 4. Experimental setup (a) digiclops (b) calibration pattern
+(a)
+ (b)
+Fig. 5. Results of optimizing pose with increasing distance (a) Terror (b) Rerror
+where, Rerror is quaternion operation. Gr,l is ideal values related to the distance
+between left lens and right lens shown in Fig. 4. Sr,l is experimental values
+related to the distance between left lens and right lens calculated by Tsai’s
+camera calibration. Experimental results are shown in Fig. 5. Proposed method
+reduces calibration error eﬀectively.
+In order to measure an accuracy of camera motion, we perform experiments
+using synthetic data implemented in OpenGL space. Equation (13) is errors we
+measure.
+Error =
+M∑
+i=0
+‖(R · ai + t) − bi‖2, NormalizedError (NE )= ErrorM (13)
+where, Error is the sum of all pixel errors which are diﬀerences be-
+tween destination points {bi} and transformed source points {R · ai + t}.
+NormalizedError (NE ) is the mean error of each pixel. The simulation results
+are shown in Fig. 6. Fig. 6 (a) shows initial two point clouds. Fig. 6 (b) shows
+the results after applying [Rt] to source points. Error is under 0.001mm. Fig. 6
+(c) shows Error and NE when the number of points is increasing.
+We also apply our algorithm to real environment. We use well-known
+RANSAC (Random Sample Consensus) method to ﬁnd out 2D corresponding
+points from two images [9].
+
+=== PAGE 8 ===
+A Multi-view Camera Tracking for Modeling of Indoor Environment 295
+(a)
+ (b)
+ (c)
+Fig. 6. Accuracy of rigid-body transformation (a) initial two point clouds (b) after
+ﬁtting (c) errors as number of points is increasing
+(a)
+ (b)
+ (c)
+Fig. 7. Camera moving along Z axis (a) scene with cameras and point cloud (b) top
+view of motion (c) errors with translation along Z-axis from reference position
+(a)
+ (b)
+ (c)
+Fig. 8. Real scene experiment (a) original 2D image (b) before ﬁtting two point clouds
+(c) after ﬁtting two point clouds by obtained transformation
+First, we move a multi-view camera along Z-axis (back-ward movement) by
+using accurate cart that enables us to move the camera alongZ-axis exactly. We
+check a camera position per 50 mm movement. Fig. 7 (a), (b) show the camera
+motion in 3D space. Virtual cameras are represented as a circle. As expected,
+
+=== PAGE 9 ===
+296 K. Kim and W. Woo
+the motion follows Z axis. And the Error and NE are shown in Fig. 7(c). In
+this case, M is 120 points and NE is below 50 mm.
+Second, we extend our experiment which estimates an arbitrary camera move-
+ment. The results are shown in Fig. 8. Fig. 8 (a) shows a starting scene. We move
+a camera by hand and capture point clouds at two diﬀerent positions. Fig. 8 (b)
+shows two point clouds before applying transformation matrix. Fig. 8 (c) shows
+two point clouds after applying transformation matrix.
+5 Conclusions and Future Work
+We proposed a method to optimize camera poses with coplanar pattern and es-
+timate motion for modeling indoor environment. The proposed method provides
+optimal starting position of a multi-view camera by using structural constraints.
+And camera motion is obtained by calculating homography between the corre-
+sponding points of each point clouds. In the experiment, we showed the simula-
+tion results and motion estimation results in the real environment. According to
+results, we can get registered point clouds of whole room environment by moving
+a multi-view camera. In order to improve accuracy, it is necessary to guaran-
+tee robust dense disparity estimation algorithm and obtain more corresponding
+points exactly. As future works, we consider full modeling of rooms or objects by
+using proposed method. The proposed technique can be extended to Augmented
+Reality, for accurately augmenting virtual objects, or Robot Vision.
+Acknowledgements. This work was supported in part by the Ministry of Infor-
+mation and Communication (MIC) through the Realistic Broadcasting Research
+Center at GIST, and in part by MIC through Next Generation PC Project at
+GIST.
+References
+1. R. Tsai, ”A versatile camera calibration technique for high-accuracy 3d machine vi-
+sion metrology using oﬀ-the-shelf tv cameras and lenses,” IEEE Journal of Robotics
+and Auto-mation, vol. 3, no. 4, pp. 323-344, 1987.
+2. Richard Hartley and Andrew Zisserman, ”Multiple View Geometry in computer
+vision”, 2003.
+3. S. Kim, E. Chang, C. Ahn and W. Woo, ”Image-based Panoramic 3D Virtual
+Environment using Rotating Two Multi-view Cameras,” IEEE Proc. ICIP2003,
+vol. 1, pp. 917-920, 2003.
+4. Z. Zhang, ”Flexible camera calibration by viewing a plane from unknown orienta-
+tions,” ICCV99, vol. 1, pp. 666-673, 1999.
+5. Peter Sturm, Steve Maybank, ”On Plane-Based Camera Calibration: A General
+Algorithm, Singularities, Applications”, Proceedings of the IEEE Conference on
+Computer Vision and Pattern Recognition, Fort Collins, USA, pp. 432-437 June,
+1999. 6.
+6. P. Sturm, ”Algorithms for Plan-Based Pose Estimation”, Proc. Computer Vision
+and Pattern Recognition, vol.1, pp.706-711, 2002.
+
+=== PAGE 10 ===
+A Multi-view Camera Tracking for Modeling of Indoor Environment 297
+7. K.S. Arun, T. S. Huang, and S. D. Blostein, ”Least-squares ﬁtting of two 3-D point
+sets,” IEEE Trans. Pattern Anal. Machine Intell., vol. PAMI-9, no. 5, pp.698-700,
+1987.
+8. Point Grey Research Inc., http://www.ptgrey.com, 2002.
+9. M. Fischler and R. Bolles, ”Random Sample Consensus: a Paradigm for Model Fit-
+ting with Application to Image Analysis and Automated Cartography”, Commun.
+Assoc. Comp. Mach., 24:381-395, 1981.
+10. B. Triggs, P. McLauchlan, R. Hartley and A. Fitzgibbon, ”Bundle Adjustment - a
+Modern Synthesis”, Springer Lecture Notes on Computer Science, Springer Verlag,
+1883:298-375, 2000.

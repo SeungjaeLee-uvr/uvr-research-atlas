@@ -1,0 +1,272 @@
+{
+  "p0017": {
+    "status": "downloaded",
+    "attempts": [
+      {
+        "url": "https://seonjikim.com/papers/inbox/affine-spaces/paper.pdf",
+        "final_url": "https://seonjikim.com/papers/inbox/affine-spaces/paper.pdf",
+        "content_type": "application/pdf",
+        "bytes": 749921,
+        "result": "downloaded"
+      }
+    ],
+    "pdf_path": "pdfs/p0017_2026_Spatial_Affordance-Aware_Affine_Transformation_Between_Heterogeneous_Spaces_for_Mixed_Reality_R.pdf",
+    "text_path": "texts/p0017.txt",
+    "pages": 9,
+    "sha256": "eb1b15016d3df952d2e302a9648b0211db33298507654f3a26b751509e490264",
+    "url": "https://seonjikim.com/papers/inbox/affine-spaces/paper.pdf",
+    "text_characters": 62561,
+    "title_validation": {
+      "passed": true,
+      "longest_title_fraction": 1.0,
+      "title_position": 475,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "author_metadata": {
+      "title": "Spatial Affordance-Aware Affine Transformation Between Heterogeneous Spaces for Mixed Reality Remote Collaboration",
+      "abstract": "We propose a spatial affordance-aware affine transformation method between heterogeneous spaces for continuous multi-object matching in shared mixed reality spaces. While previous redirection and spatial mapping approaches utilize physical objects and walkable areas, a critical gap remains in enabling continuous mapping between dissimilar physical environments that supports both precise object alignment and seamless locomotion in a shared space. Our method structurally segments heterogeneous spaces into interaction zones and constructs affine patches based on object adjacency and facing configuration, enabling continuous correspondence. We evaluate our method using a dataset of paired dissimilar spaces and demonstrate that, unlike conventional grid-based methods, our approach achieves broader spatial alignment and richer object matching. The results show that our method can serve as an effective mapping framework for shared environments requiring semantic continuity and structural coherence across diverse real-world spaces.",
+      "source_url": "https://seonjikim.com/paper.html?id=affine-spaces",
+      "match": 1.0
+    }
+  },
+  "p0020": {
+    "status": "downloaded",
+    "attempts": [
+      {
+        "url": "https://seonjikim.com/papers/inbox/vr-zen-garden/paper.pdf",
+        "final_url": "https://seonjikim.com/papers/inbox/vr-zen-garden/paper.pdf",
+        "content_type": "application/pdf",
+        "bytes": 2971703,
+        "result": "downloaded"
+      }
+    ],
+    "pdf_path": "pdfs/p0020_2026_VR_Zen_Garden_Designing_a_Virtual_Environment_for_Stress_Relief.pdf",
+    "text_path": "texts/p0020.txt",
+    "pages": 2,
+    "sha256": "ad9a2d2f90cf94d49e1a7fb396fc78d9b950e453f44e0d9de537e86967e8c652",
+    "url": "https://seonjikim.com/papers/inbox/vr-zen-garden/paper.pdf",
+    "text_characters": 9185,
+    "title_validation": {
+      "passed": true,
+      "longest_title_fraction": 1.0,
+      "title_position": 5,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "author_metadata": {
+      "title": "VR Zen Garden: Designing a Virtual Environment for Stress Relief",
+      "abstract": "We propose VR Zen Garden, a virtual reality application designed to support stress relief and meditation through interactive spatial soundscapes. The system enables users to create personalized auditory environments by combining two key interactions: object placement, which spatializes sound-emitting objects, and sand pattern raking, which modulates sound properties through visual patterns. These inputs are processed by the Sound Spatializer and the Metaphoric Sound Mixer, allowing users to intuitively shape immersive 3D soundscapes in real time. VR Zen Garden offers an engaging and embodied approach to mindfulness, highlighting the potential of sound-driven design in immersive wellness applications.",
+      "source_url": "https://seonjikim.com/paper.html?id=vr-zen-garden",
+      "match": 1.0
+    }
+  },
+  "p0041": {
+    "status": "downloaded",
+    "attempts": [
+      {
+        "url": "https://seonjikim.com/papers/inbox/architectural-elements/paper.pdf",
+        "final_url": "https://seonjikim.com/papers/inbox/architectural-elements/paper.pdf",
+        "content_type": "application/pdf",
+        "bytes": 3874671,
+        "result": "downloaded"
+      }
+    ],
+    "pdf_path": "pdfs/p0041_2025_Architectural_Elements_Augmentation_from_2D_Artworks_for_Spatial_Experience_of_AR_Exhibition.pdf",
+    "text_path": "texts/p0041.txt",
+    "pages": 2,
+    "sha256": "a6da7ed9e645f1a4c7482f754542ef321d0daab8ded9053e52b1d6e7ed6fe279",
+    "url": "https://seonjikim.com/papers/inbox/architectural-elements/paper.pdf",
+    "text_characters": 13012,
+    "title_validation": {
+      "passed": true,
+      "longest_title_fraction": 1.0,
+      "title_position": 5,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "author_metadata": {
+      "title": "Architectural Elements Augmentation from 2D Artworks for Spatial Experience of AR Exhibition",
+      "abstract": "We present a spatial augmentation system designed for augmented reality exhibition experiences, focusing on the immersive reinterpretation of two-dimensional artworks. Existing AR exhibition applications primarily augment content related to the artwork, but fall short of its architectural elements, which are crucial for integrating the artwork into the viewer's surrounding space and enabling immersive spatial alignment. This study proposes a spatial augmentation approach that takes an artwork image as input, generates floor patterns and architectural 3D models through 2D and 3D model generation pipelines, and semantically aligns and augments them in the physical space. This spatial augmentation intends to enhance viewer engagement and perceived presence by maintaining spatial coherence between virtual and real space. By activating architectural surfaces as part of the experience, the system repositions AR exhibitions as spatial narratives rather than conventional overlay-driven displays.",
+      "source_url": "https://seonjikim.com/paper.html?id=architectural-elements",
+      "match": 1.0
+    }
+  },
+  "p0059": {
+    "status": "downloaded",
+    "attempts": [
+      {
+        "url": "https://seonjikim.com/papers/inbox/human-scene/paper.pdf",
+        "final_url": "https://seonjikim.com/papers/inbox/human-scene/paper.pdf",
+        "content_type": "application/pdf",
+        "bytes": 723007,
+        "result": "downloaded"
+      }
+    ],
+    "pdf_path": "pdfs/p0059_2025_Human-Scene_Interaction_Data_Generation_with_Virtual_Environment_using_User-Centric_Scene_Graph.pdf",
+    "text_path": "texts/p0059.txt",
+    "pages": 2,
+    "sha256": "e9e12c44f97903697da9a1b40107b96dcb124a3d49cc6f1ac6a5bca244bd4482",
+    "url": "https://seonjikim.com/papers/inbox/human-scene/paper.pdf",
+    "text_characters": 13057,
+    "title_validation": {
+      "passed": true,
+      "longest_title_fraction": 1.0,
+      "title_position": 5,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "author_metadata": {
+      "title": "Human-Scene Interaction Data Generation with Virtual Environment using User-Centric Scene Graph",
+      "abstract": "We present a new approach using virtual reality to capture human-scene interaction data within 3D environments. Traditional methods required costly physical setups with real furniture, making it difficult to collect both interaction and 3D scene data comprehensively. Our solution implements a user-centric scene graph with a hierarchical structure that captures both user interactions and 3D scene elements. The resulting dataset contains real human interaction data, dynamic scene information, synthetic sensor data, and scene graph annotations. This work provides a foundation for developing mixed reality experiences using 3D scene graphs with human interaction data.",
+      "source_url": "https://seonjikim.com/paper.html?id=human-scene",
+      "match": 1.0
+    }
+  },
+  "p0029": {
+    "status": "downloaded",
+    "attempts": [
+      {
+        "url": "https://seonjikim.com/papers/inbox/mutual-space/paper.pdf",
+        "final_url": "https://seonjikim.com/papers/inbox/mutual-space/paper.pdf",
+        "content_type": "application/pdf",
+        "bytes": 1270223,
+        "result": "downloaded"
+      }
+    ],
+    "pdf_path": "pdfs/p0029_2025_Mutual_Space_Representation_Standardization_for_Mixed_and_Augmented_Reality_Remote_Collaboratio.pdf",
+    "text_path": "texts/p0029.txt",
+    "pages": 4,
+    "sha256": "15c8ad2f39ad6ec8f3d0c8099d4fde75e2e988aaecad02c337eab357c2771890",
+    "url": "https://seonjikim.com/papers/inbox/mutual-space/paper.pdf",
+    "text_characters": 27124,
+    "title_validation": {
+      "passed": true,
+      "longest_title_fraction": 1.0,
+      "title_position": 5,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "author_metadata": {
+      "title": "Mutual Space Representation Standardization for Mixed and Augmented Reality Remote Collaboration",
+      "abstract": "This paper proposes a mutual space representation to support remote collaboration in mixed and augmented reality environments. To achieve high immersion and coexistence in MAR remote collaboration, a mutual space based on heterogeneous physical spaces that can be commonly utilized by collaborating participants is required. Although previous studies have proposed various spatial matching and modifying methods to overcome spatial heterogeneity, their different representations have made their integrated use in real-world scenarios difficult. To overcome these limitations, this paper proposes a mutual space representation standard that includes the representation of physical space, matching space, and collaboration context required for mutual space generation and management. We expect that the proposed standards will serve as a foundation for seamlessly applying solutions accumulated in academia to industrial systems, thereby providing users with a more immersive and coexistent MAR remote collaboration experience.",
+      "source_url": "https://seonjikim.com/paper.html?id=mutual-space",
+      "match": 1.0
+    }
+  },
+  "p0086": {
+    "status": "downloaded",
+    "attempts": [
+      {
+        "url": "https://seonjikim.com/papers/inbox/experience-graph/paper.pdf",
+        "final_url": "https://seonjikim.com/papers/inbox/experience-graph/paper.pdf",
+        "content_type": "application/pdf",
+        "bytes": 211209,
+        "result": "downloaded"
+      }
+    ],
+    "pdf_path": "pdfs/p0086_2024_Experience_Graph_using_Spatio-Temporal_Scene_Data_for_Replaying_Mixed_Reality_Interaction.pdf",
+    "text_path": "texts/p0086.txt",
+    "pages": 2,
+    "sha256": "418dd151a30386294318839f8e3077fe7271693671e759b2c43d0e33a19c857a",
+    "url": "https://seonjikim.com/papers/inbox/experience-graph/paper.pdf",
+    "text_characters": 13935,
+    "title_validation": {
+      "passed": true,
+      "longest_title_fraction": 1.0,
+      "title_position": 5,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "author_metadata": {
+      "title": "Experience Graph using Spatio-Temporal Scene Data for Replaying Mixed Reality Interaction",
+      "abstract": "This study proposes an experience graph, a mixed reality experience replaying method for recording and replaying spatially adaptive interaction in a mixed reality environment. Many MR immersive interactions are experienced in a space different from the original recorded space, so it is important to adaptively experience the interaction in the local space. Prior work on scene generation or adaptive object placement addressed collision and mismatch in local spaces, but did not consider how space-dependent interactions change and how the resulting experience is transformed. This study structures spatial information and dependent interactions into an experience graph and proposes a spatially adaptive replay method that minimizes interaction deformation. Recorded interactions are evaluated quantitatively through loss rate and transformation rate, and replayed interactions are evaluated qualitatively through user experiments. The study ultimately reflects indicators important to user experience in the experience graph to support immersive spatial MR experiences that can be actively recorded and shared beyond the limitations of time and space.",
+      "source_url": "https://seonjikim.com/paper.html?id=experience-graph",
+      "match": 1.0
+    }
+  },
+  "p0095": {
+    "status": "downloaded",
+    "attempts": [
+      {
+        "url": "https://seonjikim.com/papers/inbox/object-cluster/paper.pdf",
+        "final_url": "https://seonjikim.com/papers/inbox/object-cluster/paper.pdf",
+        "content_type": "application/pdf",
+        "bytes": 1730386,
+        "result": "downloaded"
+      }
+    ],
+    "pdf_path": "pdfs/p0095_2024_Object_Cluster_Registration_of_Dissimilar_Rooms_Using_Geometric_Spatial_Affordance_Graph_to_Gen.pdf",
+    "text_path": "texts/p0095.txt",
+    "pages": 10,
+    "sha256": "36e8baa942ee869a4f448d6808e21a342d0759c7ebdf4cd58f66f22ecca67840",
+    "url": "https://seonjikim.com/papers/inbox/object-cluster/paper.pdf",
+    "text_characters": 55813,
+    "title_validation": {
+      "passed": true,
+      "longest_title_fraction": 1.0,
+      "title_position": 5,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "author_metadata": {
+      "title": "Object Cluster Registration of Dissimilar Rooms Using Geometric Spatial Affordance Graph to Generate Shared Virtual Spaces",
+      "abstract": "We propose Object Cluster Registration using Geometric Spatial Affordance Graph to support user interaction with multiple objects in a shared space generated from two dissimilar rooms. Previous research on generating a shared virtual space from dissimilar real spaces has only reflected individual object information and aimed at maximizing the area of the shared space. This led to limited interactions that relied on singular object affordances while neglecting the usability and effectiveness of the generated shared spaces. The proposed method considers the relationship between objects based on facing formation, extracts optimal object-cluster pairs, and aligns dissimilar rooms when generating shared virtual spaces. In evaluation with multi-cluster space pairs, applying object-cluster registration with geometric spatial affordance graph preserved object correlations more effectively without significantly reducing shared space size.",
+      "source_url": "https://seonjikim.com/paper.html?id=object-cluster",
+      "match": 1.0
+    }
+  },
+  "p0120": {
+    "status": "downloaded",
+    "attempts": [
+      {
+        "url": "https://seonjikim.com/papers/inbox/bring-store/paper.pdf",
+        "final_url": "https://seonjikim.com/papers/inbox/bring-store/paper.pdf",
+        "content_type": "application/pdf",
+        "bytes": 416030,
+        "result": "downloaded"
+      }
+    ],
+    "pdf_path": "pdfs/p0120_2022_Bring_Store_in_My_Room_AR_Store_Authoring_System_for_Spatial_Experience_in_Mobile_Shopping.pdf",
+    "text_path": "texts/p0120.txt",
+    "pages": 3,
+    "sha256": "ea9bd1e10a0dbb1e399781fa9226a8b580c40e205d9654ff4c9a9bfdebf56945",
+    "url": "https://seonjikim.com/papers/inbox/bring-store/paper.pdf",
+    "text_characters": 13377,
+    "title_validation": {
+      "passed": true,
+      "longest_title_fraction": 1.0,
+      "title_position": 5,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "author_metadata": {
+      "title": "Bring Store in My Room: AR Store Authoring System for Spatial Experience in Mobile Shopping",
+      "abstract": "We propose an AR store authoring system that enables users to customize a physical space to promote spatial experience in mobile AR shopping. Current AR shopping research mainly enhances the shopping experience by presenting virtual items in the user's space. However, since stores and products are inseparable in creating a holistic shopping experience, we aim to encompass both elements. Instead of simply augmenting a whole store, this study introduces a space-adaptive AR store that divides a virtual store into multiple sections and places them onto physical space according to labeled surfaces. This prototype mobile application is intended to deliver a complete spatial shopping experience by allowing users to customize stores in their own space and ultimately attach store experience to the AR shopping system.",
+      "source_url": "https://seonjikim.com/paper.html?id=bring-store",
+      "match": 1.0
+    }
+  },
+  "p0124": {
+    "status": "downloaded",
+    "attempts": [
+      {
+        "url": "https://seonjikim.com/papers/inbox/translider/paper.pdf",
+        "final_url": "https://seonjikim.com/papers/inbox/translider/paper.pdf",
+        "content_type": "application/pdf",
+        "bytes": 1238110,
+        "result": "downloaded"
+      }
+    ],
+    "pdf_path": "pdfs/p0124_2022_TranSlider_User-Controlled_Augmented_Content_Presence_Visualization_in_AR_Collaboration.pdf",
+    "text_path": "texts/p0124.txt",
+    "pages": 4,
+    "sha256": "90f57ad14cbd246ee5cbb610d9d2006dffeb6a5c8cde9075b027b321f58fbbe2",
+    "url": "https://seonjikim.com/papers/inbox/translider/paper.pdf",
+    "text_characters": 19904,
+    "title_validation": {
+      "passed": true,
+      "longest_title_fraction": 1.0,
+      "title_position": 5,
+      "method": "normalized title substring or contiguous title fragment >= 0.72 within first PDF page; short titles require exact match"
+    },
+    "author_metadata": {
+      "title": "TranSlider: User-Controlled Augmented Content Presence Visualization in AR Collaboration",
+      "abstract": "We present a user interface method called TranSlider, designed for AR collaboration with the concept of customized visualization of user-selected augmented content. In AR, virtual content is augmented on top of the real world, so collaborating users are inevitably exposed to diverse and overlapping information layers. Because human recognition capacity is limited, overloaded information can burden understanding and make it difficult to manipulate occluded objects. To solve this issue, we designed TranSlider to let users control the presence of augmented content by making it transparent or highlighted based on interaction. The prototype includes UI components, a manipulation function, and a network-connected collaboration module, and its applicability was verified through a preliminary interview.",
+      "source_url": "https://seonjikim.com/paper.html?id=translider",
+      "match": 1.0
+    }
+  }
+}

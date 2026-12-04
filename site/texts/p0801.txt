@@ -1,0 +1,436 @@
+
+=== PAGE 1 ===
+Introduction of ‘ubiHome’ Testbed
+Seiie Jang, Choonsung Shin, Yoosoo Oh, and Woontack Woo 
+GIST U-VR Lab. 
+Gwangju 500-712, S.Korea 
+ 
+{jangsei,cshin,yoh,wwoo}@gist.ac.kr 
+ 
+ABSTRACT  
+This paper introduces ‘ubiHome’ which is a testbed for apply ing 
+ubiComp-enabling technologies to smart home environments. 
+‘ubiHome’ guarantees benefits in various senses. Firstly , 
+‘ubiHome’ provides distributed computing environments where 
+contexts are directly  exchanged between S ensors and S ervices 
+without any centralized context-managing server in most smart 
+home environments. Secondly , ‘ubiHome’ manages user 
+conflictions by  exploiting user’s priority in term s of context. 
+Finally, ‘ubiHome’ provides a personalized service that 
+autonomously takes appropriate action by  exploiting an 
+individual’s situation rather than general conditions applicable to 
+all users. We illustrate the usefulness of ‘ubiHom e’ by  
+implementing a number of sensors and applications that have 
+been prototyped using the ubi-U CAM. We also demonstrate how 
+such a ‘ubiHome’ can support the investigation of important 
+research challenges in the area of ubiquitous computing. 
+Keywords: ubiHome, Distributed Context Management, 
+Conflict Management, Personalized Service. 
+ 
+1. INTRODUCTION 
+Many people are fam iliar with the concept of ubiquitous 
+computing (ubiComp) and consider  it as a paradigm to innovate 
+our everyday life in the near future. W e expect that ubiCom p-
+enabling technology  will bring a lot of changes in daily  life. 
+Especially, most research that has been conducted on ubiquitous 
+computing and context-aware envi ronments has  concentrated on 
+convenient services for users at hom e. This is because most 
+people spend more time at home than in any other place. However, 
+it is true that home automation technologies have not been widely  
+adopted in resident environm ents because users hesitate to use 
+complicated or unfam iliar technologies. However, the ubiComp-
+enabling technology, hiding away  the complexity  from users and 
+providing simpler interaction with technology , will be at the core 
+of home environments. 
+In this paper, we introduce ‘ ubiHome’ which is a testbed for 
+applying ubiComp-enabling technol ogies to home environments. 
+As shown in Figure 1, ‘ubiHome’ consists of various ubiSensors 
+and ubiServices that are bas ed on unified context-aware 
+application model (ubi-UCAM) [1 ]. A ubiSensor is responsible 
+for detecting the change in situa tion of users or environments and 
+                                                                 
+  This work was supported in part by GIST and Samsung 
+Electronics Co., in Korea 
+then providing preliminary  contexts in the form of 5W1H (Who, 
+What, Where, When, Why and How) to all ubiServices. Examples 
+include ubiKey [2], ubiFloor [3][4], SpaceSensor [5], ubiTrack [6], 
+RFID Sensor [7][8], etc. A ubiSe rvice takes appropriate actions 
+according to a final context based on user-specified conditional 
+contexts. Exam ples include c-M P (context-bas ed M edia P layer) 
+[1], c-M ail checker (context-bas ed eM ail cheker) [2], TMCS 
+(Tangible Media Control Sy stem) [7][8], cPost-it (Context-based 
+Post-it) [9][10], ubiTV, etc. 
+‘ubiHome’ guarantees benefits in various senses. Firstly , 
+‘ubiHome’ provides distributed computing environments where 
+contexts are directly exchanged between ubiSensors and 
+ubiServices without any  centralized context-managing server in 
+most smart home environments. This enables a ubiSensor or 
+ubiService to easily  join (withdraw) to (from) ‘ubiHome’. 
+Secondly, ‘ubiHom e’ m anages us er conflictions by  exploiting 
+user’s priority in term s of contex t. User confliction is a situation 
+that several users access the same service at the s ame time so that 
+the service cannot take any  action. If confliction occurs, the 
+ubiService will react to the user who has the highest priority  
+among others. Finally, ‘ubiHome’ provides a personalized service 
+that autonom ously takes appropriate action by  exploiting an 
+individual’s situation rather than general conditions applicable to 
+all us ers. This  is  becaus e us ers with a GUI are able to specify 
+their conditional context to trigger an individual service. 
+ 
+Figure 1: ‘‘ubiHome’’ Testbed 
+This paper is organized as follow: In section 2, we briefly 
+introduce the infras tructure, ubi-UCAM , implementing 
+‘ubiHome’ testbed. We show examples of ubiSensors and 
+
+=== PAGE 2 ===
+ubiServices that are working in ‘ubiHome’ in section 3. Finally , 
+the conclusion and future works are discussed in section 4. 
+2. ubi-UCAM: Unified Context-aware 
+Application Model 
+Several sensors and services in  ‘ubiHome’ are based on ‘ubi-
+UCAM’, a unified context-aware application m odel, which can 
+used to implement ubiComp-enabl ed home environments [1] [2]. 
+The unified context is  user-centric information in terms or 5W1H 
+(Who, W here, W hen, W hat, How, and W hy). This  depicts “a 
+certain us er (W ho) is ”, “ in a certain location (Where)”, “in a 
+certain time (When)”, “paying attention to a certain object/service 
+(What)”, “ representing a certain  expression with phy sical signs 
+(How)”, or “because of a certain intention or em otion (W hy)”. 
+The ubi-UCAM consists of two ma in blocks, namely , ubiSensor 
+and ubiService. A ubiSensor generates a prelim inary context. 
+Then, ubiSensors distribute the resulting preliminary  context to 
+ubiServices through networking m odules. A ubiService y ields the 
+integrated context by  merging preliminary  contexts from a set of 
+ubiSensors, and generates the final context by  refining the 
+integrated context with the current s tate of ubiS ervice. Finally, a 
+ubiService triggers personalized services according to the final 
+context based on user-specified conditional context. In addition, 
+ubiServices exchange final contexts  in order to trigger services 
+without conflicts. 
+ubiService
+ubiSensor
+Preliminary
+Context
+ubiSensor
+ubiService
+Final Context
+(Structured Context)
+Preliminary
+Con text
+(Structured
+Context)
+Prelim inary
+Con text
+Preliminary
+Con text
+ 
+Figure 2: ubi-UCAM architecture 
+ 
+3. ‘ubiHome’ Testbed 
+3.1 Implemention of ubiSensors 
+In ‘ubiHome’, ubiSensor is responsible for detecting the change in 
+situation of users or environmen ts and then providing preliminary 
+contexts in the form of 5W1H to  all ubiServices. The ubiSensors, 
+e.g. ubiKey, ubiFloor, SpaceSensor, and ubiTrack are described in 
+the following.  
+• ubiKey [2] 
+The ubiKey  uses portable m emory to generate the user identity  
+(Who) and entry /exit time (When). Each user brings ubiKey  that 
+contains user’s profile such as identity , and list of favorite 
+services. 
+ 
+ User Identification
+User IdentificationUser Identification  
+(a) (b) (c) 
+Figure 3: u biKey; (a) S ystem (b) Example of User 
+Identification (c) Application of ubiKey 
+• ubiFloor[3][4] 
+The ubiFloor, where on/off sensors are attached per 2cm * 5cm 
+space, determines user’s position (Where) by sensing the pressed 
+sensors; detects user’s identity  by analy zing his walking pattern 
+(Who); and also generates time (When). 
+Sensor
+Block 1
+Sensor
+Block 1
+Sensor
+Block 1
+Sensor
+Block 1
+Sensor
+Block 1
+Buffer 1
+Buffer 1
+Buffer 1
+Buffer 1
+Buffer 1
+DeMuxA
+DeMuxA
+Micro
+processor
+Select
+signal
+Sensor
+Block 1
+Sensor
+Block 2
+Sensor
+Block 16
+Sensor
+Block 17
+Sensor
+Block 18
+Buffer 1
+Buffer 2
+Buffer 16
+Buffer 17
+Buffer 18
+.
+.
+.
+.
+.
+.
+.
+.
+data
+DeMuxA
+DeMuxB
+Micro
+processor
+B u ffe r
+G r ou nd
++5V
+Sensor
+1 C e l l  st ru ct u r e
+- - - - -
+- - - - -
+- - - - -
+12 t ile s
+T o  1 buf f e r
+T o  1 5 0 -p in  c onnec t o r
+S m ar t-f lo o r  st r u ct u r e
+S i m p l e  O N /O F F  s w it c h
+S i m p l e  O N /O F F  s w it c h
+(a) (b) 
+ 
+(c) 
+Figure 4: ubiFloor; (a) Sy stem (b) One Cell of ubiFloor (c) 
+Example of ubiFloor 
+• SpaceSensor[5] 
+The SpaceSensor using a 3D cam era analyzes hand/body gestures 
+(How) and time (When) . The movement of gestures can be 
+tracked by observing how the touched position moves through 3D 
+virtual boxes surrounding a user. 
+ubi-
+UCAM
+(1)
+(2)
+(3)
+(4)
+ 
+(a) (b) 
+Figure 5: SpaceSensor; (a) System (b) 3D boxes surrounding a 
+user 
+•ubiTrack [6] 
+The ubiTrack, with IR transmitters attached every  90cm * 90cm  
+region on the ceiling, tracks a user carrying PDA with IR receiver 
+(Where). In addition, ubiTrack al so provides user profiles (Who), 
+stored on the PDA, to services only if permitted by the user. 
+
+=== PAGE 3 ===
+IR Transmitters
+IR Receiver 
+in PDA
+90cm
+90cm
+270cm
+120cm
+89C2051 controller89C2051 controller
+TX2TX2--433 RF module433 RF module
+IR receive moduleIR receive module
+9V battery9V battery
+IR transmitterIR transmitter
+89C2051 controller89C2051 controller
+RX2RX2--433 RF module433 RF module
+Max 232 Max 232 
+9V battery9V battery
+IR receiverIR receiver  
+(a) 
+ 
+(b) (c) 
+Figure 6: u biTrack; (a) S ystem (b) Layout of I R receivers (c) 
+Example of ubiTrack 
+• RFID Sensor [7][8] 
+RFID Sensor, where RFID tags are attached to daily  objects and 
+an RFID reader is installed under a table in living room, detects 
+the identity of the object (W hat) or URL linking inform ation 
+related to the object (Where).  
+ 
+(a) (b) 
+Figure 7: RFID Sensor; (a) RF  Reader and antenna (b) RFID 
+tags attached to objects 
+• SofaSensor, IR and Web Camera [2] 
+The SofaSensor, where three on/off sensors are embedded in 
+couch, determines the pose of the body (How), standing up/sitting 
+down, and time (When). In addition, the IR sensor and Web 
+Camera detects whether someone is  at the door or not. Therefore, 
+it provides the image of the pers on at the door (What), and time 
+when someone touches IR sensor (When). 
+Sofa Sensor Sofa Sensor IR Sensor IR Sensor Web CameraWeb Camera  
+Figure 8: SofaSensor, IR Se nsor and We b Came ra in 
+‘ubiHome’ 
+3.2 Implementation of ubiServices 
+In ‘ubiHome’, ubiService provide s residents with personalized 
+services according to us er’s context. The ubiS ervices, e.g. c-M P, 
+TMCS, cPost-it, ubiTV are decscribed in the following. 
+• c-MP (context-based Media Player)[1][2] 
+The c-MP is a media play er providing user-centered services by  
+exploiting the context such as user’s identity (W ho), user’s 
+location (Where), time (When), ge sture (How), object for movie 
+player (What) and user’s intention to control movie player (Why). 
+For exam ple, after a res ident enters a living room with ubiKey , 
+he/she sits down on a sofa in front of the TV. Then, a ubiS ervice 
+menu automatically appears on the m onitor. If the resident selects 
+movie play er from  the m enu, the c-M P dis plays a list of movie 
+titles with user-wise history . When the resident rises from  his/her 
+sofa, c-MP automatically pauses the movie. If he/s he comes back 
+and sits down within 30 seconds from the kitchen for snacks or 
+beverages, c-MP resumes the movie. While, he/she does not come 
+back in 30 seconds or goes out of ‘ubiHome’, c-MP saves the 
+paused status and time and automatically stops. The resident can 
+control the movie play er by his/her gestures as well as by remote 
+controller. For example, he/she can increase volumes by raising a 
+right hand up and decrease volumes by  putting it down. He/she 
+can enlarge screen size by raising a left hand up and les sen screen 
+size by putting it down. 
+User I dent ity
+M ovie T itle State
+ 
+Figure 9: Personalized Interface of c-MP 
+• TMCS(Tangible Media Control System)[7][8] 
+TMCS is a tangible user interface providing intuitive way s to 
+access and control digital m edia contents with identity  (What) of 
+object such as CD, picture, and movie title. It offers personalized 
+contents to a user by  utilizing th e user context such as user’s 
+identity and profile (W ho). For exam ple, a m ovie play s 
+automatically when a resident puts the cas e of the m ove on the 
+table. He controls the digital media content, e.g. Play, Pause, Stop, 
+Fast forward, Rewind, and Increas e/Decrease Volume by rotating 
+RFID-enabled object ins tead of a remote controller. In addition, 
+TMCS prohibits a resident to pl ay the movie which the resident 
+has no right of watching, e.g. a child tries to watch adult m ovie in 
+home.  
+ 
+  
+(a) (b) 
+Figure 10: Implemented TMCS ; (b ) Tan gible Med ia Ob ject 
+and Controller 
+
+=== PAGE 4 ===
+ • cPost-it (Context-based Post-it)[9] [10] 
+The cPo st-it is in formation-sharing system allowing 
+residents to share various types of media data with PDA by 
+exploiting context su ch as th e u ser’s id entity (W ho), 
+location (Where), tim e (W hen), an d o bject’s id entity 
+(What). For exam ple, when  a resi dent carry ing PDA 
+approaches the TV containing augmented information such 
+as personal notes, vi deo m anuals, and t oday’s program , 
+cPost-it provides the resident with personalized information 
+such as retrieving parts of the inform ation according to 
+user’s id entity an d classifyin g the information by 
+exploiting time or user profile about information of interest 
+entities. In  ad dition, cPo st-it g uarantees to  k eep the 
+individual notes and to share personalized messages among 
+just group members between husband and wife. Because all 
+messages are categorized into three parts; ‘Personal’, 
+‘Group’, and ‘Al l’, i t provi des resi dents wi th proper 
+messages according to the access right which the resident 
+will specify. 
+ 
+Figure 11: Implemented cPosit-it 
+•ubiTV Service[11] 
+The ubiTV is m ultimedia service th at resolves service conflicts 
+among multi-residents. The ubiTV autom atically select a channel 
+and volume level according to res ident’s preferences. However, if 
+there are two more residents who are going to watch a TV, ubiTV 
+detects service conflict that they  want to s ee different channel or 
+program at the same time. Then, ubiTV is  adjusted to the resident 
+who has the more priority over others.  
+User A
+ubiCouch
+Remote 
+controllers
+ubiSensors
+ubiTV service
+Network
+Body gesture location Service control 
+ubiTrack
+User B
+ User C
+Preliminary context
+ 
+Figure 12: Implemented ubiTV 
+4. Conclusion 
+In this paper, we have introdu ced ‘‘ubiHome’’ which is a testbed 
+for apply ing ubiComp-enabling technologies by means of 
+enumerating various sensors a nd services. ‘ubiHome’ provides 
+convenient services by  exploiting resident-centric context, i.e. 
+identity, location, time, gesture, etc. W e m ake a sum mary of 
+‘ubiHome’ as follows:  
+Home Environment of Ubiquitous Sensors and Services:  
+Because all sensors and service are implemented according to ubi-
+UCAM, ‘ubiHome’ provides distributed computing environments 
+where contexts are directly exchanged between S ensors and 
+Services without any centralized context-managing server in most 
+smart home environmen ts. This shows that all com puting 
+resources are pervas ive in daily  life and allows  a us er to acces s 
+them anywhere at any time. 
+Home Environment of Intelligence : ‘ubiHome’ can be aware of 
+resident’s context such as “a certain us er (Who) is”, “in a certain 
+location (Where)”, “in a certain time (When)”, “pay ing attention 
+to a certain object/s ervice (W hat)”, “ representing a certain 
+expression with phy sical s igns (How)”, or “because of a certain 
+intention or em otion (W hy)” to appropriately  react to each 
+residents. Also, ‘ubiHome’ re solves service confliction by  
+exploiting user’s priority in terms of context.  
+Home Environment of User-centric Service: ‘ubiHome’ provides 
+a personalized service that aut onomously takes appropriate action 
+by exploiting an individual’s situation rather than general 
+conditions applicable to all users. 
+REFERENCES 
+[1] S.Jang, and W.Woo, “ubi-UCAM: A Unified Context-Aware 
+Application Model for ‘ubiHome’”, LNAI 2680, pp.178-189. 
+(2003) 
+[2] Y.Oh, W.Woo, “A unified Application Service Model for 
+‘ubiHome’ by Exploiting Intelligent Context-Awareness”, 
+2nd International Symposium on Ubiquitous Computing 
+Systems (UCS 2004) 
+[3] S.Lee and W. Woo, “THE INTERACTIVE DANCING 
+FLOOR: THE SMART FLOOR PLAYS MUSIC, ” 
+WIAMIS03, pp. 328-331. (2003)  
+[4] J.Yoon, S.Lee, W.Woo, and J. Ry u, "The User Identification 
+System Using Walking Pattern over the ubiFloor," 
+ICCAS2003, pp. 1046-1050. (2003)  
+[5] D.Hong, and W .Woo, “ SpaceSensor:Real-Time Gesture 
+Tracking for I-NEXT,” International Conference on 
+Artificial Reality and Telexisitence( ICAT03), paper ISSN 
+1345-1278, pp. 95-99. (2003)  
+[6] S.Jung and W. Woo, “UbiTr ack: Infrared-based user 
+Tracking Sy stem for indoor environment,” International 
+Conferece on Artificial Reality  and Telexisitence( ICAT04), 
+paper ISSN 1345-1278, pp. 506-509. (2004) 
+[7] S.Jang, N.Zhang, W. Woo, “Tangible Media Play er with 
+embedded RF tags,” International Conference on Human - 
+Computer Interaction (HCII03), pp. 666-670. (2003) 
+[8] SJ.Oh, W.Woo, "Manipulating m ultimedia contents with 
+Tangible Media Control," LNCS (ICEC), Vol.3166, pp. 57-
+67. (2004) 
+[9] S.Jang, S.  L ee, W.  Woo, “Digital Message Sharing Sy stem 
+in Public Places,” UbiComp03, pp. 177-178. (2003) 
+[10]  S.Jang, S.Lee, and W .Woo, “ cPost-it: Context-based 
+Information Sharing System,” LNCS(MIPS03), Vol.2899, pp. 
+352-363. (2003) 
+[11] C.Shin and W.Woo, “Conflic t Resolution Method using 
+Context His tory for Context-aware Applications ”, in 
+Workshop of Pervasive 2005. 

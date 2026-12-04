@@ -1,0 +1,1186 @@
+
+=== PAGE 1 ===
+Task Breakpoint Generation using Origin-Centric Graph
+in Virtual Reality Recordings for Adaptive Playback
+Selin Choi , Dooyoung Kim , Taewook Ha , Seonji Kim , and Woontack Woo
+Task Breakpoint
+Coarse
+Fine
+Fine: Propeller Assembly Coarse: Propeller x4 Assembly
+Time
+Frame: n
+(A) Task Recording (B) Task Breakpoint Generation
+Origin-Centric Graph
+Fig. 1: The figure illustrates how tasks are recorded in VR and segmented into fine and coarse units through task breakpoint generation.
+(A) shows the recording of a drone assembly process using the STSG and the construction of the OCG. (B) presents the result of task
+breakpoint generation: the pink marker indicates a fine breakpoint, such as the completion of assembling a single propeller, while the
+yellow marker indicates a coarse breakpoint, such as the completion of assembling all four propellers as a single unit.
+Abstract— We propose a method for generating task breakpoints based on anOrigin-Centric Graph (OCG)to segment goal-oriented
+activity recordings into task units for adaptive playback in Virtual Reality (VR) environments. With the development of Augmented
+Reality (AR)/VR head-mounted displays (HMDs), research on adaptive tutorials and authoring tools has become active, but existing
+task segmentation methods mainly rely on manual annotation or are restricted to 2D video which limits their applicability to 3D VR
+contexts. In our approach, assembly scenarios with clearly defined task boundaries are recorded using a structured spatio-temporal
+scene graph (STSG), and the OCG is employed to track changes in the central object and the formation of new groups, thereby
+generating task breakpoints automatically. A user study collected user-perceived task breakpoints to establish ground truth (GT), and
+comparison with the algorithm-detected breakpoints demonstrated high agreement and confirmed accuracy in supporting adaptive
+playback. The proposed task segmentation method provides a foundation for dynamically adjusting VR playback according to user
+proficiency and progress, with potential for extension into automatic timeline segmentation systems for diverse VR recordings.
+Index Terms—Virtual Reality, Spatial Recording, Adaptive Playback, Spatio-Temporal Scene Graph, Task Segmentation.
+1 INTRODUCTION
+As spatial computing technology emerges as the next-generation media,
+the importance of spatial video, which records and replays experiences
+in 3D beyond traditional 2D screen viewing, is increasing. Spatial
+video recorded in Virtual Reality (VR) environments allows users to
+explore scenes in three dimensions from various angles and distances,
+unlike 2D video constrained to fixed viewpoints. Moreover, it provides
+immersive 1:1 scale experiences as if users are physically present, mak-
+ing it applicable in a wide range of learning contexts from everyday
+tasks to professional activities [8, 17]. With advances in head-mounted
+• Selin Choi is with KAIST UVR Lab. E-mail: selin.choi@kaist.ac.kr
+• Dooyoung Kim is with KAIST KI-ITC ARRC. E-mail:
+dooyoung.kim@kaist.ac.kr
+• Taewook Ha is with KAIST UVR Lab. E-mail: tw.ha@kaist.ac.kr
+• Seonji Kim is with KAIST UVR Lab. E-mail: seonji.kim@kaist.ac.kr
+• Woontack Woo is with KAIST UVR Lab, KAIST KI-ITC ARRC. E-mail:
+wwoo@kaist.ac.kr
+Manuscript received xx xxx. 201x; accepted xx xxx. 201x. Date of Publication
+xx xxx. 201x; date of current version xx xxx. 201x. For information on
+obtaining reprints of this article, please send e-mail to: reprints@ieee.org.
+Digital Object Identifier: xx.xxxx/TVCG.201x.xxxxxxx
+displays (HMDs) enabling precise tracking of user actions, adaptive
+playback tailored to individual proficiency and performance speed
+has become feasible [18]. Supporting such adaptive learning requires
+segmenting spatial video into meaningful task units hierarchically struc-
+tured according to how users perceive tasks, similar to chapter-based
+segmentation in online video. However, existing task recording and
+tutorial approaches require manual segmentation, demanding exces-
+sive time and effort, and most automatic segmentation methods are
+limited to 2D video and thus hard to apply to 3D spatial video. There-
+fore, to effectively utilize spatial video, it is necessary to structurally
+record spatio-temporal information of task processes and develop a
+hierarchical segmentation method that can adaptively respond to learner
+performance.
+Recently, tutorial systems that provide guidance or feedback through
+spatial video recording using VR/Augmented Reality (AR) HMDs
+have been actively studied [29, 43, 44, 46]. In particular, adaptive
+playback features that enable section repetition or speed adjustment
+according to the user’s skill level or task progress are being vigorously
+developed, mainly focusing on VR/AR-based systems that respond in
+real time to task execution [2, 14, 15, 18, 25, 32, 51]. However, most of
+these systems require manual segmentation of task units or stepwise
+recording, which incurs high cost and time. While humans naturally and
+arXiv:2603.07627v1  [cs.HC]  8 Mar 2026
+
+=== PAGE 2 ===
+effectively learn complex tasks by dividing them into fine and coarse
+units [35,36], existing video segmentation studies [3,11] and automatic
+tutorial generation studies [37,38,48] segment tasks only at the smallest
+action unit, limiting meaningful fine/coarse segmentation. Additionally,
+most existing automatic segmentation methods are designed based on
+RGB and depth images [37,38], making it difficult to effectively extract
+meaningful task units in VR environments where user’s viewpoints can
+freely change and interactions occur in real time. To enable automatic
+task segmentation in VR, it is essential to adopt a new approach that
+records spatial, object, user, and interaction data in a structured manner
+and applies hierarchical analysis to extract task units.
+We propose a method that applies a scene graph-based VR recording
+approach to capture spatial videos of goal-oriented tasks with adaptive
+playback capabilities, and utilizes anOrigin-Centric Graph (OCG)to
+automatically generate task breakpoints. A task breakpoint is defined
+as a temporal boundary that segments a task interval into a meaningful
+unit. This study focuses on assembly scenarios with relatively clear
+task distinctions. Through a preliminary study, criteria and decisive
+information for users’ recognition of task units were collected, and it
+was shown that adaptive playback of assembly tasks requires segmenta-
+tion not only into single processing units but also into fine and coarse
+units. To effectively represent user-object interactions over time, a data
+structure was designed based on a spatio-temporal scene graph (STSG)
+that uses nodes containing six degrees of freedom (6DoF) information
+of objects and hands, enabling precise expression of user actions and
+task status. Furthermore, an OCG was proposed to capture assembly
+structures and hierarchical changes, and a technique was developed
+to automatically generate task breakpoints by comparing OCG with
+STSG, thereby segmenting tasks into fine and coarse units. Finally,
+a post-processing step reflecting user action completion was added
+to refine the automatically generated task units to better align with
+user-perceived task intervals.
+We conducted an evaluation to verify the effectiveness of the pro-
+posed task segmentation algorithm based on task breakpoint generation.
+Two assembly task videos with different levels of complexity (bicycle
+and drone), recorded by VR experts, were used. We compared user
+experiment data (n=24 ) where task breakpoints were identified as
+ground truth (GT) against the breakpoints automatically generated by
+our algorithm. Through DBSCAN clustering, fine and coarse GT break-
+points were determined from participants’ responses, and using the time
+ranges reported by participants as criteria, we calculated the detection
+accuracy and timing errors of our proposed task segment detecting algo-
+rithm. The detection of fine breakpoints showed high accuracy, with an
+overall F1 score of 0.98, while coarse breakpoints demonstrated stable
+performance with an overall F1 score of 0.90. These results indicate that
+the proposed algorithm detects task breakpoints consistent with user
+perception with high accuracy, demonstrating reliable segmentation
+performance for adaptive playback. Additionally, post-experiment in-
+terviews confirmed that participants could experience the recorded VR
+tasks immersively. Taken together, these findings suggest that meaning-
+ful task structure can be reliably inferred directly from VR interaction
+recordings, establishing a practical foundation for adaptive playback
+without requiring manual annotation. This evaluation confirms that our
+VR recording approach can effectively generate breakpoints necessary
+for adaptive playback through an initial task segmentation process,
+enabling immersive VR task recording experiences.
+The contributions of this work are threefold. First, we propose a
+STSG-based VR recording method that enables recording of spatial
+videos for adaptive playback. Our method can automatically record
+VR videos segmented into task units generating task breakpoints as
+long as the VR content provides basic object and interaction informa-
+tion, without requiring additional sensors. Second, we propose a data
+structure that effectively represents hierarchical information required
+for adaptive playback by utilizing the STSG to capture user-object in-
+teractions and the OCG to capture assembly structure changes. Finally,
+we present an algorithm that automatically generates breakpoints to
+segment task units necessary for adaptive playback, and we demon-
+strate through user experiments that it accurately segments task units.
+By using the proposed VR recording system, spatial videos can be
+automatically and hierarchically segmented into tasks without manual
+effort, significantly reducing the time and labor required for creating
+goal-oriented learning content. Specifically, it reflects hierarchical
+structures as perceived by general users, capturing both fine and coarse
+units, enabling effective use for adaptive playback. Moreover, since the
+system uses information already available in existing VR content, it can
+be extended beyond tutorial videos to various domains and contribute
+to cost-effective generation of spatial videos with adaptive playback
+capabilities.
+2 BACKGROUND
+2.1 VR/AR Tutorial
+Existing tutorial systems for VR and AR environments primarily fo-
+cus on providing instructions to users or supporting learning through
+feedback on task outcomes [15,43,44,51]. However, in domains where
+user actions and postures are critical or task structures are complex,
+it is essential to observe the sequence of actions continuously over
+time [9, 47, 52]. For example, in tasks that involve handling small com-
+ponents or tool operations, pre-recorded, demonstration-based tutorials
+are effective, and related research has been actively conducted [4,5,47].
+Recording-based tutorials allow experts to capture demonstrations and
+replay them spatially in VR so that users can follow along [6, 7, 46].
+They also provide the benefit of repeated playback, enabling learners
+to review specific segments as needed. Such recording functionality in
+AR/VR can continuously capture user movements and environmental
+context in three dimensions, and replay them from multiple perspec-
+tives, thereby offering a more intuitive and effective learning experience
+than traditional instructor-based tutorials [8, 17].
+Nevertheless, recording-based tutorials pose the drawback that the
+learner’s pace may not match the playback speed, forcing users to
+repeatedly search for relevant segments. This issue becomes even more
+pronounced in VR spatial video, which contains diverse 3D information.
+Consequently, there is a growing need for adaptive replay techniques
+that support repeated segment review and playback control according to
+learners’ progress and performance [2, 14, 25, 32]. Recent studies have
+explored methods such as automatically pausing playback according
+to task progress [46] or adaptively adjusting tutoring elements [18].
+However, these approaches typically require experts to manually record
+each task step or to segment demonstrations into meaningful units,
+leaving task segmentation a core challenge that still demands significant
+manual effort.
+2.2 Task Segmentation for Adaptive Playback
+In adaptive playback systems, temporal segmentation plays a crucial
+role when considering factors such as task flow and learning pace.
+Segmented steps help learners more easily understand and effectively
+master complex procedures. In the field of computer vision, extensive
+research has been conducted on action recognition and segmentation
+based on 2D video [3, 11]. However, most approaches focus on indi-
+vidual action units, insufficiently capturing the relationships between
+actions. In learning scenarios such as recording-based tutorials, where
+the contextual continuity between steps is essential, modeling such rela-
+tionships becomes critical. To address this limitation, recent approaches
+have employed graph-based structures to model inter-action relation-
+ships for more systematic analysis [1,22,30]. In AR, methods have been
+proposed to segment video sequences or live streams into task units to
+generate and update instructional documents [37, 38, 48]. Nonetheless,
+these approaches remain largely limited to 2D video, failing to capture
+the diversity of user perspectives and motion, and focusing primarily
+on single action units rather than effectively segmenting the overall
+task structure. In short, while automated segmentation techniques have
+advanced steadily in 2D video, efforts that leverage 3D spatial data are
+still scarce.
+As discussed above, prior research has largely remained focused on
+segmenting individual action units, which does not adequately reflect
+the complete structure of tasks. Yet learning processes are inherently
+complex and hierarchical, making simple unit-level segmentation in-
+sufficient. Research in cognitive science and psychology demonstrates
+that people naturally organize goal-directed behavior hierarchically,
+
+=== PAGE 3 ===
+distinguishing between fine and coarse units and recognizing the signif-
+icance of transition points [35, 36]. Building on these insights, many
+studies have proposed segmenting tasks into meaningful fine and coarse
+units at critical transition points, applying such segmentation to auto-
+matic instruction generation and to improving the efficiency of hu-
+man–computer interaction [34]. Moreover, AR research has visualized
+causal relationships between higher-level event units and fine-grained
+interaction units, showing that each unit plays a distinct role and exerts
+different effects on learning [20]. Thus, structuring goal-oriented tasks
+hierarchically provides a foundation for recording not only sequential
+steps but also higher-level goals and their constituent substeps.
+2.3 Spatial Video Recording
+Previous research on VR recording has focused on storing behavioral
+data, gaze, and user input to support experiment replication and behav-
+ioral analysis [19, 21]. However, such approaches have not sufficiently
+captured fine-level details such as task execution processes or object
+state changes. For example, some work has recorded spatial design
+processes to allow users to navigate timelines [31], but these efforts
+concentrated only on spatial aspects and could not comprehensively
+represent user actions. Other studies have proposed authoring environ-
+ments that simplify the creation of AR, VR, or video content through
+single-shot demonstrations [5], or methods that automatically gener-
+ate AR tutorials from recorded data [29]. Yet these approaches rely
+heavily on physical sensors for task segmentation, resulting in low
+reproducibility. Therefore, a more comprehensive recording method is
+required—one that can capture all information necessary for both user
+actions and task execution, supported by a structured storage format
+that clearly reflects task composition.
+VR spatial video, when analyzed solely through image-based meth-
+ods, cannot capture user–object interactions or changes in object-to-
+object relationships. This limitation highlights the need for a representa-
+tion that structurally encodes user actions and task states within 3D data.
+Spatio-temporal scene graphs provide such a framework, representing
+spatial data over time by modeling the relationships between objects and
+environments, which is advantageous for tracking task progress [22,39].
+Nonetheless, prior work has primarily focused on the spatial relation-
+ships of large objects, leaving fine-level object-to-object relations in
+scenarios such as assembly underrepresented [23, 24, 45]. Although
+state graphs have been proposed to capture assembly states [43, 44],
+they primarily address object states and do not incorporate contin-
+uous user actions or interactions. Similarly, research has modeled
+user–environment–object interactions in 3D environments [28], but the
+focus on generating short action snippets limits their utility as compre-
+hensive task recording methods. Consequently, to effectively record
+tasks and hierarchically segment them into fine and coarse units, a holis-
+tic recording approach is required—one that integrates user actions,
+object properties, and task structures.
+3 METHODOLOGY
+In this study, we propose a method to automatically generate a task-
+segmented VR recording by applying an OCG-based breakpoint gener-
+ation to the STSG of a VR expert’s task performance. We also proposed
+a VR recording method that extracts user hand movements, object state
+changes, and object-to-object interactions at each frame, and stores
+them in an integrated scene graph representation. Based on this repre-
+sentation, an algorithm segments the task into fine and coarse units. The
+scene graph accurately records relationships such as user grasp/release
+of objects, object connections, and tool operations. The recorded data
+are then processed by the algorithm to identify fine and coarse break-
+points, which are aligned with the completion of user actions. This
+ensures that frame-level object states and interaction changes are sys-
+tematically and structurally managed. We selected assembly tasks as
+representative scenarios for task-segmented spatial video recording, as
+they clearly reveal structural state changes and allow for easy assess-
+ment of task progress. The following sections first present a preliminary
+study that organizes user-defined criteria for task segmentation, and
+then describe the scene graph data structure for VR recording along
+with the OCG–based algorithm for task breakpoint generation.
+3.1 Preliminary Study
+3.1.1 Study Design and Procedures
+To design a recording and segmentation method for adaptive replay,
+we conducted a preliminary study aimed at structuring spatial video
+data and identifying criteria for meaningful video segmentation from
+the user’s perspective. The experiment used the assembly of an IKEA1
+chair as the representative scenario. The study was reviewed and
+approved by the KAIST Institutional Review Board (IRB; Protocol
+No. KH2024-180). We recruited four expert participants (age: M=
+28.5, SD=1.73 ; two females, two males) with extensive VR research
+experience and familiarity with VR interactions to record the assembly
+process in a VR environment. The assembly task was designed, with
+reference to the original instruction manual and prior work [13], to
+support both sequential and parallel assembly orders. Participants wore
+a Meta Quest 3 VR HMD2, and using a Unity-based recording system,
+their hand and object movements were captured in 6DoF at 60 frames
+per second. A one-hour training session was provided beforehand to
+ensure sufficient familiarity with the assembly procedure. The chair
+assembly videos (sec: M=123 , SD=9.2 ) recorded by the four experts
+were then utilized as spatial videos to derive task segmentation criteria
+and the information necessary for adaptive replay, under the assumption
+that general users would follow these recordings during task execution.
+In this study, a task breakpoint is defined as a moment of cogni-
+tive transition during task execution, serving as the starting point of
+meaningful segmentation units for adaptive replay. To investigate such
+breakpoints, we conducted a preliminary study with 12 general users
+(age: M=26.0 , SD=3.74 ; six females, six males) from diverse back-
+grounds, recruited from local undergraduate and graduate students
+through the official KAIST community website. Participants, whose
+VR experience ranged from complete novices to moderately experi-
+enced users, viewed four VR assembly recordings produced by experts
+and performed segmentation tasks by dividing the workflow into fine
+and coarse units. Participants were instructed to indicate subjectively
+meaningful breakpoints in the continuous recordings, marking them
+at two different levels. A coarse breakpoint was defined as a higher-
+level unit encompassing subordinate steps, typically associated with
+overall context or goal changes, while a fine breakpoint was defined as
+a lower-level unit reflecting specific detailed actions or subgoal tran-
+sitions [16, 26]. Participants wore a Meta Quest 3 headset and first
+watched each VR video in its entirety to understand the overall task
+structure. They then rewatched the same video to identify fine break-
+points, followed by coarse breakpoints. Each participant evaluated all
+four videos, and the order of presentation was counterbalanced using a
+Latin square design. After completing the segmentation tasks, partici-
+pants were interviewed about their segmentation process and criteria.
+The entire study lasted approximately 1.5 hours, and each participant
+received a $10 reward. Based on the collected fine and coarse break-
+point data and interview results, we extracted the key characteristics of
+breakpoint identification.
+3.1.2 Results and Implications
+Task Segmentation.We analyzed the collected fine and coarse break-
+point annotations along with interview responses to extract key charac-
+teristics of breakpoint recognition. Many participants commonly identi-
+fied task completion moments, particularly the completion of assembly
+actions, as meaningful breakpoints. For fine breakpoints, participants
+often perceived transitions relative to a central object rather than every
+simple connection. To bridge the gap between human perception and
+algorithmic implementation, we abstracted these observations into three
+distinct structural triggers, which form the basis of our computational
+heuristics:
+T1. Integration-based Transitions:Breakpoints were frequently
+marked when a part was connected to the central object with
+the highest number of connections in the final assembly. This
+1https://ikea.com
+2https://www.meta.com/quest/quest-3/
+
+=== PAGE 4 ===
+indicates that users perceive the integration of a component into
+the structural core as a significant milestone.
+T2. Centrality-based Transitions:Even when a part was con-
+nected sequentially to the previous a group, participants recog-
+nized a breakpoint if the connection was closer to the central
+object. This suggests that the relative hierarchical importance
+of a connection influences task segmentation.
+T3. Topology-based Transitions:When a part was connected to a
+new group rather than the existing one, the preceding step was
+identified as a breakpoint. Users viewed the formation of a new
+sub-assembly as a distinct sub-task.
+Interview results reinforced these findings, highlighting that new
+group formation and connections to central objects were regarded as
+important criteria (n=7 out of 12). Coarse breakpoints, in contrast,
+were perceived as aggregations of multiple fine units (n=10 ). Repet-
+itive fine actions that could proceed in parallel were often grouped
+into one coarse unit, and participants (n=8 ) emphasized shifts in task
+goals or overall task context as key segmentation criteria. Both fine and
+coarse breakpoints were typically aligned with the completion of an
+action, with tool-based operations (e.g., tightening, fastening) partic-
+ularly likely to mark breakpoint moments. This finding provides the
+logical basis for our behavior-based refinement process, which adjusts
+the algorithmic timestamps to match the user’s cognitive release point
+rather than the exact moment of physical contact.
+Data Structure.To develop a task-segmented recording method, it
+is necessary to move beyond simple time-based recording and instead
+employ structured representations that explicitly capture task relation-
+ships. Assembly tasks involve continuous state changes of objects and
+complex tool-based interactions over time, making frame-level STSGs
+especially suitable for capturing task progress. The preliminary study
+revealed that participants consistently marked breakpoints at the com-
+pletion of major assembly actions or tool operations, underscoring the
+importance of continuously recording user-–object interaction events
+such as grasp/release and tool manipulations. To effectively repre-
+sent sequential workflows and breakpoint transitions, a graph-based
+data structure is required that encodes user actions and interactions
+relative to central objects while capturing structural transitions around
+them. Building on these insights, we propose an STSG-based recording
+approach that represents object state changes and user—object interac-
+tions over time, enabling explicit identification of breakpoint units to
+support adaptive playback through a structured representation of task
+workflows.
+3.2 Spatio-Temporal Scene Graph for Task Recording
+Based on the findings of the preliminary study, we propose an STSG
+for data recording. The STSG is defined as Gt = (V,Et ) at each frame
+t, where V represents the set of nodes and Et denotes the set of edges.
+Unlike conventional scene graphs that primarily focus on static spatial
+proximity, our edge set Et encodes both the structural connectivity
+between objects and the functional interactions between the user’s
+hands and those objects. By capturing these distinct relationships within
+a single unified structure, the STSG records not only the relationships
+among objects but also user–object interactions, thereby providing a
+quantitative basis for detecting meaningful task breakpoints and action
+completions.
+The node set V is defined as the union of user nodes VU and ob-
+ject nodes VO (i.e., V=V U ∪VO), which are pre-assigned before the
+recording begins. The user nodes VU ={u le f t,u right } represent the
+user’s hands, where each node stores a set of 6DoF poses for 21 hand
+joints, denoted as {Ji,t}21i=1. Here, each Ji,t represents the position androtation of the i-th joint provided by the hand tracking feature of the
+Meta Quest 3 SDK. The object nodes VO ={o 1,o 2, . . . ,oN } represent
+N components and tools. Each node oi ∈V O contains static attributes
+(ID, name, and Category∈ {part,tool}) and a dynamic 6DoF pose
+updated at 60 frames per second, while the static attributes remain fixed
+after the initial assignment.
+The edges Et are defined by the Hand Adjacency Matrix, which
+represents the relationships between the user and objects, and the Ad-
+Time
+Frame: n
+(A) Spatio-Temporal Scene Graph
+ (B) Origin-Centric Graph
+O
+Fig. 2: An illustration of constructing an Origin-centric Graph by identify-
+ing the origin object from the fully assembled STSG. In (B), “O” denotes
+the origin object.
+jacency Matrix, which represents the relationships between objects.
+Each element in these matrices corresponds to the weight of an edge in
+the graph and is recorded at every frame. Specifically, the user-object
+relationship is represented by the Hand Adjacency Matrix Ht ∈R 2×N:
+Hi j,t =
+(
+1 if handiis grasping objectjat framet,
+0 otherwise, (1)
+where the two rows represent the left and right hands, respectively, and
+N is the total number of object nodes. This matrix is designed to accu-
+rately capture the moment when a user grasps an object by recording a
+value of 1 for the corresponding element when the user’s hand contacts
+an object, and 0 otherwise. Simultaneously, the relationships among the
+Ncomponents are represented by the Adjacency MatrixA t ∈R N×N :
+Ai j,t =
+
+
+
+1 if partiand partjare connected,or if tooliis manipulating partj,
+0 otherwise,
+(2)
+Eq. (2), this N×N square matrix represents the connections among all
+N components (both parts and tools) within the VR recording. Each
+element indicates whether a physical connection exists between two
+components; when parts are coupled or when a tool is in the process of
+manipulating a part, the corresponding element is marked as 1, and 0
+otherwise.
+By recording the adjacency matrices defined in Eq. (1) and Eq. (2)
+on a per-frame basis, the system can comprehensively encapsulate
+the connectivity between parts as well as tool-mediated manipulations
+occurring during the assembly task. Consequently, this approach allows
+for the systematic and structural recording of various relationships, such
+as user-object grasps, inter-part connections, and tool operations, while
+providing a quantitative basis for the explicit analysis of user behavior
+and changes in object states.
+3.3 Origin-Centric Graph
+OCG is a graph designed to represent the structural changes surround-
+ing the central object during the assembly process and to capture the
+final connectivity relationships among parts in the entire VR recording.
+As shown in Fig. 2, OCG illustrates the relationships between the origin
+object, which serves as the structural center of the assembly, and other
+objects. It is constructed offline based on the final assembly stage from
+the STSG by selecting the origin object using the Adjacency Matrix
+stored in the STSG and by calculating the shortest paths and degree
+centrality between the origin object and other nodes. Based on pre-
+liminary study results indicating that participants prioritize structural
+context when setting breakpoints and consider objects closer to the cen-
+ter more important, and supported by previous graph-theoretic analyses
+emphasizing the structural importance of central objects [27, 42], the
+OCG provides a structured representation of connectivity that reflects
+both centrality and relational importance. This origin-centered repre-
+sentation characterizes relative structural importance without imposing
+hierarchical constraints.
+Specifically, to select the origin object, we employ degree central-
+ity [12], denoted as CD(oi), which is defined based on the number of
+
+=== PAGE 5 ===
+(n-1)th connection 
+(n-1) th connection (n-1) th connection 
+n th connection 
+n th connection n th connection n th connection 
+(n-1) th connection n th connection (n-1) th connection n th connection 
+(A)-1
+(B)-1 (B)-2 (C)
+(A)-2 (A)-3
+C C C C
+CCCCC
+C CO O
+O O O
+Fig. 3: Examples of task breakpoints. (A) Parts connect to the origin object; (B) the central object is updated; (C) a new group begins. Green boxes
+indicate connections identified as breakpoints. The dark blue circle labeled “O” represents the origin object, the blue circle labeled “C” indicates the
+central object, and light blue circles represent general objects. Pink solid lines show parts assembled at the current moment, while purple solid lines
+represent parts assembled just before the current moment.
+immediate neighbors directly connected to each node. Degree centrality
+is expressed as:
+CD(oi) =deg(oi)N−1 ,(3)
+where deg(oi) is the degree of object node oi and N is the total number
+of nodes. We designate the node with the maximum degree centrality
+as the origin object, oorigin. Once the origin object is determined, the
+relative importance of the connections between the origin object and
+the other objects is quantified using the shortest path distance from the
+origin object. The weightW origin(oi)is defined as follows:
+Worigin(oi) = 11+d  oorigin,o i .(4)
+where d(oorigin,o i) represents the shortest path distance from the origin
+object node to other object node oi (note that the weight for the origin
+object is always set to 1). This formulation effectively captures the
+relative structural importance and hierarchical relationships between
+the origin object and the other objects during the assembly process.
+Figure 2 illustrates the final OCG, which depicts the connectivity
+among parts—centered on the origin object—based on the computed
+weights Worigin(oi) (see Eq. (4)). In practice, the generation of the
+OCG follows a systematic graph-analytical process to transform raw
+connectivity data into this structural importance map. First, the system
+evaluates the degree centrality (Eq. (3)) of all nodes at the final assembly
+stage to identify oorigin, which serves as the physical and logical anchor
+of the entire task. Next, using BFS [33], the system traverses the graph
+starting from oorigin to determine the shortest path distanced(oorigin,o i)
+for every node. Finally, these distances are utilized to compute the
+weights Worigin(oi) (Eq. (4)), effectively quantifying how essential
+each part is to the core assembly. All of these operations have linear
+time and space complexity O(N+E) , ensuring that the OCG can
+be generated efficiently even for complex assemblies with numerous
+components. By systematically mapping these graph-theoretic metrics,
+the STSG-based recording method is capable of capturing the dynamic
+interactions between users and objects as well as the structural changes
+occurring during the assembly process. Moreover, the introduction
+of the OCG allows for an effective representation of the assembly
+task’s connectivity based on the distance from the origin object, thereby
+facilitating adaptive playback.
+3.4 Task Breakpoints Generation
+We segment the recorded assembly task into fine and coarse units by
+generating task breakpoints that reflect the structural transition points in
+the assembly process. A fine breakpoint is defined as a temporal bound-
+ary between sequences of frames representing an atomic assembly step
+that results in a meaningful change in the graph’s topology relative
+to the origin object. Coarse breakpoints are higher-level boundaries
+formed by grouping fine units associated with atomic steps that share a
+common functional goal or central object. This hierarchical segmenta-
+tion aligns with the mental models of task completion identified in our
+preliminary study.
+Fine Breakpoint Detection. To identify fine breakpoints, the system
+monitors the Adjacency Matrix At for new assembly events (i.e., when
+Ai j,t−1 =0 and Ai j,t =1 ). A breakpoint is triggered when such a
+connection satisfies one of the following three structural rules:
+• Direct Connection to Origin (Derived from T1).A breakpoint
+is identified when an object oi or a sub-group connects directly to
+the origin object oorigin. As illustrated in Fig. 3(A), this includes
+single-to-single, group-to-single, and group-to-group scenarios
+involving the origin.
+• Central Object Update (Derived from T2).We track the cen-
+tral object ( ocenter), defined as the node within the active as-
+sembly group with the highest weight Worigin(oi) (see Eq. (4)).
+If a new connection results in an update of the central object
+(ocenter,t ̸=o center,t−1), it is identified as a structural transition
+point (Fig. 3(B)).
+• Sub-assembly Formation (Derived from T3).When a single
+object oi, previously isolated or connected within a minor group,
+connects with a new sub-group that does not yet contain the origin,
+the connection moment is designated as a breakpoint (Fig. 3(C)).
+Coarse Breakpoint Detection. We derive coarse breakpoints, which
+represent the overall flow of the task, by merging the fine breakpoints
+identified earlier. Based on the preliminary study, we merge consecutive
+fine units that share the same central object (ocenter) or involve objects
+of the same category. Specifically, for a sequence of actions involving
+the same ocenter (e.g., fastening multiple screws to a single base), the
+system selects only the final timestamp as the coarse breakpoint. In
+this manner, the resulting coarse breakpoints effectively consolidate
+parallel or repetitive tasks into a unified unit, thereby clearly reflecting
+the overall task flow and its significant transition points. This policy
+ensures that coarse breakpoints clearly reflect significant transitions
+in task goals and the broader assembly context, rather than individual
+physical connections.
+Breakpoint Refinement. In light of the preliminary study findings,
+which revealed that users perceive the completion of an operator’s
+actions as a meaningful task breakpoint, we refine the initially identified
+
+=== PAGE 6 ===
+Breakpoints(ours) Breakpoints(GT)
+0 25 50 75 100 125 150 175
+0 25 50 75 100 125 150 175
+Bicycle: Fine Breakpoints
+Bicycle: Coarse Breakpoints
+Time(s)
+Time(s)
+0 50 100 150 200 250 300 350
+0 50 100 150 200 250 300 350
+Drone: Fine Breakpoints
+Drone: Coarse Breakpoints
+Time(s)
+Time(s)
+Fig. 4: Visualization of the GT breakpoints, derived from user-identified breakpoints in drone and bicycle assembly, alongside the breakpoints
+identified by our algorithm, for both fine and coarse units.
+breakpoints to align with the termination of user actions. Since the
+STSG records the state changes on a per-frame basis, we utilize the
+Hand Adjacency Matrix Ht and user nodes VU to analyze the continuity
+of manipulation. Specifically, when a structural connection is detected
+at frame t, the system identifies the final breakpoint t f inal by searching
+for the subsequent frame where the user’s hands release the involved
+objects, signified by all relevant entries inHt returning to zero (Hi j =0 ).
+This behavior-based refinement process yields breakpoints that more
+closely match the operator’s actual perception rather than the exact
+moment of physical contact, thereby providing more intuitive task
+boundaries for adaptive playback.
+4 EVALUATION
+4.1 Study Design and Quantitative Metrics
+For the evaluation, we applied the proposed STSG-based task record-
+ing method to two assembly scenarios in VR: bicycle assembly and
+drone assembly. Two expert participants (age: 27 and 30; one female,
+one male) with prior experience in VR manipulation and interaction
+were recruited from the KAIST research community. This study was
+reviewed and approved by the KAIST IRB (No. KH2024-180). A
+one-hour training session was provided to ensure that the participants
+were sufficiently familiar with each assembly procedure. To reflect task
+complexity in the experiment, we selected the drone assembly as the
+complex task and the bicycle assembly as the simple task, considering
+structural factors such as the number of components, repetition, and
+parallelism [40]. The drone scenario involved numerous parts, repeated
+propeller assembly, and multiple subtasks, resulting in a complex work-
+flow with distributed connections and low centrality of the origin object.
+In contrast, the bicycle scenario involved fewer components, minimal
+repetition, and many steps that could be performed in parallel, with
+most parts directly connected to the origin object (e.g., the bicycle
+frame), resulting in higher centrality and a clearer hierarchical structure.
+Both scenarios were created with reference to real assembly manu-
+als and videos, and for the drone scenario, 3D models based on real
+physical objects were used to ensure realistic VR representation. The
+bicycle assembly scenario lasted 3 minutes 4 seconds, and the drone
+assembly scenario lasted 5 minutes 26 seconds. These two recordings
+were used as spatial videos in which participants viewed and followed
+the assembly process, providing data for identifying task segments
+required for adaptive playback. By evaluating breakpoint detection
+performance across these representative scenarios, we aimed to confirm
+the applicability of our method to a variety of assembly tasks.
+To establish the GT breakpoints for the two recorded VR task videos,
+we collected data and annotations from general users. Since the primary
+goal of breakpoint identification is to support adaptive playback aligned
+with users’ learning and performance, we adopted user-defined seg-
+mentation units as the GT to reflect representative criteria. Following
+established methodologies in event segmentation research on goal-
+directed tasks with two levels of granularity (fine and coarse) [49, 50],
+participants carefully reviewed each video and identified breakpoints at
+moments when a meaningful action ended and the next began. They
+were instructed to annotate each segment with the corresponding user
+actions and associated object information.
+We then constructed the GT from the collected breakpoint data and
+annotations. First, breakpoints annotated for the same object manip-
+ulation and action were tagged with the same group number, and the
+data were binned into one-second intervals [50]. To account for slight
+temporal variations in annotation, DBSCAN clustering [10] was ap-
+plied, constrained to breakpoints with the same group tag to prevent
+mixing of different events. The clustering parameter ε was set to 2
+seconds, reflecting the temporal ambiguity among human annotators
+(typically 1–5 seconds) and balancing perceptual characteristics with
+practical applicability in real scenarios [41]. The minimum number
+of samples was set to 12, ensuring that only breakpoints agreed upon
+by a majority of participants were grouped. The median timestamp
+of each cluster was defined as the GT for the corresponding break-
+point. Through this process, we reliably extracted task unit termination
+points commonly perceived by multiple users. The final GT dataset
+was used as the reference standard for evaluating the performance of
+the proposed breakpoint detection algorithm.
+Since traditional tutorial authoring methods rely on manual stepwise
+segmentation or recording, we set the GT derived from user annotations
+as the benchmark for evaluation. To compare the algorithm-detected
+breakpoints with user-defined GT breakpoints, we employed preci-
+sion, recall, F1 score, MAE, and RMSE. Precision and recall were
+calculated by comparing algorithm outputs with GT breakpoints, with
+the tolerance window determined by the average temporal variance
+observed among user annotations. Precision measures the proportion
+of algorithm-detected breakpoints that were correctly matched to GT,
+while recall measures the proportion of GT breakpoints that were suc-
+cessfully identified by the algorithm. The F1 score, defined as the
+harmonic mean of precision and recall, captures the overall balance
+between the two.
+MAE and RMSE were computed by pairing each GT breakpoint
+with the closest predicted breakpoint, with the constraint that a pre-
+
+=== PAGE 7 ===
+dicted breakpoint could be assigned to only one GT. When a predicted
+breakpoint overlapped with multiple GT candidates, it was matched
+to the GT with the smallest temporal error, and unmatched GTs were
+treated as missed detections. In addition, screenshots of the task units
+segmented by detected breakpoints were provided to visually illustrate
+task transitions and segmentation effects. The recording system and
+scenarios were implemented in Unity 2022.3.21f. The experiments
+were conducted on a workstation equipped with an AMD Ryzen 9
+7950X3D CPU, 64 GB RAM, and an ASUS ROG STRIX RX 4090
+GPU, with a Meta Quest 3 used as the VR HMD.
+4.2 Participants and Task Procedures
+A total of 24 new participants with diverse VR experience (age:
+M=25.7 , SD=2.7 ; 12 females, 12 males), who had not taken part
+in the preliminary study, were recruited from local undergraduate and
+graduate students through the official KAIST community website. This
+study was reviewed and approved by the KAIST IRB (No. KH2024-
+180). Participants were instructed to annotate meaningful transition
+points, referred to as “breakpoints,” in two recorded assembly videos,
+classifying them into two types (fine and coarse). To balance the ex-
+perimental conditions, the two assembly videos and the breakpoint
+types were counterbalanced across participants. The experiment was
+conducted in three stages. First, participants wore a Meta Quest 3
+headset and watched each VR assembly video from start to finish to
+familiarize themselves with the overall task flow and structure. Second,
+they rewatched the same video and annotated fine (or coarse) break-
+points using a timeline slider and the right-hand controller to control
+playback and pausing. Breakpoints were created by pressing the “+”
+button at the exact frame when the playback position matched the slider
+handle, and participants were also provided with a function to delete
+mistakenly generated breakpoints. Third, coarse breakpoints were an-
+notated in the same way, ensuring that both breakpoint types were
+created using the same interface. This procedure was repeated for both
+the drone and bicycle assembly videos, and no participants reported
+motion sickness during the experiment. Afterward, post-task interviews
+were conducted to examine participants’ criteria and perceptions of task
+segmentation. The entire experiment lasted approximately 45 minutes,
+and each participant received a compensation of $10.
+Table 1: Descriptive statistics of user-selected fine and coarse break-
+points across tasks, along with clustered GT breakpoints derived from
+user annotations.
+Metric Drone Drone Bicycle Bicycle
+Fine Coarse Fine Coarse
+Mean 19.6 5.3 9.3 5.1
+Median 25 5 9 5
+SD 10.5 2.1 2.6 1.4
+Min 5 2 7 3
+Max 40 10 18 8
+Mean BP Range 2.81 s 6.33 s 2.78 s 15.14 s
+# BP (GT) 27 6 9 7
+4.3 Results
+User-selected Breakpoints. Tab. 1 summarizes the results of user-
+identified fine and coarse breakpoints. For each case, Mean, Median,
+and SD represent the average, median, and standard deviation of the
+number of breakpoints identified by users. Min and Max denote the
+minimum and maximum counts, respectively. Mean BP Range indi-
+cates the average interval between the earliest and latest breakpoints
+annotated as the same event, while #BP (GT) denotes the total number
+of GT breakpoints obtained by clustering user-identified breakpoints,
+representing aggregated consensus units. In the drone scenario, under
+the fine condition, an average of 19.6 breakpoints was reported (M=25 ,
+SD=10.5 , range = 5–40), with #BP (GT) = 27, and the mean BP range
+measured 2.81 s. In contrast, the coarse condition produced an average
+of 5.3 breakpoints ( M=5 , SD=2.1 , range = 2–10), yielding 6 GT
+breakpoints, with the mean BP range of 6.33 s. In the bicycle scenario,
+under the fine condition, an average of 9.3 breakpoints was reported
+(M=9 , SD=2.6 , range = 7–18), with #BP (GT) = 9, and the mean BP
+range of 2.78 s. In contrast, the coarse condition produced an average of
+5.1 breakpoints (M=5 , SD=1.4 , range = 3–8), with 7 GT breakpoints
+extracted, and the mean BP range of 15.14 s.
+Table 2: Performance metrics for breakpoint detection, comparing auto-
+matically detected breakpoints (ours) against GT breakpoints.
+Metric Drone Drone Bicycle Bicycle
+Fine Coarse Fine Coarse
+# BP (GT) 27 6 9 7
+# BP (ours) 26 8 9 8
+MAE 1.38 s 2.17 s 0.44 s 0.57 s
+RMSE 1.66 s 2.27 s 1.05 s 0.93 s
+3-second error range
+Precision 0.96 1.00 1.00 1.00
+Recall 0.96 0.75 1.00 0.88
+F1 score 0.96 0.86 1.00 0.93
+Quantitative Metrics. Tab. 2 presents the performance metrics for
+breakpoint detection under both the Drone and Bicycle scenarios, eval-
+uated under two segmentation conditions (fine and coarse). For each
+scenario, the table reports the MAE, RMSE, the number of breakpoints
+based on the GT, and the number of breakpoints detected by ours. In
+the Drone scenario, under the fine condition, an MAE of 1.38 s and an
+RMSE of 1.66 s were computed, corresponding to 27 GT breakpoints
+and 26 breakpoints detected by our analysis, while under the coarse
+condition, an MAE of 2.17 s and an RMSE of 2.27 s were measured,
+yielding six GT breakpoints with 8 breakpoints detected. Similarly,
+in the Bicycle scenario, under the fine condition, an MAE of 0.44 s
+and an RMSE of 1.05 s were observed, with both GT and our analysis
+reporting nine breakpoints. In contrast, under the coarse condition, an
+MAE of 0.57 s and an RMSE of 0.93 s were measured, resulting in
+seven GT breakpoints and 8 breakpoints being detected. Furthermore,
+the evaluation considered a 3 s error range based on the minimum value
+of the Mean BP Range in Tab. 1. Under this criterion, in the Drone
+scenario, the coarse condition resulted in precision, recall, and F1 score
+values of 1.00, 0.75, and 0.86, respectively, while the fine condition
+produced values of 0.96, 0.96, and 0.96. For the Bicycle scenario the
+fine condition yielded precision, recall, and F1 score values of 1.00,
+whereas the coarse condition achieved corresponding values of 1.00,
+0.88, and 0.93. These results demonstrate that the proposed breakpoint
+detection algorithm performs competitively within the defined error
+range, particularly under the fine segmentation condition.
+Photo Story.Fig. 5 shows screenshots of the task segmentation results
+produced by our algorithm for the drone and bicycle scenarios. In
+the drone scenario, tasks such as 1.1–1.4 represent the assembly of
+individual propellers, with fine units capturing detailed actions like
+attaching propellers and tightening screws, while tasks like 1.4 serve
+as coarse units that integrate these fine steps. This coarse–fine pattern
+continues in tasks 2.1–2.4 (motor assembly), 3.1–3.4 (connector at-
+tachment), 4.1–4.4 (guard connection), and 5.1–5.4 (propeller module
+installation), where the final step in each sequence (e.g., 2.4, 3.4, etc.)
+represents a coarse unit summarizing repeated or grouped fine actions.
+Tasks 6 and 8, involving frame assembly and top cover installation
+respectively, are recognized at both fine and coarse units. Similarly, in
+the bicycle scenario, key steps such as attaching the rear light (task 1),
+assembling the rear brake (task 2), connecting the wheel (task 3), fixing
+the stand (task 5), and installing the saddle (task 6) are segmented with
+fine and coarse granularity. Task 8.1–8.2 covers pedal assembly, with
+8.2 functioning as a coarse unit that integrates the fine units.
+
+=== PAGE 8 ===
+Bicycle Assembly
+Drone Assembly
+Coarse
+Fine
+1.1 1.2
+3.23.1
+5.2
+1 2 3 4 5 6 7
+1.3 1.4 2.1 2.2 2.3 2.4
+4.44.3
+7.37.2
+4.24.1
+7.16
+3.43.3
+5.45.3 7.4
+8.1 8.2
+8
+5.1
+Fig. 5: An illustration of the tasks subdivided into fine and coarse units using breakpoints identified by our algorithm. Dashed borders indicate
+screenshots of specific moments in tasks at the fine-level, while solid borders indicate screenshots of specific moments in tasks at the coarse-level
+(which also encompass smaller units).
+5 DISCUSSION
+5.1 Analysis
+The proposed VR recording method demonstrates its effectiveness in
+capturing and replaying both user-object relationships and the flow of
+user actions. The primary goal of our approach is to accurately record
+hand movements, object interactions, and state changes through a scene
+graph, thereby supporting task-segmented VR recordings for adaptive
+playback. The recorded spatial video can be decoded frame by frame
+and replayed in a VR HMD. In the evaluation study, most participants
+reported that experiencing the recorded tasks in VR provided a high
+level of immersion and facilitated task comprehension, primarily due
+to the multi-view advantages of spatial video. Participants noted that
+such recordings could make task execution easier and more intuitive.
+One participant commented:“Viewing from a first-person perspective
+felt like performing the task myself, and being able to see from any 3D
+angle helped me understand the process without missing details”(P12).
+These findings suggest that scene graph-based data recording faith-
+fully reflects user movements and interactions in VR. Consequently,
+the proposed method effectively supports both the recording and play-
+back aspects of spatial video, delivering the intended functionality for
+adaptive task guidance.
+To effectively record and segment meaningful units in assembly
+tasks, the proposed OCG played an important role in clearly represent-
+ing task structures. Building on findings from the preliminary study,
+where many participants identified breakpoints based on structural
+changes around a central object and emphasized its importance in the
+task flow, the OCG was designed to select the task’s central object
+according to degree centrality and to intuitively represent the task struc-
+ture by using the relative distance between objects. Unlike conventional
+timeline-based recording methods, this approach provides contextual
+information on structural interactions and action transitions, thereby
+managing task complexity more effectively. Furthermore, the combi-
+nation of OCG and STSG recording explicitly reflects the information
+that participants consistently evaluated as critical in assembly tasks,
+contributing to more precise task segmentation and adaptive playback
+in VR recording.
+As shown in Tab. 2, precision, recall, and F1 scores were gener-
+ally high across conditions, yet differences emerged depending on
+task complexity. In more complex tasks, users exhibited diverse and
+dispersed criteria for segmentation, resulting in greater variability in
+breakpoint identification. In particular, in the drone scenario, where
+structural centrality was low and the number of components was large
+with distributed assembly paths, the algorithm tended to show relatively
+lower detection performance. By contrast, in the bicycle scenario, the
+smaller number of components, higher centrality, and simpler structure
+with more parallelizable steps allowed the algorithm to capture key
+transitions more reliably. These findings indicate that the proposed
+OCG effectively captures task hierarchy and centrality, while the STSG
+explicitly records user-object and object-object interactions. Conse-
+quently, the algorithm demonstrated robust segmentation performance
+that faithfully reflects users’ cognitive structures, even across tasks of
+varying complexity.
+Our breakpoint generation algorithm was found to effectively seg-
+ment not only fine units but also larger coarse units that capture the
+overall task flow. In the fine segmentation, the algorithm successfully
+identified subtle action transitions perceived as meaningful by users,
+while in the coarse segmentation, it accurately captured broader task
+structures and major transitions. As illustrated in Fig. 5, the repetitive
+small units of propeller assembly were consistently integrated into a
+larger unit during playback. This indicates that both taskbreakpoint de-
+tection and overall structural consistency were maintained in alignment
+with the GT-based task segmentation criteria. Through this approach,
+the fine and coarse units segmented by our algorithm naturally corre-
+spond to higher-level subtasks and their lower-level steps, which reflect
+users’ perception of goal-directed tasks. Furthermore, post-experiment
+interviews revealed that many participants considered coarse units par-
+ticularly effective for understanding the overall workflow, whereas fine
+breakpoints were deemed more useful when performing detailed or
+complex operations. One participant remarked:“Coarse units are
+useful for understanding the overall process, while fine breakpoints are
+more suitable when detailed instructions are required”(P9). These
+findings suggest that in an adaptive playback system, coarse breakpoints
+can provide structural transitions and an overview of the task, while
+fine breakpoints capture micro-level action shifts, thereby supporting
+task replay at levels tailored to user proficiency and progress.
+The error evaluation using MAE and RMSE confirmed that the
+breakpoints predicted by our algorithm were highly consistent with
+the GT breakpoints. Across both the bicycle and drone scenarios, the
+average MAE and RMSE values remained within the acceptable toler-
+ance range, indicating that the proposed algorithm effectively managed
+temporal deviations. As shown in Tab. 1, the Mean BP Range for
+coarse units averaged 10.7 s, which is substantially broader than the
+2.8 s observed for fine units. This explains the slightly higher errors
+observed in the coarse condition. Overall, these error levels were within
+an acceptable range and demonstrated that the algorithm’s predictions
+reliably aligned with the GT. The overarching goal of our VR record-
+ing system was to generate spatial videos of VR tasks in a form that
+supports adaptive playback. Since the segmentation of tasks in VR
+
+=== PAGE 9 ===
+recordings can vary depending on users’ perception and criteria (for
+example, recognizing action completion or task-level goals), the ex-
+act breakpoint positions may differ depending on the purpose of the
+recording. Our proposed task breakpoint generation method provides
+reference points within this perceptual range, enabling task units to be
+segmented around them. This process significantly reduces the time
+and cost compared to manual segmentation while still producing VR
+recordings suitable for adaptive task learning.
+5.2 Limitations
+This study was limited to assembly scenarios for task recording and
+segmentation for adaptive playback. While the proposed OCG effec-
+tively captured object relationships and task progress within assembly
+workflows, it infers structural importance based on the recorded final
+assembly topology, which may limit its applicability to unstructured or
+highly dynamic tasks. In such non-deterministic settings, identifying a
+single origin object can become ambiguous, potentially requiring ex-
+tensions such as multi-centric OCGs or alternative graph formulations.
+More broadly, task-specific factors may differ across other domains. In
+such cases, additional graph structures or recording strategies may be
+required, and extending the system to support a broader range of task
+types remains an important direction for future work.
+Furthermore, the proposed algorithm identified breakpoints based on
+users’ perception of hierarchical task structures at both fine and coarse
+levels, and the preliminary study confirmed high precision, recall, and
+F1 scores. However, the evaluation was conducted under assembly sce-
+narios with a limited number of participants and was primarily restricted
+to comparisons with GT annotations. To comprehensively validate the
+utility of fine and coarse breakpoints in real adaptive playback scenar-
+ios, additional user studies are needed. In particular, evaluations with
+end users performing tasks with adaptive playback would clarify the
+impact of hierarchical segmentation on task execution and learning
+outcomes, such as task completion time and performance improvement.
+Finally, this study was conducted in a VR simulation environment
+and did not utilize real-world spatial video recordings. While the VR en-
+vironment allowed the performance of the task segmentation algorithm
+to be evaluated under controlled conditions, extension to augmented
+reality video recordings is necessary. For automatic task segmentation
+in real-world work environments, technologies for tracking spatial and
+object recognition, inter-object connections, and state changes of ma-
+nipulated objects must be incorporated. The overall framework of scene
+graph–based recording and task segmentation established through our
+VR recording method should be retained, but it is necessary to ex-
+tend the algorithm to AR scenarios where real and virtual content are
+integrated.
+6 CONCLUSION ANDFUTUREWORK
+In this study, we proposed a task recording system designed to enable
+adaptive playback by effectively capturing user-object interactions and
+task progress, and by segmenting tasks into meaningful units through a
+breakpoint detection algorithm. To achieve this, we employed a STSG
+to systematically record user interactions over time and introduced
+the OCG to clearly represent task structures. Evaluation experiments
+demonstrated that the approach successfully partitions tasks into hierar-
+chical units, namely fine and coarse units as perceived by users. The
+algorithm achieved high precision, recall, and F1 scores, indicating
+strong performance. In particular, the proposed breakpoint-based post-
+processing step contributed to efficient adaptive playback by reducing
+both time and cost. These findings provide a solid foundation for devel-
+oping practical recording and playback systems that can be applied to
+diverse VR environments and complex tasks.
+Although the current method is optimized for assembly tasks, future
+work should extend the algorithm to a broader range of task domains by
+incorporating factors such as spatial characteristics and time-sensitive
+operations. Additional user studies are needed to examine how fine
+and coarse units support adaptive playback under varying levels of
+user performance and task complexity, and to assess how this distinc-
+tion influences user experience and task execution. Finally, since the
+present study was conducted in a VR simulation environment, future
+work should leverage AR-based spatial video recording and analysis
+to capture real-world variability and complexity. Extending the sys-
+tem in these directions will enable more practical, user-centered, and
+immersive adaptive playback across diverse scenarios.
+ACKNOWLEDGMENTS
+This work was supported by Institute of Information & communica-
+tions Technology Planning & Evaluation (IITP) grant funded by the
+Korea government (MSIT) (No. RS-2024-00397663, Real-time XR
+Interface Technology Development for Environmental Adaptation),
+Institute of Information & communications Technology Planning &
+Evaluation(IITP) grant funded by the Korea government(MSIT) (RS-
+2019-II191270, WISE AR UI/UX Platform Development for Smart-
+glasses), and the MSIT(Ministry of Science and ICT), Korea, under
+the Graduate School of Metaverse Convergence support program(IITP-
+2022(2025)-RS-2022-00156435) supervised by the IITP(Institute for
+Information & Communications Technology Planning & Evaluation).
+REFERENCES
+[1] A. Bar, R. Herzig, X. Wang, A. Rohrbach, G. Chechik, T. Darrell, and
+A. Globerson. Compositional video synthesis with action graphs.arXiv
+preprint arXiv:2006.15327, 2020. 2
+[2] A. T. Bimba, N. Idris, A. Al-Hunaiyyan, R. B. Mahmud, and N. L. B. M.
+Shuib. Adaptive feedback in computer-based learning environments: a
+review.Adaptive Behavior, 25(5):217–234, 2017. 1, 2
+[3] J. Carreira and A. Zisserman. Quo vadis, action recognition? a new
+model and the kinetics dataset. Inproceedings of the IEEE Conference on
+Computer Vision and Pattern Recognition, pp. 6299–6308, 2017. 2
+[4] S. Chidambaram, H. Huang, F. He, X. Qian, A. M. Villanueva, T. S. Redick,
+W. Stuerzlinger, and K. Ramani. Processar: An augmented reality-based
+tool to create in-situ procedural 2d/3d ar instructions. InProceedings of
+the 2021 ACM Designing Interactive Systems Conference, pp. 234–249,
+2021. 2
+[5] S. Chidambaram, S. S. Reddy, M. Rumple, A. Ipsita, A. Villanueva,
+T. Redick, W. Stuerzlinger, and K. Ramani. Editar: A digital twin authoring
+environment for creation of ar/vr and video instructions from a single
+demonstration. In2022 IEEE International Symposium on Mixed and
+Augmented Reality (ISMAR), pp. 326–335. IEEE, 2022. 2, 3
+[6] H. Cho, E. Chang, Z. Chang, J. Cao, B. Yuan, J. D. Hart, G. A. Lee,
+T. Piumsomboon, and M. Billinghurst. Hybrid cross-reality collaborative
+system. In2023 IEEE International Symposium on Mixed and Augmented
+Reality Adjunct (ISMAR-Adjunct), pp. 775–776. IEEE, 2023. 2
+[7] H. Cho, B. Yuan, J. D. Hart, Z. Chang, J. Cao, E. Chang, and
+M. Billinghurst. Time travellers: An asynchronous cross reality col-
+laborative system. In2023 IEEE International Symposium on Mixed and
+Augmented Reality Adjunct (ISMAR-Adjunct), pp. 848–853. IEEE, 2023.
+2
+[8] N. Cooper, F. Millela, I. Cant, M. D. White, and G. Meyer. Transfer
+of training—virtual reality training with augmented multisensory cues
+improves user experience during training and task performance in the real
+world.PloS one, 16(3):e0248225, 2021. 1, 2
+[9] D. Eckhoff, C. Sandor, D. Kalkoten, U. Eck, C. Lins, and A. Hein. Tutar:
+Semi-automatic generation of augmented reality tutorials for medical edu-
+cation. In2018 IEEE International Symposium on Mixed and Augmented
+Reality Adjunct (ISMAR-Adjunct), pp. 430–431. IEEE, 2018. 2
+[10] M. Ester, H.-P. Kriegel, J. Sander, X. Xu, et al. A density-based algorithm
+for discovering clusters in large spatial databases with noise. Inkdd,
+vol. 96, pp. 226–231, 1996. 6
+[11] C. Feichtenhofer, H. Fan, J. Malik, and K. He. Slowfast networks for video
+recognition. InProceedings of the IEEE/CVF international conference on
+computer vision, pp. 6202–6211, 2019. 2
+[12] L. C. Freeman. A set of measures of centrality based on betweenness.
+Sociometry, pp. 35–41, 1977. 4
+[13] M. Funk, T. Kosch, S. W. Greenwald, and A. Schmidt. A benchmark
+for interactive augmented reality instructions for assembly tasks. InPro-
+ceedings of the 14th international conference on mobile and ubiquitous
+multimedia, pp. 253–257, 2015. 3
+[14] F. Gutierrez and J. Atkinson. Adaptive feedback selection for intelligent
+tutoring systems.Expert Systems with Applications, 38(5):6146–6152,
+2011. 1, 2
+[15] S. Hajahmadi, L. Stacchio, A. Giacché, P. Cascarano, and G. Marfia. Inves-
+tigating extended reality-powered digital twins for sequential instruction
+
+=== PAGE 10 ===
+learning: the case of the rubik’s cube. In2024 IEEE International Sym-
+posium on Mixed and Augmented Reality (ISMAR), pp. 259–268. IEEE,
+2024. 1, 2
+[16] B. M. Hard, B. Tversky, and D. S. Lang. Making sense of abstract events:
+Building event schemas.Memory & cognition, 34(6):1221–1235, 2006. 3
+[17] I. Horváth. An analysis of personalized learning opportunities in 3d vr.
+Frontiers in Computer Science, 3:673826, 2021. 1, 2
+[18] G. Huang, X. Qian, T. Wang, F. Patel, M. Sreeram, Y . Cao, K. Ramani,
+and A. J. Quinn. Adaptutar: An adaptive tutoring system for machine
+tasks in augmented reality. InProceedings of the 2021 CHI Conference
+on Human Factors in Computing Systems, pp. 1–15, 2021. 1, 2
+[19] S. Hubenschmid, J. Wieland, D. I. Fink, A. Batch, J. Zagermann,
+N. Elmqvist, and H. Reiterer. Relive: Bridging in-situ and ex-situ vi-
+sual analytics for analyzing mixed reality user studies. InProceedings of
+the 2022 CHI Conference on Human Factors in Computing Systems, pp.
+1–20, 2022. 3
+[20] R. Jain, J. Shi, A. Benton, M. Rasheed, H. Doh, S. Chidambaram, and
+K. Ramani. Visualizing causality in mixed reality for manual task learning:
+A study.IEEE Transactions on Visualization and Computer Graphics,
+2025. 3
+[21] C. Javerliat, S. Villenave, P. Raimbaud, and G. Lavoué. Plume: Record,
+replay, analyze and share user behavior in 6dof xr experiences.IEEE
+Transactions on Visualization and Computer Graphics, 2024. 3
+[22] J. Ji, R. Krishna, L. Fei-Fei, and J. C. Niebles. Action genome: Actions
+as compositions of spatio-temporal scene graphs. InProceedings of the
+IEEE/CVF Conference on Computer Vision and Pattern Recognition, pp.
+10236–10247, 2020. 2, 3
+[23] D. Kim, S. Kim, S. Choi, and W. Woo. Spatial affordance-aware inter-
+actable subspace allocation for mixed reality telepresence.arXiv preprint
+arXiv:2408.04297, 2024. 3
+[24] S. Kim, D. Kim, J.-E. Shin, and W. Woo. Object cluster registration of
+dissimilar rooms using geometric spatial affordance graph to generate
+shared virtual spaces. In2024 IEEE Conference Virtual Reality and 3D
+User Interfaces (VR), pp. 796–805. IEEE, 2024. 3
+[25] S. Kim, G. Lee, W. Huang, H. Kim, W. Woo, and M. Billinghurst. Evalu-
+ating the combination of visual communication cues for hmd-based mixed
+reality remote collaboration. InProceedings of the 2019 CHI conference
+on human factors in computing systems, pp. 1–13, 2019. 1, 2
+[26] C. A. Kurby and J. M. Zacks. Segmentation in the perception and memory
+of events.Trends in cognitive sciences, 12(2):72–79, 2008. 3
+[27] Y . Lee, E. S. Hu, and J. J. Lim. Ikea furniture assembly environment
+for long-horizon complex manipulation tasks. In2021 ieee international
+conference on robotics and automation (icra), pp. 6343–6349. IEEE, 2021.
+4
+[28] C. Li and L.-F. Yu. Generating activity snippets by learning human-scene
+interactions.ACM Transactions on Graphics (TOG), 42(4):1–15, 2023. 3
+[29] Z. Liu, Z. Zhu, E. Jiang, F. Huang, A. M. Villanueva, X. Qian, T. Wang,
+and K. Ramani. Instrumentar: Auto-generation of augmented reality
+tutorials for operating digital instruments through recording embodied
+demonstration. InProceedings of the 2023 CHI Conference on Human
+Factors in Computing Systems, pp. 1–17, 2023. 1, 3
+[30] Z. Luo, W. Xie, S. Kapoor, Y . Liang, M. Cooper, J. C. Niebles, E. Adeli,
+and F.-F. Li. Moma: Multi-object multi-actor activity parsing.Advances
+in neural information processing systems, 34:17939–17955, 2021. 2
+[31] K. Mahadevan, Q. Zhou, G. Fitzmaurice, T. Grossman, and F. Anderson.
+Tesseract: Querying spatial design recordings by manipulating worlds in
+miniature. InProceedings of the 2023 CHI Conference on Human Factors
+in Computing Systems, pp. 1–16, 2023. 3
+[32] S. Maloney, M. Storr, S. Paynter, P. Morgan, and D. Ilic. Investigating
+the efficacy of practical skill teaching: a pilot-study comparing three
+educational methods.Advances in Health Sciences Education, 18:71–80,
+2013. 1, 2
+[33] E. F. Moore. The shortest path through a maze. InProceedings of an
+International Symposium on the Theory of Switching, Part II, pp. 285–292,
+1959. 5
+[34] K. Mura, N. Petersen, M. Huff, and T. Ghose. Ibes: a tool for creating
+instructions based on event segmentation.Frontiers in psychology, 4:994,
+2013. 3
+[35] D. Newtson. Attribution and the unit of perception of ongoing behavior.
+Journal of personality and social psychology, 28(1):28, 1973. 2, 3
+[36] D. Newtson and G. Engquist. The perceptual organization of ongoing
+behavior.Journal of Experimental Social Psychology, 12(5):436–450,
+1976. 2, 3
+[37] N. Petersen, A. Pagani, and D. Stricker. Real-time modeling and tracking
+manual workflows from first-person vision. In2013 IEEE International
+symposium on mixed and augmented reality (ISMAR), pp. 117–124. IEEE,
+2013. 2
+[38] N. Petersen and D. Stricker. Learning task structure from video examples
+for workflow tracking and authoring. In2012 IEEE International Sym-
+posium on Mixed and Augmented Reality (ISMAR), pp. 237–246. IEEE,
+2012. 2
+[39] Y . Qiu, Y . Nagasaki, K. Hara, H. Kataoka, R. Suzuki, K. Iwata, and
+Y . Satoh. Virtualhome action genome: A simulated spatio-temporal scene
+graph dataset with consistent relationship labels. InProceedings of the
+IEEE/CVF Winter Conference on Applications of Computer Vision, pp.
+3351–3360, 2023. 3
+[40] M. Richardson, G. Jones, M. Torrance, and T. Baguley. Identifying the
+task variables that predict object assembly difficulty.Human factors,
+48(3):511–525, 2006. 6
+[41] M. Z. Shou, S. W. Lei, W. Wang, D. Ghadiyaram, and M. Feiszli. Generic
+event boundary detection: A benchmark for event segmentation. InPro-
+ceedings of the IEEE/CVF international conference on computer vision,
+pp. 8075–8084, 2021. 6
+[42] S. Slyadnev, A. Malyshev, A. V oevodin, and V . Turlapov. On the role
+of graph theory apparatus in a cad modeling kernel. InProceedings of
+GraphiCon, vol. 2020, p. 19, 2020. 4
+[43] A. Stanescu, P. Mohr, M. Kozinski, S. Mori, D. Schmalstieg, and
+D. Kalkofen. State-aware configuration detection for augmented real-
+ity step-by-step tutorials. In2023 IEEE International Symposium on
+Mixed and Augmented Reality (ISMAR), pp. 157–166. IEEE, 2023. 1, 2, 3
+[44] A. Stanescu, P. Mohr, F. Thaler, M. Kozinski, L. R. Skreinig, D. Schmal-
+stieg, and D. Kalkofen. Error management for augmented reality assembly
+instructions. In2024 IEEE International Symposium on Mixed and Aug-
+mented Reality (ISMAR), pp. 690–699. IEEE, 2024. 1, 2, 3
+[45] T. Tahara, T. Seno, G. Narita, and T. Ishikawa. Retargetable ar: Context-
+aware augmented reality in indoor scenes based on 3d scene graph. In
+2020 IEEE International Symposium on Mixed and Augmented Reality
+Adjunct (ISMAR-Adjunct), pp. 249–255. IEEE, 2020. 3
+[46] S. Thanyadit, P. Punpongsanon, T. Piumsomboon, and T.-C. Pong. Xr-
+live: Enhancing asynchronous shared-space demonstrations with spatial-
+temporal assistive toolsets for effective learning in immersive virtual lab-
+oratories.Proceedings of the ACM on Human-Computer Interaction,
+6(CSCW1):1–23, 2022. 1, 2
+[47] B. Thoravi Kumaravel, C. Nguyen, S. DiVerdi, and B. Hartmann. Tutorivr:
+A video-based tutorial system for design applications in virtual reality. In
+Proceedings of the 2019 CHI conference on human factors in computing
+systems, pp. 1–12, 2019. 2
+[48] C. Young and R. Rai. Automated procedure reconfiguration framework for
+augmented reality-guided maintenance applications.Journal of Computing
+and Information Science in Engineering, 21(6):061011, 2021. 2
+[49] J. M. Zacks and B. Tversky. Event structure in perception and conception.
+Psychological bulletin, 127(1):3, 2001. 6
+[50] J. M. Zacks, B. Tversky, and G. Iyer. Perceiving, remembering, and
+communicating structure in events.Journal of experimental psychology:
+General, 130(1):29, 2001. 6
+[51] T. Zhang, Y . Cui, and W. Fang. Integrative human and object aware
+online progress observation for human-centric augmented reality assembly.
+Advanced Engineering Informatics, 64:103081, 2025. 1, 2
+[52] P. Zikas, A. Protopsaltis, N. Lydatakis, M. Kentros, S. Geronikolakis,
+S. Kateros, M. Kamarianakis, G. Evangelou, A. Filippidis, E. Grigoriou,
+et al. Mages 4.0: Accelerating the world’s transition to vr training and
+democratizing the authoring of the medical metaverse.IEEE Computer
+Graphics and Applications, 43(2):43–56, 2023. 2

@@ -1,0 +1,1065 @@
+
+=== PAGE 1 ===
+Edge-Centric Space Rescaling with Redirected Walking
+for Dissimilar Physical-Virtual Space Registration
+Dooyoung Kim*
+KAIST UVR Lab.
+Woontack Woo†
+KAIST UVR Lab.
+KAIST KI-ITC ARRC
+User A’s Avatar in Virtual Space
+Registered Table Surface Registered Wall Surface
+Tracked Physical Space Target Virtual Space
+Remote User B’s Avatar
+Registered Floor
+User A in Physical Space
+Figure 1: Our space-rescaling technique aligns edges and planes between physical and virtual space precisely and increases the
+registered areas, so the user can physically interact with objects and planes in virtual space. User A (left) connected to the target
+virtual space (right) dissimilar from his physical space through his avatar. He could physically interact with the registered floor, table,
+and wall. Each colored area refers registered area: Orange - table (main object) surface, green - wall surface, blue - movable floor.
+ABSTRACT
+We propose a novel space-rescaling technique for registering dis-
+similar physical-virtual spaces by utilizing the effects of adjusting
+physical space with redirected walking. Achieving a seamless im-
+mersive Virtual Reality (VR) experience requires overcoming the
+spatial heterogeneities between the physical and virtual spaces and
+accurately aligning the VR environment with the user’s tracked phys-
+ical space. However, existing space-matching algorithms that rely on
+one-to-one scale mapping are inadequate when dealing with highly
+dissimilar physical and virtual spaces, and redirected walking con-
+trollers could not utilize basic geometric information from physical
+space in the virtual space due to coordinate distortion. To address
+these issues, we apply relative translation gains to partitioned space
+grids based on the main interactable object’s edge, which enables
+space-adaptive modification effects of physical space without coordi-
+nate distortion. Our evaluation results demonstrate the effectiveness
+of our algorithm in aligning the main object’s edge, surface, and
+wall, as well as securing the largest registered area compared to
+alternative methods under all conditions. These findings can be used
+to create an immersive play area for VR content where users can
+receive passive feedback from the plane and edge in their physical
+environment.
+Keywords: Virtual Reality, Mixed Reality, spatial matching, regis-
+tration, optimization, redirected walking.
+Index Terms: Human-centered computing—Human Computer
+Interaction (HCI)—Interaction paradigms—Virtual reality;
+*e-mail: dooyoung.kim@kaist.ac.kr
+†Corresponding Author. e-mail: wwoo@kaist.ac.kr
+1 I NTRODUCTION
+Spatial computing devices have revolutionized the manner in which
+users engage with virtual environments, offering an unprecedented
+level of realism and immersion [31, 41]. Augmented Reality (AR),
+Virtual Reality (VR), and Mixed Reality (MR) Head Mounted Dis-
+plays (HMDs) extend beyond the confines of traditional 2D screens
+and video communications, fostering a sensation of shared space
+coexistence [33, 37]. For users to truly immerse themselves in these
+virtual environments, the synchronization between the virtual and
+the user’s physical space, considering spatial disparities, becomes
+pivotal. Notably, many current VR HMDs predominantly utilize pre-
+defined void spaces as interactive zones, constraining mobility and
+efficient space utilization1. This modus operandi often presupposes
+a stationary user, thereby stifling the evolution of immersive VR
+narratives. Addressing these constraints necessitates a space regis-
+tration mechanism that capitalizes on the physical space’s geometric
+details and can adapt to shifts in user postures.
+Registering virtual with physical spaces presents a significant
+challenge, particularly when addressing spatial disparities and guar-
+anteeing ample space for user movement and interaction. Traditional
+avatar positioning methods relying on forced mapping have been
+known to cause communication discrepancies stemming from avatar
+misalignment [7, 44, 53, 54]. Additionally, redirected walking con-
+trollers occur coordinate warping, constraining the effective incor-
+poration of real-world geometric data in virtual settings [5, 26, 48].
+Although alignment-centric techniques offer the potential to syn-
+chronize coordinate systems, they encounter challenges in providing
+adequate space, especially when dealing with markedly differing
+spaces or increasing space count [20, 21, 28]. Consequently, a robust
+space registration approach should facilitate spatial modifications
+while preserving a consistent coordinate framework.
+1https://www.meta.com/help/quest/articles/in-vr-experiences/oculus-
+features/oculus-guardian/
+arXiv:2308.11210v1  [cs.HC]  22 Aug 2023
+
+=== PAGE 2 ===
+This research introduces a method that adjusts physical space
+dimensions using relative translation gains (RTGs) [25] derived
+from redirected walking. As depicted in Fig. 1, users in VR can
+interact with their physical surroundings in a synchronized virtual
+realm. For the space-adaptive rescaling effect, the RTGs were ap-
+plied to each space grid within threshold range [24], and redirection
+gains between grids were linearly smoothed. Moreover, new spa-
+tial registration metrics were proposed to quantitatively measure
+the alignment of edges and planes between virtual and physical
+spaces, as physical touch interaction is beneficial for an immersive
+VR experience [6, 19]. An optimization algorithm with an objective
+function generated with four spatial registration metrics can achieve
+optimal spatial registration. Furthermore, we formulated spatial
+complexity (SC(E)) that can reflect not only object density but also
+space size and object distribution. By comparing SC(E) from phys-
+ical and virtual spaces, spatial dissimilarity (SD(Evirt, Ephys)) and
+spatial matching difficulty (SMD( Evirt, Ephys)) were presented to
+help design structured experiment by leverage the difficulty level of
+registering the target virtual space to the tracked physical space.
+We conducted an evaluation using four space pairs for XR remote
+collaboration scenarios and validated our proposed method (RTG-
+Grid) against two other spatial registration methods (RTG-Single,
+1:1 Scale). RTG-Single refers to applying a single RTG to the entire
+space, and 1:1 Scale refers to spatial matching with the original space
+scale. The data underscored RTG-Grid’s superiority in aligning the
+target collaboration object’s edges and surfaces and maximizing the
+registered space in every tested scenario. Moreover, we validated
+the efficacy of SC(E), SD(Evirt, Ephys), and SMD( Evirt, Ephys) as
+tools to gauge spatial details and the challenge of aligning physical
+and virtual realms, juxtaposing them against previously introduced
+metrics for spatial complexity from ARC and ENI [48,50]. From our
+analyses, we distilled three insights for developers contemplating
+optimization algorithms for aligning heterogeneous virtual and phys-
+ical environments: First, RDW can serve as a tool to rescale spaces,
+ensuring precise alignment of boundaries and surfaces. Second, the
+objective function’s primary factor should be set according to the
+main interaction object. Lastly, it is important to focus on registering
+the subspace where users will interact most rather than aiming to
+map the entire space.
+The contribution of our study can be categorized into three main
+areas. Firstly, we introduced a novel edge-centric space-rescaling
+technique with length-based RDW for registering virtual space to
+the user’s tracked physical space. Contrary to prior techniques, we
+emphasize aligning primary interaction points and their respective
+subspaces, rather than solely amplifying overall semantic alignment.
+Secondly, to enable spatial matching according to VR scenarios,
+we proposed four quantitative metrics for spatial registration to
+analyze the spatial matching results of dissimilar physical-virtual
+spaces. Lastly, we developed equations to quantitatively measure
+the spatial complexity, spatial dissimilarity, and spatial matching
+difficulty to assess the level of registering dissimilar physical-virtual
+spaces. By leveraging the optimization algorithm and evaluation
+metrics proposed in this study, developers can achieve optimal spatial
+registration by adjusting the weights of optimization terms based on
+their VR content goals using our objective function and implications.
+2 B ACKGROUND
+2.1 Space Rescaling with Redirected Walking
+The redirected walking (RDW) technique in VR aims to increase
+the user’s movable space by adjusting their visually perceived lo-
+comotion within certain thresholds [16, 30, 34, 35, 42, 51]. Various
+RDW controllers have been developed to maximize the navigable
+area while minimizing collisions and resets [3, 5, 9, 26, 43, 52]. The
+simple controllers try to steer the user to a certain target [27,29], and
+there were alignment-based RDW controllers that consider physi-
+cal and virtual space compatibility, enabling more space-adaptive
+redirection [48, 49]. However, existing controllers focus on reducing
+collisions and resets, leading to abrupt changes in gain values and
+uncomfortable experiences [36]. To address this, we propose cre-
+ating a redirection map that ensures smooth gain transitions while
+utilizing the rescaling effects of RDW to expand the available space.
+Although most controllers commonly employ rotation and cur-
+vature gains due to their significant impact on altering spatial per-
+ception, rotational gains introduce challenges in aligning real-world
+edges and flat surfaces with the virtual environment due to coordi-
+nate discrepancies. Since enabling physical object interaction by
+aligning the edge and plane between physical and virtual spaces
+could achieve the immersive VR experience [6, 19], translation gain
+is appropriate for using RDW as a space modification. To do so,
+relative translation gains (RTGs), which apply different translation
+gains to the width and depth in space, can be used for space-adaptive
+space rescaling [25]. Although the concept of matching heteroge-
+neous spaces with RTG was presented before [22], further research
+is needed to investigate a more space-adaptive rescaling method
+considering the spatial configuration and how to apply this space-
+rescaling technique to registering dissimilar space.
+2.2 Dissimilar Space Mapping and Registration
+The registration of virtual spaces to physical spaces poses a signif-
+icant challenge in VR experiences, especially when the configura-
+tions of the two spaces differ significantly. Previous avatar position
+mapping approaches aimed to connect every position between the
+two spaces, but this may not be feasible when the spaces are highly
+dissimilar [7, 18, 44, 53]. Furthermore, avatar retargeting approaches
+have attempted to correlate user movement from his/her physical
+space to the target virtual space, but they resulted in unexpected
+shifts and compromised immersion [54]. On the other hand, Wang
+et al. [47] attempted to match user movement smoothly between the
+tracked and target spaces by correlating objects of interest that the
+user wishes to move, which could result in inaccurate user pointing
+and gazing direction due to coordinate distortion. Therefore, one of
+the important objectives of space registration should be to generate a
+continuous repositioning map while aligning the coordinate system.
+Object-centric space-matching methods such as projecting a re-
+mote user onto their physical sofa [32] or retargeting a round table
+and square table by grid-based mapping [8] have also been developed.
+The VR-oriented spatial matching algorithm was also proposed,
+which could automatically reconstruct the target virtual space in the
+user’s smaller and different physical space [10]. Alignment-based
+methods, such as space-aligning and object-centric approaches,
+have been proposed to maintain the coordinate system between
+spaces [20, 21, 28]. These methods could support users in different
+states by aligning semantic information, but they may result in a
+narrow shared space or limited adaptability to dissimilar configura-
+tions. On the other hand, these alignment-based spatial matching
+methods primarily consider semantic match ratio or registered space
+size [20, 28], but spatial registration results should be validated from
+various perspectives considering the context of the VR experience.
+To this end, quantitative spatial registration metrics that allow de-
+velopers to change spatial alignment’s target goals according to the
+user scenario should be developed.
+2.3 Environmental Complexity and Dissimilarity
+Registering dissimilar virtual space to a target physical space is
+a challenging task that requires understanding the spatial hetero-
+geneity between the two spaces. Quantifying spatial dissimilarity is
+difficult due to its qualitative nature, such as relationships between
+objects and spatial layout. However, certain quantifiable aspects
+like space size, object density, and object distribution can provide
+essential information for spatial matching. Previous methods fo-
+cused on measuring openness or environmental complexity but had
+limitations in comparing spatial configurations or considering object
+
+=== PAGE 3 ===
+𝑔!" 𝑔!# 𝑔!$
+𝑔%"
+𝑔%#
+𝑔%$ G𝑟𝑖𝑑1 G𝑟𝑖𝑑2 G𝑟𝑖𝑑3
+G𝑟𝑖𝑑4 G𝑟𝑖𝑑6
+G𝑟𝑖𝑑7 G𝑟𝑖𝑑8 G𝑟𝑖𝑑9
+G𝑟𝑖𝑑5
+Rescaled Physical Space
+Figure 2: Top-view of the physical space for rescaling. Grids were
+divided by the extension of the orange-colored main object (Grid 5)’s
+four edges. Dashed areas indicate the linear gain smoothing area.
+densities [13]. Additionally, environmental complexity proposed in
+the robotics community focuses on distinguishing the difficulty of
+motion finding, but mostly considered empty navigable areas [2, 38].
+In AR and VR research, spatial complexity about the user’s experi-
+ence has been studied, but without quantitative measurement [39,40].
+Existing spatial comparison metrics from ENI [50] could measure
+the navigability of dissimilar virtual space from the user’s physical
+space, but it’s hard to reflect spatial dissimilarity. The environmental
+complexity (CR) was proposed in ARC [48] but was mostly influ-
+enced by object density. To this end, the spatial complexity term,
+which considers not only space size but also space size and object
+dispersion, is needed. Through quantitative comparison between
+dissimilar spaces, researchers could design a more structured study
+and validate spatial registration results more constructively.
+3 M ETHODOLOGY
+This study proposes an edge-centric space-rescaling technique for
+registering virtual space to physical space by utilizing basic geomet-
+ric information such as floors, walls, and horizontal surfaces. We
+begin by presenting a way to make an effect of rescaling physical
+space with relative translation gains (RTGs) in RDW. The physi-
+cal space was divided into grid units for space-adaptive rescaling,
+and different pairs of RTGs were applied to each grid. Then, we
+presented quantitative evaluation metrics for space registration to
+validate how well virtual space is registered to the physical space. In
+addition, we proposed a spatial complexity (SC(E)) to measure the
+environment’s complexity considering space size, object density, and
+object distributions. With SC(E), we formulated spatial dissimilarity
+(SD(Evirt , Ephys)) and spatial matching difficulty (SMD(Evirt , Ephys))
+to measure the difficulty level of registering target virtual space to
+the tracked physical space.
+3.1 Space Rescaling with Relative Translation Gains
+When we interpret the RDW in terms of space, it can be explained
+as the effects of rescaling the VR user’s physical space. To modify
+physical space while maintaining a unified coordinate system be-
+tween the two spaces, we utilized RTGs in RDW [25]. RTG is a
+translation-gain-based RDW that allows space-adaptive rescaling by
+applying different gains to the width and depth of the space. As the
+RTG threshold is influenced by spatial configuration, we employed
+the findings of Steiniche et al. [42] and Kim et al. [23,24] together to
+set the threshold range considering the target virtual space’s spatial
+configuration. RTG consists of an x-axis translation gain (gx) and a
+y-axis translation gain (gy). The RTG threshold is defined with a 2D
+translation ratio (αT ), which is the ratio of gx to gy, and the physical
+space’s scale could change within αT .
+Since it is challenging to match every object in dissimilar virtual-
+physical environments, we concentrated on matching the particular
+object, which is the main target of interaction with the given VR
+scenario. It can be extended to multiple target objects, but for the
+sake of clarity, we explained a method that divides the space based
+on a single object and adaptively transforms it. The object of interest
+was named as “main object”, and the physical space was partitioned
+into nine grids centered on this main object’s edge. As depicted in
+Fig. 2, the edges of the main object were extended to create a total
+of nine grids, and nine RTG pairs generated from the combination of
+three x-axis translation gains (Gx = [gx1, gx2, gx3]) and three y-axis
+translation gains (Gy = [gy1, gy2, gy3]) were applied to each grid. By
+ensuring the maximum difference between Gx and Gy falls within
+the RTG threshold range, the other RTG pairs will also be within the
+corresponding threshold range. Therefore, the inequality equations
+for the RTG threshold can be written as follow:
+0.86 < gx, gy < 1.26. (1)
+αT,l ≤ min(Gx)max(Gy) , max(Gx)min(Gy) ≤ αT,h. (2)
+Each gx and gy should have a value between 0.86 and 1.26 [42],
+and the lower boundary αT,l and upper boundary αT,h can be set
+according to the target virtual space’s configuration [24]. After
+applying the optimal RTG values for space rescaling, we applied
+linear gain smoothing for a distance of 2ls m (ls m before and after
+passing the grid boundary) to reduce the user’s discomfort [36]. For
+example, if a user walks from Grid 1 to Grid 2 (Fig. 2) and is at
+a distance of d m from the boundary line between the two grids
+(−ls m < d < ls m), the x-axis translation gx will be 0.5((gx2 +
+gx1) + (gx2 − gx1)d/ls). Fig. 2’s dashed area indicates the smooth
+gain change area where RTG linearly changes from one grid to the
+adjacent grid.
+3.2 Evaluation Metrics for Space Registration
+We proposed four essential space-registering evaluation metrics to
+validate the alignment between virtual and physical spaces as illus-
+trated in Fig. 3. In addition to the two previously used spatial match-
+ing metrics (registered space size and semantic match ratio) [20, 28],
+we added two new metrics about surface-centric terms based on pre-
+vious qualitative research about the effectiveness of surface-centric
+spatial matching and physical touching in VR [14, 17, 56].
+Horizontal Edge Match Ratio The first metric is the horizontal
+edge match ratio between the virtual and physical objects’ horizontal
+surfaces. For the horizontal plane, the correct alignment of the edges
+is important from a real-world interaction perspective, so the edge
+match ratio is set as a key metric rather than a simple plane match
+ratio. Fig. 3(A) shows the concept of horizontal edge match ratio
+ψhor and it can be defined as:
+ψhor(G, φ ) =
+IL(O∗virt , O∗phys)
+L(O∗virt ) (3)
+where G represents the nine RTG pairs used for rescaling the physical
+environment, while φ represents the relative position vector of the
+virtual environment to the physical environment. O∗virt and O∗phys
+are the top-viewed 2D polygon of the target object with a horizontal
+plane in the virtual and physical environments, respectively. The
+variable IL(O∗virt , O∗phys) denotes the sum of the intersected edge
+length between O∗virt and O∗phys, while L(O∗virt) refers to the sum of
+the edge length of O∗virt. ψhor allows us to measure how much of the
+edge from the target object in the virtual space can be registered to
+the edge of the physical object’s horizontal plane.
+Vertical Plane Match Ratio The next evaluation metric is
+the vertical plane match ratio. Vertical planes, such as walls or
+whiteboards, are among the most common interaction planes, along
+with horizontal surfaces. If the vertical plane is aligned, users can
+directly touch the physical wall when they attach virtual content to
+
+=== PAGE 4 ===
+Registered Space Size Ratio  (𝛙𝐬𝐢𝐳𝐞) Semantic Match Ratio  (𝛙𝐬𝐞𝐦)
+Horizontal Edge Match Ratio  (𝛙𝐡𝐨𝐫) Vertical Plane Match Ratio  (𝛙𝐯𝐞𝐫)
+(A) (B) (C) (D)
+Figure 3: Illustrations for four evaluation metrics for spatial registration. Green lines and dashed areas refer to matched edges, planes, and areas.
+Red dashed areas refer to semantically unmatched areas. Each metric can be computed with described matched areas or lengths.
+the wall or whiteboard in the virtual environment. Fig. 3(B) shows
+the concept of vertical plane match ratio ψver and it can be measured
+with following formula:
+ψver(G, φ ) =IL(Pvirt , Pphys)L(Pvirt ) (4)
+where Pvirt and Pphys represent the top-viewed polygon from the
+object (or floor) with the vertical plane in a virtual and a physical
+environment. Similar to the ψhor, the sum of the mutual intersected
+top-viewed plane’s length between Pvirt and Pphys is indicated by
+IL(Pvirt , Pphys), while the sum of Pvirt’s edge length is L(Pvirt ).
+Registered Space Size Ratio The third metric is the regis-
+tered space size ratio between the virtual and physical environments.
+Ensuring a sufficiently large registered area is crucial for users to
+explore and interact more freely. Figure 3(C) shows the registered
+space size ratio ψsize(G, φ ) and it can be defined as follows:
+ψsize(G, φ ) =A(I(Evirt , Ephys))A(Evirt ) (5)
+where I(Evirt, Ephys) represents the intersected polygon result-
+ing from aligning the multi-polygon input of Evirt with that of
+Ephys. Through A(I(Evirt , Ephys)), the registered space size can
+be computed, and the ψsize(G, φ ) can be obtained by dividing
+A(I(Evirt , Ephys)) with the virtual environment’s total area, A(Evirt ).
+Semantic Match Ratio The last metric is the semantic match
+ratio between two spaces. This is the most frequently used metric to
+measure the performance of spatial matching in previous alignment-
+based optimization algorithms [20–22], which means the ratio of
+the semantically aligned area out of the total registered space. Fig-
+ure 3(D) shows the semantic match ratio ψsem(G, φ ) and it can be
+formalized as follow:
+ψsem(G, φ ) =∑l∈L IAl(Evirt , Ephys)A(I(Evirt , Ephys)) (6)
+where L is the set of possible semantic labels and IAl(Evirt , Ephys)
+is the area of the intersected region of semantic label l after register-
+ing Evirt to the Ephys. The numerator in Equation 6 represents the
+total area of the intersected regions of all semantic labels, and the
+denominator represents the total area of the registered space. The
+resulting ratio ψsem(G, φ ) ranges from zero to one, where a higher
+value indicates a better semantic match between Evirt and Ephys.
+Objective Function With the above four metrics, we generated
+the objective function for the optimization algorithm:
+O(G, φ ) =
+n
+∑
+i=1
+ω1,iψhor,i +
+m
+∑
+j=1
+ω2, jψver, j + ω3ψsize + ω4ψsem. (7)
+where n and m are the number of horizontal-/vertical-planes to be
+matched, respectively. Each spatial registration metric is a unitless
+value between zero and one, with increases in each metric indicating
+better spatial matching performance in each aspect. By assigning
+weights to the coefficients ω in the objective function depending
+on the intended purpose of registering the virtual environment, the
+optimal values for physical space scaling (G) and position vector (φ)
+that maximize the objective function can be obtained for registering
+the target virtual space to the user’s physical space.
+3.3 Spatial Complexity and Spatial Dissimilarity
+Spatial Complexity Since the performance of space registration
+is highly dependent on the dissimilarity between two spaces, we
+proposed a way to measure spatial complexity, SC(E). Drawing on
+the concept of C(E) [48], we aim to construct an SC(E) metric that
+increases when the spatial complexity decreases. While C(E) mainly
+reflects the density of objects in a room, SC(E) aims to contain not
+only object density but also space size and object distribution. To
+express SC(E), we decompose it into an area-related term and a
+spatial layout-related term. Initially, we incorporated the space
+size component into C(E) by multiplying the space area since C(E)
+already contains some information about space size. However, as
+SC(E) is overly sensitive to space size when we directly multiply the
+environment area, we multiply the square root of the environment
+area by C(E) to reduce this effect.
+In order to reflect the spatial layout of a virtual environment,
+we proposed an object scatteredness, OS( E), which considers the
+distribution of objects in the space. As the spatial complexity of
+the environment decreases when objects are more scattered [39, 40],
+OS(E) should increase accordingly to contain the spatial complexity
+in SC(E). As the area occupied by objects is already reflected in
+C(E), we defined OS(E) as follows:
+OS(E) =
+ 
+∑Oi,O j∈O d(oi, o j)
+2N(O)
+!2
+(8)
+where O is the every object in the E, and oi, o j denote the center
+positions of the bounding boxes of object Oi and O j respectively.
+d(oi, o j) represents the distance between oi and o j. The number of
+objects in E is denoted by N(O). Since d(on, om) and d(om, on) are
+added twice in the numerator equation even though they refer to
+the same distance between On and Om, ∑oi,o j∈O d(oi, o j) is divided
+with 2N(O) for the average distance between two object pairs. The
+unit of OS(E) is m2, which is consistent with the unit of pA(E) ×C.
+As demonstrated above, Equation 8 does not incorporate object area
+information but includes the distance between them.
+In conclusion, the spatial complexity SC( E) can be computed
+with the following equation:
+SC(E) =
+p
+A(E) ×C(E) +OS(E). (9)
+Here, A(E) represents the E’s total floor area. C(E) is the complexity
+term defined in ARC [48], while OS(E) represents the object scat-
+teredness. Through Equation 9, we could obtain spatial complexity,
+
+=== PAGE 5 ===
+Target Virtual Space Tracked Physical Space
+XR Studio XR Lab Meeting Room Home Office
+Top view of
+3D Model
+Polygonal
+Input Data
+Figure 4: Five input spaces for evaluation. We generated polygonal input data from the top view of 3D indoor space models. The polygon’s color
+refers to the following semantic labeled polygon: Black - floor, orange - the main object (table), red - obstacles.
+which contains environmental information such as space size, object
+density, and the distribution of objects.
+Spatial Dissimilarity To measure the spatial dissimilarity be-
+tween physical and virtual environments, we compare their spatial
+complexity values, denoted by SC(Evirt) and SC(Ephys), respectively.
+We propose the following formula to calculate the spatial dissimilar-
+ity SD(Evirt , Ephys) between virtual and physical environment:
+SD(Evirt , Ephys) =
+ln  SC(Evirt )SC(Ephys)  . (10)
+By applying the logistic and absolute functions to the ratio of
+SC(Evirt) and SC( Ephys), the resulting value is independent of
+the order of the numerator and denominator. An increase in
+SD(Evirt , Ephys) signifies a higher dissimilarity between the physical
+and virtual environments.
+Spatial Matching Difficulty In order to measure the difficulty
+level of aligning virtual and physical spaces that are centered on the
+target object, we introduced a spatial matching difficulty indicator
+called SMD(Evirt, Ephys) based on the SD( Evirt, Ephys). Since the
+surface is mostly used as an interaction area, we utilize the main
+object’s surface area between physical and virtual space, and it can
+be formulated as follows:
+SMD(Evirt , Ephys) =
+ln  SD(Evirt , Ephys) × A(O∗virt )A(O∗phys) ! . (11)
+SMD(Evirt , Ephys) is expressed by multiplying the main object’s
+surface area ratio between virtual and physical space to the
+SD(Evirt , Ephys). Similar to the SD( Evirt , Ephys), the logistic and
+absolute functions were applied. Using the SMD from Equation 11,
+the difficulty level in aligning virtual and physical spaces centered
+on the main object can be measured. Similar to SD, an increase in
+SMD indicates a higher difficulty in registering Evirt to Ephys.
+4 E VALUATION
+Our evaluation aims to compare the performance of our proposed
+spatial matching algorithm focus on a realistic scenario with real
+spaces as other spatial matching researches evaluated [20, 54]. Our
+target scenario was registering a host’s virtual meeting room to each
+client’s space for XR remote collaboration. We assumed a table and
+walls are utilized as the main interactable surface, so our objective
+function consists of one ψhor and one ψver for each. Additionally,
+SD and SMD were validated by comparison with metrics about
+spatial dissimilarity (CR) [48] and spatial compatibility (ENI) [50].
+4.1 Input Space
+Our evaluation procedure involved generating input 3D spaces for
+AR/VR remote collaboration scenarios, where VR clients from dif-
+ferent remote locations could collaborate with AR hosts in an XR
+Studio. The XR Studio, which was equipped with three large mon-
+itors, tables, PC desks, and a meeting table with chairs, was set
+as a target virtual space. Fig. 4 shows the 3D model of the XR
+Studio, which is similar to telepresence components in the Cisco
+TelePresence IX5000 Series2. Our XR meeting scenario designated
+the table in front of the three monitors as the main object. Fig. 4
+shows extracted floorplans from the top view of input spaces and
+preprocessed to polygon based on the bounding box with three se-
+mantic labels. The first label, “floor,” indicates where users can walk
+in the space. The second label, “main object,” identifies the object
+used as the center of virtual content. The third label, “obstacle,” was
+assigned to the remaining objects in physical and virtual spaces, as
+users cannot move around areas where objects exist. Fig. 4 shows
+each label is drawn with different boundary colors where the floor
+area is black, the main object is orange, and the obstacles are red.
+Fig. 4 shows the top view of four selected physical spaces’ 3D
+models from real spaces labeled with the same regulation as the
+XR Studio. The XR Lab has a similar layout to XR Studio but
+with differences in the number of obstacles and space size. The
+Meeting Room had a wide table in the middle and chairs around it,
+and another small desk and chairs were placed in the corner. The
+Home was made from a general living room with a sofa, and the
+area of the main object was approximately half of that in XR Studio.
+Lastly, the Office was made from a single-person workplace that has
+a different spatial configuration from XR Studio in every aspect. We
+set the largest table from each physical space as the main object and
+assumed each table has the same height to focus on generating the
+horizontal redirection map with RDW.
+4.2 Experiment Design
+Spatial Registration: In order to evaluate the effectiveness of our
+proposed space registration method (RTG-Grid), we compared RTG-
+Grid with two other methods: the 1:1 Scale method, which matches
+2https://www.cisco.com/c/en/us/products/collaboration-
+endpoints/immersive-telePresence
+
+=== PAGE 6 ===
+Optimization ResultExperiment
+Conditions Sync Type ψhor ψver ψsem RegisteredSpace Size (m2) RegisteredTable Area Ratio Optimal RTGs(G = Gx, Gy) OptimalPosition (φ = (x, y))
+RTG-Grid 1 0.2485 0.8391 27.04 1 [(1.0794, 1.0384, 1.0644),(0.8860, 1.1178, 1.1260)] (0.7542, −0.1305)
+RTG-Single 1 0 0.8201 26.03 1 [1.0392, 1.0733] (0.7450, −0.1000)
+XR Studio
+& XR Lab
+1:1 Scale 0.4796 0 0.8308 24.14 0.9032 - (0.7500, −0.0500)
+RTG-Grid 0.4613 0.1295 0.5812 31.33 0.9076 [(1.1297, 1.2510, 1.1188),(1.0287, 1.1621, 1.1321)] (0.2375, −0.1231)
+RTG-Single 0.4612 0 0.5854 24.81 0.8914 [1.2398, 1.0081] (0.1853, −0.2000)
+XR Studio
+& Meeting
+Room 1:1 Scale 0.3875 0 0.6044 25.86 0.7298 - (0.2521, −0.0979)
+RTG-Grid 0.4775 0.1723 0.5147 38.26 0.4731 [(1.1260, 1.1436, 1.1343),(0.9370, 0.9323, 1.1186)] (1.1081, −1.3088)
+RTG-Single 0.4759 0.1565 0.4890 34.80 0.4712 [1.1365, 0.9481] (1.1131, −1.3024)
+XR Studio
+& Home
+1:1 Scale 0.2551 0 0.4725 31.93 0.4146 - (1.3486, −1.3046)
+RTG-Grid 0.5310 0 0.7921 9.45 0.5370 [(1.0687, 1.1040, 1.0902),(0.9017, 0.8995, 0.9283)] (0.7516, 0.8928)
+RTG-Single 0.5333 0 0.7924 9.41 0.5398 [1.1067, 0.8997] (0.7510, 0.8952)
+XR Studio
+& Office
+1:1 Scale 0.2857 0 0.7746 9.45 0.4878 - (0.7500, 0.9000)
+Table 1: The table shows the optimization results of three registration methods for four evaluation conditions: horizontal edge match ratio about
+the table (ψhor), vertical plane match ratio about walls (ψver), semantic match ratio (ψsem), registered space size and registered table area ratio.
+Optimal RTGs (G) and optimal position (φ) for rescaling and registering physical space to the XR Studio are also written.
+Space Size ( m2) Table Size ( m2) C( E) OS( E) SC( E)
+XR Studio 8.4 × 6.0 4.10 × 0.80 6.50 69.18 115.30
+XR Lab 6.8 × 3.6 3.95 × 0.75 7.36 6.68 43.04
+Meeting Room 7.6 × 3.5 3.00 × 1.20 6.64 14.56 48.80
+Home 6.8 × 6.0 1.70 × 0.85 8.55 7.27 57.92
+Office 3.5 × 2.7 2.00 × 0.90 3.30 9.27 17.42
+Table 2: Five input spaces’ size, table (main object) surface size, the
+complexity of an environment C(E) [48], object scatteredness OS(E),
+and spatial complexity SC(E).
+spaces at a one-to-one scale without modifying it [20], and the
+Single-RTG method, which applies a single RTG to the entire phys-
+ical space [22]. To evaluate the three space registration methods’
+performance, we generated an objective function with Equation 7,
+which has a single ψhor about the table and a single ψver about the
+room’s walls. We multiplied the host’s space area to the ψsize for
+a more intuitive result representation and displayed the registered
+space size. Moreover, the registered table area ratio was also com-
+puted to compare the utilizable table surface between the methods.
+Finally, the weights for two edge-centric evaluation metrics (ψhor,
+ψver) were higher than those of ψsize and ψsem. The same objective
+function was used for three spatial registration methods, and we
+will validate the performance of the RTG-Grid by comparing the
+evaluation metrics’ values and visually intersected results.
+Spatial Dissimilarity : We compared proposed SD and SMD
+with Complexity Ratio (CR) [48] and Environmental Navigation
+Incompatibility (ENI) [50] about given space sets to understand their
+characteristics in measuring spatial complexity. Table 2 displays the
+size of each space and the main object’s surface for the five input
+spaces. We calculated C(E) using a point sampling with every 0.2
+m [48] and obtained OS(E) with Equation 8, which are also listed
+in Table 2. Finally, the spatial complexity for each space can be
+obtained with Equation 9 and also written in Table 2. Since ENI is
+highly affected by the physical space’s complexity, we added one
+more physical space named Simple, which has a 10 m × 10 m size
+with a 2 m × 2 m table in the center of the space to validate the
+difference between ENI and SD clearly.
+4.3 System Implementation
+Our evaluations were conducted on a MacBook Pro 13-inch Mon-
+terey OS with Apple M1, 8-core CPU, 16GB RAM, and 512GB SSD.
+We implemented our algorithm with the python optimization library
+Pygmo 2.19.0 [4] in the Anaconda virtual environment [1] of python
+3.9.13 and utilized a Pypex 3 for work with polygons in 2D. As
+RTG-Grid has four inequality constraints for six input variables (six
+translation gains) and RTG-Single has two inequality constraints for
+two input variables (two translation gains), we used Pygmo’s meta-
+optimization algorithm based on Farmani et al. [12]’s self-adaptive
+fitness formulation. For a 1:1 scale method, the extended ant colony
+optimization algorithm [11] was used since the input variable for
+the 1:1 scale’s input variables (position vector) has no inequality
+constraints between them. To visualize the spatial matching results,
+we used Python’s Pillow (PIL) 9.4.0 library [45]. The edge match
+function determined as the edge was matched when the identical
+labeled polygons’ edges from the physical and virtual space were
+parallel and less than 0.01 m since a few centimeters can be precisely
+matched by using the hand redirection techniques [15, 55].
+The input data for our spatial matching optimization algorithm
+is shown in Fig. 4’s polygonal input data row. Each polygonal
+input data were represented as a list of points. To identify whether
+polygons are intersected and the area of an intersected polygon,
+the polygon-clipping method was used [46]. Since our evaluation
+assumed table-centric XR collaboration, the weight of the objective
+function Equation 7 was set as ω1,1 = 100, ω2,1 = 30, ω3 = 5, and
+ω4 = 10 to match the edge and plane primarily. Since XR Studio
+has a similar configuration with Medium × Furnished from Kim et
+al. [24]’s study, we set the RTG thresholdαT,l as 0.92 and αT,h as
+1.23. For redirection gain smoothing, we set ls as 0.25 m.
+4.4 Result
+Spatial Registration: Table 1 shows the optimization results for
+four pairs of physical and virtual spaces. Fig. 5 shows the space
+registering results with optimal values where the transparent poly-
+gons refer to an intersected space. The green lines indicate the
+aligned table edge and the wall surface, the orange areas indicate
+the registered table surface, and the red areas indicate the registered
+obstacles or label-unmatched areas. For the first pair, XR Lab and
+XR Studio, Table 1 shows that every table edge of the virtual main
+table was matched to the physical main table with RTG-Grid and
+RTG-Single, which is more than double compared to the 1:1 Scale
+method. With RTG-Grid and RTG-Single, all surfaces of the virtual
+table were interactable, and 90.32% of them were usable in the 1:1
+Scale. Additionally, only RTG-Grid could align 24.85% of the phys-
+ical and virtual wall on the top side, as shown in Fig. 5. RTG-Grid
+3https://github.com/mikecokina/pypex/
+
+=== PAGE 7 ===
+1) XR Studio & XR Lab
+(Ours) RTG-Grid RTG-Single 1:1 Scale
+(Ours) RTG-Grid RTG-Single 1:1 Scale
+(Ours) RTG-Grid RTG-Single 1:1 Scale(Ours) RTG-Grid RTG-Single 1:1 Scale
+3) XR Studio & Home
+2) XR Studio & Meeting Room 4) XR Studio & Office
+Figure 5: Space registering results of four input space pairs. The transparent polygons are an intersection of two spaces, and the black rectangle
+overlayed on it refers to the registered area between physical and virtual spaces. The green lines indicate the aligned table edge and the wall
+surface, the orange areas indicate the registered table surface, and the red areas indicate the registered obstacles or label-unmatched areas.
+had the highest semantic match ratio at 83.91%, followed by 1:1
+Scale at 83.08%, and RTG-Single at 82.01%. Finally, the registered
+space size was the largest with RTG-Grid at 27.04 m2, followed by
+26.03 m2 in RTG-Single and 24.14 m2 in 1:1 Scale.
+The evaluation of the second space pair, consisting of the XR
+Studio and Meeting Room, is presented in Table 1. The table edge
+match ratio for the RTG-Grid was 46.13%, while for RTG-Single
+and 1:1 Scale, it was 46.12% and 38.75%, respectively. Furthermore,
+only RTG-Grid could align 12.95% of the physical and virtual wall
+on the left side, as shown in Fig. 5’s intersection result. For the
+registered table area ratio, RTG-Grid and RTG-Single align 90.76%
+and 89.14%, respectively, while 72.98% of the table surface was
+usable in the 1:1 Scale. The semantic match ratio was highest in
+the 1:1 Scale at 60.44%, followed by RTG-Single at 58.54%, and
+RTG-Grid at 58.12%. Finally, the size of the registered space was
+largest in RTG-Grid at 31.33 m2, followed by 25.86 m2 in 1:1 Scale
+and 24.81 m2 in RTG-Single.
+For the third space pair, XR Studio and Home, Table 1 shows that
+the table edge match ratio of RTG-Grid was 47.75%, while that of
+RTG-Single was 47.59% and 1:1 Scale was 25.51%. Using RTG,
+it was possible to align the table edge over 80% more than that of
+the 1:1 Scale. Furthermore, Fig. 5’s ψver column showed that only
+RTG-Grid and RTG-Single could align 17.23% and 15.65% of the
+physical wall, respectively. The registered table area ratio was about
+47% with RTG-Grid and RTG-Single methods, while it was 41.46%
+with the 1:1 Scale. Regarding the semantic match ratio, RTG-Grid
+was the highest at 51.47%, followed by RTG-Single at 48.90%, and
+1:1 Scale at 47.25%. Finally, the registered space size was the largest
+in RTG-Grid at 38.26 m2, followed by 34.80 m2 in RTG-Single and
+31.93 m2 in 1:1 Scale.
+In the XR Studio & Office space pair, Table 1 shows the table
+edge match ratio for RTG-Grid and RTG-Single was about 53%.
+In contrast, the 1:1 Scale achieved only 28.57%. RTG methods
+achieved about an 85% higher match ratio in aligning the edge
+between physical and virtual tables than the 1:1 Scale. None of
+the space registration methods could align the wall between the
+two spaces. The RTG-Grid and RTG-Single methods could align
+about 54% of the table surface, while the 1:1 Scale allowed 48.78%.
+Furthermore, the semantic match ratio was highest in RTG-Grid and
+RTG-Single, with about 79% semantic match ratio achieved, while
+the 1:1 Scale reached 77.46%. Finally, the registered space size
+of the XR Studio & Office space pair was the smallest among the
+four space pairs, with RTG-Grid and 1:1 Scale having the registered
+space size at 9.45 m2, followed by 9.41 m2 in RTG-Single.
+Space Pairs CR ENI SD SMD
+XR Studio & XR Lab 1.1323 6.1989 0.9841 0.0985
+XR Studio & Meeting Room 1.0215 8.4415 0.8598 0.2442
+XR Studio & Home 1.3154 3.7831 0.6884 0.4464
+XR Studio & Office 0.5077 12.6301 1.8900 1.2367
+XR Studio & Simple 2.7266 0.0055 3.3056 0.9972
+Table 3: CR [48], ENI [50], SD, and SMD for given space pairs
+Spatial Dissimilarity: The CR [48], ENI [50], SD, and SMD for
+each space pair were shown in Table 3. CR indicates two spaces
+are more similar when it is close to 1, and ENI refers to the spatial
+compatibility is higher when the value is closer to 0. SD and SMD
+mean spaces are similar and easy to register when close to 0. The
+first space pair, XR Studio & XR Lab, resulted in a CR of 1.1323,
+ENI of 6.1989, SD of 0.9841, and SMD of 0.0985. For the second
+pair, XR Studio & Meeting Room, CR was 1.0215, ENI was 8.4415,
+SD was 0.8598, and SMD was 0.2442. In the third pair, XR Studio
+& Home, CR was 1.3154, ENI was 3.7831, SD was 0.6884, and
+SMD was 0.4464. In the fourth pair, XR Studio & Office, CR was
+0.5077, ENI was 12.6301, SD was 1.8900, and SMD was 1.2367.
+Finally, in the last additional pair, XR Studio & Simple, CR was
+2.7266, ENI was 0.0055, SD was 3.3056, and SMD was 0.9972.
+4.5 Discussion
+Table 1 demonstrates that using RTG to rescale spatial dimensions
+improved the accuracy of matching table edges and walls in all four
+experimental conditions compared to the 1:1 Scale method. RTG-
+Single and RTG-Grid had comparable performance in matching
+table edges, but RTG-Grid outperformed RTG-Single in matching
+both table edges and walls. In addition, RTG-Grid yielded the largest
+registered space area in all experimental conditions, signifying that
+users had more space to interact with. By comparing RTG-Grid’s
+results with other methods, we verified that our approach accurately
+registered the virtual space to the physical space while ensuring
+users’ unrestricted mobility. Furthermore, all three spatial registra-
+tion methods show the bestψsem in at least one space pair, indicating
+that relying solely on the semantic match ratio is insufficient for
+evaluating spatial registration outcomes.
+Table 3 shows a comparison of proposed SD and SMD with
+spatial compatibility metrics CR [48] and ENI [50]. Since it is
+difficult to define the ground truth of the inter-space heterogeneity
+that takes into account all the elements of a space, we found that
+
+=== PAGE 8 ===
+SD and SMD better reflect the spatial complexity characteristics
+of the given spaces compared to previous methods. According to
+Table 2, the C( E) for XR Studio and Meeting Room was almost
+the same at 6.5 and 6.64, respectively. Although these two spaces
+had different spatial configurations, the CR suggests that XR Studio
+and Meeting Room have similar spatial complexity. On the other
+hand, the SC( E) from Table 2 shows the difference between XR
+Studio and the Meeting Room where the SC(E) of XR Studio was
+115.30, and that of the Meeting Room was 48.80. These results
+support that SC(E) could capture similarity in terms of spatial con-
+figuration better than C( E). Additionally, when we arranged the
+space conditions in ascending order of SC(E), Office was found to
+be the most complex, followed by XR Lab, Meeting Room, Home,
+and XR Studio. This result was consistent with previous research
+that qualitatively ordered various space conditions based on spatial
+complexity [40]. Thus, we confirmed that SC(E) could reflect spatial
+dissimilarity in terms of object distribution better than C(E). On the
+other hand, Table 3 shows the ENI score for XR Studio & Simple
+was 0.0055, even though the two spaces are highly dissimilar. This
+is because ENI measures how easy it is to move around in a virtual
+space from the user’s physical space. However, SD measures the
+spatial difference in terms of spatial configuration, so Table 3 shows
+SD and SMD to XR Studio & Simple show two spaces are highly
+dissimilar. Therefore, the ENI is appropriate when applying RDW
+to navigate the entire VR space, but to measure spatial dissimilarity
+considering spatial layout and object density, our proposed SD and
+SMD are more suitable.
+Spatial registration results show that the spatial registration re-
+sults tended to improve when SMD decreases, indicating that the
+SMD is an appropriate measure to evaluate the difficulty of object-
+centric physical-virtual space registration. Table 3 shows that the
+SD of XR Studio & Home is lower than the XR Studio & Meeting
+Room, but the SMD of XR Studio & Home is higher than the XR
+Studio & Meeting Room. Table 3 also reveals that the lowest SMD
+was observed for XR Studio & XR Lab, followed by XR Studio
+& Meeting Room, XR Studio & Home, and XR Studio & Office,
+implying that the spatial matching difficulty increased in this order.
+In the case of XR Studio & XR Lab, RTG-Grid and RTG-Single
+successfully aligned the horizontal-/vertical plane, and also the se-
+mantic match ratio and registered space area were highest compared
+to other conditions. XR Studio & Meeting Room followed the next
+SMD level, and it shows 46% of the table edge match ratio and
+more than 90% of the virtual table surface was registered. The XR
+Studio & Home has the third SMD level, in which the table edge
+can be matched about 48% with RTG-Grid, and it’s similar to that
+of XR Studio & Meeting Room. However, the registered table area
+is only 47%, which is about half the size of the registered table area
+from XR Studio & Meeting Room. Finally, XR Studio & Office
+had the highest SMD value of 1.2367, leading to almost one-third of
+the registered space area compared to other evaluation conditions.
+Although space-matching results were hard to define as a total score,
+the tendency of spatial matching results decreases according to the
+SMD value increases indicating that the SMD is a suitable measure
+to evaluate the difficulty of aligning physical and virtual spaces.
+Based on the findings, we could derive three implications for
+developers implementing optimization algorithms for registering
+virtual environments to a user’s physical space. The first implication
+is to use RDW as a space-adaptive rescaling method for virtual-
+physical space registration. Our results confirmed that RTG could
+improve the matching ratio of edge and plane information between
+the two spaces. Therefore, utilizing the RTG in RDW for accurately
+registering virtual and physical spaces is recommended. Next, the
+primary component of space registration should be determined con-
+sidering the interaction with the virtual main object. When accessing
+a space, it can be divided into two main parts: perceivable and inter-
+actable areas. When physical and virtual spaces are highly dissimilar,
+it is more important to precisely match the interactable objects rather
+than inaccurately match the overall space. The last implication is
+focusing on registering a specific subspace of virtual spaces to the
+physical space. This involves designating a proper subspace as the
+interactable space to register the virtual environment to the physical
+space. This divide-and-conquer approach can overcome the spatial
+dissimilarity between physical and virtual spaces and also have the
+potential to be used for multi-space allocation for further studies.
+5 C ONCLUSION AND FUTURE WORK
+This study proposed a novel edge-centric physical space rescaling
+technique with RDW to register dissimilar virtual-physical spaces.
+We developed spatial matching metrics to measure the edge and
+plane match ratio between physical and virtual spaces and presented
+four quantitative evaluation metrics for spatial registration. Our
+optimization algorithm with Equation 7 determines the optimal
+RTGs and positions according to the main interactable object uti-
+lized mainly in the target VR scenario. Furthermore, we introduced
+new spatial metrics, spatial complexity SC(E), spatial dissimilarity
+SD(Evirt , Ephys), and spatial matching difficulty SMD(Evirt , Ephys),
+to help design more structured studies and validate corresponding
+results. Furthermore, our evaluation with previous methods (RTG-
+Single, 1:1 Scale) demonstrated that our method (RTG-Grid) was
+beneficial in registering more edge, plane, and movable area com-
+pared to other spatial matching methods. Lastly, considering the
+target scenario, we derived three implications for developers to con-
+sider when designing a spatial matching algorithm for registering
+dissimilar virtual spaces to real spaces.
+To the best of our knowledge, our research is novel in proposing
+using RDW for adaptive space rescaling to register virtual space to
+physical space precisely. However, some limitations exist. Firstly,
+a user study is necessary to verify the effectiveness of our spatial
+registration results, as we anticipate that supporting physical touch in
+VR by aligning the edge and plane of physical space would improve
+user immersion. Additionally, the effects of gradual gain changes
+on user experience should be explored. Next, we should apply our
+2D horizontal retargeting map in conjunction with the 3D hand
+redirection technology. In our experiment, we assumed the height of
+the table is the same to focus on horizontal redirection, but horizontal
+surfaces’ heights will be different in many cases. In order to handle
+this height difference between objects, we should apply the hand
+redirection technique by considering the position of users together.
+Finally, this study is also limited by the fact that the space is divided
+around a single target horizontal surface from the table and only
+considers four specific room pairs.
+In a follow-up study, we will first conduct a pilot study on the
+effectiveness of smooth gain change and physical interaction on a
+single object, such as a desk. We will design more specific user
+experiments based on the pilot study results. Secondly, a 3D spatial
+redirection should be developed by integrating the hand redirection
+technique into the horizontal redirection map generated with our
+method. This could generate a more reliable and accurate redirection
+map that could handle cases where the height of the interactable
+plane in the physical space differs from that of the virtual space.
+Finally, extending the algorithm to adaptively partition and deform
+the space when there are multiple interacting objects is necessary.
+The algorithm’s performance needs to be validated on a wider variety
+of spatial pairs. With the above features and validation, we can
+create a universal-level algorithm contributing to immersive VR
+space experiences.
+ACKNOWLEDGMENTS
+This research was supported by National Research Council of Sci-
+ence and Technology (NST) funded by the Ministry of Science and
+ICT (MSIT), Republic of Korea (Grant No. CRC 21011).
+
+=== PAGE 9 ===
+REFERENCES
+[1] Anaconda software distribution, 2020.
+[2] G. T. Anderson and G. Yang. A proposed measure of environmen-
+tal complexity for robotic applications. In 2007 IEEE International
+Conference on Systems, Man and Cybernetics , pp. 2461–2466. IEEE,
+2007.
+[3] E. R. Bachmann, E. Hodgson, C. Hoffbauer, and J. Messinger. Multi-
+user redirected walking and resetting using artificial potential fields.
+IEEE transactions on visualization and computer graphics, 25(5):2022–
+2031, 2019.
+[4] F. Biscani and D. Izzo. A parallel global multiobjective framework for
+optimization: pagmo. Journal of Open Source Software, 5(53):2338,
+2020. doi: 10.21105/joss.02338
+[5] Y . Chang, K. Matsumoto, T. Narumi, T. Tanikawa, and M. Hirose.
+Redirection controller using reinforcement learning. IEEE Access ,
+9:145083–145097, 2021.
+[6] A. D. Cheok, X. Yang, Z. Z. Ying, M. Billinghurst, and H. Kato. Touch-
+space: Mixed reality game space based on ubiquitous, tangible, and
+social computing. Pers. Ubiquitous Comput., 6(5/6):430–442, 2002.
+[7] B. J. Congdon, T. Wang, and A. Steed. Merging environments for
+shared spaces in mixed reality. In Proceedings of the 24th ACM Sym-
+posium on Virtual Reality Software and Technology, pp. 1–8, 2018.
+[8] T. De Bauw, R. Cools, and A. L. Simeone. Adaptables: Using confor-
+mal mapping for collaboration on tables in asymmetric mixed reality. In
+Proceedings of the 2022 ACM Symposium on Spatial User Interaction ,
+pp. 1–2, 2022.
+[9] T. Dong, X. Chen, Y . Song, W. Ying, and J. Fan. Dynamic artificial
+potential fields for multi-user redirected walking. In 2020 IEEE Con-
+ference on Virtual Reality and 3D User Interfaces (VR) , pp. 146–154.
+IEEE, 2020.
+[10] Z.-C. Dong, W. Wu, Z. Xu, Q. Sun, G. Yuan, L. Liu, and X.-M. Fu.
+Tailored reality: Perception-aware scene restructuring for adaptive vr
+navigation. ACM Transactions on Graphics (TOG), 40(5):1–15, 2021.
+[11] M. Dorigo and T. St ¨utzle. Ant colony optimization: overview and
+recent advances. Springer, 2019.
+[12] R. Farmani and J. A. Wright. Self-adaptive fitness formulation for con-
+strained optimization. IEEE transactions on evolutionary computation ,
+7(5):445–455, 2003.
+[13] D. Fisher-Gewirtzman and I. A. Wagner. Spatial openness as a practical
+metric for evaluating built-up environments.Environment and Planning
+B: Planning and Design , 30(1):37–49, 2003.
+[14] A. Franzluebbers and K. Johnsen. Performance benefits of high-fidelity
+passive haptic feedback in virtual reality training. In Proceedings of the
+2018 ACM Symposium on Spatial User Interaction , pp. 16–24, 2018.
+[15] E. J. Gonzalez, E. D. Chase, P. Kotipalli, and S. Follmer. A model
+predictive control approach for reach redirection in virtual reality. In
+Proceedings of the 2022 CHI Conference on Human Factors in Com-
+puting Systems, pp. 1–15, 2022.
+[16] T. Grechkin, J. Thomas, M. Azmandian, M. Bolas, and E. Suma. Re-
+visiting detection thresholds for redirected walking: Combining trans-
+lation and curvature gains. In Proceedings of the ACM Symposium on
+Applied Perception, pp. 113–120, 2016.
+[17] J. E. S. Grønbæk, K. Pfeuffer, E. Velloso, M. Astrup, M. I. S. Peder-
+sen, M. Kjær, G. Leiva, and H. Gellersen. Partially blended realities:
+Aligning dissimilar spaces for distributed mixed reality meetings. In
+Proceedings of the 2023 CHI Conference on Human Factors in Com-
+puting Systems, pp. 1–16, 2023.
+[18] J. Herskovitz, Y . F. Cheng, A. Guo, A. P. Sample, and M. Nebeling.
+Xspace: An augmented reality toolkit for enabling spatially-aware dis-
+tributed collaboration. Proceedings of the ACM on Human-Computer
+Interaction, 6(ISS):277–302, 2022.
+[19] H. G. Hoffman. Physically touching virtual objects using tactile aug-
+mentation enhances the realism of virtual environments. InProceedings.
+IEEE 1998 Virtual Reality Annual International Symposium (Cat. No.
+98CB36180), pp. 59–63. IEEE, 1998.
+[20] M. Keshavarzi, A. Y . Yang, W. Ko, and L. Caldas. Optimization and
+manipulation of contextual mutual spaces for multi-user virtual and
+augmented reality interaction. In 2020 IEEE Conference on Virtual
+Reality and 3D User Interfaces (VR) , pp. 353–362. IEEE, 2020.
+[21] M. Keshavarzi, M. Zollhoefer, A. Y . Yang, P. Peluse, and L. Caldas.
+Mutual scene synthesis for mixed reality telepresence. arXiv preprint
+arXiv:2204.00161, 2022.
+[22] D. Kim, H.-I. Kim, and W. Woo. Mutual space generation with relative
+translation gains in redirected walking for asymmetric remote collabora-
+tion. In 2022 IEEE International Symposium on Mixed and Augmented
+Reality Adjunct (ISMAR-Adjunct), pp. 674–677. IEEE, 2022.
+[23] D. Kim, J. Kim, J.-e. Shin, B. Yoon, J. Lee, and W. Woo. Effects of
+virtual room size and objects on relative translation gain thresholds in
+redirected walking. In 2022 IEEE conference on virtual reality and 3D
+user interfaces (VR), pp. 379–388. IEEE, 2022.
+[24] D. Kim, S. Kim, J.-e. Shin, B. Yoon, J. Kim, J. Lee, and W. Woo. The
+effects of spatial configuration on relative translation gain thresholds
+in redirected walking. Virtual Reality, pp. 1–18, 2022.
+[25] D. Kim, J.-e. Shin, J. Lee, and W. Woo. Adjusting relative translation
+gains according to space size in redirected walking for mixed reality
+mutual space generation. In 2021 IEEE Virtual Reality and 3D User
+Interfaces (VR), pp. 653–660. IEEE, 2021.
+[26] D.-Y . Lee, Y .-H. Cho, and I.-K. Lee. Real-time optimal planning for
+redirected walking using deep q-learning. In 2019 IEEE Conference on
+Virtual Reality and 3D User Interfaces (VR) , pp. 63–71. IEEE, 2019.
+[27] D.-Y . Lee, Y .-H. Cho, D.-H. Min, and I.-K. Lee. Optimal planning
+for redirected walking based on reinforcement learning in multi-user
+environment with irregularly shaped physical space. In 2020 IEEE
+Conference on Virtual Reality and 3D User Interfaces (VR) , pp. 155–
+163. IEEE, 2020.
+[28] N. H. Lehment, D. Merget, and G. Rigoll. Creating automatically
+aligned consensus realities for ar videoconferencing. In 2014 IEEE
+International Symposium on Mixed and Augmented Reality (ISMAR) ,
+pp. 201–206. IEEE, 2014.
+[29] J. Messinger, E. Hodgson, and E. R. Bachmann. Effects of tracking
+area shape and size on artificial potential field redirected walking. In
+2019 IEEE Conference on Virtual Reality and 3D User Interfaces (VR) ,
+pp. 72–80. IEEE, 2019.
+[30] A. Nguyen, Y . Rothacher, B. Lenggenhager, P. Brugger, and A. Kunz.
+Effect of sense of embodiment on curvature redirected walking thresh-
+olds. In ACM Symposium on Applied Perception 2020, pp. 1–5, 2020.
+[31] S. Orts-Escolano, C. Rhemann, S. Fanello, W. Chang, A. Kowdle,
+Y . Degtyarev, D. Kim, P. L. Davidson, S. Khamis, M. Dou, et al. Holo-
+portation: Virtual 3d teleportation in real-time. In Proceedings of the
+29th Annual Symposium on User Interface Software and Technology ,
+pp. 741–754, 2016.
+[32] T. Pejsa, J. Kantor, H. Benko, E. Ofek, and A. Wilson. Room2room:
+Enabling life-size telepresence in a projected augmented reality envi-
+ronment. In Proceedings of the 19th ACM conference on computer-
+supported cooperative work & social computing , pp. 1716–1725, 2016.
+[33] T. Piumsomboon, A. Day, B. Ens, Y . Lee, G. Lee, and M. Billinghurst.
+Exploring enhancements for remote mixed reality collaboration. In
+SIGGRAPH Asia 2017 Mobile Graphics & Interactive Applications ,
+pp. 1–5, 2017.
+[34] S. Razzaque, Z. Kohn, and M. C. Whitton.Redirected walking. Citeseer,
+2005.
+[35] M. Rietzler, J. Gugenheimer, T. Hirzle, M. Deubzer, E. Langbehn, and
+E. Rukzio. Rethinking redirected walking: On the use of curvature
+gains beyond perceptual limitations and revisiting bending gains. In
+2018 IEEE International Symposium on Mixed and Augmented Reality
+(ISMAR), pp. 115–122. IEEE, 2018.
+[36] H. Sakono, K. Matsumoto, T. Narumi, and H. Kuzuoka. Redirected
+walking using continuous curvature manipulation. IEEE Transactions
+on Visualization & Computer Graphics, 27(11):4278–4288, 2021.
+[37] A. Sch¨afer, G. Reis, and D. Stricker. A survey on synchronous aug-
+mented, virtual, andmixed reality remote collaboration systems. ACM
+Computing Surveys, 55(6):1–27, 2022.
+[38] D. A. Shell and M. J. Mataric. Human motion-based environment
+complexity measures for robotics. In Proceedings 2003 IEEE/RSJ
+International Conference on Intelligent Robots and Systems (IROS
+2003)(Cat. No. 03CH37453), vol. 3, pp. 2559–2564. IEEE, 2003.
+[39] J.-e. Shin, B. Yoon, D. Kim, and W. Woo. A user-oriented approach
+to space-adaptive augmentation: The effects of spatial affordance on
+narrative experience in an augmented reality detective game. In Pro-
+
+=== PAGE 10 ===
+ceedings of the 2021 CHI Conference on Human Factors in Computing
+Systems, pp. 1–13, 2021.
+[40] J.-e. Shin, B. Yoon, D. Kim, and W. Woo. The effects of spatial
+complexity on narrative experience in space-adaptive ar storytelling.
+IEEE Transactions on Visualization and Computer Graphics , 2022.
+[41] R. Skarbez, J. L. Gabbard, D. A. Bowman, J. T. Ogle, and T. Tucker.
+Virtual replicas of real places: Experimental investigations. IEEE
+Transactions on Visualization and Computer Graphics, 28(12):4594–
+4608, 2021.
+[42] F. Steinicke, G. Bruder, J. Jerald, H. Frenz, and M. Lappe. Estima-
+tion of detection thresholds for redirected walking techniques. IEEE
+transactions on visualization and computer graphics , 16(1):17–27,
+2009.
+[43] R. R. Strauss, R. Ramanujan, A. Becker, and T. C. Peck. A steering
+algorithm for redirected walking using reinforcement learning. IEEE
+transactions on visualization and computer graphics, 26(5):1955–1963,
+2020.
+[44] Y . Tomar, A. Srivastava, A. Dey, and O. Sharma. Conformal redirected
+walking for shared indoor spaces. In The 17th International Conference
+on Virtual-Reality Continuum and its Applications in Industry , pp. 1–8,
+2019.
+[45] P. Umesh. Image processing in python. CSI Communications , 23,
+2012.
+[46] B. R. Vatti. A generic solution to polygon clipping. Communications
+of the ACM, 35(7):56–63, 1992.
+[47] X. Wang, H. Ye, C. Sandor, W. Zhang, and H. Fu. Predict-and-drive:
+Avatar motion adaption in room-scale augmented reality telepresence
+with heterogeneous spaces. IEEE Transactions on Visualization and
+Computer Graphics, 28(11):3705–3714, 2022.
+[48] N. L. Williams, A. Bera, and D. Manocha. Arc: Alignment-based
+redirection controller for redirected walking in complex environ-
+ments. IEEE Transactions on Visualization and Computer Graphics,
+27(5):2535–2544, 2021.
+[49] N. L. Williams, A. Bera, and D. Manocha. Redirected walking in static
+and dynamic scenes using visibility polygons. IEEE transactions on
+visualization and computer graphics , 27(11):4267–4277, 2021.
+[50] N. L. Williams, A. Bera, and D. Manocha. Eni: Quantifying envi-
+ronment compatibility for natural walking in virtual reality. In 2022
+IEEE Conference on Virtual Reality and 3D User Interfaces (VR) , pp.
+419–427. IEEE, 2022.
+[51] N. L. Williams and T. C. Peck. Estimation of rotation gain thresh-
+olds considering fov, gender, and distractors. IEEE transactions on
+visualization and computer graphics , 25(11):3158–3168, 2019.
+[52] S.-Z. Xu, J.-H. Liu, M. Wang, F.-L. Zhang, and S.-H. Zhang. Multi-user
+redirected walking in separate physical spaces for online vr scenarios.
+IEEE Transactions on Visualization and Computer Graphics , 2023.
+[53] L. Yoon, D. Yang, C. Chung, and S.-H. Lee. A full body avatar-
+based telepresence system for dissimilar spaces. arXiv preprint
+arXiv:2103.04380, 2021.
+[54] L. Yoon, D. Yang, J. Kim, C. Chung, and S.-H. Lee. Placement
+retargeting of virtual avatars to dissimilar indoor environments. IEEE
+Transactions on Visualization and Computer Graphics, 2020.
+[55] A. Zenner and A. Kr¨uger. Estimating detection thresholds for desktop-
+scale hand redirection in virtual reality. In 2019 IEEE Conference on
+Virtual Reality and 3D User Interfaces (VR) , pp. 47–55. IEEE, 2019.
+[56] A. Zenner, K. Ullmann, and A. Kr¨uger. Combining dynamic passive
+haptics and haptic retargeting for enhanced haptic feedback in virtual
+reality. IEEE Transactions on Visualization and Computer Graphics ,
+27(5):2627–2637, 2021.

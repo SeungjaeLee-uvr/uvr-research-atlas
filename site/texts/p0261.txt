@@ -1,0 +1,159 @@
+
+=== PAGE 1 ===
+Quantifying User about Attention
+on Multi-device situation to provide
+Pervasive Attentive User Interface
+Juyoung Lee
+KAIST GSCT
+Republic of Korea
+ejuyoung@kaist.ac.kr
+Ji-Hyun Lee
+KAIST GSCT
+Republic of Korea
+jihyunl87@kaist.ac.kr
+Woontack Woo
+KAIST GSCT
+Republic of Korea
+wwoo@kaist.ac.kr
+Paste the appropriate copyright statement here. ACM now supports three
+diﬀerent copyright statements:
+• ACM copyright: ACM holds the copyright on the work. This is the historical
+approach.
+• License: The author(s) retain copyright, but ACM receives an exclusive
+publication license.
+• Open Access: The author(s) wish to pay for the work to be open access.
+The additional fee must be paid to ACM.
+This text ﬁeld is large enough to hold the appropriate release statement
+assuming it is single spaced.
+Every submission will be assigned their own unique DOI string to be included
+here.
+Abstract
+Nowadays, the amount of information and the number of
+devices that people face every day are growing rapidly.
+People put more eﬀort to deal with a large amount of
+information provided by those devices and there occurs
+attentional dispersion. Therefore, Pervasive Attentive
+Interface (PAI) has become important in order to manage
+users attention in multi-display environments. The ﬁrst
+step to design PAI is identifying the amount of attention
+per devices and tasks. Therefore, this paper introduces
+the concept of breakpoint the moments of task switching
+into modeling attention. In addition, this paper identiﬁed
+users’ ﬁne breakpoint through the data gathered from
+diverse built-in sensors of devices, an eyewear device, and
+UI events. Through the eyewear device, we could detect
+more explicit breakpoints compared to previous studies
+that used only UI events to gather users data. The
+breakpoint drawn by our method enables to quantify the
+amount of attention relative to diﬀerent devices.
+Author Keywords
+Pervasive attentive interface; Attention; Task Switching;
+Breakpoint; Interruption; Eyewear computing
+ACM Classiﬁcation Keywords
+H.5.m [Information interfaces and presentation (e.g.,
+HCI)]: Miscellaneous.
+
+=== PAGE 2 ===
+Introduction
+One signiﬁcant characteristic of attention is that there is a
+limit when a person processes information gathered from
+all sensorium simultaneously using his (her) attention.
+Therefore, if a human faces information that exceeds the
+attention capacity, an attention bottleneck occurs [1].
+Therefore, because the information aﬀects as a stimulus,
+as the number of information human face increases,
+human got diﬃculties in keeping attention on one device.
+Related Work
+Many types of research tried to solve the attention
+problem using interactive user interface. To solve the
+attentive bottleneck, some made an attentive interface
+which lessens the required attention capacity by changing
+the information to make users easily switch the attention
+between the tasks and the devices [3, 5, 6]. To solve the
+attention interruption, some made an interactive interface
+which forces the user to focus on the main task [4].
+However, these studies have limitations the simplicity of
+their system that does not reﬂect speciﬁc changes of
+human cognition. They only consider simple interactive
+features which just reﬂect physical information such as
+location, distance or viewing angle without the cognitive
+information of the user. As these limitations on users’
+cognitive information, Bulling [2] mentioned that as
+information and devices increase rapidly, we should move
+on to pervasive attentive interface which reﬂects the user’s
+mental information such as cognitive load, free attentional
+capacity, or even boredom and it would optimize both the
+information throughput and subtlety. To apply the user’s
+mental information on solving attention problem, we can
+use the moment of task switching, so-called breakpoint.
+Most of those research used the concept of breakpoint to
+ﬁnd the right time to provide information to the users
+when they have aﬀordable attention capacity [8, 7, 9].
+Figure 1: Research Process
+Methodology
+To apply the user’s covert attention which cannot directly
+be manipulated by an overt physical information, we have
+to use cognitive information as a factor. Breakpoint,
+especially ﬁne breakpoint, which can provide detailed
+covert attention information, is suitable as a factor of the
+attentive interface. However, there was no research about
+applying breakpoint on attentive interface. Therefore, in
+this paper, we use a ﬁne breakpoint to modelling user’s
+attention. Our paper can be divided into three part. First
+part is about building a ﬁne breakpoint detector and its
+dataset for the multi-device environment. In this part we
+use an Experience Sampling Method to collect ground
+truth of user’s breakpoint. Then, second part is to make
+attention model with breakpoint and other UI event data
+from devices. After building attention model, we validate
+it with User Engagement Scale. Last part is about
+applying our attention model on ordinary attentive
+interface and make it to pervasive attentive interface. To
+evaluate users’ workload, we collected participants’ gazing
+usage data during the experiment, and we collected
+respond of NASA-TLX at the end of each experiment. As
+a result, we could verify that our ﬁne breakpoint detection
+is accurate and ﬁne breakpoint is useful as a
+representative factor of user’s cognition.
+
+=== PAGE 3 ===
+References
+[1] Anderson, J. R. Cognitive psychology and its
+implications, 8th ed. Worth Publishers, 2014.
+[2] Bulling, A. Pervasive Attentive User Interfaces.
+Computer (Long. Beach. Calif). 49 , 1 (2016), 94–98.
+[3] Dostal, J., Hinrichs, U., Kristensson, P. O., and
+Quigley, A. SpiderEyes. In Proc. 19th Int. Conf. Intell.
+User Interfaces - IUI ’14 , ACM Press (New York, New
+York, USA, 2014), 143–152.
+[4] Dostal, J., Kristensson, P. O., and Quigley, A.
+Multi-view proxemics: distance and position sensitive
+interaction. Proc. 2nd ACM Int. Symp. Pervasive
+Displays - PerDis ’13 (2013), 1.
+[5] Dostal, J., Kristensson, P. O., and Quigley, A. Subtle
+gaze-dependent techniques for visualising display
+changes in multi-display environments. In Proc. 2013
+Int. Conf. Intell. user interfaces - IUI ’13 , ACM Press
+(New York, New York, USA, 2013), 137.
+[6] Garrido, J. E., Penichet, V. M. R., Lozano, M. D.,
+Quigley, A., and Kristensson, P. O. AwToolkit. In
+Proc. 2014 Int. Work. Conf. Adv. Vis. Interfaces - A VI
+’14, ACM Press (New York, New York, USA, 2014),
+9–16.
+[7] Okoshi, T., Ramos, J., Nozaki, H., Nakazawa, J., Dey,
+A. K., and Tokuda, H. Attelia: Reducing user’s
+cognitive load due to interruptive notiﬁcations on
+smart phones. In 2015 IEEE Int. Conf. Pervasive
+Comput. Commun. , IEEE (mar 2015), 96–104.
+[8] Okoshi, T., Ramos, J., Nozaki, H., Nakazawa, J., Dey,
+A. K., and Tokuda, H. Reducing users’ perceived
+mental eﬀort due to interruptive notiﬁcations in
+multi-device mobile environments. In Proc. 2015 ACM
+Int. Jt. Conf. Pervasive Ubiquitous Comput. -
+UbiComp ’15 , ACM Press (New York, New York,
+USA, 2015), 475–486.
+[9] Pielot, M., Dingler, T., Pedro, J. S., and Oliver, N.
+When attention is not scarce - detecting boredom from
+mobile phone usage. In Proc. 2015 ACM Int. Jt. Conf.
+Pervasive Ubiquitous Comput. - UbiComp ’15 , ACM
+Press (New York, New York, USA, 2015), 825–836.

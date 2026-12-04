@@ -1,0 +1,359 @@
+
+=== PAGE 1 ===
+Real-time Color Correction for Marker-based Augmented Reality Applications ∗
+Wonwoo Leeu Woontack Woo
+]’ST UvVR Labw
+]wangjuu 3yyv5zﬁu Sw Korea
+{wleeu wwoo};gistwacwkr
+Abstract
+Exploiting color information in an augmented reality
+wARx application running on a mobile device becomes prob1
+lematic due to the unknown lighting condition of the envi1
+ronment2 In this paper ﬁ we propose a real1time color cor1
+rection method for AR applications that use markers with
+color patterns2 We identify the regions of color patterns in a
+marker image and estimate the black and white color points
+using the marker image itself2 Thenﬁ the pixel colors in the
+pattern regions are corrected using the scaling vector 2 The
+proposed color correction method requires no assumptions
+on lighting conditions and is fast enough to run in real1time
+on a ultra mobile PC platform2 We demonstrate the perfor1
+mance of our method with the real world data sets2
+1. Introduction
+’n line with the advances in mobile device platformsu
+such as mobile phones and ultra mobile P–su many /R apv
+plications have been developed on them [zy]w ’n many mov
+bile /R applicationsu ﬁducial markers have been frequently
+used due to their robustness and easevofvusew There exv
+ist many planar marker systemsu such as (ata Matrix[2]u
+QR code[7]u /RTag[3]u and /RToolkit[4]u etcw The type
+of coded markers [2u 7] are useful to embed informationu
+but not suitable for /R applications due to the high resoluv
+tion of the patternsw The /RToolkit marker [4] is one of the
+most popular marker systemsu since it is simple and robust
+enough to be used in /R applicationsw /RTag provides betv
+ter robustness in tracking and recognition than /RToolkitw
+’t exploits digitized patterns to recognize the pattern inside
+the borderw
+While most ﬁducial marker systems consist of black patv
+terns printed on white backgroundu there have been apv
+∗This research was supported in part by the –T’ development project
+of KO––/u M–ST in Sw Korea and in part by the basic research project
+through a grant provided by the ]wangju ’nstitute of Science & Technolv
+ogy in ﬁyy6w
+proaches that exploit color information as an important cue
+[1u 5]w -y adopting colorsu it is possible to increase the
+amount of information represented by a markerw To exploit
+color informationu it is required to distinguish different colv
+ors robustlyw @oweveru identifying colors in a mobile /R
+environment becomes problematic due to the low quality of
+the images captured by a builtvin camera ’n additionu the
+colors of illuminants incident on markers and white balance
+setting of the camera make imaged colors from their origv
+inal colorsw Thusu color identiﬁcation becomes difﬁcult in
+mobile /R environmentw
+Many computational color constancy algorithms have
+been proposed to recover the colors of a scene precisely
+[zu ﬁ]w @oweveru the computational color constancy algov
+rithms are not desirable in /R applications due to the folv
+lowing reasons8 zr the mobile devices have limited comv
+puting performance and thus the color correction should not
+take computational cost9 ﬁr what we are interested in is only
+the markers’ areas in the image while computational color
+consistency algorithms perform color correction on the env
+tire imagew Julien et al w proposed an onvline photometric
+calibration approach for /R [6]w @oweveru their approach
+is only for static camerasu not for moving camerasw
+’n this paperu we propose a realvtime color correction
+method for /R applications that use markers with color patv
+ternsw [irstu we identify the regions of color patterns in a
+marker imagew Thenu we estimate the black and white color
+points using the marker image itselfw / scaling vector that
+transforms one color vector under the current illuminant to
+another under a canonical illuminant is found from the esv
+timated black and white pointsw [inallyu the pixel colors
+in the pattern regions are corrected using the scaling vecv
+tor through component stretchw The advantages of the prov
+posed methods are as follows8 zr the proposed color corv
+rection method does not require any assumptions on lightv
+ing conditions or illuminations of the environment since the
+sample colors for correction is obtained from the image9
+ﬁr the color correction is applied to each marker indepenv
+dentlyu and thus our method can conduct color correction
+robustly even though two color markers are under different
+32
+Bruce Thomas et al. (Eds.): IWUVR 2009, pp. 32-35, 2009.
+ISBN 978-0-9806098-0-6
+
+=== PAGE 2 ===
+illuminants in the same image9 1r we perform color correcv
+tion only on the regions of the color patterns and thusu our
+method is fast enough to run on mobile devicesw
+This paper is organized as followsw We describe the dev
+tails of our color correction approach in Section ﬁw )xperv
+imental results are shown and evaluated in Section 1w We
+provide conclusions and future works in Section 2w
+2. Our approach
+2.1. Pattern region identiﬁcation
+The input image of a color marker is ﬁrstly converted
+to a gray image and binarizedw [or binary image generav
+tion a simple thresholding method or adaptive thresholding
+method is usually usedw These two thresholding methods
+show good results with the black and white markers and
+have been adopted in many /R systems [3u 4]w When the
+marker has color patterns instead of black patternsu both of
+thresholding methods generally do not provide promising
+results since some of color pattern regions are lost after biv
+narizationw
+To robustly identify the pattern regions in a marker imv
+ageu we perform pervchannel binarization in each of Ru ]
+and - channel imagesu and merge the binarization results
+into one binary imagew We apply the adaptive thresholdv
+ing method to each channel image and the binary images
+of all three channels are merged through /N( operationw
+This pervchannel binarization is simpleu but effective for biv
+narization of color marker imagesw
+2.2. Color correction
+To estimate the illumination incident on a markeru we
+focus on the fact that the color marker has both black and
+white areas by itselfw The square border is black and the
+region inside the border is white except the color patternsw
+We estimate both color points in R]- space by using the
+corresponding regions in the marker imagew Thenu the comv
+ponent stretch is applied to pixels in the regions of color
+patternsw The color correction task is independently conv
+ducted with every marker regionw What we estimate is not
+the global illumination of a scene but the local illumination
+incident on a markerw Thusu it is possible to perform color
+correction on two markers although they are under different
+illuminations in an imagew
+[irstlyu we ﬁnd the pixels of the black border region ℜb
+and the white region ℜw inside the border based on the conv
+nected component analysisw To reduce the errors on the
+boundary of the regionsu we perform the erosion on the dev
+tected regionsw /fter the black and the white regions are
+identiﬁedu we estimate the black point Be (beR,b eG,b eB ) and
+Black region
+White region Color patterns
+Color marker
+Figure 1. Composition of a marker. Black and
+white regions are used to estimate Be and
+We.
+white point We (weR,w eG,w eB ) under the unknown illumiv
+nationw [inallyu the Ru ]u and - channels are stretched inv
+dependently by using Be and Wew We adopt the diagonal
+model of illumination change[ﬁ]u through which the image
+taken under one illuminant can be transformed to the imv
+age taken under another illuminant by scaling each channel
+independentlyw
+Be and We are estimated from the samples obtained
+from ℜb and ℜww [or color modelingu we assume that the
+pixel colors follow the ]aussian distribution in the region
+ℜb and ℜw w We build ]aussian models Nb (mb,σ b) and
+Nw (mw,σ w) with respect to ℜb and ℜww We deﬁne Be
+and We as
+Be = mb +Γ · σb qzr
+We = mw +Γ · σw qﬁr
+where the Γ represents a scaling vector to control Be and
+We based on the standard deviation vectorw
+Thusu ﬁnding Γ( γR,γ G,γ B ) that minimizes a cost of the
+mapping Be to (0, 0, 0) and We to (255, 255, 255) results
+in optimal Be and We for color correctionw Since the color
+correction is conducted by scaling each channels indepenv
+dentlyu γRu γGu and γB are estimated with the Ru ]u and -
+channelu respectivelyw
+–onsidering a single channelu let I be the intensity of a
+pixel in the channel and I′ be the intensity after the color
+correctionw ’deallyu I′ should be the same as a desired inv
+tensity I′d after the color correctionw Since there exist noises
+on the pixel colorsu I′ is not identical to Idw Thusu the cost
+of mapping from I to I′ is deﬁned as the squared difference
+between I′d and I′w
+C(I′)= ‖Id − I′‖2 q1r
+The desired pixel intensity is 0 for the black region ℜb
+and ﬁ33 for the white region ℜww The cost of mapping all
+the pixels of the region ℜb and ℜw is deﬁned as )quation 2
+33
+
+=== PAGE 3 ===
+and 3u respectivelyw
+Eb = 1Nb
+Nb∑
+i=1
+C (Ibi) q2r
+Ew = 1Nw
+Nw∑
+j=1
+C (Iwj ) q3r
+where Nb and Nw are the number of pixels in the regions
+ℜb and ℜww Ibi and Iwj refer to the intensities of pixels in
+the regionsw
+The total cost of the mapping is deﬁned as the sum of Eb
+and Eww -y computing the costs for all the channels and
+minimizing themu we estimate γRu γGu and γB and obtain
+the corresponding black point Be and white point Wew
+Etotal = Eb + Ew q4r
+/fter the black and white points are estimatedu we perv
+form color correction with the pixels of the color patternsw
+[or a pixel P (IR,I G,I B ) in a patternu the corrected pixel
+color P ′ (I′R,I ′G,I ′B ) is computed from the estimated Be
+and We from )quation 5w
+I′R = 255
+( IR − beR
+weR − beR
+)
+I′G = 255
+( IG − beG
+weG − beG
+)
+q5r
+I′B = 255
+( IB − beB
+weB − beB
+)
+Since color correction task is performed on every marker
+independentlyu the local color correction enables us to perv
+form robust color correction with the markers each of which
+has different illumination conditionsw When we use sevv
+eral markers in a markervbased /R applicationu for instanceu
+each marker can be under different illumination depending
+on the lighting conditionw ’n this caseu a preset white balv
+ance may successfully work with some of the markersu but
+may not provide good color correction results to the othersw
+3. Experimental Results
+We implemented the proposed color correction method
+on a UMP– platform that has z]@z –PUw We performed
+experiments with /RToolkit style markers that contain
+three color patterns of Ru ] and -w The color correction
+speed is up to z6 framesxsecond with 1ﬁyxﬁ2y video capv
+tured from a US- cameraw The performance varies dependv
+ing on the size of a marker in the videou but it maintains
+realvtime performancew
+[igure ﬁ shows the results of color correction with rev
+spect to the images captured under different illuminations zw
+zNote that the color correction results shown in the ﬁgures may not be
+identiﬁable if this document is printed in grayvscalew
+Figure 2. Color correction results under the
+different illuminants: all markers are under
+the same illumination(top); two markers are
+under different illuminations (bottom)
+’n the top ﬁgureu the colors of markers’ patterns vary acv
+cording to the illuminations before color correctionw The
+images at the top row are more reddishu bluishu and greenv
+ish colorsw /fter the color correctionu the black color of
+the marker border and the white color of the regions inv
+side the border are much improved and they are more like
+the real black and the whitew The colors of the patterns inv
+side the border became closer to their original colorw ’n the
+bottom of [igure ﬁu two markers are under different lightv
+ing condition in the same imageu and our local correction
+approach successfully performed color correction on each
+markerw /ccording to our experiments the color correction
+showed good results and realvtime performancew
+The chromaticities of a blue pattern before and after
+color correction are shown in [igure 1w We captured four
+image sequencesu where the camera moves freely around a
+markeru under four different illuminationsw /s we can see in
+[igure 1u the same color points under different illuminations
+are scattered before color correctionw These color variations
+make it difﬁcult to perform color identiﬁcation robustlyw /fv
+ter the color correction is conducted qbottomru the colors of
+a pattern under different illuminations became more simiv
+lar to one anotherw Thusu performing the color segmentation
+under different illuminations is possible with the proposed
+color correction methodw
+Table z shows the statistics of corrected colorsu which
+34
+
+=== PAGE 4 ===
+Figure 3. Chromaticities under different illu-
+minations: before color correction (top; after
+color correction (bottom)
+shows how much the corrected colors vary. We computed
+the mean and standard deviation of the corrected colors with
+respect to each channel in normalized color space. As we
+can see, the corrected colors do not vary much although
+they are obtained under different illuminations. Based on
+this result, it is possible to determine a threshold value from
+the statistics, e.g. by scaling the standard deviation in each
+channel since the purpose of color correction is distinguish-
+ing different colors.
+Table 1. Statistics of the corrected colors.
+Patterns
+Red
+Green
+Blue
+Mean
+STD
+Mean
+STD
+Mean
+STD
+Ch R
+0.87
+0.015
+0.34
+0.02
+0.03
+0.02
+Ch G
+0.1
+0.017
+0.48
+0.02
+0.22
+0.03
+Ch B
+0.02
+0.01
+0.18
+0.02
+0.75
+0.05
+4. Conclusions
+In this paper, we proposed a real-time color correction
+method for mobile AR applications. It automatically esti-
+mates the black and white points without any prior knowl-
+edges on illuminations. Our method can perform color cor-
+rection on markers, each of which is under different illumi-
+nations since the local illumination incident on each color
+marker is estimated. According to our experiments the color
+correction showed good results and real-time performance.
+As future works, the experiments with off-the-shelf mobile
+phones will be conducted since they emerge as a major plat-
+form of mobile AR applications.
+References
+[1] K. Barnard, V . C. Cardei, and B. V . Funt. A comparison of
+computational color constancy algorithms. I: Methodology
+and experiments with synthesized data. IEEE Transactions
+on Image Processing, 11(9):972–984, 2002.
+[2] K. Barnard, L. Martin, A. Coath, and B. Funt. A comparison
+of computational color constancy algorithms. ii. experiments
+with image data. Image Processing, IEEE Transactions on,
+11(9):985–996, Sep 2002.
+[3] Colorcode. http://www.colorzip.com/.
+[4] DataMatrix. International Organization for Standardiza-
+tion, Information technology: Automatic identiﬁcation and
+data capture techniques - Bar code symbology - Data Ma-
+trix (ISO/IEC 16022:2000), 1st edition, 2000.
+[5] M. Fiala. Artag, a ﬁducial marker system using digital tech-
+niques. In Proc. of CVPR ’05, pages 590–596, 2005.
+[6] H. Kato and M. Billinghurst. Marker and hmd calibration
+for a video-based augmented reality conferencing system.
+In Proceedings of IWAR ’99, page 85, 1999.
+[7] W. Lee and W. Woo. Exploiting context-awareness in aug-
+mented reality applications. In International Symposium on
+Ubiquitous Virtual Reality, pages 51–54, July 2008.
+[8] J. Pilet, A. Geiger, P. Lagger, V . Lepetit, and P. Fua. An all-
+in-one solution to geometric and photometric calibration. In
+International Symposium on Mixed and Augmented Reality,
+pages 69–78, October 2006.
+[9] QRCode. International Organization for Standardization,
+Information technology: Automatic identiﬁcation and data
+capture techniques - Bar code symbology - QR Code (
+ISO/IEC 18004:2000), 1st edition, 2000.
+[10] D. Wagner, T. Pintaric, F. Ledermann, and D. Schmalstieg.
+Towards massively multi-user augmented reality on hand-
+held devices. In Pervasive 2005, volume 3468 of LNCS,
+pages 208–219. Springer, 2005.
+35

@@ -1,0 +1,1106 @@
+
+=== PAGE 1 ===
+SceneLinker: Compositional 3D Scene Generation via
+Semantic Scene Graph from RGB Sequences
+Seok-Y oung Kim , Dooyoung Kim , Woojin Cho , Hail Song , Suji Kang , and Woontack Woo
+Close by
+Symmetrical
+Shorter than
+Taller than
+Close by Table
+Chair 1
+Chair 4
+Chair 2
+Chair 3
+(c) Output: 3D Scene (a) Input: RGB Sequences (b) 3D Semantic Scene Graph
+Chair 2
+Chair 1
+Table
+Chair 4
+Chair 3
+Fig. 1:SceneLinkergenerates compositional 3D scenes by concisely representing real spaces using a graph structure. Our approach
+takes (a) RGB sequences as input, incrementally predicts a (b) global 3D scene graph, and constructs a (c) 3D scene by generating
+3D objects corresponding to the scene graph using a graph-VAE.
+Abstract—We introduce SceneLinker, a novel framework that generates compositional 3D scenes via semantic scene graph from RGB
+sequences. To adaptively experience Mixed Reality (MR) content based on each user’s space, it is essential to generate a 3D scene
+that reflects the real-world layout by compactly capturing the semantic cues of the surroundings. Prior works struggled to fully capture
+the contextual relationship between objects or mainly focused on synthesizing diverse shapes, making it challenging to generate
+3D scenes aligned with object arrangements. We address these challenges by designing a graph network with cross-check feature
+attention for scene graph prediction and constructing a graph-variational autoencoder (graph-VAE), which consists of a joint shape and
+layout block for 3D scene generation. Experiments on the 3RScan/3DSSG and SG-FRONT datasets demonstrate that our approach
+outperforms state-of-the-art methods in both quantitative and qualitative evaluations, even in complex indoor environments and under
+challenging scene graph constraints. Our work enables users to generate consistent 3D spaces from their physical environments via
+scene graphs, allowing them to create spatial MR content. Project page ishttps://scenelinker2026.github.io.
+Index Terms—3D scene generation, 3D scene graph, 3D scene understanding, augmented reality, virtual reality
+1 INTRODUCTION
+With the recent release of technologies such as Meta’s SceneScript [3]
+and Apple’s RoomPlan1, which scan and virtualize the real world, the
+demand for immersive 3D applications utilizing space as a medium is
+growing in Augmented Reality (AR) and Virtual Reality (VR) [1,9,19].
+To provide a realistic experience by reflecting the user’s space in Mixed
+Reality (MR) content, it is essential to leverage the geometry and
+semantic information of the real-world, enabling more natural and
+intuitive interactions. One of the key technologies to enable this is the
+virtualization of physical environments, which involves reconstructing
+a 3D asset of the real world [4, 26, 35] or generating virtual 3D scenes
+while preserving the actual spatial layout for scalability [3, 21]. In
+addition, to fully leverage real-world details in MR content, it is crucial
+to have an efficient data structure capable of managing and storing scene
+information while preserving spatial characteristics. The scene graph,
+• Seok-Young Kim is with KAIST UVR Lab. E-mail: seokyoung@kaist.ac.kr.
+• Dooyoung Kim is with KAIST KI-ITC ARRC. E-mail:
+dooyoung.kim@kaist.ac.kr.
+• Woojin Cho is with KAIST KI-ITC PMRC. E-mail: woojin.cho@kaist.ac.kr.
+• Hail Song is with KAIST UVR Lab. E-mail: hail96@kaist.ac.kr.
+• Suji Kang is with KAIST UVR Lab. E-mail: forzestlife@kaist.ac.kr.
+• Woontack Woo is with KAIST UVR Lab and KAIST KI-ITC ARRC. E-mail:
+wwoo@kaist.ac.kr.
+Manuscript received xx xxx. 201x; accepted xx xxx. 201x. Date of Publication
+xx xxx. 201x; date of current version xx xxx. 201x. For information on
+obtaining reprints of this article, please send e-mail to: reprints@ieee.org.
+Digital Object Identifier: xx.xxxx/TVCG.201x.xxxxxxx
+1https://developer.apple.com/augmented-reality/roomplan/
+a 3D scene understanding representation that combines the semantic
+and relational information of objects, has proven its effectiveness in
+managing spatial information [2,13,27]. This compact structure is well-
+suited for compressing complex 3D information into text and providing
+an intuitive visual representation that users can easily understand and
+interact with [15, 44, 46, 62]. In addition, to achieve seamless MR
+authoring content, there is emerging attention to connecting real and
+virtual spaces via scene graphs and generating compositional virtual
+scenes tailored to each user’s environment [6, 25, 29].
+Many studies have applied scene graphs for linking user’s physical
+environment. However, two key challenges remain in using them to
+represent spaces in MR contents. First, the object-level graph has not
+been fully utilized to connect real and virtual scenes. While object-level
+relationships can enable compositional layout and efficient instance
+management, prior approaches mainly rely on room-scale relation-
+ships [23, 42, 43]. In robotics, scene graphs have been used to represent
+hierarchical-level 3D environments using open-vocabulary [17, 40, 54],
+but these methods fail to capture pairwise object relationships, limiting
+their use in interactive AR/VR settings. In addition, a graph-based
+efficient framework for generating 3D scenes from RGB sequences
+has rarely been addressed in previous works, making it challenging to
+create compositional 3D scenes that reflect user-specific spatial arrange-
+ments. Second, existing graph-based 3D generative methods struggled
+to arrange a coherent layout among virtual objects, largely due to their
+prioritization of generating various object shapes [61,63,64]. Although
+the positional information of the layout plays a dominant role in gener-
+ating a complete scene that corresponds to the scene graph, previous
+methods have not sufficiently incorporated this into the training scheme.
+Consequently, they failed to generate 3D scenes that correspond to the
+arXiv:2602.02974v1  [cs.CV]  3 Feb 2026
+
+=== PAGE 2 ===
+graph’s semantic relationships.
+To address these challenges, we propose SceneLinker, a compre-
+hensive framework that takes RGB sequences as input and generates a
+layout-consistent 3D scene via a pairwise scene graph. Our approach
+consists of two phases: 3D scene graph prediction and 3D virtual scene
+generation. The first phase incrementally constructs segmented maps
+and point clouds using Visual-SLAM [5] from image sequences to
+estimate 3D entities. These entities form nodes in a neighbor graph
+represented by oriented bounding boxes, multi-view images, and point
+features. We then apply an attention-based graph network to prop-
+agate robust message features between nodes and refine probability
+weights, resulting in a global scene graph. In the second phase, the
+constructed graph and predicted bounding boxes are embedded into
+our scene generation network. Inspired by [64], we enhance object and
+relationship features using a pre-trained vision-language model [39],
+and assign initial shape priors to nodes using DeepSDF [36]. Our
+Graph-V AE with a Joint Shape and Layout block (JSL block) fuses
+correlated shape and bounding box features, stably preserving object
+positions in graph-based generated scenes.
+We evaluate the proposed method on the real 3D scene datasets
+3RScan/3DSSG [52, 53] and the SG-FRONT dataset [64], which in-
+clude object-level mesh data [14] annotated with semantic scene graphs.
+Our approach demonstrates superior performance compared to existing
+methods in both scene graph prediction and 3D scene generation qual-
+ity. Notably, in the scene graph consistency experiments, our model
+achieved performance improvements of over 7% and 14% on chal-
+lenging relationship metrics such as “close by ” and “symmetrical”
+respectively. This graph-level approach enables the capturing of sur-
+rounding entities and their spatial relationships within an AR/VR en-
+vironment, while seamlessly generating virtual content linked to the
+real-world layout.
+Our main contributions can be summarized as follows:
+• We propose SceneLinker, a novel method for generating 3D vir-
+tual scenes from RGB sequences by predicting a 3D scene graph,
+enabling consistent and manageable scene representation.
+• We design a Cross-Check Feature Attention (CCFA) network
+tailored for 3D scene graph prediction, which enhances robustness
+in complex environments by adaptively refining attention weights
+through node-wise message passing.
+• We construct a 3D scene generation network built on a Joint
+Shape and Layout block (JSL block), which improves scene-level
+consistency and outperforms existing state-of-the-art methods.
+2 RELATEDWORK
+2.1 Image-based 3D Generative Methods
+Recently, the task of generating high-quality 3D assets from images has
+emerged as a key focus in AR/VR and computer vision communities.
+Leveraging a 2D diffusion prior, [35, 48] introduced an initial baseline
+method for producing 3D assets from a single image. Subsequently, to
+enhance single-view object consistency, methods [4, 32, 33, 47] have
+been proposed that synthesize diffusion-based multi-view images and
+then reconstruct a single 3D object. Following on these advance-
+ments, [45, 57, 66] apply diffusion transformer [37] to generate 3D
+geometry with generalization across diverse datasets through extensive
+training. However, previous works mainly focused on reconstructing
+a single object from an image, suffering to generate multiple objects
+and capture precise compositional relationships between instances. To
+address this limitation, [8, 18, 22] advanced the field by using segmen-
+tation [28] to reconstruct compositional multiple objects from a single
+image. Nevertheless, these methods were not robust to occlusions of
+object back views and could only generate fully visible objects from a
+single image frame. Moreover, prior reconstruction-focused methods
+struggled to generate diverse shapes and to achieve the fast inference
+speed critical for MR environments. Our work leverages a graph-based
+representation to robustly capture multi-object features and their com-
+positional relationships by taking a sequence of multi-view images
+as input. Additionally, we aim to enable users to generate diverse
+3D scenes with minimal latency by retrieving shapes or synthesizing
+objects based on the real-world layout.
+2.2 3D Scene Graph Prediction
+In the field of AR/VR, understanding 3D scenes with minimal resources
+and effectively managing semantic information for real-time interac-
+tion is essential. To this end, scene graphs have become a key tool in
+efficient computer vision tasks, serving as a compact and explicit repre-
+sentation for scene understanding. Specifically, in the study of 3D scene
+graphs applicable to the head-mounted display systems, the method in-
+troduced in [16] serves as a representative baseline, improving upon the
+2D image-based method discussed in [59]. By incorporating geometric
+information extracted from multiple views and iteratively passing a
+tripartite graph, it estimates visual graphs from sequential images. How-
+ever, this method is computed based on a limited view of the images,
+leading to inconsistencies in object relationships when aggregated into
+a global graph. To address this issue, [56] proposed a method that
+utilizes geometric segmentation based on semantic SLAM [49] with
+RGB-D sequences, enabling real-time incremental 3D scene graph pre-
+diction. With these advances, [55] utilizes sparse points extracted from
+ORB-SLAM3 [5] based on RGB images to generate a scene graph. By
+fusing image and point features for message passing, it demonstrates
+the effectiveness of combining these two complementary modalities.
+However, while this previous work has focused on extracting robust 3D
+entity features, it has not fully addressed the propagation of semantic
+messages within the scene graph.
+To address this, [65] proposed a twinning attention mechanism that
+applies attention to both nodes and edges to enhance their interactions.
+Building on this approach, [60] proposed a scene graph-aware attention
+module that combines twinning attention with cross-modal attention to
+improve communication between language and graph modalities. How-
+ever, this module was specifically designed for only multi-modal tasks.
+Additionally, [56] introduced feature-wise attention, which proved ben-
+eficial for handling partial and incomplete 3D data as well as dynamic
+edges. Nonetheless, it had limitations in fully reflecting the relation-
+ships between neighboring nodes and edge features, as the attention
+value was focused primarily on the node features. In this work, we
+design a robust scene graph prediction network for complex environ-
+ments using two complementary modalities and a feature aggregation
+mechanism that thoroughly checks the features between neighboring
+nodes. Similar to [56], our graph network applies attention on a feature-
+wise basis, but unlike [56], we overcome existing limitations by cross-
+checking information from adjacent nodes that are connected by an
+edge to compute similarity scores.
+2.3 3D Scene Generation from Scene Graph
+In AR applications, generating virtual objects that correspond to real-
+world entities is a significant challenge for facilitating interaction be-
+tween users and objects. Approaches that use scene graphs to generate
+3D models have been extensively researched to manage 3D objects
+within the user’s space in a resource-efficient manner [12,31,34,63,64].
+By including an oriented bounding box in each node of the scene graph,
+which contains the size, position, and rotation of objects, this approach
+allows the generation of 3D scenes based on a compact graph struc-
+ture. [34] utilizes a scene graph with oriented bounding box information
+and synthesizes a layout using differentiable rendering. However, be-
+cause it does not consider the object’s shape, it relies on shape database
+retrieval to generate a complete scene. This retrieval process can be
+resource-intensive in terms of computational time and memory usage,
+depending on the size of the database. Therefore, recent generative
+models have been proposed to simultaneously generate layout and
+shape [12, 61, 63, 64].
+[12] was the first to propose an end-to-end V AE-based network for
+synthesizing scenes and layouts jointly. It learns pre-trained shapes and
+layouts through separate encoders, then extracts a latent vector using
+a shared network, enabling scene manipulation based on a GAN. [64]
+preprocesses the scene graph using CLIP [39] to construct a contextual
+graph, and then aggregates the features of each node with a graph-
+convolutional network (GCN). It also adjusts the conditions for shape
+
+=== PAGE 3 ===
+Fig. 2: Given (A) RGB sequences as input to SceneLinker, the system estimates incremental (B.1) 3D entities. It then computes the node and edge
+features for each 3D segment to extract graph properties and propagates them to predict the (B.2) global scene graph. The (C.1) predicted scene
+graph and SDF shape code are embedded into a (C.2) GCN-based VAE, which fuses the shape and layout to finally generate a 3D scene.
+generation through a diffusion-based denoising process. While [64]
+relies on V AE and GAN for scene manipulation, similar to [12], both
+models struggle with synchronized learning for layout generation. To
+address this issue, [63] introduces a dual-branch diffusion model that
+generates layout and shape simultaneously. By employing an informa-
+tion echo method specialized for dynamic scene graphs in diffusion-
+based layout generation, it achieved high-quality results in both shape
+generation and scene manipulation. [61] introduces a mixed-modality
+graph that combines image data with scene graphs and takes advantage
+of the dual-branch diffusion model from [63] to synthesize geometri-
+cally controllable 3D scenes.
+These diffusion-based methods [61, 63, 64] excel at scene manipu-
+lation and shape diversity, but fail to generate scenes that consistently
+align with the scene graph input. Furthermore, the inherently slow
+inference speed of diffusion steps renders them unsuitable for time-
+sensitive MR applications. Unlike prior works, SceneLinker addresses
+the limitations of scene graph consistency by merging shape and layout
+with a focus on bounding box information. We also adopt a V AE struc-
+ture that enables relatively fast inference, thereby minimizing latency
+compared to existing diffusion models.
+3 METHODOLOGY
+In this section, we provide details of SceneLinker, the method for pre-
+dicting scene graphs and generating 3D scenes. Our goal is to represent
+the real world at the graph-level and to generate context-consistent 3D
+scenes. Fig. 2 shows the overall framework diagram of the proposed
+SceneLinker. Our pipeline consists of two separate processes: the scene
+graph prediction network with cross-check attention (Sec. 3.1), and
+layout-centric 3D scene generation (Sec. 3.2).
+3.1 3D Semantic Scene Graph Prediction
+In this process, we incrementally represent scenes as graphs by fus-
+ing a local graph for the current frame with a global graph updated
+from previous frames, enabling accurate recognition of multi-object
+environments. Our process is divided into an incremental 3D entity
+estimation module and an attention-based GCN module. The former
+stage estimates 3D entities based on image data and extracts semantic
+properties of nodes and edges. In the latter stage, the graph properties
+are used to predict the relationships between objects using a novel
+attention mechanism to complete the global scene graph.
+3.1.1 Incremental 3D Entity Estimation
+To construct a global scene graph from a sequence of RGB images, it is
+necessary to incrementally perceive the scene and estimate the entities
+within the space. We adopt the incremental entity estimation method
+from [55], which matches keypoints from sequential images based on
+ORB-SLAM3 [5] to extract segmented sparse points. These points
+are then integrated into 3D entities, constructing an entity visibility
+graph and a neighbor graph. The entity visibility graph Gvis(n,f,e)
+is a bipartite graph with nodes representing entities n, keyframes f ,
+and visibility edges e. A visibility edge is generated when a node is
+visible in a keyframe. Additionally, the neighbor graph Gad j(n,e) is an
+undirected graph consisting of nodes and their potential neighboring
+edge features, where the neighborhood is determined by the collision
+detection between oriented bounding boxes. These two graphs serve
+complementary roles in the subsequent graph reasoning process. The
+entity visibility graph provides multi-view visual feature aggregation
+across observed keyframes, while the neighbor graph defines the spatial
+adjacency for message passing.
+Each node with entity properties includes a multi-view image feature
+R∈R 2 and a point feature P∈R 3. The ri ∈R is extracted by aggregat-
+ing information from keyframes provided by the entity visibility graph,
+and encoded via a pretrained ResNet18 [20]. Since the set of pi ∈P
+is sparse and incomplete, it is processed through the PointNet [38] en-
+coder. The refined pi ∈R 2 are then integrated with the image features
+using a sigmoid-based learnable gate function ρ, to fuse the two com-
+plementary feature sets. To extract edge features, the point clouds of the
+two adjacent segments are first embedded by a PointNet [38], and the
+relationship between them is subsequently determined by estimating
+the geometric relative pose of the nodes using the pose descriptor [55].
+This process calculates the relative maximum and minimum values
+along each axis based on the corner coordinates of the bounding boxes.
+The computed features are then passed through a Multi-Layer Percep-
+tron (MLP). The node and edge features for message passing in the
+graph network are as follows:
+Ni = (ri +ρ(p i),bbox di ,bbox ci ,bbox αi )(1)
+Ei j =MLP([N i,N j],D(bbox i,bbox j))(2)
+In Eq. (1), node feature Ni includes features of the image and gated
+point, along with the property information of the oriented bounding box
+bbox: dimension d, centroid c, and angle value α. The edge feature Ei j
+in Eq. (2) is computed based on the pose descriptor D, which encodes
+the oriented bounding box information of the two connected nodes Ni
+andN j.
+3.1.2 GCN with Cross-Check Feature Attention (CCFA)
+In this part, we predict the scene graph based on the nodes and edges ex-
+tracted through entity estimation in Sec. 3.1.1. Since the performance
+of scene graph prediction depends heavily on how the GCN propa-
+gates messages, it is crucial to design the network to aggregate and
+update the properties of nodes and edges effectively. To achieve this,
+we adopted an attention mechanism, a design strategy well-suited for
+maintaining consistency between the existing local graph and newly in-
+coming information while incrementally constructing the global graph.
+Inspired by [56], our method applies attention based on node features,
+unlike [56], we focus on aggregating messages considering the attention
+weights of both the source and target nodes sharing an edge. Addi-
+tionally, we designed a scene graph-specific network to extract reliable
+features by sharing weights across neighboring nodes.
+
+=== PAGE 4 ===
+Our CCFA-based GCN takes the initial graph features as input and
+maps the source node Ni, target node Nj, and their connecting edge
+Ei j into a unified embedding space using a MLP. This step aligns
+node and edge feature dimensions to facilitate attention computation.
+The attention weights are then computed using the features of both
+connected nodes (Ni, Nj) and the corresponding edge (Ei j). Formally,
+the attention weight Wi j between a pair of nodes Ni and Nj, connected
+by edgeE i j, is computed as follows:
+l(Q,K,V) =softmax
+ QKT
+√dk
+
+V(3)
+Wi j =l(N i,E i j,N j) +l(Nj,E i j,Ni)(4)
+l denotes the attention function, which computes similarity scores
+based on node-edge features from query Q, key K, value V and dk is
+dimension of key. After that, the softmax function normalizes these
+attention scores into probabilities. Thus, the attention mechanism
+explicitly integrates both nodes’ perspectives via shared edge features,
+effectively achieving a “cross-check" effect. Once attention weights
+are obtained, the enhanced message representation Mi j for the target
+node Nj is computed by Hadamard product between the node features
+Nj and the attention weightsW i j:
+Mi j =W i j ⊙N j (5)
+In this manner, CCFA adaptively integrates relationships between
+neighboring nodes and focuses on reliable feature interactions, making
+it robust to incomplete or noisy inputs. Moreover, we employ multi-
+head attention as introduced in [51], allowing parallel computation
+of multiple attention distributions to enhance feature representation
+capability. Finally, at the last layer of the graph network, we integrate
+Gated Recurrent Units (GRU) [10] to iteratively update node and edge
+features according to graph topology. This iterative refinement ensures
+robust scene graph prediction by adaptively aggregating messages and
+reinforcing semantic reliability, even under challenging conditions
+involving multiple objects or incomplete data.
+3.1.3 Scene Graph Fusion
+Since the nodes and edges of the incrementally constructed partial local
+graph are predicted multiple times, we use a strategy similar to [55, 56]
+to globally integrate them. We update the same entities and predicates
+across temporal graphs using a moving average approach. At each time
+step t, the scene graph prediction network outputs a class probability ot
+for each node and edge. The probability ot is obtained by normalizing
+the predicted class logits using a softmax function. To ensure temporal
+consistency, all attributes in the graph store a probabilistic weight ϕ.
+When a feature with probabilityu is predicted at timet, it is fused based
+on the following equation:
+ut = ut ·ϕ t +u t−1 ·ϕ t−1
+ϕt +ϕ t−1 (6)
+ϕt =min ϕmax,ϕ t +ϕ t−1  (7)
+ϕmax is the maximum weight value, and set to 100, consistent with
+previous works [55, 56]. Finally, the predicted entity segments are
+integrated into a global scene graph, ensuring consistency across the
+entire 3D scene by utilizing these strategies.
+3.2 Graph-based Compositional 3D Scene Generation
+This section describes the method to generate a 3D scene based on a
+predicted scene graph. The approach aims to identify and generate the
+user’s surroundings while preserving the layout. We first embed an
+initial scene graph with object properties and then compute the latent
+graph for both layout and shape using our JSL block-based encoder.
+Finally, the sampled latent is fed into the decoder to generate the
+complete 3D scene.
+Graph-VAE  with JSL Block
+Layout-centric Network
+Fused Network
+Latent Graph
+Layout 
+Decoder
+Shape
+Decoder
+Output
+3D Scene
+x 2
+Node 
+  SDF Code 
+Bounding box
+Class "Chair"
+Edge
+ Extended Scene Graph
+"Close by"
+"Right of"
+(b)
+(a)
+Predicate
+CLIP Encoder
+Extended Scene Graph
+Input
+Fig. 3: Configuration of (a) extended scene graph and proposed (b)
+graph-VAE sturcture for encoding, decoding.
+3.2.1 Extended 3D Scene Graph Construction
+Constructing a 3D scene from a graph requires each node’s object
+class, shape, and bounding box features. To generate a wider variety of
+virtual objects from existing scene compositions, we adopt a strategy
+that leverages prior shape information. Therefore, we expand the graph
+by incorporating an initial shape code for each corresponding node
+using an SDF-based shape generator as shown in Fig. 3(a). Specifically,
+DeepSDF [36] is employed for both encoding and decoding shapes.
+This implicit function-based algorithm learns a continuous shape space,
+allowing the scene to be represented as a mesh. Furthermore, inspired
+by [64], we enhance contextual features (e.g. class, predicate) in the
+graph using the pre-trained vision-language model, CLIP [39]. By
+enriching textual context, this approach captures object and relationship
+features more robustly than a conventional scene graph. Our extended
+graphG extend ( ˆNi, ˆEi j, ˆNj)is represented as follows:
+νi =E CLIP (ob jclsi ),ν i j =E CLIP (ob jclsi ,E i j,ob jclsj )(8)
+Gextend( ˆNi, ˆEi j, ˆNj),
+ˆNi = [ob jclsi ⊕ν i,ob j bi ,ob j si ], ˆEi j = [Ei j ⊕ν i j] (9)
+ECLIP is a pretrained text encoder, νi and νi j refer to the CLIP
+features of the node and edge, respectively. Each extended node ˆNi
+includes an object class ob jclsi concatenated with the CLIP feature νi,
+an oriented bounding box ob jbi , and latent shape code ob jsi . The edge
+feature ˆEi j augmented with the contextual feature νi j identifies spatial
+relationships between objects.
+3.2.2 Graph-VAE with Joint Shape and Layout Block (JSL
+block)
+Our encoder backbone is based on DeepGCN [30] and employs two
+strategies for handling the extended scene graphs. First, since the shape
+and bounding box features of an object corresponding to each node
+are related and closely connected, we implement a training scheme
+that effectively fuses these two modalities. Secondly, given that the
+object shape is filled based on the bounding box during the 3D scene
+generation, we consider that layout information holds a more significant
+role than shape information. Accordingly, our JSL block is designed
+with a fused network to integrate these features and a layout-centric
+network that dominantly focuses on learning the bounding box, as
+shown in Fig. 3(b).
+The fused network of the JSL block aims to combine the initial shape
+and layout modalities completely. To achieve this, the embedded shape
+and layout vectors of the object and predicate are added element-wise,
+and fed into the 5 layers of GCN. By combining these two related
+features within the graph network, the modalities can interact and
+convey information. The layout-centric network aims to learn the
+
+=== PAGE 5 ===
+features of the scene by focusing more on the layout of the bounding
+box. This module takes the coarse feature output from the fused network
+and the corresponding bounding box information as input again. It then
+refines the features focused on the bounding box through 5 layers of
+GCN. We combine the two modalities into a single-branch structure,
+employing a simple yet powerful network design that results in coarse-
+to-fine processing.
+We designed the model to enable more robust encoding by using
+the proposed JSL block as the basic unit and adding a skip connection
+between two blocks. In the final step of the JSL block, an MLP com-
+putes the mean and standard deviation, incorporating the angle of the
+bounding box. These values are then used to form a normal distribution
+from which the latent graph z is sampled. To generate a 3D scene based
+on the latent graph, we decode each shape and layout in parallel using
+the strategy from [12]. The layout decoder takes z as input, passes it
+through a GCN, and then is split into two separate MLPs to predict the
+location and angle of the bounding box, respectively. The shape de-
+coder follows a similar process but uses a single MLP to predict shapes.
+Subsequently, the 3D object shape is generated using the pre-trained
+DeepSDF shape generator. Then, each shape is transformed into global
+scene coordinates based on the predicted bounding boxes to complete
+the 3D scene.
+3.2.3 Training Loss
+To train our proposed 3D scene generation model, the total loss
+comprises two primary components: the reconstruction loss and the
+Kullback-Leibler (KL) divergence loss, as defined in Eq. (10) and
+Eq. (11), respectively. To reconstruct the 3D shape, we minimizeLrecon
+by comparing the predicted shape s, bounding box bbox, and angle α
+with the ground truth (GT) for supervision. CEE is the Cross Entropy
+Error, which is used to classify the rotation angle.
+Lrecon = 1N N∑i=1  ||si −ˆsi||1 + +||bboxi − ˆbboxi||1 +CEE(α i, ˆαi)
+(10)
+LKL =D KL (E(z|x,bbox,s)∥p(z|x))(11)
+LKL measures the difference between the probability distribution
+generated by the encoder network E and the prior distribution p(z|x).
+This quantifies the divergence between the two distributions, and we
+minimize this loss to ensure that the model-generated distribution ap-
+proximates the prior distribution closely. The loss weights λ1 and λ2
+are set to 1.0 and 0.1, respectively. The final loss term is the sum of
+Eq. (10) and Eq. (11) and is formulated as follows:
+L=λ 1Lrecon +λ 2LKL (12)
+4 EXPERIMENTS
+4.1 Settings
+Datasets.We evaluate our scene graph prediction on the 3RScan
+/3DSSG [52, 53] dataset, which includes 1,482 real-world RGB-D
+scans of 478 indoor environments with scene graph annotations. In ad-
+dition, graph-based 3D scene generation is validated on the SG-FRONT
+dataset, which extends the 3D-FRONT dataset [14] by adding scene
+graph annotations to its high-quality indoor home environment meshes.
+It consists of 45K object instances and 15 relationships across three
+types of scenes. Note that 3RScan contains low-quality incomplete
+object meshes, making it difficult to evaluate 3D scene generation. Due
+to this issue, [12] trained an object-level mesh using ShapeNet [7].
+However, their method failed to generalize properly due to inconsis-
+tencies between the datasets. To ensure a clearer and more equitable
+comparison, we conduct 3D scene generation experiments using the
+SG-FRONT, as in [61, 63, 64].
+Evaluation Metrics.To evaluate the accuracy of the predicted scene
+graph, we use the metrics outlined in [55], including overall recall,
+Table 1: Scene graph prediction on 3RScan dataset with 20 object and
+eight predicate classes (higher is better). The table highlights the best
+and second performances.
+Recall(%) mRecall(%)Method Rel. Obj. Pred. Obj. Pred.
+IMP [59] 46.2 66.1 94.1 55.1 45.6
+VGFM [16] 52.0 69.7 94.4 61.0 48.7
+3DSSG [53] 30.3 53.6 95.2 49.5 58.5
+SGFN [56] 42.6 64.1 94.2 56.2 63.7
+MonoSSG [55] 63.7 79.3 95.6 78.0 64.5
+Ours 68.3 81.4 96.1 79.6 69.1
+Table 2: Scene graph prediction on 3RScan dataset with 160 object and
+26 predicate classes (higher is better). The coloring is consistent with
+Tab. 1.
+Recall(%) mRecall(%)Method Rel. Obj. Pred. Obj. Pred.
+IMP [59] 61.5 42.6 13.1 17.7 4.5
+VGFM [16] 63.3 45.9 14.6 17.4 6.1
+3DSSG [53] 61.7 29.6 67.3 11.2 24.1
+SGFN [56] 64.1 36.3 48.5 15.9 14.0
+MonoSSG [55] 64.9 54.5 48.4 28.8 24.5
+Ours 68.7 55.6 53.9 29.7 27.8
+which is commonly used in scene graph tasks, and mean recall to ad-
+dress class imbalance. Object and predicate metrics are calculated based
+on their respective classification scores, while the relationship score
+is determined by multiplying the probabilities of the object, predicate,
+and subject. For benchmarking, we compare our method’s performance
+with existing approaches using the top-1 metric as the standard. Addi-
+tionally, we assess 3D scene generation accuracy by following scene
+graph constraint metrics, as described in [12, 61, 63, 64]. This evalu-
+ates how the generated scene aligns with the input scene graph based
+on layout relationships. Following prior works, we divide relations
+into easy metrics ( left/right, front/behind, smaller/larger,
+taller/shorter) determined only by bounding box coordinates and
+hard metrics (close by , symmetrical) that require pairwise compar-
+isons with explicit thresholds (0.45 as specified by SG-FRONT) for
+proximity or symmetry.
+Baselines.Our experiments are conducted using state-of-the-art
+methods according to benchmark of each module. For 3D scene graph
+estimation, we compare our methods with previous works as baselines
+[16, 53, 55, 56, 59]. IMP [59], VGFM [16], MonoSSG [55] and our
+model are based on RGB sequences input, while 3DSSG [53] uses
+point clouds and SGFN [56] utilizes RGB-D frames to predict 3D
+scene graphs. For graph-driven 3D scene generation methods, we
+adopt Graph-to-3D [12], which uses a GCN-based V AE backbone;
+CommonScenes [64], a dual-branch architecture using a V AE with an
+LDM [41]; and EchoScene [63], a dual-branch diffusion model that
+synchronizes layout and shape. We also compare with MMGDreamer
+[61], which leverages a mixed-modality graph that fuses scene graphs
+with object images.
+Implementation Details.The proposed model was implemented
+using the PyTorch framework and trained/evaluated on an Intel Core
+i9-10900 3.7GHz CPU with 20 threads and a single NVIDIA RTX
+3090ti GPU (24GB VRAM). In the encoder for scene generation, class
+categories are fed into the embedding layer before GCN computation,
+and shape embeddings, boxes, and angles are projected through the
+linear layer. We used the Adam optimizer for training the graph-V AE
+network, with an initial learning rate set to 0.001.
+
+=== PAGE 6 ===
+Table 3: Scene graph constraints on theretrieval-basedmethods (higher is better). To minimize class imbalance bias, the total accuracy is computed
+by averaging the accuracy across each edge class.
+Method ShapeRepresentation Easy Hard*Left/right Front/behind Smaller/larger Taller/shorter Close by* Symmetrical*
+3D-SLN [34] 0.97 0.99 0.95 0.91 0.72 0.47
+Progressive [12] 0.97 0.99 0.95 0.82 0.69 0.46
+Graph-to-Box [12] Retrieval 0.98 0.99 0.96 0.95 0.72 0.45
+CommonLayout [64] in Database 0.98 0.990.970.95 0.74 0.63
+EchoLayout [63]1.000.99 0.950.96 0.740.67
+Ours 0.98 0.990.97 0.96 0.750.58
+Table 4: Scene graph constraints on thegenerative-basedmethods (higher is better). To minimize class imbalance bias, total accuracy is computed
+by averaging the accuracy across each edge class.
+Method GraphModality Easy Hard*Left/right Front/behind Smaller/larger Taller/shorter Close by* Symmetrical*
+Graph-to-3D [12] Text 0.98 0.990.970.95 0.74 0.57
+CommonScenes [64] Text 0.981.00 0.970.95 0.77 0.60
+EchoScene [63] Text 0.98 0.99 0.96 0.96 0.74 0.55
+MMGDreamer [61] Text, Image 0.98 0.990.970.96 0.76 0.62
+Ours Text 0.98 0.990.97 0.97 0.82 0.71
+4.2 3D Semantic Scene Graph Estimation
+Following [55], we conduct two quantitative evaluations by divid-
+ing 3RScan into a small version with 20 objects and eight predi-
+cate classes, and a large version with 160 objects and 26 predicate
+classes. For overall recall, we evaluate graph components from var-
+ious perspectives: triplet relationship (Rel.) prediction composed of
+sub ject−predicate−ob ject sets, object (Obj.) prediction for nodes,
+and predicate (Pred.) prediction for edges. In the experiment with
+20 objects and eight predicate classes, our model achieved superior
+performance, as reported in Tab. 1. Specifically, our model demon-
+strated performance metrics of 68.3%, 81.4%, and 96.1% in Rel, Obj,
+and Pred recall, and achieved 79.6% and 69.1% accuracy in Obj and
+Pred mRecall. These results outperform state-of-the-art methods in
+all metrics. It suggests that our graph network propagates and updates
+enhanced messages more effectively than previous scene graph-specific
+attention techniques.
+In addition, SceneLinker maintains robust performance in more com-
+plicated conditions. In experiments with 160 objects and 26 predicate
+classes, our model demonstrated the most stable accuracy overall, as
+shown in Tab. 2. We recorded recall scores of 68.7%, 55.6%, and
+53.9% for Rel, Obj, and Pred, respectively, ranking first for Rel and
+Obj, second for Pred in the benchmark. In this table, 3DSSG demon-
+strates outstanding performance in predicate prediction for overall
+recall, indicating that its point-based approach is specialized for predi-
+cate prediction. Notably, our model achieves mRecall scores of 29.7%
+and 27.8%, representing the highest performance. This result proves
+that our model is relatively reliable even when the input dataset has
+severe data imbalance issues. Thus, our network design enables itera-
+tive cross-checking of messages, ensuring reliable updates to node and
+edge properties, which leads to the construction of a robust scene graph
+for indoor entities.
+4.3 Graph-based 3D Scene Generation
+To evaluate the 3D scenes consistent with the scene graph input, we
+divide our experiments into two categories: retrieval approaches and
+methods that consider layout and shape together. Retrieval-based eval-
+uation focuses on network performance with respect to layout only,
+as shapes are retrieved from the database based on the bounding box.
+Table 5: Ablation study of the JSL block under three conditions.
+Model CLIP FusedN LayoutN Hard*
+Close by* Symmetrical*
+(a)✗ ✗✓0.752 0.573
+(b)✗✓✗0.763 0.632
+(c)✗✓ ✓0.791 0.674
+(d)✓ ✓ ✓0.824 0.708
+As a baseline, 3D-SLN [34] generates a layout for the scene, while
+Progressive adds objects one by one sequentially based on [12]. Com-
+monLayout and EchoLayout also use object retrieval to construct scenes
+in [64], [63]. For shape generative-based methods, Graph-to-3D em-
+ploys DeepSDF similar to our approach, whereas CommonScenes,
+EchoScene, and MMGDreamer use a truncated SDF [11] based on
+VQ-V AE [50].
+In retrieval-based evaluation, our model achieves comparable per-
+formance with accuracies of 0.98, 0.99, 0.97, and 0.96 for the easy
+part, as shown in Tab. 3. Also, our model effectively captures close
+relationships with an accuracy of 0.75 for the hard part. However, for
+the symmetrical metric, the dual-branch diffusion method [63] outper-
+formed our approach. In contrast, when considering both layout and
+shape, as shown in Tab. 4, our method demonstrates higher accuracy
+compared to approaches focusing only on layout. This suggests that our
+model, which integrates both shape and layout through a unified net-
+work, provides more consistent scene graph-based modeling when both
+features are incorporated during training. Our model achieved accura-
+cies of 0.98, 0.99, 0.97, and 0.97 for the easy part, respectively. For the
+hard part, specifically the “ close by ” and “symmetrical” metrics,
+we improve accuracy by over 7% and 14% compared to the state-of-the-
+art model. These results validate the effectiveness of the JSL block’s
+coarse-to-fine process and confirm the benefits of integrating shape
+with a layout-centric focus.
+To analyze the impact of the JSL block, we conduct an ablation study
+in three parts as shown in Tab. 5. Since our fused network receives
+both shape and layout as input, for study (a), we encode both features
+
+=== PAGE 7 ===
+Fig. 4: Qualitative comparisons with other generative models. Our method is compared with approaches that utilize text-based graph. For the
+challenging scene graph constraints (close by , symmetrical), correctly generated areas are highlighted in green, while incorrectly generated areas
+are highlighted in red.
+in parallel in separate GCNs. As a result, the model in (a), which
+learns the two features separately, shows the lowest performance. This
+demonstrates that employing a joint feature-sharing network is reliable,
+as shape and layout are closely interconnected. In study (b), where
+we exclude the layout-centric refinement network, the model achieved
+scores of 0.763 and 0.632. Although this shows improvement over the
+model (a), it does not reach the performance of our full JSL block model
+(c), which achieved 0.791 and 0.674. Finally, embedding graphs with
+CLIP preprocessing along with JSL blocks achieved the best accuracy
+with 0.824 and 0.708. This result suggests that enhanced contextual
+features and bounding boxes have a more significant impact on 3D
+scene generation.
+Fig. 4 shows a qualitative evaluation of previous approaches that
+utilize text-based graph as a baseline. We compared how context-
+consistently the generated 3D scenes align with scene graph input.
+Graph-to-3D fails to maintain consistency with the scene graph, result-
+ing in incomplete meshes. CommonScenes and EchoScene performed
+well in capturing object detail and variety, but struggled to fully un-
+derstand the relationships within the scene. In contrast, our method
+generates scenes that are more context-consistent with the scene graph
+input than existing methods, even for challenging metrics. We further
+visually compare between 3RScan’s real-world space and virtual scene
+in Fig. 5. For this visualization, we generated a 3D scene through shape
+retrieval. In this way, users can utilize their physical surroundings as a
+foundation to create virtual spaces, facilitating the recording of spatial
+experiences.
+4.4 Runtime
+We report the runtime of our system in Tab. 6. During the 3D scene
+graph prediction process, 3D entity estimation takes 0.15s, while CCFA-
+based GCN computation requires only 0.05s. Additionally, generating
+Table 6: Inference runtime for each module of SceneLinker.
+Runtime 3D EntityEstimation CCFA-basedGCN Graph-V AE withJSL block
+Mean [s] 0.15s 0.05s 1.03s
+a graph-based 3D scene takes 1.03s. In comparison, existing diffusion-
+based prior works such as CommonScenes and EchoScene require
+around 26.56s and 50.07s, respectively. Note that, MMGDreamer fully
+adopts EchoScene’s dual-branch diffusion model. Our approach demon-
+strates 25x faster inference speed than exist state-of-the-art method
+while maintaining superior generation performance.
+Our work focuses on generating scenes with static instances, elim-
+inating the need to iteratively track dynamic objects. Since the full
+process is performed only once through the user’s initial spatial scan-
+ning, our system does not prioritize real-time processing as a primary
+design goal. Nevertheless, SceneLinker adopts a V AE-based network
+design that demonstrates faster generation speed compared to diffu-
+sion methods, showcasing significant potential for application in MR
+content.
+5 DISCUSSION
+5.1 Analysis and Implication
+Through experiments, we have identified the following technical and
+practical insights of SceneLinker. First, the attention-based graph
+network design demonstrates robust graph prediction performance, par-
+ticularly in complex and cluttered environments. Our Cross-Check
+Feature Attention (CCFA) network effectively refines relationships be-
+tween adjacent objects by iteratively cross-checking messages between
+
+=== PAGE 8 ===
+Fig. 5: Visual comparison of the real and virtual scene. To capture the entire compositional arrangement of the real-world environment, we visualize
+the real scene above using point clouds included in 3RScan.
+nodes and edges. Unlike organized studio environments, real-world
+user spaces are often cluttered or contain objects that are occluded or
+intertwined. As demonstrated by the experimental results in Tab. 1 and
+Tab. 2, our model exhibits high stability in object-predicate pairwise
+relationship prediction, suggesting that it can robustly infer objects
+and relationships by considering the surrounding context even when
+visual information is incomplete. This indicates that when a user wear-
+ing AR/AI glasses moves through a cluttered living room or office,
+the system can accurately understand the global spatial structure at
+a concise graph level and consistently augment virtual content at the
+corresponding locations.
+Second, we found that dominantly reflecting the bounding box in
+the training scheme is crucial, which contains the location of objects.
+As shown in Tab. 5, the ablation results for the JSL block-based net-
+work, which fully utilizes both shape and bounding box modalities,
+demonstrate that layout features play a significant role in generating
+3D scenes. It also proves that the strategy of CLIP-based preprocessing
+and integrating layouts with shapes in a single-branch is beneficial for
+virtualizing 3D scenes. As a result, our model, which accounts for
+these factors, generates layout-consistent 3D scenes with improved
+performance, utilizing fewer modalities compared to MMGDreamer.
+Consequently, this plays a key role in minimizing collision artifacts
+where virtual objects penetrate real walls or overlap with furniture in
+MR environments, thereby preventing disruption to user immersion.
+Third, we analyze the practical impact of performance improve-
+ments in hard constraints on user experience. As shown in Tab. 4,
+for easy positional relationships (e.g. left/right, front/behind),
+most state-of-the-art models have reached saturation with high perfor-
+mance exceeding 0.97. However, SceneLinker recorded performance
+improvements of over 14% and 7% on hard metrics such as “close by ”
+
+=== PAGE 9 ===
+Fig. 6: SceneLinker is designed to operate in actual MR environments,
+showcasing its potential for deployment in AR/VR applications such as
+remote spatial sharing and collaborative editing.
+and “symmetrical” respectively, compared to existing SOTA methods.
+From the perspective of real-world MR applications, if these subtle
+relationships are broken, users perceive the virtual scene as unnatural
+space. As a result, the performance improvement demonstrated by
+our model in this domain suggests a step forward in enabling users to
+accept the virtual space as a plausible environment.
+5.2 Application
+The primary advantage of SceneLinker is its ability to generate inter-
+active 3D scenes from RGB sequences effortlessly. Unlike rendering-
+based methods such as 3D Gaussian Splatting [24], our mesh-based
+representation inherently supports interactive operations including ob-
+ject manipulation, collision detection, and physics-aware placement,
+making it well-suited for immersive MR applications. Fig. 6 illustrates
+a simple application scenario where our proposed model can be im-
+plemented using a Meta Quest 3. As depicted in Fig. 6(a), when a
+user captures an RGB sequence through passthrough streaming, the
+corresponding scene graph and 3D scene are generated Fig. 6(b). Sub-
+sequently, a remote collaborator can explore the generated scene within
+the VR environment and add a new object Fig. 6(c). These modifi-
+cations are then synchronized in real-time with the AR environment
+Fig. 6(d), allowing the original user to continuously monitor the scene
+as it is updated by the collaborator. This process concisely captures
+entities using a simple graph structure while allowing scene updates,
+facilitating collaborative spatial authoring applications. It indicates
+that, SceneLinker can serve as a backbone for a broad range of multi-
+user MR applications, from remote room planning to interactive AR
+instruction.
+5.3 Limitation
+While this work offers substantial value as a foundational research
+for integrating graph-based real-virtual worlds, it still faces challenges
+that need to be addressed. In the 3D entity estimation as described in
+Sec. 3.1, missing oriented bounding boxes or inaccurate poses can lead
+to a 3D scene that does not exactly align with reality. Such registration
+errors can reduce the immersion of object placement or physical inter-
+actions in MR applications. This could be improved by using depth
+data or enhanced box descriptors. Also, although our system performs
+well both quantitatively and qualitatively, its effectiveness has not yet
+been validated in user experience in MR content.
+The 3D scenes generated in this study are primarily composed of
+furniture classes included in the 3D-FRONT dataset. This limitation
+stems from constraints in the shape representation employed during
+the scene generation stage. Although the 3RScan dataset contains
+up to 160 object classes, the meshes within this dataset often exhibit
+incomplete quality and high noise levels, making them unsuitable for
+robust shape–layout alignment training. Therefore, to ensure stable 3D
+Bounding Box Estimation Failure Case
+Fig. 7: Failure case. Since SceneLinker relies on 3D oriented bounding
+box information for 3D scene generation, it can fail if the layout feature is
+unstable.
+scene generation and fair benchmarking, we utilized DeepSDF-based
+shape codes pretrained on object classes available in the 3D-FRONT
+dataset. Consequently, 3RScan object classes absent in 3D-FRONT
+are not instantiated as actual 3D meshes during generation, leading to
+limited visual diversity. Furthermore, artifacts may arise during the
+current shape instantiation stage for complex geometries that include
+hollow or thin structures. Notably, this constraint does not arise from a
+lack of expressiveness in the scene graph prediction stage, but rather
+from the limitations of the current shape instantiation strategy. Future
+work could address this limitation by incorporating class-agnostic or
+open-vocabulary shape embeddings for object nodes. Alternatively,
+retrieval-based methods could be combined with generative models to
+produce more complex and detailed real-world scenes.
+6 CONCLUSION ANDFUTUREWORK
+In this paper, we introduce SceneLinker, which generates context-
+consistent 3D scenes from RGB sequences via concise graph rep-
+resentation. Our CCFA network achieved superior performance in
+propagating graph features compared to other methods. Moreover,
+through the graph-V AE architecture with the JSL block, we generate a
+virtual space that aligns precisely with the scene graph. Experiments
+demonstrate that our model outperforms state-of-the-art methods even
+in complex indoor environments and with challenging scene graph
+constraints. This highlights the effectiveness of our model in managing
+spatial information with scene graphs and robustly performing scene
+virtualization.
+For future work, we aim to enhance our framework to generate
+more photorealistic and interactive 3D scenes by integrating the texture
+post-processing module [58] to apply user-guided texture maps. Addi-
+tionally, we plan to validate our framework by applying it to AR/VR
+content through user experiments. We can significantly enhance im-
+mersive experiences on mobile devices or AR glasses by incorporating
+user-centric psychological factors into SceneLinker. Through these
+validations, our solution will demonstrate both academic value and
+strong applicability in industrial settings. By seamlessly linking the
+real and virtual 3D worlds at a simplified graph level, our model holds
+significant potential to drive advancements in spatial MR experiences.
+ACKNOWLEDGMENTS
+We are sincerely grateful to our colleagues and the anonymous review-
+ers for their valuable insights and constructive feedback. This work
+was supported by the IITP(Institute of Information & Communications
+Technology Planning & Evaluation)-ITRC(Information Technology
+Research Center) grant funded by the Korea government(Ministry of
+Science and ICT)(IITP-2026-RS-2024-00436398). This work was
+supported by the National Research Foundation of Korea(NRF) grant
+funded by the Korea government(MSIT) (No. RS-2021-NR059444).
+This paper was supported by Korea Institute for Advancement of Tech-
+nology(KIAT) grant funded by the Korea Government(MOTIE) (RS-
+2025-02304167, HRD Program for Industrial Innovation).
+
+=== PAGE 10 ===
+REFERENCES
+[1] D. Andersen and V . Popescu. An ar-guided system for fast image-based
+modeling of indoor scenes. In2018 IEEE Conference on Virtual Reality
+and 3D User Interfaces (VR), pp. 501–502. IEEE, 2018. 1
+[2] I. Armeni, Z.-Y . He, J. Gwak, A. R. Zamir, M. Fischer, J. Malik, and
+S. Savarese. 3d scene graph: A structure for unified semantics, 3d space,
+and camera. InProceedings of the IEEE/CVF international conference on
+computer vision, pp. 5664–5673, 2019. 1
+[3] A. Avetisyan, C. Xie, H. Howard-Jenkins, T.-Y . Yang, S. Aroudj, S. Patra,
+F. Zhang, D. Frost, L. Holland, C. Orme, et al. Scenescript: Reconstructing
+scenes with an autoregressive structured language model. InEuropean
+Conference on Computer Vision, pp. 247–263. Springer, 2024. 1
+[4] E. Bourigault and P. Bourigault. Mvdiff: Scalable and flexible multi-view
+diffusion for 3d object reconstruction from single-view. InProceedings of
+the IEEE/CVF Conference on Computer Vision and Pattern Recognition,
+pp. 7579–7586, 2024. 1, 2
+[5] C. Campos, R. Elvira, J. J. G. Rodríguez, J. M. Montiel, and J. D. Tardós.
+Orb-slam3: An accurate open-source library for visual, visual–inertial,
+and multimap slam.IEEE Transactions on Robotics, 37(6):1874–1890,
+2021. 2, 3
+[6] A. Çelen, G. Han, K. Schindler, L. Van Gool, I. Armeni, A. Obukhov, and
+X. Wang. I-design: Personalized llm interior designer.arXiv preprint
+arXiv:2404.02838, 2024. 1
+[7] A. X. Chang, T. A. Funkhouser, L. J. Guibas, P. Hanrahan, Q.-X. Huang,
+Z. Li, S. Savarese, M. Savva, S. Song, H. Su, J. Xiao, L. Yi, and
+F. Yu. Shapenet: An information-rich 3d model repository.ArXiv,
+abs/1512.03012, 2015. 5
+[8] X. Chen, F.-J. Chu, P. Gleize, K. J. Liang, A. Sax, H. Tang, W. Wang,
+M. Guo, T. Hardin, X. Li, et al. Sam 3d: 3dfy anything in images.arXiv
+preprint arXiv:2511.16624, 2025. 2
+[9] Y . Cheng, Y . Yan, X. Yi, Y . Shi, and D. Lindlbauer. Semanticadapt:
+Optimization-based adaptation of mixed reality layouts leveraging virtual-
+physical semantic connections. InThe 34th Annual ACM Symposium on
+User Interface Software and Technology, pp. 282–297, 2021. 1
+[10] K. Cho. Learning phrase representations using rnn encoder-decoder for
+statistical machine translation.arXiv preprint arXiv:1406.1078, 2014. 4
+[11] B. Curless and M. Levoy. A volumetric method for building complex
+models from range images. InProceedings of the 23rd annual conference
+on Computer graphics and interactive techniques, pp. 303–312, 1996. 6
+[12] H. Dhamo, F. Manhardt, N. Navab, and F. Tombari. Graph-to-3d: End-
+to-end generation and manipulation of 3d scenes using scene graphs. In
+Proceedings of the IEEE/CVF International Conference on Computer
+Vision, pp. 16352–16361, 2021. 2, 3, 5, 6
+[13] M. Fisher, M. Savva, and P. Hanrahan. Characterizing structural relation-
+ships in scenes using graph kernels. InACM SIGGRAPH 2011 papers, pp.
+1–12. 2011. 1
+[14] H. Fu, B. Cai, L. Gao, L.-X. Zhang, J. Wang, C. Li, Q. Zeng, C. Sun,
+R. Jia, B. Zhao, et al. 3d-front: 3d furnished rooms with layouts and
+semantics. InProceedings of the IEEE/CVF International Conference on
+Computer Vision, pp. 10933–10942, 2021. 2, 5
+[15] G. Gao, W. Liu, A. Chen, A. Geiger, and B. Schölkopf. Graphdreamer:
+Compositional 3d scene synthesis from scene graphs. InProceedings of
+the IEEE/CVF Conference on Computer Vision and Pattern Recognition,
+pp. 21295–21304, 2024. 1
+[16] P. Gay, J. Stuart, and A. Del Bue. Visual graphs from motion (vgfm):
+Scene understanding with object geometry reasoning. InComputer Vision–
+ACCV 2018: 14th Asian Conference on Computer Vision, Perth, Australia,
+December 2–6, 2018, Revised Selected Papers, Part III 14, pp. 330–346.
+Springer, 2019. 2, 5
+[17] Q. Gu, A. Kuwajerwala, S. Morin, K. M. Jatavallabhula, B. Sen, A. Agar-
+wal, C. Rivera, W. Paul, K. Ellis, R. Chellappa, et al. Conceptgraphs:
+Open-vocabulary 3d scene graphs for perception and planning. In2024
+IEEE International Conference on Robotics and Automation (ICRA), pp.
+5021–5028. IEEE, 2024. 1
+[18] H. Han, R. Yang, H. Liao, J. Xing, Z. Xu, X. Yu, J. Zha, X. Li, and W. Li.
+Reparo: Compositional 3d assets generation with differentiable 3d layout
+alignment.arXiv preprint arXiv:2405.18525, 2024. 2
+[19] J. Hartmann, C. Holz, E. Ofek, and A. D. Wilson. Realitycheck: Blending
+virtual environments with situated physical reality. InProceedings of the
+2019 CHI Conference on Human Factors in Computing Systems, pp. 1–12,
+2019. 1
+[20] K. He, X. Zhang, S. Ren, and J. Sun. Deep residual learning for image
+recognition. InProceedings of the IEEE Conference on Computer Vision
+and Pattern Recognition (CVPR), June 2016. 3
+[21] R. Huang, G. Zhai, Z. Bauer, M. Pollefeys, F. Tombari, L. Guibas,
+G. Huang, and F. Engelmann. Video perception models for 3d scene
+synthesis.arXiv preprint arXiv:2506.20601, 2025. 1
+[22] Z. Huang, Y .-C. Guo, X. An, Y . Yang, Y . Li, Z.-X. Zou, D. Liang, X. Liu,
+Y .-P. Cao, and L. Sheng. Midi: Multi-instance diffusion for single image
+to 3d scene generation.arXiv preprint arXiv:2412.03558, 2024. 2
+[23] N. Hughes, Y . Chang, and L. Carlone. Hydra: A real-time spatial per-
+ception system for 3d scene graph construction and optimization.arXiv
+preprint arXiv:2201.13360, 2022. 1
+[24] B. Kerbl, G. Kopanas, T. Leimkühler, and G. Drettakis. 3d gaussian
+splatting for real-time radiance field rendering.ACM Trans. Graph.,
+42(4):139–1, 2023. 9
+[25] D. Kim, T. Ha, J. Hong, S. Kim, S. Choi, H. Ko, and W. Woo. Meta-objects:
+Interactive and multisensory virtual objects learned from the real world
+for use in augmented reality.IEEE Computer Graphics and Applications,
+45(3):134–143, 2025. 1
+[26] S. Kim, D. Kim, T. Son, and W. Woo. Realitycrafter: User-guided editable
+3d scene generation from a single image in mixed reality. InAdjunct Pro-
+ceedings of the 38th Annual ACM Symposium on User Interface Software
+and Technology, pp. 1–3, 2025. 1
+[27] U.-H. Kim, J.-M. Park, T.-J. Song, and J.-H. Kim. 3-d scene graph: A
+sparse and semantic representation of physical environments for intelligent
+agents.IEEE transactions on cybernetics, 50(12):4921–4933, 2019. 1
+[28] A. Kirillov, E. Mintun, N. Ravi, H. Mao, C. Rolland, L. Gustafson, T. Xiao,
+S. Whitehead, A. C. Berg, W.-Y . Lo, et al. Segment anything. InProceed-
+ings of the IEEE/CVF international conference on computer vision, pp.
+4015–4026, 2023. 2
+[29] J. Lee, F. Aleotti, D. Mazala, G. Garcia-Hernando, S. Vicente, O. J. John-
+ston, I. Kraus-Liang, J. Powierza, D. Shin, J. E. Froehlich, et al. Imagi-
+natear: Ai-assisted in-situ authoring in augmented reality. InProceedings
+of the 38th Annual ACM Symposium on User Interface Software and
+Technology, pp. 1–21, 2025. 1
+[30] G. Li, M. Muller, A. Thabet, and B. Ghanem. Deepgcns: Can gcns go as
+deep as cnns? InProceedings of the IEEE/CVF international conference
+on computer vision, pp. 9267–9276, 2019. 4
+[31] C. Lin and Y . Mu. Instructscene: Instruction-driven 3d indoor scene
+synthesis with semantic graph prior.arXiv preprint arXiv:2402.04717,
+2024. 2
+[32] M. Liu, C. Xu, H. Jin, L. Chen, M. Varma T, Z. Xu, and H. Su. One-2-3-45:
+Any single image to 3d mesh in 45 seconds without per-shape optimization.
+Advances in Neural Information Processing Systems, 36:22226–22246,
+2023. 2
+[33] X. Long, Y .-C. Guo, C. Lin, Y . Liu, Z. Dou, L. Liu, Y . Ma, S.-H. Zhang,
+M. Habermann, C. Theobalt, et al. Wonder3d: Single image to 3d using
+cross-domain diffusion. InProceedings of the IEEE/CVF conference on
+computer vision and pattern recognition, pp. 9970–9980, 2024. 2
+[34] A. Luo, Z. Zhang, J. Wu, and J. B. Tenenbaum. End-to-end optimization
+of scene layout. InProceedings of the IEEE/CVF Conference on Computer
+Vision and Pattern Recognition, pp. 3754–3763, 2020. 2, 6
+[35] L. Melas-Kyriazi, I. Laina, C. Rupprecht, and A. Vedaldi. Realfusion:
+360deg reconstruction of any object from a single image. InProceedings
+of the IEEE/CVF conference on computer vision and pattern recognition,
+pp. 8446–8455, 2023. 1, 2
+[36] J. J. Park, P. Florence, J. Straub, R. Newcombe, and S. Lovegrove. Deepsdf:
+Learning continuous signed distance functions for shape representation. In
+Proceedings of the IEEE/CVF conference on computer vision and pattern
+recognition, pp. 165–174, 2019. 2, 4
+[37] W. Peebles and S. Xie. Scalable diffusion models with transformers.
+InProceedings of the IEEE/CVF international conference on computer
+vision, pp. 4195–4205, 2023. 2
+[38] C. R. Qi, H. Su, K. Mo, and L. J. Guibas. Pointnet: Deep learning on
+point sets for 3d classification and segmentation. InProceedings of the
+IEEE Conference on Computer Vision and Pattern Recognition (CVPR),
+July 2017. 3
+[39] A. Radford, J. W. Kim, C. Hallacy, A. Ramesh, G. Goh, S. Agarwal,
+G. Sastry, A. Askell, P. Mishkin, J. Clark, et al. Learning transferable visual
+models from natural language supervision. InInternational conference on
+machine learning, pp. 8748–8763. PMLR, 2021. 2, 4
+[40] K. Rana, J. Haviland, S. Garg, J. Abou-Chakra, I. Reid, and N. Suender-
+hauf. Sayplan: Grounding large language models using 3d scene graphs
+for scalable task planning. In7th Annual Conference on Robot Learning,
+
+=== PAGE 11 ===
+2023. 1
+[41] R. Rombach, A. Blattmann, D. Lorenz, P. Esser, and B. Ommer. High-
+resolution image synthesis with latent diffusion models. InProceedings of
+the IEEE/CVF conference on computer vision and pattern recognition, pp.
+10684–10695, 2022. 5
+[42] A. Rosinol, M. Abate, Y . Chang, and L. Carlone. Kimera: an open-source
+library for real-time metric-semantic localization and mapping. In2020
+IEEE International Conference on Robotics and Automation (ICRA), pp.
+1689–1696. IEEE, 2020. 1
+[43] L. Schmid, M. Abate, Y . Chang, and L. Carlone. Khronos: A unified ap-
+proach for spatio-temporal metric-semantic slam in dynamic environments.
+arXiv preprint arXiv:2402.13817, 2024. 1
+[44] H. Shang, H. Wu, G. Zhai, B. Sun, F. Wang, F. Tombari, and M. Pollefeys.
+Sg-tailor: Inter-object commonsense relationship reasoning for scene
+graph manipulation.arXiv preprint arXiv:2503.18988, 2025. 1
+[45] W. Shuang, Y . Lin, Y . Zeng, F. Zhang, J. Xu, P. Torr, X. Cao, and Y . Yao.
+Direct3d: Scalable image-to-3d generation via 3d latent diffusion trans-
+former.Advances in Neural Information Processing Systems, 37:121859–
+121881, 2024. 2
+[46] T. Tahara, T. Seno, G. Narita, and T. Ishikawa. Retargetable ar: Context-
+aware augmented reality in indoor scenes based on 3d scene graph. In
+2020 IEEE International Symposium on Mixed and Augmented Reality
+Adjunct (ISMAR-Adjunct), pp. 249–255. IEEE, 2020. 1
+[47] J. Tang, Z. Chen, X. Chen, T. Wang, G. Zeng, and Z. Liu. Lgm: Large
+multi-view gaussian model for high-resolution 3d content creation. In
+European Conference on Computer Vision, pp. 1–18. Springer, 2024. 2
+[48] J. Tang, T. Wang, B. Zhang, T. Zhang, R. Yi, L. Ma, and D. Chen. Make-
+it-3d: High-fidelity 3d creation from a single image with diffusion prior.
+InProceedings of the IEEE/CVF international conference on computer
+vision, pp. 22819–22829, 2023. 2
+[49] K. Tateno, F. Tombari, and N. Navab. Real-time and scalable incremental
+segmentation on dense slam. In2015 IEEE/RSJ International Conference
+on Intelligent Robots and Systems (IROS), pp. 4465–4472. IEEE, 2015. 2
+[50] A. Van Den Oord, O. Vinyals, et al. Neural discrete representation learning.
+Advances in neural information processing systems, 30, 2017. 6
+[51] A. Vaswani. Attention is all you need.Advances in Neural Information
+Processing Systems, 2017. 4
+[52] J. Wald, A. Avetisyan, N. Navab, F. Tombari, and M. Nießner. Rio:
+3d object instance re-localization in changing indoor environments. In
+Proceedings of the IEEE/CVF International Conference on Computer
+Vision, pp. 7658–7667, 2019. 2, 5
+[53] J. Wald, H. Dhamo, N. Navab, and F. Tombari. Learning 3d semantic scene
+graphs from 3d indoor reconstructions. InProceedings of the IEEE/CVF
+Conference on Computer Vision and Pattern Recognition, pp. 3961–3970,
+2020. 2, 5
+[54] A. Werby, C. Huang, M. Büchner, A. Valada, and W. Burgard. Hier-
+archical open-vocabulary 3d scene graphs for language-grounded robot
+navigation. InFirst Workshop on Vision-Language Models for Navigation
+and Manipulation at ICRA 2024, 2024. 1
+[55] S.-C. Wu, K. Tateno, N. Navab, and F. Tombari. Incremental 3d seman-
+tic scene graph prediction from rgb sequences. InProceedings of the
+IEEE/CVF Conference on Computer Vision and Pattern Recognition, pp.
+5064–5074, 2023. 2, 3, 4, 5, 6
+[56] S.-C. Wu, J. Wald, K. Tateno, N. Navab, and F. Tombari. Scenegraphfu-
+sion: Incremental 3d scene graph prediction from rgb-d sequences. In
+Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern
+Recognition, pp. 7515–7525, 2021. 2, 3, 4, 5
+[57] J. Xiang, Z. Lv, S. Xu, Y . Deng, R. Wang, B. Zhang, D. Chen, X. Tong,
+and J. Yang. Structured 3d latents for scalable and versatile 3d generation.
+arXiv preprint arXiv:2412.01506, 2024. 2
+[58] X. Xiang, L. S. Gorelik, Y . Fan, O. Armstrong, F. Iandola, Y . Li, I. Lifshitz,
+and R. Ranjan. Make-a-texture: Fast shape-aware texture generation in
+3 seconds. In2025 IEEE/CVF Winter Conference on Applications of
+Computer Vision (WACV), pp. 4872–4881. IEEE, 2025. 9
+[59] D. Xu, Y . Zhu, C. B. Choy, and L. Fei-Fei. Scene graph generation by
+iterative message passing. InProceedings of the IEEE conference on
+computer vision and pattern recognition, pp. 5410–5419, 2017. 2, 5
+[60] X. Yan, Z. Yuan, Y . Du, Y . Liao, Y . Guo, Z. Li, and S. Cui. Clevr3d:
+Compositional language and elementary visual reasoning for question
+answering in 3d real-world scenes.arXiv preprint arXiv:2112.11691, 2(3),
+2021. 2
+[61] Z. Yang, K. Lu, C. Zhang, J. Qi, H. Jiang, R. Ma, S. Yin, Y . Xu, M. Xing,
+Z. Xiao, et al. Mmgdreamer: Mixed-modality graph for geometry-
+controllable 3d indoor scene generation.Proceedings of the AAAI Confer-
+ence on Artificial Intelligence, 2025. 1, 2, 3, 5, 6
+[62] G. Zhai, X. Cai, D. Huang, Y . Di, F. Manhardt, F. Tombari, N. Navab,
+and B. Busam. Sg-bot: Object rearrangement via coarse-to-fine robotic
+imagination on scene graphs. In2024 IEEE International Conference on
+Robotics and Automation (ICRA), pp. 4303–4310, 2024. 1
+[63] G. Zhai, E. P. Örnek, D. Z. Chen, R. Liao, Y . Di, N. Navab, F. Tombari,
+and B. Busam. Echoscene: Indoor scene generation via information echo
+over scene graph diffusion. InEuropean Conference on Computer Vision,
+pp. 167–184. Springer, 2024. 1, 2, 3, 5, 6
+[64] G. Zhai, E. P. Örnek, S.-C. Wu, Y . Di, F. Tombari, N. Navab, and B. Busam.
+Commonscenes: Generating commonsense 3d indoor scenes with scene
+graphs.Advances in Neural Information Processing Systems, 36, 2023. 1,
+2, 3, 4, 5, 6
+[65] C. Zhang, J. Yu, Y . Song, and W. Cai. Exploiting edge-oriented reasoning
+for 3d point-based scene graph analysis. InProceedings of the IEEE/CVF
+conference on computer vision and pattern recognition, pp. 9705–9715,
+2021. 2
+[66] L. Zhang, Z. Wang, Q. Zhang, Q. Qiu, A. Pang, H. Jiang, W. Yang, L. Xu,
+and J. Yu. Clay: A controllable large-scale generative model for creating
+high-quality 3d assets.ACM Transactions on Graphics (TOG), 43(4):1–20,
+2024. 2

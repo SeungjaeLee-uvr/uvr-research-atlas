@@ -1,0 +1,272 @@
+
+=== PAGE 1 ===
+Architectural Elements Augmentation from 2D Artworks
+for Spatial Experience of AR Exhibition
+Y oung Bin Kim*†
+KAIST UVR Lab
+Suji Kang*‡
+KAIST UVR Lab
+Minju Baeck§
+KAIST UVR Lab
+Seonji Kim¶
+KAIST UVR Lab
+Woontack Woo||
+KAIST UVR Lab
+KAIST KI-ITC ARRC
+Floor 
+Ceiling 
+Walls 
+(c) 
+Virtual 2D Asset 
+Virtual 3D Asset 
+Physical Artwork 
+Physical Object 
+Surrounding Physical Environment 
+(a) 
+Floor 
+Ceiling 
+Walls 
+(b) 
+Figure 1: Conceptual and implementation visualization of the proposed system. (a) A user views a physical artwork in an indoor
+space. (b) Architectural elements (walls, ceiling, floor) are extracted from the artwork to generate virtual 2D/3D assets. (c) Real-
+time view showing seamless spatial augmentation without occluding physical objects.
+ABSTRACT
+We present a spatial augmentation system designed for Augmented
+Reality (AR) exhibition experiences, focusing on the immersive
+reinterpretation of two-dimensional artworks. Existing AR exhibi-
+tion applications primarily augment content related to the artwork,
+but fall short of its architectural elements, which are crucial for in-
+tegrating the artwork into the viewer’s surrounding space and en-
+abling immersive spatial alignment. This study proposes a spatial
+augmentation approach that takes an artwork image as input, gener-
+ates floor patterns and architectural 3D models through 2D and 3D
+model generation pipelines, and semantically aligns and augments
+them in the physical space. This spatial augmentation intends to
+enhance viewer engagement and perceived presence by maintain-
+ing spatial coherence between virtual and real space. By activating
+architectural surfaces as part of the experience, the system reposi-
+tions AR exhibitions as spatial narratives rather than conventional
+overlay-driven displays.
+Index Terms: Augmented Reality, Spatial Coherence, Semantic
+Surface Alignment, AR exhibition.
+1 I NTRODUCTION
+Augmented Reality (AR) has emerged as a compelling medium for
+exhibitions, allowing digital content to be superimposed within the
+physical space while preserving the user’s spatial awareness. This
+capacity has led recent applications to augment physical exhibition
+spaces with architectural elements related to the artwork, such as
+annotations, symbolic figures, or narrative overlays, thereby en-
+riching the interpretive experience without isolating users from the
+real-world, as Virtual Reality (VR) does [2]. Recent work has also
+addressed the engagement of cultural content through object-based
+*The two authors have contributed equally to this work.
+†e-mail: kimyb@kaist.ac.kr
+‡e-mail: forzestlife@kaist.ac.kr
+§e-mail: minjubaeck@kaist.ac.kr
+¶e-mail: mikosun97@kaist.ac.kr
+||e-mail: wwoo@kaist.ac.kr
+interaction and contextual overlays [7]. Despite this progress, most
+current systems do not extend the spatial context of the artwork, as
+they rarely augment architectural surfaces such as walls, ceiling, or
+floor due to the variability of exhibition spaces and the difficulty of
+standardizing spatial configurations for each user [4].
+To address these limitations, we propose a spatial augmentation
+system that analyzes the spatial composition of 2D artworks and
+integrates their architectural elements into the surrounding physi-
+cal space. Although existing systems often focus on object-level
+augmentation or floating overlays near artworks, such approaches
+overlook the spatial logic and continuity of the exhibition space.
+Previous research emphasizes that aligning virtual content with ar-
+chitectural context can enhance presence and perceptual coherence,
+especially in AR exhibition experiences where the physical world
+remains visible [3]. Wienrich et al. [6] further argue that spatial fea-
+tures serve as referential cues that shape spatial presence, suggest-
+ing that spatial augmentation is not merely decorative but percep-
+tually essential. To fully realize the immersive potential of AR in
+exhibition contexts, it is essential to move beyond object-level aug-
+mentation and incorporate spatial augmentation that anchors these
+elements within the structural fabric of the physical space.
+We demonstrate our system using Raphael’s The School of
+Athens, which features rich architectural elements such as walls,
+arches, columns, domes, and a patterned floor that spatially align
+with real-world geometry and support coherent AR augmentation.
+Our system contributes by aligning virtual content with the archi-
+tectural context of the exhibition space to enhance spatial coherence
+and ensure spatial continuity (see Figure 1). By using walls, floor,
+and ceiling as spatial anchors, it supports intuitive user orientation
+and strengthens spatial presence. Furthermore, architectural ele-
+ments derived from the artwork are embedded into the surrounding
+space to preserve narrative flow and reduce perceptual separation
+between the virtual and physical space.
+2 S YSTEM OVERVIEW
+The system extends the spatial semantics of 2D artworks by recon-
+structing key architectural elements as 3D virtual assets and align-
+ing them with real-world surfaces (see Figure 2). These elements
+are mapped onto walls, floor, and ceiling to integrate with the user’s
+space. Our system was developed in Unity 6000.0.3f1 and deployed
+on Meta Quest 3 for the detection of semantic surfaces and precise
+861
+2025 IEEE International Symposium on Mixed and Augmented Reality Adjunct (ISMAR-Adjunct)
+2771-1110/25/$31.00 ©2025 IEEE
+DOI 10.1109/ISMAR-Adjunct68609.2025.00227
+2025 IEEE International Symposium on Mixed and Augmented Reality Adjunct (ISMAR-Adjunct) | 979-8-3315-9347-6/25/$31.00 ©2025 IEEE | DOI: 10.1109/ISMAR-Adjunct68609.2025.00227
+Authorized licensed use limited to: Korea Advanced Inst of Science & Tech - KAIST. Downloaded on July 22,2026 at 04:56:35 UTC from IEEE Xplore.  Restrictions apply. 
+
+=== PAGE 2 ===
+Occlusion-Aware Rendering for Spatial Coherence 
+데모이미지
+Spatial Alignment Layer 
+Input 
+Artwork 
+Image 
+Room 
+Scanning 
+Generating Spatial Assets 
+2D Images 
+Sora 
+Patterns 
+generating images related to the artwork 
+Tripo 
+Semantic 
+Mapping MR Utility Kit
+Object 
+Placement
+generating images related to the artwork 
+Spatial Surface Recognition and Alignment 
+Output 
+Semantic Anchors  
+(FLOOR, WALL_FACE, 
+CEILING, TABLE ...) 
+Scanned Room 
+Floor 
+Artwork Spatial Understanding and Asset Generation Input 
+Artwork Image 
+Ceiling, Walls 
+Pattern Image 
+(Floor) 
+Architectural Image 
+(Ceiling, Walls) 
+Object Placement 
+Semantic Surface 
+Detection 
+(MR Utility Kit)
+Ceiling, Walls  Floor 
+Transparent  
+ 
+Yes 
+Architecture 
+Elements 
+ 
+No 
+Prevent Overlap  
+with Physical Objects
+3D Model 
+Generation 
+(Tripo, Blender) 2D 
+Model 
+Generation 
+(Sora) 
+Adjusting Transparency Rendering 
+based on Architecture Elements 
+Visually Coherent,  
+Room-Scale AR Environment 
+Figure 2: The system generates 2D and 3D architectural assets from artwork images and aligns them with structural surfaces using semantic
+anchors provided by the MR Utility Kit. These assets are rendered in Unity using surface-specific rendering to maintain spatial coherence.
+spatial placement, utilizing the Mixed Reality Utility Kit (MRUK)1.
+Artwork Spatial Understanding and Asset Generation
+In order to achieve spatial alignment between a 2D artwork and
+the physical space, it is essential to analyze the artwork’s architec-
+tural elements and generate 3D assets that reconstruct its spatial
+structure. For the floor, tile patterns from the lower region of the
+artwork were extracted using OpenAI’s Sora 2 and applied as tex-
+tures on planar surfaces within Unity. Architectural components
+such as columns and a domed ceiling were generated through a
+two-stage pipeline involving 2D rendering and 3D reconstruction.
+These elements were first synthesized as frontal 2D images and then
+converted into 3D assets using Tripo 3, an AI-based 2D-to-3D re-
+construction tool. The resulting FBX files were refined in Blender
+for structural consistency and imported into Unity to align with the
+original painting’s spatial composition.
+Spatial Surface Recognition and Alignment
+To ensure contextual alignment between virtual content and the
+physical space, the system preserves spatial understanding data cap-
+tured by the Meta Quest 3’s room scanning. This spatial data is
+transmitted to Unity via the MRUK, which provides semantic an-
+chors labeled as FLOOR, WALL FACE, CEILING, etc. These prede-
+fined categories allow the system to recognize planar surfaces and
+serve as reference points for placing virtual assets. By anchoring
+content to these surfaces, the system maintains spatial consistency
+and ensures that augmentation aligns with the user’s space.
+Occlusion-Aware Rendering for Spatial Coherence
+The system dynamically assigns either transparent or opaque ren-
+dering to each architectural element. Fully opaque walls or ceiling
+can hinder spatial awareness, whereas alpha blending minimizes
+perceptual discontinuities and enhances MR coherence [5]. Walls
+and ceiling are rendered with transparency to maintain spatial con-
+tinuity between the physical and virtual space. In contrast, the floor
+remains opaque to preserve a natural perception of depth and pro-
+vide a grounded reference plane for the user. To prevent visual
+overlap between virtual content and physical objects, the system
+uses Unity’s Spatial Mapping Occlusion, which gives visual prior-
+ity to real-world geometry to maintain perceptual coherence [1].
+3 C ONCLUSION AND FUTURE WORK
+This study presents a method to generate immersive AR experi-
+ences by extending the spatial composition of 2D artworks into
+physical space. By aligning architectural elements with real-world
+features such as walls, floor, and ceiling, the proposed system ad-
+dresses the perceptual disconnect commonly found in existing AR
+1https://developers.meta.com/horizon/documentation/
+unity/unity-mr-utility-kit-overview
+2https://openai.com/sora
+3https://studio.tripo3d.ai
+exhibition applications. Rather than simply overlaying content, this
+approach extends AR’s role to spatial augmentation, allowing art-
+works to redefine and inhabit the physical space. By promoting spa-
+tial coherence between virtual and physical architectural elements,
+the system supports a more immersive, situated experience.
+These findings open up possibilities for AR-based exhibition de-
+sign, positioning architectural space as an active curatorial medium.
+Although shown with a single 2D artwork, the spatial augmenta-
+tion strategy is broadly applicable across diverse exhibition formats
+and content types. Future work will extend the system to support
+a wider range of 2D artworks and adapt to diverse exhibition set-
+tings. Automated spatial enhancement features will be developed
+to reduce manual interventions. Additionally, empirical studies will
+assess the system’s effects on immersion, spatial presence, and in-
+terpretive engagement.
+ACKNOWLEDGMENTS
+This work was partly supported by Institute of Information & com-
+munications Technology Planning & Evaluation(IITP) grant funded
+by the Korea government(MSIT) (RS-2019-II191270, WISE AR
+UI/UX Platform Development for Smartglasses) and Korea Insti-
+tute for Advancement of Technology(KIAT) grant funded by the
+Korea Government(MOTIE) (RS-2025-02304167, HRD Program
+for Industrial Innovation).
+REFERENCES
+[1] M. Alfakhori, J. S. Sardi Barzallo, and V . Coors. Occlusion handling
+for mobile ar applications in indoor and outdoor scenarios. Sensors,
+23(9):4245, 2023. 2
+[2] M. O. Ellenberg, M. Satkowski, W. Luo, and R. Dachselt. Spatiality and
+semantics: Towards understanding content placement in mixed reality.
+In Extended Abstracts of the 2023 CHI Conference on Human Factors
+in Computing Systems, pp. 1–8, 2023. 1
+[3] J. Keil, A. Korte, A. Ratmer, D. Edler, and F. Dickmann. Aug-
+mented reality and spatial cognition: Effects of holographic grids on
+distance estimation and location memory in a 3d indoor scenario.PFG–
+Journal of Photogrammetry, Remote Sensing and Geoinformation Sci-
+ence, 88(2):165–172, 2020. 1
+[4] S. E. Lu, B. Moyle, S. Reid, E. Yang, and B. Liu. Technology and mu-
+seum visitor experiences: A four stage model of evolution.Information
+Technology and Tourism, 25(2):151–174, 2023. 1
+[5] M. C. F. Macedo and A. L. Apolinario. Occlusion handling in aug-
+mented reality: Past, present and future. IEEE Transactions on Visual-
+ization and Computer Graphics, 29(2):1590–1609, 2021. 2
+[6] C. Wienrich, P. Komma, S. V ogt, and M. E. Latoschik. Spatial presence
+in mixed realities: Considerations about the concept, measures, design,
+and experiments. Frontiers in Virtual Reality, 2:694315, 2021. 1
+[7] J. Xu and Y . Pan. The future museum: Integrating augmented reality
+and virtual-text with ai-enhanced information systems.Journal of Wire-
+less Mobile Networks, Ubiquitous Computing, and Dependable Appli-
+cations, 15(3):373–394, 2024. 1
+862
+Authorized licensed use limited to: Korea Advanced Inst of Science & Tech - KAIST. Downloaded on July 22,2026 at 04:56:35 UTC from IEEE Xplore.  Restrictions apply. 

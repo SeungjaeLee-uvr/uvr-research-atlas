@@ -1,0 +1,770 @@
+
+=== PAGE 1 ===
+ 
+ 
+1 The  work  was  supported  by  the  KAIST  Global  Center  for  Open  Researc h  with 
+Enterprise (GCORE)  grant  funded  by  the  Ministry  of  Science  and  ICT (Project 
+N11200019).  As  an  external  collaboration,  it  was  funded  by  the  AST  Holdings Co.,Ltd.  
+2 This work was partly supported by Institute for Information & Communications Technology 
+Planning & Evaluation(IITP) grant funded by the Korea government(MSIT) (No. 2019 -0-
+01648, Development of 360 degree VR content authoring platform based on global street view 
+and spatial information). 
+* Corresponding author 
+GeoACT: Augmented Control Tower using Virtual and 
+Real Geospatial Data 
+Seungyoub Ssin1, Hochul Cho1, and *Woontack Woo1,2 
+ 
+1 KAIST KI-ITC ARRC  
+2 KAIST UVR Lab 
+Daejeon, Republic of Korea 
+{youb1649, chc2212, wwoo}@kaist.ac.kr 
+Abstract. Despite prior efforts to solve urban problems and build smart cities 
+using large-scale urban information, researchers have yet to develop tools for 
+city administrators to easily access a diverse mix of city information . To 
+address this limitation, this article proposes an augmented reality visualization 
+system, GeoACT, which can develop a digital twin to present city information 
+from both macro and micro perspectives. GeoACT employs a 3D virtual city 
+miniature with real and virtual IoT information to provide a macro perspective 
+view, and a 360-degree-video-based visualization technique is used for a micro 
+perspective view. We applied GeoACT to an urban space and demonstrated that 
+it could effectively visualize city information through an augmented reality  
+Head Mounted Display (HMD). Furthermore, GeoACT can be used in urban 
+control centers. 
+Keywords: Augmented Reality, Smart City, Urban Digital Twin, Virtual City 
+Miniature, Virtual IoT, 360 Video. 
+1   Introduction 
+Diverse augmented reality (AR) technologies have thus  far been mainly oriented 
+toward entertainment and research , such as Pokemon Go and information 
+visualization. [1, 2]. Researchers focusing on urban space problems and build ing 
+smart cities have been trying to collect and analyze various large-scale data generated 
+in cities [3, 4]. An example of these attempts is collecting information and setting up 
+the Internet of Things (IoT) in several cities to convert various urban phenomena into 
+Interaction Design and Architecture(s) Journal - IxD&A, N.48, 2021, pp. 122 - 142
+122
+
+=== PAGE 2 ===
+ 
+ 
+useful data [5, 6]. In the near future, as a way to visualize this collected information , 
+data visualization using AR will be provided for various city services [7].  
+However, the development of AR visualization tools for city supervisors is still 
+insufficient despite efforts to spread these smart services [8, 9]. It is difficult for smart 
+city researchers and urban service designers to use existing IoT data because such 
+systems are not equipped to collect and send data in real  time. Furthermore, 
+sometimes it is difficult to obtain permissions to access IoT data from other 
+organizations even if the IoT system is equipped.  
+To address the aforementioned limitations of IoT data,  this paper presents the 
+design of city services using virtual IoT (VI) for creating an urban digital twin (UDT) 
+without real IoT (RI) support in the digital twin (DT) production process. Using VI 
+based on RI datasets has the advantages of freely designing and simulating services in 
+the early stages of DT development. Additionally, using VI allows the design of smart 
+services to be provided to citizens at low cost by calculating the amount of data and 
+implementing visualization without the RI [10, 11]. 
+In this article, we propose a GeoACT system that employs a virtual city miniature 
+using VI as a method of overcoming the difficulty and time delay in the development 
+of AR digital twins of a city using 3D geographic maps. A virtual city miniature 
+consists of three layers in the early development: IoT system, cloud system, and DT 
+entailing AR technologies. These layers are co nstructed using VI in the early 
+development stage when there is no RI, and the virtual simulation data of the VI are 
+employed to facilitate the development with a data structure similar to  that of RI, 
+without a development time delay. Furthermore, with res pect to DTs developed for 
+the simulation of environmental information using VI, the VI domain is replaced by 
+RI after the RI is equipped. Hence, real data are applied to DTs without time delay in 
+development. 
+ 
+ 
+Fig. 1. Concept of GeoACT.  
+Interaction Design and Architecture(s) Journal - IxD&A, N.48, 2021, pp. 122 - 142
+123
+
+=== PAGE 3 ===
+ 
+ 
+GeoACT aims to b e used as a control tower tool for administrators controlling 
+smart cities to understand city information and make decisions quickly. Therefore, it 
+is designed to provide information visualization that allows city administrators to 
+confirm city status information at a glance and visualization via movement to a 
+connected space after determining the point of interest (POI) [12].  
+In addition to visualizing  from a macro perspective with 3D city miniatures, we 
+adopt 360-degree video visualization techniques to represent the micro perspective. 
+360 video- based visualization shows first person perspective, which shows more 
+detail on urban structures with realistic expression [13]. Furthermore, the system 
+structure of a virtual city miniature is examined in detail.  
+Fig. 1 shows the concept of the GeoACT system with an example of the use cases 
+at a city control tower. Several city administrators watch the city information 
+visualized and provided in GeoACT's virtual city miniature in the central hall of the 
+control tower simultaneously, using mobile devices and AR head -mounted displays 
+(HMDs). Here, one of the administrators is viewing information on a building being 
+built in a smart city through a glasses-type device that supports gesture control. 
+The final objective of GeoACT is to improve parts of smart city services that are 
+vital. i.e., life, work, play, and management. In this study, we present DTs for cities, 
+which can provide useful information for the day -to-day lives of citizens, efficient 
+collaboration in the work place, entertainment in the urban space, and the 
+management of city problems that are difficult to recognize. Fig. 2 shows the concept 
+of smart city services based on GeoACT through hierarchical levels. In GeoACT, a 
+DT is constructed in the real world and consists of virtual city miniature, VI data, RI 
+data, a data platform, and AR visualization. 
+ 
+Fig. 2. GeoACT in smart cities as a DT system.  
+Interaction Design and Architecture(s) Journal - IxD&A, N.48, 2021, pp. 122 - 142
+124
+
+=== PAGE 4 ===
+ 
+ 
+The contributions of this paper are summarized as follows: 
+● Adoption of virtual IoT in regard to virtual city miniature s for city 
+information visualization. 
+● Creation of a DT supporting macro- and micro-perspective views.  
+● Support for 360-degree visualization of IoT data and object tracking for IoT 
+generation from 360-degree streaming media data. 
+In the next sect ions, this article presents the related work, architecture and design 
+of the system, implementation, and conclusion. 
+2   Related Works 
+The designers and developers of  smart city services have been approaching urban 
+issues from the macro and micro perspectives and working continuously to create an 
+urban management ecosystem [14, 15]. They also continued to develop urban DTs to 
+achieve the desired outcomes [16]. This section of the article reviews the creation of 
+an urban DT for a smart city control center us ing VI, production of an AR-based 
+virtual city miniature, and realistic viewing through 360-degree streaming videos and 
+tabletop interaction. 
+2.1   Digital Twin Using Public Data 
+DT technologies are already being used in different systems and industries, s uch as 
+manufacturing, health care, transportation, aerospace , and construction. Moreover, it 
+is believed that the use of such technologies will proliferate in the coming decades 
+[17]. Ruohomäki et al. produced a 3D -map-based DT using standardized data 
+published through the MySMARTLife project [16]. When we use city data, 
+government open data and standardization formats are useful for DT development. 
+However, the data that can be supported are different, and the range of city services is 
+also diverse because  of the varied  data policies in a particular country [18]. It is 
+difficult for smart city researchers to design smart services without public data 
+provided by the government, and it is not easy to propose better future city services. 
+We attempted to overcome the data support limitations by using VI in GeoACT and 
+tried to provide service design freedom.  In addition, the VI system generates various 
+data from scalar variable values of patterns occurring at a certain point in real -time 
+and provides 3D location information. 
+2.2 Using Virtual IoT for Smart Services 
+Bose et al. built a sensor-cloud environment to create a VI environment and applied it 
+to develop tools for visualizing  city information. [19]. The sensor -cloud 
+environment's architecture spans multiple  infrastructures hosting local and remote 
+resources and can be used for environmental monitoring applications in smart cities. 
+Interaction Design and Architecture(s) Journal - IxD&A, N.48, 2021, pp. 122 - 142
+125
+
+=== PAGE 5 ===
+ 
+ 
+By contrast, the proposed GeoACT uses the fusion of VI  and RI to monitor 
+environmental information and simulate city services. In  addition, its VI system was 
+created based on an RI dataset. Notably, it is not just a system design that considers 
+the actual IoT dataset to present a purely virtual environment with software 
+technology. 
+Andrea et al. proposed a VirIoT platform that enables the virtualization of IoT 
+systems, formed by virtual things and brokers [20]. They used a method in which a 
+mobile phone and broker communicate as clients, and the broker uploads the data 
+back to the cloud system. The method is easy to test, but it is insufficient for 
+generating large amounts of IoT test data. By contrast, we designed GeoACT’s virtual 
+IoT system to transmit large amounts of information by generating automatic data on 
+the server. In addition, VI can be useful for small stakeholders whose applications 
+require large -scale IoT infrastructures, who are nevertheless unable to handle 
+infrastructure deployment. GeoACT was designed to help urban managers predict the 
+possibility of success, cost, and development period using VI, which can simulate 
+services that will be applied in the near future. Not only does it support large-capacity 
+IoT data generation. 
+2.3   Macro Perspective of UDT Using Virtual City Miniature 
+City monitoring from a macro  perspective implies observing the phenomena 
+occurring in a city at a glance [21]. To achieve this, we need a 3D visual map model 
+to observe the city structure as well as the technology to deploy objects and 
+information in an understandable manner [22–24]. Unlike displaying such a general 
+3D map, an AR device employs a geographic map displayed in the form of a 3D 
+virtual object in real space , which is similar to a giant looking down at  a small city 
+[34]. GeoACT provides a 3D city map called a city miniature that was developed to 
+represent the macroscopic city view, and it visualizes city data from cloud services in 
+real time. The city miniature was developed as a control tower concept for non -
+technical experts monitoring the city, by visualizing and interacting with an AR HMD 
+(i.e., Hololens 2) [25]. 
+2.4   Micro Perspective of UDT using 360 techniques 
+To manage the city efficiently, it is necessary to observe the city in detail from a 
+micro perspective, and expression using 360-degree videos is one of the tools that can 
+effectively show these details [26, 27]. Cho et al. [28] created a six- degrees-of-
+freedom (6-DoF) virtual environment, using multiple 360 images . In this 
+environment, a user can freely walk around by using novel  view synthesis methods 
+based on the estimated camera pose and point clouds via structure from motion (SfM) 
+[29]. Some studies have shown that 360-degree video streaming is an effective tool 
+for providing an immersive experience and a free viewport [30]. In particular, 360 -
+degree video closed-circuit television (CCTV) streaming is promising for surveillance 
+because it has a wider field -of-view covering all surrounding areas of the camera , 
+Interaction Design and Architecture(s) Journal - IxD&A, N.48, 2021, pp. 122 - 142
+126
+
+=== PAGE 6 ===
+ 
+ 
+without blind areas [31]. Some researchers showed that by using post -processing, 
+360-degree video streaming can support functions other than only streaming videos. 
+Rhee showed that 3D virtual objects can be seamlessly composited on 360 -degree 
+streaming videos [13], and Yang et al. [32] presented 360- degree videos that  can 
+generate person localization data by proposing a multi-person localization and 
+tracking alg orithm for 360-degree videos. We adopted the 360 technique from  the 
+aforementioned studies because it can support a sophisticated monitoring function 
+from a micro-perspective. GeoACT employs a 360 streaming function as well as IoT 
+visualization in 360 -degree videos and IoT generation from 360 -degree videos. One 
+of the features of this study  is that the image data input from the 360 camera is not 
+only used for obtaining the output but can also serve as a sensor for generating IoT 
+data. 
+3  Architecture and Design 
+The GeoACT architecture consists of three layers of the system : IoT system, cloud 
+system, and D T, which are used for operating control towers to monitor the urban 
+spaces. The IoT layer has an RI system and a VI system. The RI system is based on a 
+web service in which RI data are created and collected from the real world. The VI 
+system generates simulated data based on RI datasets  using a game engine and 
+transmits them to the data platform. In the cloud system layer, the data generated in 
+the IoT system  layer are managed, processed, and connected so that they can be 
+transmitted efficiently into the DT layer. In the DT layer, the data transmitted from 
+the data platform are controlled through a tabletop and visualized through the AR 
+HMD. Fig. 3 depicts the  relations and connections between the layers of GeoACT. 
+We describe the details of five subsystems that comprise the GeoACT system in the 
+following subsections.  
+ 
+Fig. 3. Architecture and Design of GeoACT.  
+Interaction Design and Architecture(s) Journal - IxD&A, N.48, 2021, pp. 122 - 142
+127
+
+=== PAGE 7 ===
+ 
+ 
+3.1   Real IoT server system 
+Fig. 4 illustrates the real-world part in the system architecture of GeoACT; this part 
+collects IoT data from companies and institutions in various urban spaces. The web 
+services collect and process multiple types of datasets such as  g eo-location, IoT 
+sensing, human sensing, and authoring [33]. Then, the last data are converted to the 
+JSON1 format and transmitted to the data platform through several processes and 
+modules such as data storage, JSON parsing, and a TCP2 network module. 
+ 
+Fig. 4. Components of RI system 
+ 
+Fig. 5. Components of VI system 
+ 
+1 JSON: JavaScript Object Notation https://en.wikipedia.org/wiki/JSON 
+2 TCP: Transmission Control Protocol  
+https://en.wikipedia.org/wiki/Transmission_Control_Protocol 
+Interaction Design and Architecture(s) Journal - IxD&A, N.48, 2021, pp. 122 - 142
+128
+
+=== PAGE 8 ===
+ 
+ 
+3.2   Virtual IoT Server system 
+This system is presented as part (b) in Fig. 3, the system architecture of GeoACT, and 
+it generates VI data through the self-routine of the server. Fig. 5 shows the 
+relationship among the components; notably, geo- information data, r ecorded 
+environmental data, and authoring data are combined on a 3D geographical  map 
+through a game engine [15]. Then, the simulated data are converted to the JSON 
+format to facilitate  data interpretation. Finally, the data are transmitted to the data 
+platform. 
+3.3   Data platform system  
+In the data platform area of the cloud system layer, the system receives heterogeneous 
+structured data obtained from RI and VI, as shown in part (c) of Fig. 3. For RI data 
+transmission, the data platform uses the HTTP network , which is easily accessible to 
+web services, to access the IoT data system constructed from diverse organizations 
+and institutions. The VI data are transmitted by TCP2/IP, which is a low-level network 
+protocol and is suitable for serial data transmission through sustaining connections. 
+The data platform area of GeoACT plays a vital role in integrating the data generated 
+from VI and RI through multiple processes such as parsing, filtering, and analysis. 
+3.4   AR Visualization system  
+Fig. 6 shows the components of the AR visualization system that browses the urban 
+space with an AR HMD, such as Hololens 2. The visualization contents are 
+transmitted from a UDP3 network module that is compatible with Hololens 2, thereby 
+establishing wireless communication and a quick response time. 
+In addition, the UDT server relays the network packets generated for control from 
+the tabletop in the interaction  area. Then, the AR map of the 3D city miniature 
+synchronizes the position and zoom-in/out with the screen on the tabletop system and 
+visualizes the objects on the AR map , such as buildings, vehicles, notices/event 
+boards, and graphs.  
+Furthermore, we use a 360-degree visualization technique  to present a micro  
+perspective with a first -person view in the urban city miniature. A virtual space was 
+constructed using several captured 360 images, and a 6-DoF technique was applied to 
+freely walk through the area and experience urban space based on r eal images. Three 
+hundred- and 360-degree video streaming support the monitoring of urban space in 
+detail with a realistic view in real  time. The 360 -degree visualization technique not 
+only shows the  streaming video, but also visualizes IoT data on objects by 
+recognizing their position in 360 videos.  
+ 
+ 
+3 UDP: User Datagram Protocol  
+https://en.wikipedia.org/wiki/User_Datagram_Protocol 
+Interaction Design and Architecture(s) Journal - IxD&A, N.48, 2021, pp. 122 - 142
+129
+
+=== PAGE 9 ===
+ 
+ 
+ 
+Fig. 6. Components of AR visualization system 
+Based on 360-degree video streaming data, computer-vision-based scene 
+understanding techniques, such as semantic segmentation, object tracking, and object 
+retrieval, can generate IoT data such as pedestrian an d vehicle geoposition s. The 
+generated IoT data are visualized in the AR map of the miniature city as points or 3D 
+models.  
+3.5   Interaction system  
+ 
+Fig. 7. Components of interaction system 
+Fig. 7 shows the components of the interaction system from part (e) of Fig. 3 ; this 
+system is used by the administrators in the control tower to slide and zoom in/out the 
+Interaction Design and Architecture(s) Journal - IxD&A, N.48, 2021, pp. 122 - 142
+130
+
+=== PAGE 10 ===
+ 
+ 
+map of a specific location in the city miniature in GeoACT, and to select and trace 
+one object. Both the AR HMD and tabletop system support the same functions , such 
+as drag- and-drop and select ion. The 2D menu of the tabletop is used for selecting 
+specific objects that the view of the AR HMD keeps on tracking, which is especially 
+helpful to show certain objects out of the view of the AR HMD.   
+4  Implementation 
+We propose the GeoACT system based on the architecture and design discussed in 
+(Chapter 3) and developed the system by implementing multiple components (Fig. 8) 
+for urban space. GeoACT deals with real -world information, which consists of time -
+based vehicle movement geolocation data generated from GPS, building energy 
+consumption data, and pedestrian and vehicle movement data generated from 360 
+streaming videos. The system area of GeoACT that makes up the virtual world 
+generates VI data as vehicle movement simulation data by using a game engine.  
+The cloud system receives the RI and VI data and transmits them to the UDT 
+server after post-processing. The tabletop system is used to operate the 2D map that is 
+synchronized with the AR HMD through UDP networks. The AR HMD provides a 
+visualization function that shows real and virtual IoT data on 3D city miniatures and 
+directly manipulates the objects through air gestures supported by an AR HMD. In 
+this section, we describe the details of the implementation with two types of 
+applications that are representative of micro and macro perspective views in urban 
+spaces. 
+ 
+ 
+Fig. 8. Overview of the GeoACT implementation 
+Interaction Design and Architecture(s) Journal - IxD&A, N.48, 2021, pp. 122 - 142
+131
+
+=== PAGE 11 ===
+ 
+ 
+4.1   3D City Map for Macro-Perspective Visualization 
+The AR city miniature part of GeoACT was deve loped to monitor the urban space 
+from a macro perspective [34, 35] and view multiple heterogeneous IoT data [36]. We 
+adopted this approach  and proposed an AR city miniature as a macro -perspective 
+view with 3D models. The IoT information such as vehicle movement and building 
+energy consumption are visualized on the AR city miniature. Additionally, graphs of 
+IoT analysis information are also visualized over the AR city miniature. Furthermore, 
+GeoACT visualizes object geolocation information , which is generated by using 3D 
+object localization from 360-degree streaming videos.  
+ 
+ 
+Fig. 9. The concept image of GeoACT system to move for monitoring macro-perspective and 
+micro-perspective views with tabletop interactions 
+4.1.1   Vehicle Movements 
+There is a recent service in urban spaces that provides the arrival time of public buses 
+at the nearest bus stations. However, information regarding the number of passengers 
+on the bus is not provided in real time. If information about the number of passengers 
+can be obtained via IoT devices, when one bus is occupied, people can look for other 
+buses/public transportations.  
+However, the data generated by the RI server is transmitted at one-minute intervals 
+and the type of data is two- dimensional coordinates composed of the longitude and 
+Interaction Design and Architecture(s) Journal - IxD&A, N.48, 2021, pp. 122 - 142
+132
+
+=== PAGE 12 ===
+ 
+ 
+latitude, as shown in Table 1. The RI data are expressed as spheres without directions 
+because it is difficult to show the direction of vehicles due to one -minute intervals 
+that are too long for our real- time system, especially at intersections  where the 
+direction is rapidly changed. The number of passengers is generated virtually on the 
+data platform.  
+Table 1. Real and virtual IoT data structure of vehicle movements 
+IoT Parameter Type Images 
+Virtual 
+IoT 
+Altitude double 
+ 
+Current 
+Passenger 
+int 
+Max Passenger int 
+Update Interval int 
+Action State int 
+Real 
+IoT 
+ID int 
+ 
+Number String 
+Vehicle Type int 
+Latitude double 
+Longitude double 
+Date string 
+Time string 
+Engine State bool 
+ 
+The VI server reproduces simulation data of trams that can be serviced in the future. 
+Altitude data are created with longitude and latitude data to express movement over 
+objects that are not represented on a 2D map, such as bridges and hills. Moreover, the 
+vehicle’s position is updated once a se cond to generate the vehicle direction as a 
+vector by linking the previous position with the current location in the VI area as 
+shown in Table 1. 
+Table 1 elucidates the data amount and type of tram data, and the data for one tram 
+correspond to approximately 49 bytes. Tram data were transmitted to one thread every 
+2 s in the initial network test, and the VI server transmitted up to 600 units of data 
+without slowing down. This speed is sufficient when the number of trams in one area 
+is limited. 
+Interaction Design and Architecture(s) Journal - IxD&A, N.48, 2021, pp. 122 - 142
+133
+
+=== PAGE 13 ===
+ 
+ 
+4.1.2 Building Energy Consumption 
+GeoACT was created as an AR visualization system that can be used in remote 
+control centers that monitor urban space data [37]. There are several scenarios in 
+which a city traces and manages data in the city control center. For instance, GeoACT 
+can be applied to security data such as CCTV, energy consumption data in urban 
+buildings, and fine dust concentrations in crowded areas [38]. 
+We have provided RI data, namely, the electricity usage of actual city buildings 
+recorded per hour on a daily basis. This data was provided as readable csv files; then, 
+these files were integrated with the VI server in real time. Fig. 9 shows the building 
+energy consumption visualization system implemented in GeoACT.  
+Fig. 10 (a) shows the graph of the energy consumption when a specific building is 
+selected. Fig. 10 (b) shows the selected building and the power usage status by 
+changing the color. Fig. 10 (c) shows all buildings where real and virtual IoT data are 
+provided, changing the color from white indicating minimum value to red indicating 
+maximum value.  
+ 
+ 
+Fig. 10. Representation of building energy consumption 
+4.2   360-degree Video for Micro-Perspective Visualization 
+We used 360-degree-video-based visualization to express a micro-perspective view of 
+urban spaces. 360- degree videos support surrounding views at all angles with only 
+one 360 camera. The scenes can be captured with a camera; hence, the cost is reduced. 
+Nevertheless, it provides a more realistic scene with real images. In addition , the 
+scene un derstanding technique of computer vision can generate IoT information, 
+which is difficult to collect in the IoT sensor method,  from 360 -degree streaming 
+videos. To this end, we implemented three micro -perspective visualization functions 
+and a function that understands the scenes of 360-degree videos as follows.  
+Interaction Design and Architecture(s) Journal - IxD&A, N.48, 2021, pp. 122 - 142
+134
+
+=== PAGE 14 ===
+ 
+ 
+● 6-DoF virtual reality to navigate the virtual environment created by multiple 
+360 images 
+● 360-degree streaming video that supports real-time surveillance 
+● IoT data visualization in 360-degree streaming video 
+● IoT generation from 360-degree streaming video 
+First, we configured a 6 -DoF virtual reality system that supports the user to freely 
+walk around with a free viewpoint in the camera vicinity. Normally, a user cannot be 
+away from a captured camera pat h, which  means that the user has a movement 
+limitation. To overcome this limitation and provide the freedom of movement, we 
+implemented a novel view synthesis method [28] that makes it possible to remove the 
+camera-captured path by synthesizing a novel view image. Finally, we implemented it 
+into Hololens 2 to maximize the walking experience in a virtual environment created 
+by multiple 360 images by synchronizing HMD movements with the viewpoint.  
+ 
+ 
+Fig. 11. 360 visualization with AR city miniature in Hololens 2 
+Fig. 11 (a) shows a user interface (UI) system for moving in a 6-DoF virtual reality 
+scene using a sphere in the GeoACT system. When a sphere with a blue outline is 
+clicked using the AR HMD’s air gestures, the scene jumps to the connected 6 -DoF 
+scene. Fig. 11 (b) shows that the street-level 6-DoF scene is visualized with a city 
+miniature. The blue icon indicates the position of the scene , and the red arrow 
+indicates the camera rotation of the scene. Fig. 11 (c) shows the multiple gray spheres 
+that have estimated the camera position and rotation information of captured 360 
+images and point clouds created by integrating the pixels of multiple 360 images. The 
+Interaction Design and Architecture(s) Journal - IxD&A, N.48, 2021, pp. 122 - 142
+135
+
+=== PAGE 15 ===
+ 
+ 
+camera estimation and point cloud generation are processed by the SfM algorithm 
+[29], which  is based on  the feature matching of images. Even though we do not 
+directly visualize the point clouds to a user, we employ it to provide the freedom of 
+movement by synthesizing novel view images with estimated camera poses.  
+The 360-degree video streaming function in GeoACT, which shows details with a 
+realistic view, can support real- time surveillance functions such that the city 
+supervisors can monitor urban space points of interest. We implemented the 360 
+streaming video function into a game engine with a VR streaming player and tested it 
+with Insta 360 pro that supports 4k live streaming. Fig. 12 shows the 360-degree 
+video streaming function implemented in the GeoACT system. The sphere in the city 
+miniature indicates the position of the 360 -degree streaming cam era, and multiple 
+images represent the frame change of the streaming video over time.   
+ 
+ 
+Fig. 12. 360 streaming video that supports real-time surveillance 
+ 
+Fig. 13. IoT visualization in the 360-degree streaming video  
+The IoT visualization function supports a user to watch IoT analysis data on the 
+360-degree streaming video from a micro perspective, such as a first-person view, by 
+overlaying 3D models, graphs, and text on 360 views. Because we use overlaying 
+methods, the 360 camera should be located at an accurate position in the city 
+miniature. We manually adjusted the camera pose to fit the city miniature. Fig. 1 3 (a) 
+shows 360 views with a tram stopped at the station, which carries one passenger, and 
+Interaction Design and Architecture(s) Journal - IxD&A, N.48, 2021, pp. 122 - 142
+136
+
+=== PAGE 16 ===
+ 
+ 
+Fig. 13 (b) shows the tram departed from the station. Fig. 1 3 (c) shows the energy 
+consumption based on the IoT data for 360 scenes, with the building name, graph, and 
+building 3D model , by changing the color according to the  energy consumption 
+fluctuation over time. 
+A 360-degree streaming video can be used for IoT data generation with computer 
+vision techniques such as object detection, tracking, and pose estimation. We 
+implemented an object 3D detection algorithm [39] that estimates object perspective 
+key points  of a 3D bounding box based on a feature pyr amid network [40] for 
+accurate real-time 3D object detection from a monocular image. We extracted the 
+bounding box information of each object , including the pedestrians and vehicles, by 
+using the algorithm from a perspective view of a 360 image,  and then estimated the 
+object geolocations in the virtual city miniature with depth information generated 
+from a virtual camera manually adjusted to match the real camera pose. Fig. 14 shows 
+a perspective view of a 360 image (a), the bounding box of each object (b),  and 
+localized pedestrians and vehicles as 3D cubes (c) in the virtual city miniature.  
+ 
+ 
+Fig. 14. IoT generation from 360-degree streaming video 
+4.3   Interactions using tabletop system 
+GeoACT is a tool designed for city administrators to easily access ci ty information 
+and monitor necessary information in the control center. Therefore, we needed the UI 
+to be easily accessible to non -technical experts. It is necessary to give a comfortable, 
+less tiring, and tactile feeling to those who are not entirely used  to air gestures [24, 
+25]. The interaction system with the tabletop in GeoACT is designed to control the 
+Interaction Design and Architecture(s) Journal - IxD&A, N.48, 2021, pp. 122 - 142
+137
+
+=== PAGE 17 ===
+ 
+ 
+AR city miniature using the touch and drag -and-drop functions of the tabletop's 
+digital screen. 
+If the tabletop system connects to the UDT server in Fi g. 8, the UDT server 
+transmits the sophisticated data received from the data platform to the tabletop system. 
+The tabletop system represents the 2D information on the screen by combining object 
+lists with the position and state data of vehicles and buildin gs. The selected item in 
+the 2D menu on the screen is transmitted to the AR city miniature through the UDT 
+server. The AR city miniature presents the city information as a 3D visualization in 
+HoloLens 2 [35]. 
+Fig. 15 (a) shows a user using the touch functi on of the tabletop system. The 
+geographic map under the 2D menu can be utilized with drag-and-drop for sliding the 
+map, and the 2D map position is synchronized with the location and zoom in/out level 
+with those of the AR city miniature. Fig. 15 (b) shows that a user can select a building 
+directly using the ray-casting function in HoloLens 2. 
+ 
+ 
+Fig. 15. Tabletop interaction of GeoACT 
+5  Conclusion 
+The goal of GeoACT is to develop a UDT of a city for monitoring and simulating city 
+data. VI is used as a substitute for RI in the early stage of development, and it plays a 
+vital role in the pre-design of smart city services. The advantages of GeoACT are as 
+follows. 
+● Increasing IoT application and development speed: Determining which IoT 
+data should be visualized in the initial development stage of the digital twin 
+of a city is a crucial factor. Moreover, the use of VI can improve the 
+development speed because results can be produced immediately before 
+constructing an RI system. 
+● Easy validation for heterogeneous IoT:  As the VI can be used to produce 
+various IoT data with software, IoT can be validated extensively when 
+developing a data platform. Furthermore, if the VI has the same data 
+structure as the RI, then the VI can be easily replaced when the RI is ready. 
+Interaction Design and Architecture(s) Journal - IxD&A, N.48, 2021, pp. 122 - 142
+138
+
+=== PAGE 18 ===
+ 
+ 
+● Visualization and simulation of the city environment: If a UDT of a city is 
+obtained using VI, it is possible to simulate IoT data that have not actually 
+occurred in the RI. 
+● Monitoring to help understand urban circumstances: The ultimate goal of a 
+virtual city miniature is the production of a UDT of a city that facilitates the 
+investigation and understanding of urban circumstances. The environment of 
+the entire city can be browsed by viewing the city at a glance in a 3D city 
+miniature. 
+● Cost-effectiveness development process of a UDT: Constructing RI in a city 
+involves installing hardware with high costs, which does not guarantee the 
+effectiveness of IoT. Hence, VI  can reduce such developmental costs and 
+time. 
+● Realistic visualization of a micro  perspective with 360 visualization 
+techniques: Monitoring street -level and indoor view s with realistic 360 
+visualizations in a 6 -DoF virtual environment from a micro  perspective is 
+possible. The real -time surveillance system  streams 360 -degree videos, 
+which in turn provides views of surroundings, thereby helping  the 
+administrator consistently watch urban space points of interest. In addition, 
+IoT data can be visualized in the 360-degree videos, enabling data 
+fluctuations to be observed with a realistic view from a micro perspective. 
+● IoT data generation from 360 streaming videos: 360 streaming videos can be 
+used for generating IoT data , such as pedestrian and vehicle locations o n 
+streets, by using a 3D pose estimation algorithm as RI, which can create 
+moving objects in the UDT. This information can be used in diverse 
+applications such as traffic, parking space information, and passenger 
+information analyses. 
+When the VI is used in a virtual city miniature, a system load test can be conducted 
+as a performance test. Unless RI sensors are constructed and operated, it is usually 
+difficult to simulate how much IoT data are produced [41]. In this case, the VI can 
+support the load test of a server quantitatively. 
+6  Optimization and Future outlook 
+The optimization of the VI server’s performance and evaluation of the performance 
+data will be reinforced in the future work. The game engine (Unity) plays an essential 
+role in the VI server with regard to processing. Therefore, only considering the 
+network performance without a game process is insufficient.  
+Suppose the system is designed considering a limited visible area on the map. In 
+this case, the appropriate IoT data that can be applied within the specified map area 
+are limited because the number of IoT sensors in the area is limited. The  number of 
+IoT sensors that can be used in an area may vary depending on the IoT sensor type, 
+data amount, and update interval. Most IoT data consist of a small amount of data 
+containing texts and numbers; thus, even large datasets may be employed in the 
+proposed method, considering current communication speeds. 
+Interaction Design and Architecture(s) Journal - IxD&A, N.48, 2021, pp. 122 - 142
+139
+
+=== PAGE 19 ===
+ 
+ 
+When different types of IoT data are received simultaneously, the data platform 
+server can process multiple datatypes by adding process servers. The network speed 
+that accounts for a large proportio n of the total processing time can show different 
+results depending on the IoT structure, number of servers, and  the use of a  
+multithreaded system; therefore, separate tests are required in the future. 
+There is no one-minute delay in the proposed system, and sufficient real-time data 
+processing is possible. However, in the present implementation, there is a one-minute 
+delay in the case of the  bus data because the bus corporation’s IoT data is updated 
+every minute. Problems arising from these one -minute delays were mentioned in 
+Section 4.1.1. We are considering an interpolation technique that compensates for the 
+delay in information updates due to an RI sensor, even if the DT requires real-time 
+information. We plan to implement this in future research. The ro ute is fixed in the 
+bus movement information so that the interpolation can be easily performed. 
+Real smart services support the visualization of IoT data on AR 3D map s, but the 
+final goal is to explore the usefulness of services to be provided to the residents of a 
+city through such visualization. For example, the air quality of a city can be visualized 
+for an administrator by using the information received from the IoT, and a service can 
+be provided for the citizens to find optimal paths by avoiding places  with poor air 
+quality based on AR devices. In addition, 360-degree video streaming techniques can 
+support diverse remote services such as remote collaboration and virtual visits from 
+remote locations, which can be advantageous in pandemics . Hence, various  tests 
+should be performed using GeoACT based on the VI to explore more smart services 
+using IoT for city managers and citizens. 
+References 
+1.  Nguyen D., Meixner G.: Comparison User Engagement of Gamified and Non-gamified 
+Augmented Reality Assembly Training Advances in Agile and User- Centred Software 
+Engineering. pp. 142–152. Springer International Publishing (2020) 
+2.  Althoff T., White R.W., Horvitz E.: Influence of Pokémon Go on Physical Activity: Study 
+and Implications J. Med. Internet Res., 18, pp. e315 (2016) 
+3.  Nayyar A., Kumar A.: A Roadmap to Industry 4.0: Smart Production, Sharp Business and 
+Sustainable Development, Springer Nature, (2019) 
+4.  Martinetti A., Demichela M., Singh S.: Applications and Challenges of Maintenance and 
+Safety Engineering in Industry 4.0, IGI Global, (2020) 
+5.  Shiyonga E.: Internet of Things Using 5G Infrastructure. A Literature Review, GRIN 
+Verlag, (2016) 
+6.  Zeba S., Amjad M.: Systematic Literature Review of Security Solu tion Using Blockchain 
+in Internet of Things (IoT), http://dx.doi.org/10.4108/eai.17-8-2020.166002, (2020) 
+7.  Jo D., Kim G.J.: ARIoT: scalable augmented reality framework for interacting with 
+Internet of Things appliances everywhere, http://dx.doi.org/10.1109/tce.2016.7613201, 
+(2016) 
+8.  Duan W., Nasiri R., Karamizadeh S.: Smart City Concepts and Dimensions, 
+http://dx.doi.org/10.1145/3377170.3377189, (2019) 
+9.  Singh A.: SMART CITY With IOT and BIG Data, http://dx.doi.org/10.2139/ssrn.3405839 
+10.  Extending DataTweet IoT Architecture for Virtual IoT Devices - IEEE Conference 
+Interaction Design and Architecture(s) Journal - IxD&A, N.48, 2021, pp. 122 - 142
+140
+
+=== PAGE 20 ===
+ 
+ 
+Publication, https://ieeexplore.ieee.org/abstract/document/8276826 
+11.  Kim-Hung L., Datta S.K., Bonnet C., Hamon F., Boudonne A.: A scalable IoT framework 
+to design logical data flow using virtual sensor, 
+http://dx.doi.org/10.1109/wimob.2017.8115775, (2017) 
+12.  Ham Y., Kim J.: Participatory Sensing and Digital Twin City: Updat ing Virtual City 
+Models for Enhanced Risk -Informed Decision -Making, 
+http://dx.doi.org/10.1061/(asce)me.1943-5479.0000748, (2020) 
+13.  Rhee T., Petikam L., Allen B., Chalmers A.: MR360: Mixed Reality Rendering for 360° 
+Panoramic Videos IEEE Trans. Vis. Comput. Graph., 23, pp. 1379–1388 (2017) 
+14.  Stock T., Obenaus M., Kunz S., Kohl H.: Industry 4.0 as enabler for a sustainable 
+development: A qualitative assessment of its ecological and social potential, 
+http://dx.doi.org/10.1016/j.psep.2018.06.026, (2018) 
+15.  Wirtz B.W., Müller W.M., Schmidt F.: Public Smart Service Provision in Smart Cities: A 
+Case-Study-Based Approach, http://dx.doi.org/10.1080/01900692.2019.1636395, (2020) 
+16.  Ruohomaki T., Airaksinen E., Huuska P., Kesaniemi O., Martikka M., Suomisto J.: Smart 
+City Platform Enabling Digital Twin, http://dx.doi.org/10.1109/is.2018.8710517, (2018) 
+17.  Farsi M., Daneshkhah A., Hosseinian -Far A., Jahankhani H.: Digital Twin Technologies 
+and Smart Cities, Springer, (2019) 
+18.  Kourtit K., Nijkamp P., Steenbruggen J.: The significance of digital data systems for smart 
+city policy, http://dx.doi.org/10.1016/j.seps.2016.10.001, (2017) 
+19.  Bose S., Mukherjee N., Mistry S.: Environment Monitoring in Smart Cities Using Virtual 
+Sensors, http://dx.doi.org/10.1109/ficloud.2016.63, (2016) 
+20.  Detti A., Tropea G., Rossi G., Martinez J.A., Skarmeta A.F., Nakazato H.: Virtual IoT 
+Systems: Boosting IoT Innovation by Decoupling Things Providers and Applica tions 
+Developers, http://dx.doi.org/10.1109/giots.2019.8766422, (2019) 
+21.  Pacione M.: Urban Geography: A Global Perspective, Routledge, (2009) 
+22.  Wang W., Wu X., Chen G., Chen Z.: Holo3DGIS: Leveraging Microsoft HoloLens in 3D 
+Geographic Information, http://dx.doi.org/10.3390/ijgi7020060, (2018) 
+23.  Chen J.Y.C., Fragomeni G.: Virtual, Augmented and Mixed Reality. Multimodal 
+Interaction: 11th International Conference, VAMR 2019, Held as Part of the 21st HCI 
+International Conference, HCII 2019, Orlando, FL, USA, July 26 –31, 2019, Proceedings, 
+Part I, Springer, (2019) 
+24.  Ssin S.Y., Zucco J. E., Walsh J.A., Smith R.T., Thomas B.H.: SONA: Improving 
+Situational Awareness of Geotagged Information using Tangible Interfaces 2017 
+International Symposium on Big Data Visual Analytics (BDVA). pp. 1–8. IEEE (2017) 
+25.  Ssin S.Y., Walsh J.A., Smith R.T., Cunningham A., Thomas B.H.: GeoGate: Correlating 
+Geo-Temporal Datasets Using an Augmented Reality Space -Time Cube and Tangible 
+Interactions, http://dx.doi.org/10.1109/vr.2019.8797812, (2019) 
+26.  Harrison C., Donnelly I.A.: A Theory of Smart Cities ISSS-2010, (2011) 
+27.  Gharaibeh A., Salahuddin M.A., Hussini S.J., Khreishah A., Khalil I., Guizani M., Al -
+Fuqaha A.: Smart Cities: A Survey on Data Management, Security, and Enabling 
+Technologies, http://dx.doi.org/10.1109/comst.2017.2736886, (2017) 
+28.  Cho H., Kim J., Woo W.: Novel View Synthesis with Multiple 360 Images for Large -
+Scale 6-DOF Virtual Reality System 2019 IEEE Conference on Virtual Reality and 3D 
+User Interfaces (VR). pp. 880–881. ieeexplore.ieee.org (2019) 
+29.  Koenderink J.J., van Doorn A.J.: Affine structure from motion J. O pt. Soc. Am. A, 8, pp. 
+377–385 (1991) 
+30.  Yaqoob A., Bi T., Muntean G. -M.: A Survey on Adaptive 360 ∘ Video Streaming: 
+Solutions, Challenges and Opportunities, http://dx.doi.org/10.1109/comst.2020.3006999, 
+(2020) 
+31.  Le T.T., Jeong J., Lee S., Jang D., Ryu I.- W., Ryu E. -S.: Real -Time Transcoding and 
+Interaction Design and Architecture(s) Journal - IxD&A, N.48, 2021, pp. 122 - 142
+141
+
+=== PAGE 21 ===
+ 
+ 
+Advanced Encryption for 360 CCTV Streaming Proceedings of the Korean Society of 
+Broadcast Engineers Conference, pp. 144–146 (2019) 
+32.  Yang F., Li F., Wu Y., Sakti S., Nakamura S.: Using Panoramic Videos for Multi -Person 
+Localization and Tracking In A 3D Panoramic Coordinate, 
+http://dx.doi.org/10.1109/icassp40776.2020.9053497, (2020) 
+33.  Ben-Daya M., Hassini E., Bahroun Z.: Internet of things and supply chain management: a 
+literature review, http://dx.doi.org/10.1080/00207543.2017.1402140, (2019) 
+34.  Piumsomboon T., Lee G.A., Ens B., Thomas B.H., Billinghurst M.: Superman vs Giant: A 
+Study on Spatial Perception for a Mul ti-Scale Mixed Reality Flying Telepresence 
+Interface, http://dx.doi.org/10.1109/tvcg.2018.2868594, (2018) 
+35.  Lee H., Noh S. -T., Woo W.: TunnelSlice: Freehand Subspace Acquisition Using an 
+Egocentric Tunnel for Wearable Augmented Reality, 
+http://dx.doi.org/10.1109/thms.2016.2611821, (2016) 
+36.  Piumsomboon T., Lee G.A., Hart J.D., Ens B., Lindeman R.W., Thomas B.H., 
+Billinghurst M.: Mini-Me: An Adaptive Avatar for Mixed Reality Remote Co llaboration 
+Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems - 
+CHI ’18. pp. 1–13. ACM Press, New York, New York, USA (2018) 
+37.  Lock O., Bednarz T., Pettit C.: HoloCity – exploring the use of augmented reality 
+cityscapes for collaborative understanding of high -volume urban sensor data, 
+http://dx.doi.org/10.1145/3359997.3365734, (2019) 
+38.  Zhang L., Chen S., Dong H., El Saddik A.: Visualizing Toronto City Data with HoloLens: 
+Using Augmented Reality for a City Model IEEE Consumer Electron. Mag., 7, pp. 73–80 
+(2018) 
+39.  Li P., Zhao H., Liu P., Cao F.: RTM3D: Real -time Monocular 3D Detection from Object 
+Keypoints for Autonomous Driving, http://arxiv.org/abs/2001.03343, (2020) 
+40.  Lin T. -Y., Dollár P., Girshick R., He K., Hariharan B., Belongie S.: Feature pyramid 
+networks for object detection Proceedings of the IEEE conference on computer vision and 
+pattern recognition. pp. 2117–2125. openaccess.thecvf.com (2017) 
+41.  Balakrishna S., Solanki V.K., Gunjan V.K., Thirumaran M.: Performance Analysis of 
+Linked Stream Big Data Proces sing Mechanisms for Unifying IoT Smart Data, 
+http://dx.doi.org/10.1007/978-981-13-8461-5_78, (2020) 
+ 
+Interaction Design and Architecture(s) Journal - IxD&A, N.48, 2021, pp. 122 - 142
+142

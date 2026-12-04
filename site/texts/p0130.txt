@@ -1,0 +1,1814 @@
+
+=== PAGE 1 ===
+Vol.:(0123456789)1 3
+Virtual Reality (2023) 27:829–848 
+https://doi.org/10.1007/s10055-022-00693-9
+ORIGINAL ARTICLE
+Effects of coordinate system and position of AR notification 
+while walking
+Hyunjin Lee1  · Sunyoung Bang1 · Woontack Woo1,2 
+Received: 14 October 2021 / Accepted: 17 August 2022 / Published online: 22 September 2022 
+© The Author(s), under exclusive licence to Springer-Verlag London Ltd., part of Springer Nature 2022
+Abstract
+Augmented reality (AR) head-mounted displays (HMDs) allow users to easily receive notifications while participating other 
+tasks by projecting information directly in their field of view. Although HMDs offer such benefits in displaying notifications, 
+there is insufficient research on the effective placement of AR notifications when the user is walking. For this, we conducted 
+two studies based on different types of AR information to identify how the users perceive and understand the AR notifications 
+according to placement while walking. We compared two different coordinate systems (display-fixed and body-fixed) and 
+three different positions (top, right, and bottom) for icon-type and text-type notifications. The results indicated that using a 
+display-fixed coordinate system for icon-type notifications yields significantly higher noticeability and comprehension. In 
+contrast, using a body-fixed coordinate system for text-type notifications significantly improved comprehension and walk -
+ing performance. Regarding the position of notifications, the bottom position resulted in a significantly higher noticeability 
+and comprehension for both icon- and text-type notifications compared with the top. Based on these results, we draw some 
+recommendations for the future design of notifications in AR HMDs.
+Keywords AR notification · Augmented reality · User interface · Placement · Coordinate systems · Walking
+1 Introduction
+Augmented reality (AR) is being increasingly used for 
+numerous applications, including learning, digital proto-
+typing, training, and guiding (Bimber and Raskar 2005). 
+With the increase in adoption of AR technology, AR head-
+mounted displays (HMDs) are expected to be used on a daily 
+basis, similar to smartphones (Klose et al. 2019). Notifica-
+tion is a key feature of smart devices for everyday use that 
+readily inform a diverse range of information to user. There-
+fore, notification mechanisms have long been an area of 
+interest in various smart devices ranging from smartphones 
+and smartwatches to smart TVs (McCrickard et al. 2003b; 
+Pielot et al. 2014; Weber et al. 2016; Kushlev et al. 2016; 
+Mehrotra et al. 2016; Ali and Li 2016; Pielot et al. 2018). 
+However, notification design in 3D environments such as 
+AR or virtual reality (VR) requires a new different approach 
+(Lucero and Vetek 2014; Chua et al. 2016; Ghosh et al. 
+2018; Zenner et al. 2018; Chaturvedi et al. 2019; Rzayev 
+et al. 2020). For example, unlike traditional devices, when 
+using AR HMDs such as the HoloLens 1 or Magic Leap 2, 
+notifications can be displayed not only be fixed to the display 
+but also attached to the 3D space around the user. There-
+fore, a more in-depth understanding of notification design 
+is required for this new computing environment.
+Previous works have been aware of the problems caused 
+by virtual information overlay in AR HMDs (Kruijff et al. 
+2010; Lee et al. 2020). Virtual information that is inappro-
+priately superimposed onto the real world can pose signifi-
+cant risks to the user and other people, especially in public 
+places. Therefore, the appropriate placement of virtual infor-
+mation, such as notifications in AR HMDs, is critical. Fur -
+thermore, when a digital notification pops up, the attention 
+of a user is intentionally drawn to that position (Gutwin et al. 
+2017), and improperly displayed notification in the field of 
+view (FOV) of a user can easily cause cognitive load owing 
+ * Woontack Woo 
+ wwoo@kaist.ac.kr
+1 KAIST UVR Lab, #2325, N5, 291, Daehak-ro, Yuseong-gu, 
+Daejeon, Republic of Korea
+2 KAIST KI-ITC Augmented Reality Research Center, 
+#303, E4, 291, Daehak-ro, Yuseong-gu, Daejeon, 
+Republic of Korea
+1 https:// www. micro soft. com/ en- us/ holol ens.
+2 https:// www. magic leap. com/ en- us.
+
+=== PAGE 2 ===
+830 Virtual Reality (2023) 27:829–848
+1 3
+to incorrect attention allocation (Gabbard et al. 2018; Kruijff 
+et al. 2010). For instance, an AR notification provided in the 
+center of the AR HMD screen can hinder the sight of the 
+user and prevent them from seeing the real world clearly, and 
+also interfere with their primary task (Lages and Bowman 
+2019; Chaturvedi et al. 2019). On the other hand, a notifica-
+tion provided in the periphery can be difficult for users to 
+detect because of the human capacity to notice visual effects 
+(Mairena et al. 2019). Hence, placement should be carefully 
+considered when designing AR notifications.
+On top of that, comparatively, little research has been ded-
+icated to AR notification in mobile scenarios. HMDs allow 
+users to easily receive information in everyday mobile con-
+texts (i.e., when a user is walking). However, the dynamic 
+nature of the walking environment makes it unpredictable 
+to deliver information to users (Mustonen et al. 2013). Thus, 
+identifying the method of providing notifications in mobile 
+contexts is extremely important. Moreover, the additional 
+demands on cognitive resources for notifications may inter-
+fere with primary tasks and degrade performances (Iqbal 
+and Bailey 2010). Therefore, to effectively present AR noti-
+fications in a mobile situation, it is crucial to understand 
+their influence on both the walking and notification tasks. 
+By using this understanding, notifications can be presented 
+without degrading either task. However, thus far, no clear 
+recommendations have been made for displaying AR notifi-
+cations without disturbing primary or walking tasks.
+To bridge this research gap, we conducted two studies 
+to explore providing AR notifications on an HMD while a 
+user is walking. In the first study, we compared two coordi-
+nate systems (display-fixed and body-fixed) and three posi-
+tions (top, right, and bottom) for icon-type notifications. In 
+the second study, an experiment was conducted using the 
+same experimental parameters for text-type notifications. 
+In total, we explored and compared six different notifica-
+tion placements in a 2 × 3 within-subjects design for both 
+icon- and text-type notifications: (1) Display-fixed and Top, 
+(2) Display-fixed and Right, (3) Display-fixed and Bottom, 
+4) Body-fixed and Top, (5) Body-fixed and Right, (6) Body-
+fixed and Bottom. The notification performance, walking 
+performance, notification experience of users, and perceived 
+task load were measured as dependent variables through the 
+experiments. Based on the results of the experiments, we 
+also derived the design implications for both icon- and text-
+type AR notifications while walking.
+2  Related works
+An AR HMD has several technical limitations in deliver -
+ing information owing to its restricted FOV (Kruijff et al. 
+2010; Xiao and Benko 2016; Ren et al. 2016; Kruijff et al. 
+2018) or environmental vibration caused by an unstabilized 
+display (Patterson et al. 2006; Harding et al. 2010; Genç 
+et al. 2016). However, the impact of these problems can be 
+reduced by constructing an effective layout for AR HMDs. 
+In this regard, the virtual information should be attentively 
+distributed and placed on HMDs. Thus, the positions and 
+coordinate systems have been increasingly studied to place 
+3D graphic information in AR and VR situations for this 
+purpose.
+To investigate how positions in HMDs screen influence 
+users when providing AR notifications among virtual infor-
+mation, we made grounds for our approach from previous 
+position research. Several studies have been conducted on 
+arranging information by dividing the positions of HMDs. 
+Chua et al. (2016) divided monocular optical see-through 
+(OST) HMD positions into nine. They studied the influen-
+tial display position for providing dual-task notifications in 
+the HMDs. Work by Tanaka et al. (2008) found the optimal 
+position to place the information on the monocular OST-
+HMD for improved viewability. They considered the back -
+ground of HMDs before determining the appropriate dis-
+play positions to present information. Imamov et al. (2020) 
+evaluated the impact of the position of world-fixed virtual 
+content on VR dual-task. They parameterized using the hori-
+zontal and vertical angles and the distance from users, and 
+divided the interface into 18 positions. Zhao et al. (2019) 
+also used a combination of elevation and azimuth angles 
+in their research. Hereupon, they selected seven positions 
+on the OST-HMD and identified the appropriate position 
+to display the overview window. In this study, we focus on 
+three positions for AR notification presentation in accord-
+ance with the combination of elevation and azimuth angles 
+used in previous studies.
+Along with position, the coordinate systems were also 
+considered for placing virtual information effectively in a 
+3D environment. The human brain receives and manages 
+information efficiently by anchoring it to the background or 
+body (Uchimura and Kitazawa 2013; Uchimura et al. 2015). 
+Thus, diverse approaches for placing 2D virtual windows 
+in the 3D environment using coordinate systems have been 
+discussed (Feiner et al. 1993; Billinghurst et al. 1998a, b; 
+Ens et al. 2014; Lages and Bowman 2019). The positioning 
+options in VR and AR environments have slightly different 
+names but are generally offered in three ways.
+Feiner et al. (1993) explained the coordinate systems for 
+displaying virtual windows in three possible ways: World-
+fixed coordinate system means fixed to an object or environ-
+ment, surround-fixed explains fixed and positioned around 
+the surroundings of a user, and display-fixed defines that 
+positioned at a fixed location relative to the display itself. 
+Billinghurst et al. (1998a, 1998b) also proposed a method for 
+positioning AR content in three different coordinate systems. 
+The head-stabilized provides the content at the same place 
+on the HMD display for all instances. Therefore, the AR 
+
+=== PAGE 3 ===
+831Virtual Reality (2023) 27:829–848 
+1 3
+content moves with the head movement of the user. On the 
+other hand, the body-stabilized is relative to the body of the 
+user and does not move as directly as the head movement 
+but moves along as the user walks. Finally, the world-stabi-
+lized is anchored to a real-world location. Our study devotes 
+display-fixed and body-fixed coordinate systems as spatial 
+coordinate systems relative to the movement of a user.
+To date, the concept of coordinate systems has been 
+widely adopted in AR and VR systems to present virtual 
+information. Especially when providing notifications, some 
+studies have explored that influence. Rzayev et al. (2019) 
+explored four notification placements (head-up display, on-
+body, floating, in situ) corresponding to the coordinate sys-
+tems in various tasks and environments for receiving VR 
+notifications without disturbing the immersion. Rzayev et al. 
+(2020) conducted a study to form an AR notification layout 
+by considering both the positions and coordinate systems. 
+They investigated the location (center, top-right) and align-
+ment (observer-locked, receiver-locked) of notifications dur-
+ing social interactions performed through AR glasses. The 
+receiver-locked alignment is fixed to the HMD screen of 
+the receiver, whereas the observer-locked is locked next to 
+the person’s face. However, they did not take into account 
+the mobile situation. Because a higher effort is required to 
+obtain additional information while walking, a study on 
+receiving notification information while walking is required.
+There has been some discussion in the AR research field 
+to improve the acceptance of information in the mobile 
+context (Lucero and Vetek 2014; Chaturvedi et al. 2019). 
+Particularly, AR text placement studies have emphasized 
+on information acceptance while walking instead of 
+while in an immobile state. It is because users are easily 
+interfered with by walking tasks and reading tasks due to 
+switching between tasks. Rzayev et al. ( 2018) confirmed 
+the proper text position and presentation type to use during 
+walking or sitting task. In their study, a higher subjective 
+workload and lower comprehension were observed for the 
+top-right position compared with the center or bottom-
+center positions. Klose et al. (2019) compared the body-
+locked and head-locked coordinate systems with two dif-
+ferent positions for reading AR text in three real-world 
+tasks (visual stimulus-response task, simple walking task, 
+and walking obstacle course). They found that participants 
+were more preferred text presentation with the body-
+anchoring more than the head-anchoring. Fukushima et al. 
+(2020) investigated the difference between the world- and 
+screen-fixed coordinate systems for reading AR text while 
+walking on a treadmill. They discovered that by using the 
+world-fixed coordinate system, a significantly higher read-
+ing speed and head movement could be achieved, and the 
+mental workload was lower. In addition, they observed 
+that participants made an effort to stabilize the display in 
+HMDs when the screen-fixed coordinate system was used. 
+From these studies, we believe that a deeper understand-
+ing of walking scenarios in AR is required to effectively 
+provide information to users.
+In summary, AR notifications require detection and per -
+ception by the user while they are simultaneously engaged 
+in primary actions such as walking. However, to the best of 
+our knowledge, few studies have evaluated the effect of AR 
+notification placement in walking tasks.
+3  Method
+The goal of this study was to explore the effect of the notifi-
+cation (i.e., icon or text) placement on the walking and noti-
+fication experience of users. To achieve this goal, we sought 
+to answer the three questions through two experiments:
+• How do the coordinate system and position of the notifi-
+cation affect the users’ notification experience?
+• How do the coordinate system and position of the notifi-
+cation affect the users’ walking experience?
+• What design recommendations can we draw from this, 
+and what features should we consider for designing AR 
+notifications?
+To answer these questions, we considered five hypotheses 
+for each study based on a survey of previous works. Hypoth-
+eses H1-1 to H1-5 were related to study 1 (icon-type notifi-
+cation), and H2-1 to H2-5 were related to study 2 (text-type 
+notification).
+3.1  Hypotheses
+3.1.1  Hypotheses of study 1: icon‑type notification
+H1-1, H1-2, and H1-3 were related to the first experimental 
+factor (coordinate systems) and built from previous stud-
+ies and the HMD interface guidelines. H1-1 and H1-2 were 
+related to the notification experience, whereas H1-3 was 
+related to the walking experience.
+H1-1 considered noticeability . The guidelines for AR 
+headsets that provide 3D experiences, such as HoloLens and 
+Magic Leap, have suggested avoiding display-fixed coordi-
+nate systems for displaying virtual content (Microsoft 2019a; 
+MagicLeap 2020). They stated that virtual content registered 
+using display-anchoring methods is uncomfortable for users 
+to perceive. However, the display-fixed coordinate system 
+allows information to appear continuously in front of their 
+eyes; thus, they can quickly notice the notifications. Hence, 
+as mentioned by Rzayev et al. (2019), we assumed that this 
+
+=== PAGE 4 ===
+832 Virtual Reality (2023) 27:829–848
+1 3
+advantage could not be ignored considering the promptness 
+of information delivery offered by the display-fixed method.
+Regarding comprehension, the icon-type notifications 
+were less affected by shaking or the unstable notification 
+presentation while walking because humans possess a wider 
+viewing angle for recognizing shape information (Komat-
+subara 2008; Ishiguro and Rekimoto 2011). Therefore, we 
+assumed that for comprehension, icon type notification pres-
+entation is suitable for display-anchoring (H1-2). Based on 
+this, we inferred that the display-fixed coordinate system is 
+effectively displayed for both noticeability and comprehen-
+sion (H1-1 and H1-2). Thus, we assumed it would work even 
+for walking tasks (H1-3).
+H1-4 and H1-5 were related to the second experimen-
+tal factor (positions). H1-4 was related to the notification 
+experience, and H1-5 was to the walking experience. We 
+supposed that the bottom position would be appropriate to 
+provide notifications (H1-4) because the optimal viewing 
+angle of humans is wider from below the eye level than from 
+above (Panero and Zelnik 1979; Microsoft 2020). Therefore, 
+we assumed that the bottom position positively impacts the 
+notification experience. On the other hand, it was assumed 
+that the bottom position would have a negative impact on the 
+walking performance (H1-5) because the collision between 
+the actual object and virtual panel prominently occurs at 
+the bottom position, which was also mentioned by Klose 
+et al. (2019).
+In study 1, the following were hypothesized for icon-type 
+notifications: 
+H1-1  Display-fixed notifications will have higher notice-
+ability than body-fixed ones.
+H1-2  Display-fixed notifications will have higher compre-
+hension than body-fixed ones.
+H1-3  Display-fixed notifications will result in better walk-
+ing performance than body-fixed ones.
+H1-4  Bottom position will have the highest noticeability 
+and comprehension.
+H1-5  Bottom position will result in the lowest walking 
+performance.
+3.1.2  Hypotheses of study 2: text‑type notification
+In study 2, hypotheses H2-2 and H2-3 were set differently 
+from those in study 1. However, except for these two hypoth-
+eses, the others were set the same as those in study 1 based 
+on the same reasons (H2-1 for H1-1, H2-4 for H1-4, and 
+H2-5 for H1-5).
+We set H2-2 that using a body-fixed coordinate system 
+would have higher comprehension of text-type notifications. 
+In terms of comprehension, because the purpose was to suc-
+cessfully understand the notification, we supposed that the 
+coordinate systems should be applied differently based on 
+the types of information. Humans possess different recogniz-
+able angles based on information types (Komatsubara 2008; 
+Ishiguro and Rekimoto 2011). The angle for recognizing text 
+is narrower than that for icons. Additionally, display shak -
+ing owing to the user’s movement particularly affects read-
+ing of text (Matsuura et al. 2019; Fukushima et al. 2020). 
+We expected that vertical shock with display shaking would 
+affect the reception of the text notifications. Furthermore, 
+the grounds for H2-2 were obtained from previous works, 
+wherein the advantages of comfort when reading text with 
+the body-anchoring have been mentioned (Klose et al. 2019; 
+Microsoft 2020).
+H2-3 assumed that the body-fixed coordinate system 
+would be better than the display-fixed coordinate system for 
+the walking performance of users. This is because compre-
+hension significantly impacts the notification process of text 
+notifications.
+In study 2, the following hypotheses were considered for 
+text-type notifications: 
+H2-1  Display-fixed notifications will have higher notice-
+ability than body-fixed ones.
+H2-2  Body-fixed notifications will have higher compre-
+hension than display-fixed ones.
+H2-3  Body-fixed notifications will result in better walking 
+performance than display-fixed ones.
+H2-4  Bottom position will have the highest noticeability 
+and comprehension.
+H2-5  Bottom position will result in the lowest walking 
+performance.
+3.2  Study design
+The purpose of our study was to investigate the effect of the 
+notification placement affects on the user experience while 
+walking. Therefore, we compared different notification place-
+ments for two different types of notifications (icon and text  
+type notification). We used a 2 × 3 within-subjects design with 
+two independent variables: two coordinate systems (display-
+fixed and body-fixed; Fig. 1), and three positions (top, right, 
+and bottom), thereby yielding six conditions. The orders were 
+balanced across the conditions using a balanced Latin-square 
+
+=== PAGE 5 ===
+833Virtual Reality (2023) 27:829–848 
+1 3
+design. For measurements, we collected and analyzed notice-
+ability and comprehension time, accuracy (error of noticeabil-
+ity and comprehension), walking performance (walking speed, 
+walking length, walking frequency, and walking error), and 
+subjective rating (notification experience and perceived task 
+load). In addition, we gained qualitative feedback and con-
+ducted post-study interviews with participants by enquiring 
+about their preferences regarding notification placements and 
+overall experience of receiving notifications while walking.
+3.3  Pilot study
+Prior to the main study, we conducted a pilot study with five 
+participants (four had no prior AR experience; one had experi-
+enced AR; age M = 26.0 , SD = 7.35 ). Through the pilot study, 
+the following settings of our experiments were elaborated upon: 
+number of trials, experimental conditions, and environmental set-
+tings. First, participants in the pilot study were instructed to adjust 
+the appropriate number of trials for running all six conditions 
+in one experiment. From the results, six trials were set for each 
+condition from that result. Second, the five participants evaluated 
+the 10 m and 12.5 m walking tracks provided in the pilot study. 
+The 12.5 m walking track was eventually selected for the experi-
+ments, which comprised a 9.2 m straight path and 3.3 m curve 
+path (Fig. 2a). The walking path comprised straight stretches and 
+curves to reflect the real-world setting (Barnard et al. 2005; Vadas 
+et al. 2006; Schildbach and Rukzio 2010). Finally, the number of 
+poles was set to six through the pilot study.
+3.4  Setup
+To conduct the study, we ran prototypes using Microsoft 
+HoloLens 2nd generation. The prototypes were developed 
+in Unity 2019.4.13f1 on Windows 10. The headset has a 
+2048 × 1080 resolution per eye and a 52◦ diagonal FOV . The 
+device was connected to the computer via Wi-Fi to control 
+the prototypes’ running in both studies. We used the Win-
+dows Device Portal provided by Microsoft HoloLens to run 
+the prototypes to users and observed the screen they were 
+looking at in real-time.
+The main study was conducted in a controlled indoor set-
+ting. However, the height of poles was set to approximately 
+120 cm to maintain a normal walking posture during the 
+experiment and closely reflect the real-world walking envi-
+ronment as much as possible (Schildbach and Rukzio 2010). 
+The poles were marked with the turning directions and walk-
+ing order (Fig. 2b), and placed on the track to guide the par-
+ticipants in the right direction. The participants understood 
+the walking route and navigation using the numbers and 
+arrows on the poles before executing the main experiments. 
+In order to test the realistic walking behavior, participants 
+were asked to walk at their normal walking speeds. The 
+entire route was taped to the floor with red tape in a labora-
+tory environment. A yellow tape was also applied after every 
+1 m on the walking track for distance measurement later.
+The participants held the Bluetooth mouse and put the 
+pedometer in their pocket, and proceeded with the experi-
+ment. So as to avoid the potential effects of learning new 
+interactions such as mid-air gestures in HoloLens, the notice-
+ability time data were collected using a Bluetooth mouse. 
+This method is also suitable for measuring the reaction time 
+Fig. 1  The two coordinate systems used in the experiment: a Display-fixed coordinate system, b Body-fixed coordinate system
+Fig. 2  Walking path setup: a Walking route layout for the walking 
+task; b Walking order and direction on the top of poles indicated 
+using numbers and arrows (Schildbach and Rukzio 2010)
+
+=== PAGE 6 ===
+834 Virtual Reality (2023) 27:829–848
+1 3
+when a participant detects a notification pop-up because 
+it enables fast input. These data were collected by making 
+them click either the left or right mouse button. Time data 
+were obtained for up to three decimal places. The steps were 
+counted with the pedometer YAMASA TH-110, which uses 
+the 3D accelerometer sensor to count steps accurately.
+Both two studies were conducted in a room size of 3.3 × 
+4.8 m (15.84 m 2 ). Video recording was performed to observe 
+the user’s behavior and their feedback during the experi-
+ments. These recording data were also used to investigate 
+the number of laps and errors made by the participants. The 
+entire room was video-recorded in two places for precise 
+observation: the right corner and front of the room. We cov-
+ered the windows with curtains in all study conditions to 
+maintain uniform lighting conditions.
+3.5  Stimuli setting
+All three stimuli positions were controlled based on the same 
+angle (10◦ ). The angle of 10◦ was chosen according to the limi-
+tation of human optimal upper region suggested by Microsoft 
+(2020). As shown in Fig. 3, the top position of the stimulus was 
+displayed 10◦ above the center (elevation of +10◦ ). The bottom 
+was placed 10◦ below the center (elevation of −10◦ ) to control 
+like the top. Similar to the other positions, the right position 
+was generated at azimuth angles of +10◦ from the center. The 
+right position was adopted because it has often been used in 
+experiments in the previous studies (Rzayev et al. 2018, 2020). 
+As mentioned by Imamov et al. (2020), for left or right, the 
+stimuli were shown only on the right side because the same 
+results are expected for the left side.
+The display-fixed and body-fixed coordinate systems 
+were used to register stimuli on the HMDs (Fig.1 ). For the 
+display-fixed coordinate system, a method of providing 
+notifications by fixing to the HMD screen in typical smart 
+glasses such as Google glass3 or Moverio4 was used. On the 
+other hand, the body-fixed coordinate system was imple-
+mented as suggested in the Microsoft HoloLens. The noti-
+fications provided using the body-fixed coordinate system 
+did not move unless the rotation threshold was reached. The 
+horizontal head movements used a threshold that followed 
+smoothly only if the head was moved at least 10◦ to the left 
+or right. By limiting the threshold angle to 10◦ , the notifica-
+tion was set to not disappear outside the FOV . This method 
+was adopted from the study by Klose et al. (2019), wherein 
+they suggested implementing the body-fixed coordinate sys-
+tem fixed in height relative to the user. It was implemented 
+using the Radial View script from the MixedRealityToolkit 
+for Unity.
+The stimulus was displayed for 15 s, and the interval 
+between each stimulus was randomized between 15 and 30 
+s (Weber et al. 2016; Ghosh et al. 2018; Rzayev et al. 2019, 
+2020). As shown in Fig. 3, the notification stimuli were dis-
+played at a distance of 2 m to avoid discomfort caused by 
+the vergence-accommodation conflict (Microsoft 2020). We 
+provided notification stimuli of the same size regardless of 
+location of the participant in the room (Fig.  4). Microsoft 
+suggests a minimum size of 30 pt for text displayed at a dis-
+tance of 2 m; therefore, we followed this suggestion to shape 
+the stimuli. Following the recommendation of Debernardis 
+et al. (2013), a blue billboard-style was used for the notifica-
+tion’s background. The billboard was sized 3.43◦×3.43◦ . We 
+used a square shape to adjust it to the same distance from 
+the center.
+3.6  Types of stimuli
+As shown in Fig. 5, we selected two different types of noti-
+fications that were the most representative, simplest, and 
+Fig. 3  a The three positions used in the experiment: Top (elevation 
++10◦ ), Right (azimuth +10◦ ), and Bottom (elevation −10◦ ), b Stimu-
+lus is fixed at an optical distance 2.0 m away from the user (Microsoft 
+2020)
+Fig. 4  Experimental scene: Participants’ view of the icon-type notifi-
+cation placed at the top position when they walk toward a wall (from 
+pole 6 to 1)
+3 https:// www. google. com/ glass/ start/.
+4 https:// mover io. epson. com/.
+
+=== PAGE 7 ===
+835Virtual Reality (2023) 27:829–848 
+1 3
+contained different types of information (Patterson et al. 
+2006). Furthermore, the GUI of the experiment was con-
+structed based on previous studies (Weber et al. 2016; Chua 
+et al. 2016; Lindlbauer et al. 2019). The application image 
+was provided in study 1, and the text message in study 2. In 
+study 2, the text message was formed using the name of the 
+sender and a simple sentence.
+For study 1, we used icon-type stimuli (Fig.  5a), which 
+consisted of a representative image of an application. The 
+participants were informed about all the application images 
+and names beforehand to prevent them from becoming 
+unresponsive during the experiment. The most used appli-
+cation images were selected to minimize the learning effort 
+required by users. In the experiment, nine frequently used 
+application images were randomly shown to participants.
+In study 2, we used text-type stimuli consisting of the 
+name of the sender and a simple one sentence to construct a 
+notification of a simple message (Fig. 5b). We provided the 
+same three characters length for the name of the sender to 
+perform comprehension measurements (Fig.  5b-1). More-
+over, a seven-character sentence was displayed under the 
+name of the sender (Fig. 5b-2). That sentence presented was 
+short and simple (e.g., “When will we meet?” in Korean). 
+However, these simple sentences were not used to measure 
+the comprehension. Participants were randomly provided the 
+name of the sender and a sentence. The text color was white 
+for the text-type notification (Debernardis et al. 2013) and 
+it was displayed in sans-serif text as suggested by previous 
+works (Klose et al. 2019; Microsoft 2019b). The names of 
+the senders were adopted from commonly used names in the 
+country where the study was conducted.
+3.7  Procedure
+Although the overall procedure was the same for both stud-
+ies, the stimuli provided were different. The study was 
+divided into seven phases. In the first phase, after welcom-
+ing the participants, they were asked to read and sign the 
+university’s consent form that the Institutional Review Board 
+approved. Next phase, they were answered about demo-
+graphic information and prior AR experience.
+In the third phase, we provided the details about the 
+experiment as a PowerPoint presentation. From this, the par-
+ticipants were provided details about the entire experimental 
+process including the pole placements, stimuli, and tasks. 
+When participants had no further questions, we moved on 
+to the fourth phase. We helped participants put on the Holo-
+Lens and fit the headset to each participant. We then let them 
+use it for some time to become familiar with it.
+Before the main study, a training session was conducted 
+in the fifth phase to familiarize participants with the six 
+virtual content placements and walking path. Through a 
+training trial, the participants were shown the notification 
+placements that would be presented on the HMDs during 
+the experiment. They were also taught how to operate a 
+mouse. During the experiment, they were instructed to click 
+the mouse button as soon as they detected the notification. 
+Additionally, to measure the comprehension, in study 1, we 
+guided the participants to say the name of the application 
+shown. With regard to study 2, we asked participants to say 
+the name of the sender.
+Then, moving to the sixth phase, the participants walked 
+under six conditions and completed six trials in each con-
+dition. Each condition took about 5 min. After each con-
+dition, they were requested to fill out the subjective rating 
+questionnaires on a tablet. After completing all six condi -
+tions, they were requested to answer the post-study question-
+naires. Finally, short interviews with the participants were 
+conducted in the seventh phase, wherein their preferences 
+and thoughts about the entire experience were investigated. 
+The entire experiment took about one and half hours in total.
+3.8  Measurement
+We used four measurements for both studies. Participants’ 
+interviews and their behaviors were also explored through 
+audio and video recordings in all conditions. We obtained a 
+more in-depth understanding through playback of recorded 
+videos. McCrickard et al. (2003a) defined that there are three 
+variables in the human information processing approach for 
+notifications: interruption, reaction, and comprehension. To 
+effectively confirm notification tasks, we considered two of 
+these three parameters: noticeability  time as reaction and 
+comprehension time as comprehension.
+3.8.1  Noticeability
+As described by McCrickard et al. ( 2003a), the goal of 
+noticeability is to obtain a rapid and accurate response to 
+the stimuli provided by notification systems. Thus, notice-
+ability is the time (second) taken to react to a notification 
+from the moment it becomes active. The notification was 
+Fig. 5  The stimuli: a Icon-type stimulus for study 1: Application 
+image (e.g., Google); b Text-type stimulus for study 2: (1) Sender 
+name in Korean, (2) Simple one sentence composed of seven char -
+acters
+
+=== PAGE 8 ===
+836 Virtual Reality (2023) 27:829–848
+1 3
+continuously shown for 15 s. We instructed participants to 
+press the mouse button when they detected a notification 
+pops-up. From this, we measured the noticeability time 
+required to respond to a notification. For noticeability errors, 
+if a notification was dismissed, it was regarded as the partici-
+pant being unaware and counted as an error (Rzayev et al. 
+2019). We collected the entire log data for each trial.
+3.8.2  Comprehension
+Although the rapid response to notifications is one of the 
+essential characteristics, remembering and understanding the 
+contents of the notification also need to be taken into account 
+(McCrickard et al. 2003a). Therefore, comprehension meas-
+ured the time (second) it took for the user to understand and 
+answer the contents of the notification. For example, in study 
+1, the participant was asked to say the application’s name 
+and measured the answering time. In study 2, participants 
+requested to speak aloud the name of the sender. Compre-
+hension errors included cases wherein the notification was 
+not answered or answered incorrectly. For example, in study 
+1, an error was considered if the icon name was said incor -
+rectly or response was not provided within the 15 s time 
+limit. In study 2, an error was regarded when the sender 
+name was misspeaking or was not answered within the time 
+limit set to 15 s.
+3.8.3  Walking performance
+For walking performance, the data were obtained from the 
+recorded video and a pedometer. The walking performance 
+was determined based on basic gait parameters of walking 
+speed (km/h), step frequency (steps/s), and step length (m/
+step) (Öberg et al. 1993). During the experiment, the number 
+of steps was measured for each condition using a pedometer 
+carried by the participant. Moreover, to measure the total 
+distance covered by the participant in each condition, the 
+following two distances were measured and added. First, 
+the total number of laps that the participant completed was 
+counted, and the distance was calculated using the pre-
+known length of the walking track (12.5 m). The distance 
+of the unfinished last lap was then measured and added to the 
+distance covered ahead. In addition to these, walking errors 
+were also observed when the participants knocked down a 
+pole, were misdirected, or went off track.
+3.8.4  Subjective rating questionnaire
+A total of two questionnaires were provided as post-condition 
+questionnaires. First, there was a notification-related question-
+naire including four 7-point Likert scales questionnaires. We 
+adapted them proposed by Ghosh et al. (2018) to find the 
+effect of the AR notification experience.: (1) How easy or 
+difficult was it to notice the notification? (Easy to notice); (2) 
+Once you notice the notification, how easy or difficult was it 
+to understand what it stands for? (Easy to understand); (3) 
+What level of urgency does the notification convey? (Urgency) 
+and (4) How much of a hindrance was the notification to the 
+overall walking experience? (Walking Interference). Second, 
+we conducted a questionnaire about the perceived task load 
+using the Raw TLX (RTLX) (Hart 2006).
+3.9  Participants
+We recruited thirty-six students from a local university 
+(21 males and 15 females) over 20 years old for two stud-
+ies. Participants ranged in age from 20 to 33 years (study 
+1: M = 24.2 , SD = 4.30 ; study 2: M = 26.3 , SD = 3.95 ). 
+We allocated 18 participants for each study (study 1: eight 
+females, ten males; study 2: 7 females, 11 males). All par -
+ticipants had normal or corrected-to-normal vision. In study 
+2, we provided all of the stimuli to the participants in their 
+native languages. Twenty-three participants (Total: 63.9%; 
+study 1: 66.7%; study 2: 61.1%) had experienced AR before 
+the experiment. Thirteen of them (36.1%) had no prior 
+experience with AR. All participation was voluntary, and 
+standard IRB precautions were taken during the experiment 
+to ensure participants’ consent, anonymity, and security. 
+Participants received 10 dollars per hour for taking part in 
+the studies.
+4  Results
+We report the results of both quantitative and qualitative 
+data from the studies. We conducted statistical data analyses 
+with SPSS 25. The total number of noticeability  and com-
+prehension time data obtained from each study were 648, 
+which included 6 (trials per condition) × 6 (conditions) × 
+18 (number of participants for each study). We collected 
+data of 6 (conditions) × 18 (participants) of each study for 
+subjective rating data. We also collected a post-experiment 
+overall preference and feedback from the participants, which 
+contributed to 2 (study) × 18 (participants).
+The Shapiro–Wilk test was used to confirm the normal-
+ity of the data we obtained. For the nonparametric data, we 
+used the ART (Aligned Rank Transform) using the ARTool 
+toolkit, as suggested by Wobbrock et al. (2011). To test for 
+main and interaction effects of coordinate systems and posi-
+tions, we conducted two-way repeated-measures ANOVAs 
+( 𝛼 = .05 ). In a repeated-measures ANOVA, sphericity is an 
+essential assumption as it refers to the condition where the 
+variances of the differences between all possible pairs of 
+within-subject conditions are equal. Degrees of freedom 
+were corrected using Greenhouse–Geisser estimates of 
+
+=== PAGE 9 ===
+837Virtual Reality (2023) 27:829–848 
+1 3
+sphericity when Mauchly’s test indicated that the assump-
+tion of sphericity had been violated. We used pairwise com-
+parisons as a post hoc test, and Bonferroni correction was 
+applied to the p values. Effect sizes were also reported as 
+partial eta squared ( 𝜂2p ). We will use the abbreviations for 
+the rest of the paper: “DT,” “DR,” “DB,” “BT,” “BR,” and 
+“BB” for “Display-fixed & Top,” “Display-fixed & Right,” 
+“Display-fixed & Bottom,” “Body-fixed & Top,” “Body-
+fixed & Right,” and “Body-fixed & Bottom.”
+4.1  Study 1: icon
+4.1.1  Notification performance
+Noticeability. As shown in Table 1, the main effects of coor-
+dinate systems (F(1, 107)= 54.304 , p < .001 , 𝜂2p = .762 ) 
+and positions (F(2, 214)= 14.880 , p < .001 , 𝜂2p = .467 ) 
+were found through the response time of the users for detect-
+ing notifications. The post hoc analysis showed that body-
+anchoring was slower to notice than display-anchoring (p < 
+.001). In the pairwise comparison of positions, participants 
+noticed the bottom position was faster than the top (p  < 
+.001) or the right positions (p  < .05). However, there was 
+no significant interaction between coordinate systems and 
+positions (F(2, 214) = 1.544, p = .288, 𝜂2p = .083).
+Comprehension. The comprehension of a notification was 
+measured based on the time required to answer the icon name 
+of the given notification. The main effects of coordinate sys-
+tems (F(1, 107) = 14.532, p = .001 , 𝜂2p = .461 ) and positions 
+(F(2, 214) = 7.388, p = .002 , 𝜂2p = .303 ) were found. The post 
+hoc analysis with pairwise comparison showed significant dif-
+ferences between top and right positions ( p < .05), and top 
+and bottom positions (p < .05). With this, comprehension time 
+was slower for the top position compared to other positions. 
+Additionally, the display-fixed coordinate system was faster to 
+comprehend than the body-fixed coordinate system (p < .001). 
+The statistical tests demonstrated no significant interaction 
+between coordinate systems and positions (F(2, 214) = .961, 
+p = .393 , 𝜂2p = .054).
+Accuracy. Overall, participants performed the notifica-
+tion tasks fairly accurately. Each participant did 36 trials 
+(6 repetitions on 6 conditions). There were only 20 errors 
+in 648 total trials for noticeability (Errors for display: 35%; 
+body: 65%; top: 60%; right: 15%; bottom: 25%). The com-
+prehension also had 15 out of 648, with few errors (Errors 
+for display: 33.3%; body: 66.7%; top: 66.7%; right: 13.3%; 
+bottom: 20%). The noticeability accuracy was very high, 
+with an average accuracy of 96.9%. The accuracy of com-
+prehension was 97.7%, which was as high as that of the 
+noticeability  accuracy. Using a Kruskal–Wallis rank-sum 
+test, there was a significant difference in noticeability error 
+between conditions ( 𝜒2 (17) = 45.450, p < .001). However, 
+it was not significant in the error of comprehension ( 𝜒2(17) 
+= 21.384, p = .210).
+4.1.2  Walking performance
+We confirmed walking speed , step frequency, and step 
+length for walking performance (Table 1). For step length, a 
+main effect of positions was discovered ( F(2, 34)= 8.376 , 
+p = .001 , 𝜂2p = .330 ). On average, the steps were shorter 
+when the notification was displayed at the top than at the 
+bottom (  p < .01 ). However, the factor of the coordinate 
+systems was not significantly different ( F(1, 17)= 1.690 , 
+p = .211 , 𝜂2p = .090 ). In contrast, there was a significant 
+interaction between coordinate systems and positions for 
+the step length ( F(1.401, 23.823)= 15.202 , p < .001 , 
+𝜂2p = .472 ). We observed that the top position had a signifi-
+cantly shorter step length compared with that for the bottom 
+and right positions in the display-fixed coordinate system 
+( p < .001 ) but not in the body-fixed one ( p = .654).
+Table 1  Icon: The objective results for notification performance and walking performance in all six conditions
+A normal distribution is remarked by superscript a. The unit of measurement: noticeability (second), comprehension (second), walking speed 
+(km/h), step length (m/step), step frequency (steps/s), and error (number). Red P and C in the square bracket: significant effect of positions and 
+coordinate systems; I: significant interaction effect
+
+=== PAGE 10 ===
+838 Virtual Reality (2023) 27:829–848
+1 3
+However, significant main effects on walking speed and 
+step frequency  were not found in the coordinate systems 
+(walking speed : F(1, 17)= .314 , p = .582 , 𝜂2p = .018 ; step 
+frequency: F(1, 17)= .263 , p = .615 , 𝜂2p = .015 ) and position 
+factors (walking speed: F(2, 34)= .029 , p = .971 , 𝜂2p = .002 ; 
+step frequency: F(2,34)=.920, p = .408 , 𝜂2p = .051 ). We also 
+confirmed no significant effect of interaction for both walk-
+ing speed  ( F(1.385, 23.537)= 1.362 , p = .270 , 𝜂2p = .074 ) 
+and step frequency ( F(1.563, 26.564)= .041 , p = .960 , 
+𝜂2p = .002).
+Regarding the walking error, a total of 26 errors occurred 
+in the entire experimental process (Errors for display: 65.4%; 
+body: 34.6%; top: 61.5%; right: 15.4%; bottom: 23.1%). For 
+the coordinate systems, more errors occurred in the display-
+fixed than the body-fixed coordinate system. Regarding the 
+position, the top resulted in more errors than the other posi-
+tions. One participant out of 18 participants made 15 errors 
+out of a total of 26 errors. In particular, that participant gen-
+erated nine errors for the top position.
+4.1.3  Subjective rating
+Easy to notice . As shown in Fig.  6, there was a significant 
+effect of coordinate systems ( F(1, 17)= 29.147 , p < .001 , 
+𝜂2p = .632 ) on the easy to notice, but not for positions 
+(F(2, 34)= .095 , p = .910 , 𝜂2p = .006 ). The post hoc analy-
+sis with pairwise comparison revealed significant differences 
+between the body-fixed and display-fixed coordinate sys -
+tems ( p <.001). In addition, there was no effect of interac-
+tion between the two factors ( F(2, 34)= 2.402 , p = .106 , 
+𝜂2p = .124).
+Easy to understand. The coordinate systems had a 
+significant main effect on the understandability scores 
+( F(1, 17)= 5.058 , p = .038 , 𝜂2p = .229 ). However, the posi-
+tions did not affect participants ( F(2, 34)= 3.197 , p = .053 , 
+𝜂2p = .229 ). Through post hoc analysis, we discovered that 
+participants who experienced display-anchoring had higher 
+understandability than those who experienced body-anchor-
+ing ( p < .01 ). Additionally, there was no significant interac-
+tion between the two factors ( F(2, 34)= 1.110 , p = .341 , 
+𝜂2p = .061).
+Urgency. The urgency score revealed the main effects of 
+coordinate systems ( F(1, 17)= 18.297 , p = .001 , 𝜂2p = .518 ) 
+and positions (F(2, 34)= 4.313 , p = .021 , 𝜂2p = .202 ). Post 
+hoc comparisons showed that the coordinate systems had a 
+significant difference between display-fixed and body-fixed 
+coordinate systems ( p < .001) . For positions, the feeling of 
+urgency was perceived as higher at the bottom position than 
+the right ( p < .05 ) and top positions ( p < .01 ). On the other 
+hand, no significant interaction effect was found between 
+the coordinate systems and the positions ( F(2, 34)= .358 , 
+p = .702 , 𝜂2p = .021).
+Fig. 6  Notification questionnaires (Ghosh et  al. 2018) in subjective 
+rating for icon-type. The abbreviations: DT (Display-fixed & Top), 
+DR (Display-fixed & Right), DB (Display-fixed & Bottom), BT 
+(Body-fixed & Top), BR (Body-fixed & Right), and BB (Body-fixed 
+& Bottom). Red P and C in the square bracket: significant effect of 
+positions and coordinate systems; I: significant interaction effect
+Fig. 7  Perceived task load using RTLX for icon-type notifications
+
+=== PAGE 11 ===
+839Virtual Reality (2023) 27:829–848 
+1 3
+Walking interference. Both coordinate systems and posi-
+tions did not have any significant main effects on the partici-
+pant’s feeling of walking interference during the icon-type 
+notification experience (coordinate system: F(1, 17)= .484 , 
+p = .496 , 𝜂2p = .028 ; position: F(2, 34)= 2.027 , p = .147 , 
+𝜂2p = .107 ). There was also no significant interaction effect 
+between the two factors ( F(2, 34)= 1.507 , p = .236 , 
+𝜂2p = .081).
+Perceived task load. As shown in Fig.  7, the Raw 
+TLX questionnaire results showed significant differ -
+ences in perceived task load at coordinate systems 
+( F(1, 17)= 5.135 , p = .037 , 𝜂2p = .232 ) and positions 
+( F(1.438, 24.441)= 11.523 , p = .001 , 𝜂2p = .404 ). A signifi-
+cantly higher level of task load was perceived when the icon 
+notification was placed at the top than at the right ( p < .01 ) 
+or the bottom ( p < .01 ). The display-fixed coordinate sys-
+tem had a lower score than the body-fixed one for task load. 
+There was also a significant interaction between coordi-
+nate systems and positions ( F(2, 34)= 3.726 , p = .034 , 
+𝜂2p = .180 ). We found that although the top had a higher task 
+load than the right and bottom in the body-fixed coordinate 
+system, there was no difference in the display-fixed coordi-
+nate system ( p = .418).
+Overall preference. A summary of the overall prefer -
+ences of the participants after experiencing all conditions 
+is shown in Fig. 8. We asked participants which placement 
+they preferred the most among all notification conditions 
+after conducting the experiment. For the coordinate system 
+factor, 66.7% of the participants preferred the display-fixed 
+coordinate system. The body-fixed one was 33.3%. As for 
+position factors, the top and right preferred percentages were 
+27.8% for each position. The bottom position was 44.4%. For 
+all six conditions, DB preferred the most with 33.3% (DT: 
+22.2%; BR: 22.2%; DR: 11.1%; BB: 11.1%).
+4.1.4  User behavior and comments
+At the end of study 1, we collected qualitative feedback 
+through an open-ended questionnaire to gain a deeper 
+understanding of our study. The opinions were divided into 
+three categories (positions, coordinate systems, and addi-
+tional feedback). In the interview, participants answered 
+that whether they felt a difference in notification presenta -
+tion (100%), a difference in placement (100%), and whether 
+it was challenging to receive notifications while walking 
+(55.6%).
+First, all participants provided the feedback that they 
+felt a difference for the position factor. Most participants 
+preferred the downward direction to receive icon-type 
+notifications. They mentioned that their usual walking 
+posture and gaze direction seemed to affect to experiment 
+(P1:“It seems that the general gaze direction has a signifi-
+cant influence during walking.”, P2, 4:“The lower part was 
+easy to perceive the notifications in, because I usually look 
+down when I walk.”). In contrast, a few participants who 
+preferred the top position noted that they prefer it because 
+they can consciously look up with their will (P5:“The 
+top position was nice because I was able to lookup by 
+my willingness. In addition, the top position prevented 
+overlap of the walking path and virtual stimuli.”, P11:“It 
+would be practical to use the upper part as an ambient 
+interface. As non-urgent notifications, I think it would be 
+nice to check them only if I look up consciously.”). How -
+ever, most participants did not prefer the top position for 
+the effectiveness of the notification. They had negative 
+opinions about adding the action of raising their head to 
+check the notification at the top position (P10:“When I 
+looked toward the top position, I felt a pain in my neck.”, 
+P4, 11, 13, 15, 16:“Looking at the top position felt com-
+plicated to see the top position while I was walking.”). By 
+observing the behavior of participants, we also discovered 
+that several made additional actions, such as consciously 
+and repeatedly raising their heads periodically to receive 
+the top position notifications. Some participants also com-
+mented about the right position (P5, 7, 14:“I felt receiving 
+notifications on the right side was difficult because I had to 
+roll my eyes to confirm the notification.”). One participant 
+mentioned that the right and bottom positions were favora -
+ble when receiving a notification because they would be 
+difficult to miss. However, these positions interfere with 
+the walking task of the users (P8).
+Second, for the coordinate systems in the icon-type noti-
+fication, many participants had positive comments regarding 
+the display-fixed coordinate system (P2, 18:“Display-fixed 
+coordinate system was more noticeable than the body-fixed 
+one. Therefore, I think it is suitable for notifications.”, P5, 
+6, 12:“It was possible to easily confirm and provide quick 
+feedback for notifications received using the display-fixed 
+coordinate system.”). However, on the contrary, a few 
+participants also had negative opinions regarding display-
+anchoring (P5, 6, 13:“The icon stimuli shake a lot accord-
+ing to the user’s head movement, which makes me feel 
+Fig. 8  Overall preference for icon-type notifications: a Coordinate 
+systems: display-fixed, body-fixed, b Positions: top, right, bottom, c 
+conditions: DT, DR, DB, BT, BR, BB
+
+=== PAGE 12 ===
+840 Virtual Reality (2023) 27:829–848
+1 3
+dizzy.”, P17:“Display-fixed conveys more urgency but also 
+causes more distraction.”). Nevertheless, a few participants 
+commented that because the body-fixed coordinate system 
+moved smoothly according to their body movement, walk -
+ing seemed less disturbing with it (P7, 8). However, for the 
+body-fixed coordinate system, some participants also gave 
+negative opinions when they changed direction (P9, 10, 12, 
+13:“I felt uncomfortable when I changed the direction with 
+body-anchoring. I also felt that this method made the notifi-
+cation appeared slower than display-anchoring.”).
+Lastly, additional feedback was also received from the 
+participants. Some participants surmised that when the noti-
+fication was displayed in the FOV, the virtual notification 
+would have a negative effect on walking behavior as it would 
+block the sight of the route. Although, they mentioned that 
+it had little effect on walking performance than they had 
+initially imagined (P6, 15). Participants also suggested that 
+the preferred notification method is likely to be different 
+in various situations (P8:“To receive a notification without 
+missing anything, they should be provided with the display-
+fixed coordinate system. On the other hand, for notifications 
+that can be checked later, it would be better to provide them 
+using the body-fixed system.”).
+4.2  Study 2: text
+4.2.1  Notification performance
+Noticeability. As shown in Table 2, the analysis revealed that 
+the position factor had a significant main effect on the notice-
+ability ( F(2, 214)= 6.500 , p = .004 , 𝜂2p = .277 ). Participants 
+experienced higher noticeability at the bottom position than 
+at the top (p < .01). However, we found no significant effect 
+of the coordinate system factor (F(1, 107)= 1.918 , p = .184 , 
+𝜂2p = .101 ). In contrast, a significant interaction effect 
+between coordinate systems and positions was observed 
+(F(2, 214)= 8.895 , p = .001 , 𝜂2p = .343 ). We found that the 
+bottom was faster than the right and top for the display-fixed 
+coordinate system. The same result was also observed for the 
+body-fixed coordinate system.
+Comprehension. The comprehension time was signifi -
+cantly affected by the coordinate systems (F(1, 107)= 9.339 , 
+p = .007 , 𝜂2p = .355 ) and positions (F(2, 214)= 4.470 , 
+p = .019 , 𝜂2p = .208 ). Pairwise comparisons revealed that 
+the top and bottom positions had significantly different 
+effects (p < .05). Furthermore, the body-anchoring improved 
+comprehension compared to the display-anchoring (p  < 
+.01). However, the interaction had no significant effect 
+(F(2, 214)= .974 , p = .388 , 𝜂2p = .054).
+Accuracy . Conducting study 2 had high accuracy for 
+notification performance. About the noticeability, 27 
+errors occurred out of a total of 648 trials (Errors for dis-
+play: 33.3%; body: 66.7%; top: 29.6%; right: 27.0%; bot-
+tom: 33.3%). Regarding the comprehension, 23 errors were 
+observed (Errors for display: 78.3%; body: 21.7%; top: 
+52.2%; right: 17.4% ; bottom: 30.4%). The noticeability  
+accuracy is very high, with 95.8% accuracy on average. The 
+accuracy of comprehension was 96.5%, which was as high 
+as that of the noticeability accuracy. However, there were no 
+differences between the conditions, both noticeability error 
+and comprehension error among conditions (noticeability  
+error: 𝜒2(17)=8.552, p = .953 ; comprehension error: 𝜒2
+(17)=15.103, p = .517).
+4.2.2  Walking performance
+As shown in Table 2, for walking speed, the main effect of 
+the coordinate systems and positions was observed (coordi-
+nate system: F(1, 17)= 16.161 , p = .001 , 𝜂2p = .502 ; posi-
+tion: F(1.376, 22.017)= 11.693 , p = .001 , 𝜂2p = .422 ). The 
+post hoc results for coordinate systems indicated a signifi-
+cant difference between display-fixed and body-fixed ones 
+Table 2  Text: The objective results for notification performance and walking performance in all six conditions
+A normal distribution is remarked by superscript a. The unit of measurement: noticeability (second), comprehension (second), walking speed 
+(km/h), step length (m/step), step frequency (steps/s), and error (number). Red P and C in the square bracket: significant effect of positions and 
+coordinate systems; I: significant interaction effect
+
+=== PAGE 13 ===
+841Virtual Reality (2023) 27:829–848 
+1 3
+(p < .01). Additionally, pairwise comparisons showed sig-
+nificant differences between the following pairs: top-right 
+(p < .05) and top-bottom (p  < .05). There was also a sig-
+nificant interaction between coordinate systems and posi -
+tions (F(2, 34)= 5.320 , p = .010 , 𝜂2p = .250 ) for the walking 
+speed. We found that the top position was slower compared 
+with the right and bottom positions for the display-fixed 
+coordinate system.
+Regarding step length, the main effect of coordinate sys-
+tems was found ( F(1, 17)= 6.024 , p = .026 , 𝜂2p = .274 ). 
+The pairwise comparisons between coordinate systems 
+showed that steps were longer with the body-fixed coor -
+dinate system than with the display-fixed one (p  < .01). 
+However, the other factors, the main effects of positions 
+and interaction, were not significantly different (positions: 
+F(1.433, 22.929)= .435 , p = .651 , 𝜂2p = .026 ; interaction: 
+F(1.727, 27.631)= .495 , p = .564 , 𝜂2p = .030).
+A main effect of positions was found for step frequency  
+( F(1.757, 28.119)= 8.795 , p = .009 , 𝜂2p = .355 ). The post 
+hoc analysis of the pairwise comparison showed a signifi-
+cantly lower step frequency for notifications in the top posi-
+tion than the bottom (p  < .01) and right ones (p  < .001). 
+The coordinate systems also had the main effect on the step 
+frequency, with a significantly higher frequency with the 
+body-fixed coordinate system than with the display-fixed one 
+(F(1, 17)= 8.795 , p = .009 , 𝜂2p = .355 ). Also, the interac-
+tion of coordinate systems and positions was significant 
+(F(2, 34)= 4.636 , p = .017 , 𝜂2p = .225 ). The top position 
+was observed to be lower than the right and bottom posi-
+tions in display-anchoring. In addition, in body-anchoring, 
+the top position showed a lower step frequency than the right 
+position.
+Regarding the walking error, a total of 19 errors were 
+found in the entire experimental process (Errors for display: 
+52.6%; body: 47.4%; top: 42.1%; right: 21.1%; bottom: 
+36.8%). The top caused more errors than the other bottom 
+and right positions. For the coordinate systems, more errors 
+occurred in display-fixed. Of the 18 participants, the maxi-
+mum number of errors made by a single participant was 
+three.
+4.2.3  Subjective rating
+Easy to notice. As shown in Fig. 9, a significant main effect 
+on ease to notice was found in the coordinate systems and 
+positions factors (coordinate system: F(1, 17)= 6.423 , 
+p = .021 , 𝜂2p = .274 ; position: F(2, 34)= 3.430 , p = .044 , 
+𝜂2p = .168 ). The post hoc results indicated a significant dif-
+ference between top and bottom positions (p  < .05). Pair -
+wise comparisons showed significant differences between 
+the display-fixed and body-fixed coordinate systems ( p 
+< .001). The interaction of coordinate systems and posi-
+tions had no significant effect (F(2, 34)= 1.110 , p = .341 , 
+𝜂2p = .061).
+Easy to understand. A significant main effect was found 
+for coordinate system factors (F(1, 17)= 29.967 , p < .001, 
+𝜂2p = .638 ) but not for positions (F(2, 34)= .536 , p = .474 , 
+𝜂2p = .031 ). The post hoc analysis showed significant differ-
+ences between the display-fixed and body-fixed coordinate 
+systems (p  < .001). There was no significant interaction 
+effect between the two factors (F(2, 34)= 1.697 , p = .198 , 
+𝜂2p = .091).
+Urgency. No significant main effect was found for per -
+ceived urgency in terms of both coordinate systems and 
+positions (coordinate system: F(1, 17)= .111 , p = .743 , 
+𝜂2p = .006 ; position: F(2, 34)= 1.289 , p = .289 , 𝜂2p = .079 ). 
+There was also no significant interaction effect between the 
+two factors (F(1.540, 26.172)= .666 , p = .477 , 𝜂2p = .038).
+Walking interference. Both coordinate systems and posi-
+tions had significant main effects on the feeling of hin-
+drance in participants during the walking task (coordinate 
+Fig. 9  Notification questionnaires in subjective rating for text-type. 
+The abbreviations: DT (Display-fixed & Top), DR (Display-fixed & 
+Right), DB (Display-fixed & Bottom), BT (Body-fixed & Top), BR 
+(Body-fixed & Right), and BB (Body-fixed & Bottom). Red P and C 
+in the square bracket: significant effect of Positions and Coordinate 
+systems; I: significant Interaction effect
+
+=== PAGE 14 ===
+842 Virtual Reality (2023) 27:829–848
+1 3
+system: F(1, 17)= 33.311 , p < .001, 𝜂2p = .662 ; position: 
+F(2, 34)= 4.357 , p = .021 , 𝜂2p = .204 ). The post hoc anal-
+ysis showed significant differences between the top and 
+right positions (p  < .01). Furthermore, the display-fixed 
+coordinate system interfered more with the walking task 
+compared to the body-fixed one (p < .001). However, there 
+was no significant interaction effect between the two factors 
+(F(2, 34)= 1.593 , p = .218 , 𝜂2p = .086).
+Perceived task load. As shown in Fig.  10, the coordi-
+nate system factor found a significant main effect on Raw 
+TLX (F(1, 17)= 15.952 , p = .001 , 𝜂2p = .484 ). The post hoc 
+pairwise comparison results indicated that display-fixed 
+occurred higher task load than the body-fixed coordinate 
+system (p < .001). Moreover, we found no significant effects 
+of positions (F(2, 34)= 2.321 , p = .114 , 𝜂2p = .120 ) and 
+interaction (F(2, 34)= 2.644 , p = .086 , 𝜂2p = .135).
+Overall preference. As shown in Fig. 11, about the coor-
+dinate systems, 66.7% of the body-fixed coordinate system 
+and 33.3% of the display-fixed coordinate system preferred. 
+As for the position, 72.2% of the bottom position, 22.2% of 
+the right, and 5.6% of the top preferred. For whole condi-
+tions, BB was 38.9%, and DB was 27.8%, which was highly 
+preferred if the notification was located at the bottom. Next, 
+BR was 22.2%, and BT and DR were preferred by one each 
+(5.6%). On the other hand, the DT condition was not chosen 
+by anyone.
+4.2.4  User behavior and comments
+The participant behavior was observed in the same way as in 
+the study 1, and proceeded with interviews were conducted. 
+During the experiment, 17 out of 18 participants noted that 
+they felt a difference in the method of notification presen-
+tation (94.4%). Regarding placements, everyone answered 
+that they felt a difference between conditions (100%). Fur -
+thermore, when asked if it was challenging to receive noti-
+fications while walking, 61.1% (11 out of 18) answered no. 
+Their behaviors and interviews were divided into three cat-
+egories: positions, coordinate systems, and additional feed-
+back. The feedback regarding the position was similar to 
+that received in study 1. However, comments regarding the 
+coordinate systems were different.
+First, regarding the position of text-type notifications, the 
+feedback was similar to the one received in study 1. Many 
+participants stated that they preferred the bottom position 
+and mentioned that the bottom position was ideal for notifi-
+cations to appear. The notification task required transitioning 
+between the background and the stimuli. The walking path 
+was simultaneously observable with the virtual notification 
+at the bottom position (P3, 4, 5). Therefore, they stated that 
+the bottom was ideal because it was easy to switch between 
+the walking route and the virtual notification. However, 
+some opined that it obscures the walking path when set at the 
+bottom position (P4). Similar to study 1, many participants 
+had negative opinions regarding the top position. There were 
+relatively more opinions regarding the right side in study 2 
+(P3,12: “I had to pay extra attention to notifications popping 
+up on the right side.”, P6: “When I tried to look to the right, 
+I felt that it required additional eye movement.”, P11: “It 
+felt like an extra artificial action was required to check the 
+notification in the right position.”, P14: “It is challenging to 
+recognize notifications or their contents when it is provided 
+on the right side.”).
+Second, through interviews and behavioral observations, 
+we discovered that the coordinate systems significantly 
+influenced this experiment. Many participants noted that 
+the body-fixed coordinate system was better for experienc-
+ing notifications than the display-fixed one (P18: “I felt that 
+there were fewer behaviors, such as decreasing speed or 
+stopping, required while using the body-fixed coordinate 
+system compared with using the display-fixed one.”). These 
+results were also observed in the behaviors of the partici-
+pants. When display-anchoring was used, most participants 
+stopped walking to understand the meaning of the notifi-
+cation. The notifications provided through the body-fixed 
+Fig. 10  Perceived task load using RTLX for text-type notifications
+Fig. 11  Overall preference for text-type notifications: a Coordinate 
+systems: display-fixed, body-fixed, b Positions: top, right, bottom, c 
+conditions: DT, DR, DB, BT, BR, BB
+
+=== PAGE 15 ===
+843Virtual Reality (2023) 27:829–848 
+1 3
+coordinate system follow smoothly until a certain threshold 
+is reached. Therefore, participants stated it was easy to iden-
+tify the content without obstructing the walking route (P3, 4, 
+5, 7, 8, 9, 15, 17). Furthermore, we confirmed that the partic-
+ipants felt that the display-fixed coordinate system interfered 
+with the walking task (P9: “The display-fixed coordinate 
+system was too distracting and it was not easy to walk.”).
+Finally, additional feedback regarding the experiment 
+was also received from participants. They felt a significant 
+difference between noticing and understanding the notifi-
+cations. They stated that it was difficult to understand the 
+notifications provided using the display-fixed coordinate 
+system because of the display shakes (P1, 4, 5: “Display-
+fixed coordinate system was so shaky that it was difficult to 
+comprehend the notifications.”, P15: “I felt that the display-
+fixed coordinate system was not stable; hence, it was dif-
+ficult to understand the content. However, if I do not need 
+to understand the content of the notification immediately, 
+it can be beneficial.”, P10, 17: “Although the display-fixed 
+notification was easy to check for notifications appearing, 
+but it was difficult to read their contents.”).
+5  Discussion
+5.1  Analysis of results
+Based on the statistical analysis, the five formulated hypoth-
+eses were verified for each study. To gain a more in-depth 
+understanding of the objective results, we also analyzed the 
+subjective feedback received through the questionnaires and 
+interviews.
+5.1.1  Effects of coordinate systems on notification 
+experience
+We verified that a display-fixed coordinate system offers 
+higher noticeability and comprehension for icon-type noti-
+fications (H1-1 and H1-2). The conclusion was derived 
+based on the quantitative results such as noticeability and 
+comprehension time, which were also supported by the sub-
+jective ratings. In the questionnaires, participants responded 
+positively to a display-fixed coordinate system than a body-
+fixed one for the following criteria: easy to notice, easy to 
+understand, and urgency. We can assume that easy to notice 
+and easy to understand are subjective measures for notice-
+ability and comprehension, respectively. The results of the 
+subjective ratings were in line with the objective results, 
+which further supports our claim. The quantitative and quali-
+tative results indicate that the display-anchoring method had 
+higher noticeability (H1-1) and comprehension (H1-2) than 
+body-anchoring for icon-type stimuli.
+The study 1 results confirmed our assumption that the 
+unstabilized display of AR HMDs had a negligible effect 
+on receiving icon-type notifications. The findings of the 
+interviews also supported this assumption. Although some 
+participants pointed out that the display-fixed coordinate 
+system causes the content to shake because the display is 
+not stabilized, they noted that recognizing icon notifications 
+was not a big deal for them. Therefore, it is deduced that the 
+icon-type notification was recognizable if it appeared within 
+the perceivable visual angles (Ishiguro and Rekimoto 2011; 
+Chua et al. 2016), despite the display shaking.
+The parameters of the notification system used for human 
+information processing were interruption, reaction, and com-
+prehension (McCrickard et al. 2003a). We speculated that 
+urgency influenced results corresponding to the reaction 
+parameter. It can be confirmed through the result in sub-
+jective rating that the display-fixed coordinate system was 
+more effective than the body-fixed for urgency. Moreover, 
+it was discovered through interviews that participants con-
+centrated on ‘reacting quickly’ when they experienced icon-
+type notifications. In other words, they focused on reacting 
+rather than comprehending the icon types. Similar to results 
+obtained in previous studies, the display-fixed coordinate 
+system was chosen for urgent notifications that required a 
+quick response (Rzayev et al. 2019, 2021). Rzayev et al. 
+(2019) discovered that the display-fixed coordinate system 
+resulted in the lowest error and highest urgency. Although 
+their setup was different from ours, the results were similar. 
+Their experiments were performed in the VR environment, 
+wherein the participants did not walk and the notification 
+types were not divided. However, our results showed that 
+the display-fixed coordinate system is appropriate for pro-
+viding urgent notifications composed of simple icons while 
+walking.
+In contrast, the notification experience regarding text-type 
+notifications drew a different conclusion. The quantitative 
+results rejected H2-1, which surmised the increased notice-
+ability of showing text notifications using the display-fixed 
+coordinate system. The coordinate systems did not signifi-
+cantly affect noticeability. We hypothesized that the display-
+fixed coordinate system would enhance the noticeability, 
+similar to study 1 (H1-1). However, from the results, we 
+speculated that the participants were not trying to find noti-
+fications quickly in the text notification tasks. Furthermore, 
+the subjective rating analysis of urgency did not yield any 
+meaningful results and supported the objective results.
+We accepted H2-2 based on the statistical analysis, which 
+hypothesized that the comprehension would be higher if the 
+body-fixed coordinate system was used. Subjective rating 
+results also supported these objective results correspond-
+ing to the hypothesis. It was possible to derive meaning-
+ful results that the body-anchoring is effective in easy to 
+understand for experiencing notifications. In the interview, 
+
+=== PAGE 16 ===
+844 Virtual Reality (2023) 27:829–848
+1 3
+several participants also noted that it required fewer addi-
+tional actions or less time to stabilize the HMD screen when 
+the body-fixed coordinate system was used. It also leads to 
+may decrease in the mental demands for understanding the 
+content. Borg et al. (2015); Fukushima et al. (2020) con-
+firmed that the reading of text is severely affected by the 
+display shaking when the user is walking. Thus, because the 
+notifications in study 2 are composed of text elements, we 
+surmised that the stability of the display has considerable 
+influenced. Moreover, using the display-anchoring increased 
+parallel processing owing to the head stabilization. From the 
+feedback of the participants, it was inferred that the attention 
+on comprehension rather than the reaction was increased for 
+the text-type notification. Consequently, it was confirmed 
+that the body-anchoring is suitable for comprehension.
+Our study showed opposing results to that obtained by 
+Rzayev et al. (2021). They argued that short text should be 
+anchored to the head when provided to users. This differ -
+ence is considered to be owing to the mobile situation used 
+in our experiments. We inferred that because our study was 
+conducted in walking scenarios, the screen shaking affected 
+the notifications, even if the text was short. Previous work 
+by Klose et al. (2019) indicated that participants preferred 
+the body-fixed coordinate system for the text presentation. 
+However, their objective measurements did not indicate that 
+there was a difference between body- and head-anchoring. 
+It is because the setup of their study was both display-fixed 
+and body-fixed coordinate systems were stabilized. Our 
+results were different from theirs in that we were satisfied 
+with the objective results. Through this, we could find the 
+advantages of body-anchoring for the understanding of the 
+text-type notifications.
+5.1.2  Effects of coordinate systems on walking experience
+H1-3, wherein we hypothesized that display-anchoring 
+would have higher walking performance, was rejected. The 
+differences between display-fixed and body-fixed coordinate 
+systems were insignificant for the walking performance fac-
+tors such as walking speed, step length, and step frequency. 
+Therefore, the icon-type notification did not affect the pri-
+mary task, regardless of the coordinate system used. Fur -
+thermore, no difference was observed between the coordi-
+nate systems in the subjective rating of walking interference. 
+Therefore, such walking interference may be linked with 
+insignificance in objective results of walking performance. 
+Furthermore, when asked whether icon notifications affected 
+walking, several participants answered no at all. In addition, 
+through their feedback, we can infer that the stimuli and the 
+walking path were so simple that there was no difference 
+could be observed in the coordinate systems.
+On the other hand, the quantitative results of walking 
+performance for text message notifications supported H2-3, 
+which stated that the walking performance would be higher 
+if the body-fixed coordinate system was used. There were 
+significant differences between display-fixed and body-fixed 
+coordinate systems regarding walking speed, step length, 
+and step frequency. In the walking interference, it was also 
+confirmed that the body-fixed coordinate system interfered 
+less with the walking tasks. We speculated that the user’s 
+attention allocation is primarily devoted to comprehension, 
+which significantly impacts the walking task provided as 
+the primary task. Furthermore, the stimulus with the body-
+fixed coordinate system changes its position when the user’s 
+body is moved. Therefore, the body-anchoring did not con-
+tinuously occlude the walking path with virtual information 
+owing to its threshold. In contrast with the head-anchoring, 
+the body-anchoring did not constantly present information. 
+Many participants commented that the body-anchoring 
+made it easy to confirm the notification and did not inter -
+fere with their route, thereby offering a positive notification 
+experience.
+5.1.3  Effects of positions
+We partially accepted H1-4, which stated that the high-
+est noticeability  and comprehension  would be obtained if 
+the icon notification was registered at the bottom position. 
+Both noticeability and comprehension were statistically 
+significant between positions. However, only noticeability  
+showed that the bottom position was the best compared to 
+the other positions. Meanwhile, we found that the top was 
+worse than the other positions for comprehension. Thus, 
+part of this hypothesis regarding comprehension time was 
+rejected. Furthermore, for the urgency, the bottom offered 
+the highest urgency compared with the other positions. We 
+inferred that the usual downward gaze direction affected the 
+effective delivery of the notifications. Additionally, previ-
+ous work has also suggested that virtual information should 
+be visualized at the bottom position. Imamov et al. ( 2020) 
+showed in their research that VR content should be put at 
+eye level or below because it makes users feel that they are 
+prompt and comfortable.
+We rejected H2-4, which hypothesized that the bottom 
+position would have the highest noticeability and compre-
+hension for the text-type presentation. A difference was 
+only observed between the bottom and the top positions for 
+noticeability and comprehension. Through this, we discov -
+ered that the bottom position had a more positive influence 
+on the notification experience than the top position. As for 
+the result of the average value, the bottom position had the 
+highest noticeability and comprehension. A significant dif-
+ference was also found between the top and bottom posi-
+tions regarding the easy to notice for text notifications. From 
+research in various fields, the direction of the natural human 
+gaze was discovered to be between 10 and 25 ◦ downwards 
+
+=== PAGE 17 ===
+845Virtual Reality (2023) 27:829–848 
+1 3
+(Mv et al. 1994; Jaschinski et al. 1999). It is also related to 
+the aspect that it was easy to receive text stimuli because 
+notification was provided slightly below the user’s gaze. 
+Therefore, it can be seen that similar results were derived 
+from the AR notifications. Furthermore, the lower position 
+showed a positive result because the distance between the 
+walking path and the virtual object was shorter than from the 
+top, which was similar to the findings of context-switching 
+studies conducted for AR visual search tasks (Imamov et al. 
+2020; Lee et al. 2020). The bottom position allows users to 
+easily switch between walking paths and virtual notification 
+contents. Furthermore, unlike the top position, the AR noti-
+fication at the bottom allows parallel processing of the real 
+world, such as the implication obtained in the text reading 
+study (Klose et al. 2019).
+We hypothesized that the bottom would have the low -
+est walking performance regardless of the notification type 
+(H1-5 and H2-5). However, H1-5 was rejected in the objec-
+tive results. Moreover, there was no difference between the 
+positions regarding walking interference. Like H1-3, we sur-
+mised that there was no significant difference among posi -
+tions owing to the simplicity of the path and the stimuli. 
+We hypothesized that the bottom position would provide the 
+worst walking experience with the real-world walking route 
+and virtual content collision. However, only one participant 
+shared this concern in the interviews.
+We also rejected the hypothesis (H2-5) that the bottom 
+position will have the lowest walking performance for text-
+type stimuli. In common, we found that the top was the worst 
+than the other positions in terms of walking speed and step 
+frequency in text notification. Through the interviews, we 
+confirmed that participants preferred the bottom position 
+when walking. Particularly, we confirmed by interviews 
+with participants, that the looking up behavior makes it dif-
+ficult for the walking experience. In both studies, following 
+results, it was confirmed that the bottom position was the 
+most preferred. However, it could not be investigated from 
+the objective results of the walking performance.
+5.2  Design implications
+Based on the results, we suggest recommendations for the 
+future design of AR notifications:
+Icon notifications should be provided using the display-
+fixed coordinate system. The findings of study 1 confirmed 
+that notifications composed of icons offer a positive user 
+experience if they are provided using the display-fixed coor-
+dinate system. Therefore, in order to understand and appro-
+priately respond to icons, we need to present them on HMDs 
+steadily using the display-anchoring method. In addition, the 
+display-anchoring method was less disruptive to the walking 
+behavior of users than expected. Consequently, if a simple 
+icon notification is provided, simultaneously performing the 
+walking and notification tasks is not challenging.
+Text notifications should be provided using the body-
+fixed coordinate system. The notifications based on text 
+messages should be placed using the body-fixed coordinate 
+system. From the results of study 2, it was observed that 
+the comprehension and walking performance were efficient 
+when that coordinate system was used for notifications. It is 
+essential to stabilize the display for notifications that require 
+the content to be understood, such as text. Therefore, it is 
+necessary to reduce the vertical shock as much as possible 
+through the body-anchoring manner to support the reception 
+and understanding of the message by the user. Moreover, to 
+perform both the notification and the walking tasks simulta-
+neously, the notification should be registered using the body-
+anchoring method. It corresponds to the case of providing 
+notifications within a threshold (e.g., we suggested 10 ◦ as a 
+threshold) that does not interfere with the notification task.
+Avoid the top position and try to provide the notification 
+at the bottom. Regarding the notification position, avoiding 
+the top position and showing the notification at the bottom 
+was beneficial in both experiments. Therefore, it is recom-
+mended to place general notifications at the bottom. Moreo-
+ver, we suggested providing notifications in different loca-
+tions depending on the notification’s level of alertness and 
+purpose. For example, in the case of an alert-type notifica-
+tion, that is time-sensitive information. In this notification, 
+this level of alertness can be high. Thus, the urgent factor 
+of the notification attribute is prioritized among the other 
+factors. Therefore, the notification should be displayed at 
+the bottom, where it can be observed immediately. In con-
+trast, providing notifications at the top allows users to check 
+that notification at their own pace without worrying about 
+the time spending. The users receive a notification through 
+intentional action such as lifting their heads. To sum up, the 
+position of a notification may be changed depending on its 
+intended purpose.
+5.3  Limitations
+There were some limitations that were not discussed in this 
+study, which we aim to explore in our future study. First, we 
+need to check the difference in the impact of the walking 
+task by adjusting the difficulty of the walking routes. When 
+complex obstacles are included, the ideal position of AR 
+notifications could be different from the current findings. 
+Second, several deliberations are required to derive general 
+design guidelines in the future study, and long-term research 
+is required to establish the general design guidelines. The 
+potential fatigue, discomfort, and adaptability that may be 
+caused by the long-term use of these recommendations 
+should be confirmed. Moreover, the results of considering 
+various notification types combinations and comparing each 
+
+=== PAGE 18 ===
+846 Virtual Reality (2023) 27:829–848
+1 3
+can also support the expandability for designing AR notifica-
+tion guidelines. Thirdly, there is a limitation that we could 
+not derive an in-depth meaning of positions from the eye 
+and head movement data. We suggest that additional data 
+should be obtained through the eye and head trackers and 
+investigated in future work. Additionally, it can be expected 
+that the correlation between the dominant eye and positions 
+can be confirmed through these data. Finally, there is still 
+room for consideration of the experimental setting. Light 
+and background were controlled as it is currently limited to 
+indoors. As we did our indoor lab experiment, we plan to 
+carry out these studies in an outdoor environment or on vari-
+ous backgrounds. Furthermore, considering a wider range 
+of room sizes would have enabled a more in-depth analysis. 
+The room size should be considered because it can affect the 
+walking behavior of users, such as walking gait and speed.
+6  Conclusion
+In this study, we investigated the effects of AR notification 
+placement determined as coordinate systems (display-fixed, 
+body-fixed) and content positions (top, right, bottom) while 
+walking. Through the user studies, we confirmed the ideal 
+placement in HMDs while walking, through display position 
+and coordinate system depending on the types of AR infor-
+mation (icon, text-types). Regarding the display position 
+factor, we found that placing a notification on the bottom of 
+the HMD screen is better regardless of the notification type. 
+However, different conclusions were drawn for each notifi-
+cation type for the coordinate system factor. The findings 
+suggest that providing icon-type notifications with a dis-
+play-fixed coordinate system was better, whereas providing 
+text-type notifications was better with a body-fixed system. 
+The findings of this study can be used to determine design 
+recommendations for implementing notification features in 
+AR HMDs. Thus, our contribution could help designers and 
+practitioners develop effective notifications on HMDs for 
+actual use in their fields.
+Funding This work was supported by Institute of Information & com-
+munications Technology Planning & Evaluation (IITP) grant funded 
+by the Korea government (MSIT) (No. 2019-0-01270, WISE AR UI/
+UX Platform Development for Smartglasses).
+Data availability Data will be made available upon request.
+Declarations 
+Ethics approval This study and all procedures were approved by the 
+Korea Advanced Institute of Science and Technology (KAIST) Insti-
+tutional Review Board (KH2021-046).
+References
+Ali H, Li H (2016) Designing a smart watch interface for a notifica-
+tion and communication system for nursing homes. In: Interna-
+tional conference on human aspects of IT for the aged population. 
+Springer, pp 401–411, https:// doi. org/ 10. 1007/ 978-3- 319- 39943-
+0_ 39
+Barnard L, Yi JS, Jacko JA, Sears A (2005) An empirical compari-
+son of use-in-motion evaluation scenarios for mobile computing 
+devices. Int J Hum Comput Stud 62(4):487–520. https:// doi. org/ 
+10. 1016/j. ijhcs. 2004. 12. 002
+Billinghurst M, Bowskill J, Dyer N, Morphett J (1998a) An evalu-
+ation of wearable information spaces. In: Proceedings. IEEE 
+1998 virtual reality annual international symposium (Cat. No. 
+98CB36180), IEEE, pp 20–27, https:// doi. org/ 10. 1109/ VRAIS. 
+1998. 658418
+Billinghurst M, Bowskill J, Jessop M, Morphett J (1998b) A wear -
+able spatial conferencing space. In: Digest of papers. Second 
+international symposium on wearable computers (Cat. No. 
+98EX215), IEEE, pp 76–83, https:// doi. org/ 10. 1109/ 10. 1109/ 
+ISWC. 1998. 729532
+Bimber O, Raskar R (2005) Spatial augmented reality: merging real 
+and virtual worlds. https:// doi. org/ 10. 1201/ b10624
+Borg O, Casanova R, Bootsma RJ (2015) Reading from a head-fixed 
+display during walking: adverse effects of gaze stabilization 
+mechanisms. PLoS ONE 10(6):e0129902. https:// doi. org/ 10.  
+1371/ journ al. pone. 01299 02
+Chaturvedi I, Bijarbooneh FH, Braud T, Hui P (2019) Peripheral 
+vision: a new killer app for smart glasses. In: Proceedings of the 
+24th international conference on intelligent user interfaces, pp 
+625–636, https:// doi. org/ 10. 1145/ 33012 75. 33022 63
+Chua SH, Perrault ST, Matthies DJ, Zhao S (2016) Positioning glass: 
+Investigating display positions of monocular optical see-through 
+head-mounted display. In: Proceedings of the fourth interna-
+tional symposium on Chinese CHI, pp 1–6, https:// doi. org/ 10.  
+1145/ 29487 08. 29487 13
+Debernardis S, Fiorentino M, Gattullo M, Monno G, Uva AE (2013) 
+Text readability in head-worn displays: color and style optimi-
+zation in video versus optical see-through devices. IEEE Trans 
+Visual Comput Graphics 20(1):125–139. https:// doi. org/ 10.  
+1109/ TVCG. 2013. 86
+Ens B, Hincapié-Ramos JD, Irani P (2014) Ethereal planes: a design 
+framework for 2d information space in 3d mixed reality environ-
+ments. In: Proceedings of the 2nd ACM symposium on spatial 
+user interaction, pp 2–12, https:// doi. org/ 10. 1145/ 26597 66.  
+26597 69
+Feiner S, MacIntyre B, Haupt M, Solomon E (1993) Windows on the 
+world: 2d windows for 3d augmented reality. In: Proceedings 
+of the 6th annual ACM symposium on User interface software 
+and technology, pp 145–155, https:// doi. org/ 10. 1145/ 168642.  
+168657
+Fukushima S, Hamada T, Hautasaari A (2020) Comparing world and 
+screen coordinate systems in optical see-through head-mounted 
+displays for text readability while walking. In: 2020 IEEE inter -
+national symposium on mixed and augmented reality (ISMAR), 
+IEEE, pp 649–658, https:// doi. org/ 10. 1109/ ISMAR 50242. 2020. 
+00093
+Gabbard JL, Mehra DG, Swan JE (2018) Effects of ar display context 
+switching and focal distance switching on human performance. 
+IEEE Trans Visual Comput Graphics 25(6):2228–2241. https:// 
+doi. org/ 10. 1109/ TVCG. 2018. 28326 33
+Genç Ç, Soomro S, Duyan Y, Ölçer S, Balcı F, Ürey H, Özcan O (2016) 
+Head mounted projection display & visual attention: Visual atten-
+tional processing of head referenced static and dynamic displays 
+while in motion and standing. In: Proceedings of the 2016 CHI 
+
+=== PAGE 19 ===
+847Virtual Reality (2023) 27:829–848 
+1 3
+conference on human factors in computing systems, pp 1538–
+1547, https:// doi. org/ 10. 1145/ 28580 36. 28584 49
+Ghosh S, Winston L, Panchal N, Kimura-Thollander P, Hotnog J, 
+Cheong D, Reyes G, Abowd GD (2018) Notifivr: exploring inter-
+ruptions and notifications in virtual reality. IEEE Trans Visual 
+Comput Graphics 24(4):1447–1456. https:// doi. org/ 10. 1109/  
+TVCG. 2018. 27936 98
+Gutwin C, Cockburn A, Coveney A (2017) Peripheral popout: The 
+influence of visual angle and stimulus intensity on popout effects. 
+In: Proceedings of the 2017 CHI conference on human factors in 
+computing systems. pp 208–219, https:// doi. org/ 10. 1145/ 30254 
+53. 30259 84
+Harding TH, Rash CE, Lang GT (2010) Perceptual and cognitive 
+effects on the use of helmet-mounted displays due to external 
+operational factors. In: Head-and helmet-mounted displays XV: 
+design and applications, International Society for Optics and Pho-
+tonics, vol 7688, p 76880C, https:// doi. org/ 10. 1117/ 12. 848931
+Hart SG (2006) Nasa-task load index (nasa-tlx); 20 years later. In: 
+Proceedings of the human factors and ergonomics society annual 
+meeting, Sage publications Sage CA: Los Angeles, CA 50:904–
+908. https:// doi. org/ 10. 1177/ 15419 31206 05000 909
+Imamov S, Monzel D, Lages WS (2020) Where to display? how inter-
+face position affects comfort and task switching time on glance-
+able interfaces. In: 2020 IEEE conference on virtual reality and 
+3D user interfaces (VR), IEEE, pp 851–858, https:// doi. org/ 10. 
+1109/ VR462 66. 2020. 00110
+Iqbal ST, Bailey BP (2010) Oasis: a framework for linking notification 
+delivery to the perceptual structure of goal-directed tasks. ACM 
+Trans Comput Hum Interact 17(4):1–28. https:// doi. org/ 10. 1145/ 
+18798 31. 18798 33
+Ishiguro Y, Rekimoto J (2011) Peripheral vision annotation: noninter-
+ference information presentation method for mobile augmented 
+reality. In: Proceedings of the 2nd augmented human international 
+conference, pp 1–5, https:// doi. org/ 10. 1145/ 19598 26. 19598 34
+Jaschinski W, Heuer H, Kylian H (1999) A procedure to determine 
+the individually comfortable position of visual displays relative 
+to the eyes. Ergonomics 42(4):535–549. https:// doi. org/ 10. 1080/ 
+00140 13991 85450
+Klose EM, Mack NA, Hegenberg J, Schmidt L (2019) Text presentation 
+for augmented reality applications in dual-task situations. In: 2019 
+IEEE conference on virtual reality and 3D user interfaces (VR), 
+IEEE, pp 636–644, https:// doi. org/ 10. 1109/ VR. 2019. 87979 92
+Komatsubara A (2008) Human error. Maruzen 2:3
+Kruijff E, Swan JE, Feiner S (2010) Perceptual issues in augmented 
+reality revisited. In: 2010 IEEE international symposium on mixed 
+and augmented reality, IEEE, pp 3–12, https:// doi. org/ 10. 1109/ 
+ISMAR. 2010. 56435 30
+Kruijff E, Orlosky J, Kishishita N, Trepkowski C, Kiyokawa K (2018) 
+The influence of label design on search performance and notice-
+ability in wide field of view augmented reality displays. IEEE 
+Trans Visual Comput Graphics 25(9):2821–2837. https:// doi. org/ 
+10. 1109/ TVCG. 2018. 28547 37
+Kushlev K, Proulx J, Dunn EW (2016) “silence your phones” smart-
+phone notifications increase inattention and hyperactivity symp-
+toms. In: Proceedings of the 2016 CHI conference on human fac-
+tors in computing systems, pp 1011–1020, https:// doi. org/ 10. 1145/ 
+28580 36. 28583 59
+Lages W, Bowman D (2019) Adjustable adaptation for spatial aug-
+mented reality workspaces. In: Symposium on spatial user interac-
+tion, pp 1–2, https:// doi. org/ 10. 1145/ 33572 51. 33587 55
+Lee H, Bang S, Woo W (2020) Effects of background complexity 
+and viewing distance on an ar visual search task. In: 2020 IEEE 
+International symposium on mixed and augmented reality adjunct 
+(ISMAR-Adjunct), IEEE, pp 189–194, https:// doi. org/ 10. 1109/ 
+ISMAR- Adjun ct516 15. 2020. 00057
+Lindlbauer D, Feit AM, Hilliges O (2019) Context-aware online adap-
+tation of mixed reality interfaces. In: Proceedings of the 32nd 
+annual ACM symposium on user interface software and technol-
+ogy, pp 147–160, https:// doi. org/ 10. 1145/ 33321 65. 33479 45
+Lucero A, Vetek A (2014) Notifeye: using interactive glasses to deal 
+with notifications while walking in public. In: Proceedings of the 
+11th conference on advances in computer entertainment technol-
+ogy, pp 1–10, https:// doi. org/ 10. 1145/ 26638 06. 26638 24
+MagicLeap (2020) Head-locked content - unity. https:// devel oper. magic 
+leap. com/ en- us/ learn/ guides/ head- locked- conte nt- tutor ial- unity, 
+Accessed on 16, April, 2020
+Mairena A, Gutwin C, Cockburn A (2019) Peripheral notifications 
+in large displays: effects of feature combination and task inter -
+ference. In: Proceedings of the 2019 CHI conference on human 
+factors in computing systems, pp 1–12, https:// doi. org/ 10. 1145/ 
+32906 05. 33008 70
+Matsuura Y, Terada T, Aoki T, Sonoda S, Isoyama N, Tsukamoto M 
+(2019) Readability and legibility of fonts considering shakiness 
+of head mounted displays. In: Proceedings of the 23rd interna-
+tional symposium on wearable computers, pp 150–159, https://  
+doi. org/ 10. 1145/ 33411 63. 33477 48
+McCrickard DS, Chewar CM, Somervell JP, Ndiwalana A (2003) A 
+model for notification systems evaluation-assessing user goals 
+for multitasking activity. ACM Trans Comput Hum Interact 
+10(4):312–338. https:// doi. org/ 10. 1145/ 966930. 966933
+McCrickard DS, Czerwinski M, Bartram L (2003) Introduction: 
+design and evaluation of notification user interfaces. Int J Hum 
+Comput Stud 58(5):509–514. https:// doi. org/ 10. 1016/ S1071-  
+5819(03) 00025-9
+Mehrotra A, Pejovic V, Vermeulen J, Hendley R, Musolesi M (2016) 
+My phone and me: understanding people’s receptivity to mobile 
+notifications. In: Proceedings of the 2016 CHI conference on 
+human factors in computing systems, pp 1021–1032, https:// doi. 
+org/ 10. 1145/ 28580 36. 28585 66
+Mv M, Av B, Krueger H, Miège C (1994) Direction of gaze and com-
+fort: discovering the relation for the ergonomic optimization of 
+visual tasks. Ophthalmic Physiol Opt 14(4):393–399. https://  
+doi. org/ 10. 1016/ 0275- 5408(94) 90166-X
+Microsoft (2019a) Coordinate systems: mixed reality. https:// docs.  
+micro soft. com/ en- us/ windo ws/ mixed- reali ty/ design/ coord inate- 
+syste ms, Accessed 24, Feb, 2019
+Microsoft (2019b) Typography - mixed reality. https://  docs. micro 
+soft. com/ en- us/ windo ws/ mixed- reali ty/ design/ typog raphy, 
+Accessed 03, Jun, 2019
+Microsoft (2020) Comfort - mixed reality. https:// docs. micro soft.  
+com/ en- us/ windo ws/ mixed- reali ty/ design/ comfo rt, Accessed 
+25, Jun, 2020
+Mustonen T, Berg M, Kaistinen J, Kawai T, Häkkinen J (2013) 
+Visual task performance using a monocular see-through head-
+mounted display (hmd) while walking. J Exp Psychol Appl 
+19(4):333. https:// doi. org/ 10. 1037/ a0034 635
+Öberg T, Karsznia A, Öberg K (1993) Basic gait parameters: refer -
+ence data for normal subjects, 10–79 years of age. J Rehabil 
+Res Dev 30:210
+Panero J, Zelnik M (1979) Human dimension & interior space: a 
+source book of design reference standards. Watson-Guptill, 
+New York
+Patterson R, Winterbottom MD, Pierce BJ (2006) Perceptual issues in 
+the use of head-mounted visual displays. Hum Factors 48(3):555–
+573. https:// doi. org/ 10. 1518/ 00187 20067 78606 877
+Pielot M, Church K, De Oliveira R (2014) An in-situ study of mobile 
+phone notifications. In: Proceedings of the 16th international con-
+ference on human-computer interaction with mobile devices & 
+services, pp 233–242, https:// doi. org/ 10. 1145/ 26283 63. 26283 64
+
+=== PAGE 20 ===
+848 Virtual Reality (2023) 27:829–848
+1 3
+Pielot M, Vradi A, Park S (2018) Dismissed! a detailed exploration of 
+how mobile phone users handle push notifications. In: Proceed-
+ings of the 20th international conference on human-computer 
+interaction with mobile devices and services, pp 1–11, https:// 
+doi. org/ 10. 1145/ 32294 34. 32294 45
+Ren D, Goldschwendt T, Chang Y, Höllerer T (2016) Evaluating wide-
+field-of-view augmented reality with mixed reality simulation. In: 
+2016 IEEE virtual reality (VR), IEEE, pp 93–102, https:// doi. org/ 
+10. 1109/ VR. 2016. 75046 92
+Rzayev R, Woźniak PW, Dingler T, Henze N (2018) Reading on smart 
+glasses: the effect of text position, presentation type and walking. 
+In: Proceedings of the 2018 CHI conference on human factors 
+in computing systems, pp 1–9, https:// doi. org/ 10. 1145/ 31735 74. 
+31736 19
+Rzayev R, Mayer S, Krauter C, Henze N (2019) Notification in vr: The 
+effect of notification placement, task and environment. In: Pro-
+ceedings of the annual symposium on computer-human interaction 
+in play, pp 199–211, https:// doi. org/ 10. 1145/ 33113 50. 33471 90
+Rzayev R, Korbely S, Maul M, Schark A, Schwind V, Henze N (2020) 
+Effects of position and alignment of notifications on ar glasses 
+during social interaction. In: Proceedings of the 11th Nordic con-
+ference on human-computer interaction: shaping experiences, 
+Shaping Society, pp 1–11, https:// doi. org/ 10. 1145/ 34192 49. 34200 
+95
+Rzayev R, Ugnivenko P, Graf S, Schwind V, Henze N (2021) Reading 
+in vr: The effect of text presentation type and location. In: Pro-
+ceedings of the 2021 CHI conference on human factors in comput-
+ing systems, pp 1–10, https:// doi. org/ 10. 1145/ 34117 64. 34456 06
+Schildbach B, Rukzio E (2010) Investigating selection and reading 
+performance on a mobile phone while walking. In: Proceedings of 
+the 12th international conference on Human computer interaction 
+with mobile devices and services, pp 93–102, https:// doi. org/ 10. 
+1145/ 18516 00. 18516 19
+Tanaka K, Kishino Y, Miyamae M, Terada T, Nishio S (2008) An infor-
+mation layout method for an optical see-through head mounted 
+display focusing on the viewability. In: 2008 7th IEEE/ACM inter-
+national symposium on mixed and augmented reality, IEEE, pp 
+139–142, https:// doi. org/ 10. 1109/ ISMAR. 2008. 46373 40
+Uchimura M, Kitazawa S (2013) Cancelling prism adaptation by a 
+shift of background: a novel utility of allocentric coordinates for 
+extracting motor errors. J Neurosci 33(17):7595–7602. https:// doi. 
+org/ 10. 1523/ JNEUR OSCI. 5702- 12. 2013
+Uchimura M, Nakano T, Morito Y, Ando H, Kitazawa S (2015) Auto-
+matic representation of a visual stimulus relative to a background 
+in the right precuneus. Eur J Neurosci 42(1):1651–1659. https://  
+doi. org/ 10. 1111/ ejn. 12935
+Vadas K, Lyons KM, Ashbrook D, Yi JS, Starner T, Jacko JA (2006) 
+Reading on the go: An evaluation of three mobile display tech-
+nologies. Tech. rep., Georgia Institute of Technology, https:// hdl. 
+handle. net/ 1853/ 13112
+Weber D, Mayer S, Voit A, Ventura Fierro R, Henze N (2016) Design 
+guidelines for notifications on smart tvs. In: Proceedings of the 
+ACM international conference on interactive experiences for TV 
+and online video, pp 13–24, https:// doi. org/ 10. 1145/ 29322 06. 
+29322 12
+Wobbrock JO, Findlater L, Gergle D, Higgins JJ (2011) The aligned 
+rank transform for nonparametric factorial analyses using only 
+anova procedures. In: Proceedings of the SIGCHI conference on 
+human factors in computing systems, pp 143–146, https:// doi. org/ 
+10. 1145/ 19789 42. 19789 63
+Xiao R, Benko H (2016) Augmenting the field-of-view of head-
+mounted displays with sparse peripheral displays. In: Proceedings 
+of the 2016 CHI conference on human factors in computing sys-
+tems, pp 1221–1232, https:// doi. org/ 10. 1145/ 28580 36. 28582 12
+Zenner A, Speicher M, Klingner S, Degraen D, Daiber F, Krüger A 
+(2018) Immersive notification framework: adaptive & plausible 
+notifications in virtual reality. In: Extended abstracts of the 2018 
+chi conference on human factors in computing systems, pp 1–6, 
+https:// doi. org/ 10. 1145/ 31704 27. 31885 05
+Zhao X, Go K, Kashiwagi K, Toyoura M, Mao X, Fujishiro I (2019) 
+Computational alleviation of homonymous visual field defect 
+with ost-hmd: The effect of size and position of overlaid overview 
+window. In: 2019 International conference on cyberworlds (CW), 
+IEEE, pp 175–182, https:// doi. org/ 10. 1109/ CW. 2019. 00036
+Publisher's Note Springer Nature remains neutral with regard to 
+jurisdictional claims in published maps and institutional affiliations.
+Springer Nature or its licensor holds exclusive rights to this article under 
+a publishing agreement with the author(s) or other rightsholder(s); 
+author self-archiving of the accepted manuscript version of this article 
+is solely governed by the terms of such publishing agreement and 
+applicable law.

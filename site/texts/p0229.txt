@@ -1,0 +1,1031 @@
+
+=== PAGE 1 ===
+Ontology-based mobile augmented reality in cultural
+heritage sites: information modeling and user study
+Hayun Kim 1 & T amás Matuszka2 & Jea-In Kim 1 &
+Jungwha Kim 1 & Woontack Woo1
+Received: 1 February 2017 / Revised: 3 May 2017 / Accepted: 22 May 2017 /
+Published online: 9 June 2017
+# Springer Science+Business Media New Y ork 2017
+Abstract Augmented reality (AR) has received much attention in the cultural heritage domain
+as an interactive medium for requesting and accessing information regarding heritage sites. In
+this study, we developed a mobile AR system based on Semantic Web technology to provide
+contextual information about cultural heritage sites. Most location-based AR systems are
+designed to present simple information about a point of interest (POI), but the proposed
+system offers information related to various aspects of cultural heritage, both tangible and
+intangible, linked to the POI. This is achieved via an information modeling framework where a
+cultural heritage ontology is used to aggregate heterogeneous data and semantically connect
+them with each other. We extracted cultural heritage data from five web databases and modeled
+contextual information for a target heritage site (Injeongjeon Hall and its vicinity in
+Changdeokgung Palace in South Korea) using the selected ontology. We then implemented
+a mobile AR application and conducted a user study to assess the learning and engagement
+impacts of the proposed system. We found that the application provides an agreeable user
+experience in terms of its affective, cognitive, and operative features. The results of our
+analysis showed that specific usage patterns were significant with regard to learning outcomes.
+Multimed Tools Appl (2017) 76:26001–26029
+DOI 10.1007/s11042-017-4868-6
+* Hayun Kim
+hayunkim@kaist.ac.kr
+Tamás Matuszka
+tomintt@inf.elte.hu
+Jea-In Kim
+jeainkim86@kaist.ac.kr
+Jungwha Kim
+jungwhakim@kaist.ac.kr
+Woontack Woo
+wwoo@kaist.ac.kr
+1 Graduate School of Culture Technology, KAIST, Daejeon, Republic of Korea
+2 Department of Information Systems, Eötvös Loránd University, Budapest, Hungary
+
+=== PAGE 2 ===
+Finally, we explored how the study ’s key findings can provide practical design guidance for
+system designers to enhance mobile AR information systems for heritage sites, and to show
+system designers how to support particular usage patterns in order to accommodate specific
+user experiences better.
+Keywords Augmented reality. Contextual information. Cultural heritage. Heritage site.
+Mobile application. Ontology
+1 Introduction
+The earliest applications of augmented reality (AR) to heritage sites focused on reproducing
+and conveying the past history of these sites. These systems naturally and spontaneously
+restored buildings and people using three-dimensional (3D) models to allow users to experi-
+ence the sites via mediated reality [ 26]. However, in recent years, AR has received increasing
+attention as an interactive medium that allows users to search for information in a realistic 3D
+space. Mobile AR applications such as Layar1 and Wikitude2 implement the Bwhat you see is
+what you search ^ paradigm through localization and computer vision technology to allow
+users to request and access information about a specific location [ 20]. Thus, users can readily
+acquire various types of information about a point of interest (POI) when they visit a cultural
+heritage site. Moreover, with this method, users can discover new facts about various elements
+of cultural heritage and learn relevant knowledge. However, a problem with this approach is
+that the information and contents of a system are typically pre-selected by a developer and they
+are drawn from an isolated and simple database [ 28]. Therefore, it is impossible for a user to
+find additional information to satisfy their particular interests or preferences, or to select only
+desired items. In addition, it is impossible to reuse the data because the information contents
+and database are built only for a unique application.
+In this study, we aimed to combine AR with the Semantic Web to overcome the limitations
+described above. An AR system based on Semantic Web technology can support the location-
+dependent exploration and visualization of vast amounts of linked open data [ 33]. Users can
+search for cultural heritage information on their own via the internet at a site through AR and
+extend their search by using interconnected databases. This system has the advantages that the
+existing data contents are reused, it is possible to search for information through the intercon-
+nections, and the databases accessed by the system can continue to expand. However, the
+majority of AR systems that have been combined with the Semantic Web act as simple
+information providers. By contrast, cultural heritage information services should support a
+massive amount of information and data exploration as well as helping users to interpret
+various elements of cultural heritage [ 3].
+The International Council on Monuments and Sites suggested that interpretations and
+presentations for cultural heritage sites should explore the significance of these sites in
+multi-faceted historical, political, spiritual, and artistic contexts [ 9]. In the present study, the
+contextual information for a cultural site is defined as the tangible and intangible cultural
+heritage entities surrounding a heritage site and their connections with each other. For example,
+1 www.layar.com
+2 www.wikitude.com
+26002 Multimed Tools Appl (2017) 76:26001–26029
+
+=== PAGE 3 ===
+we can gain an extensive contextual understanding of a royal palace by knowing who used to
+live there, the historical events that occurred there, and the relics used to decorate objects.
+Therefore, a cultural heritage information system should provide data by integrating various
+aspects of cultural heritage entities and help users to understand these entities better based on
+their contextual information. V arious studies conducted in the cultural heritage domain have
+focused on the application of cultural heritage ontologies in Semantic Web platforms in order
+to help users to explore information based on contextual relationships. However, there have
+been few cultural heritage ontology applications in ubiquitous mobile computing. Thus, it is
+necessary to study the possible utilization of a cultural heritage ontology to provide contextual
+information through a mobile AR system, thereby helping users to interpret elements of
+cultural heritages better.
+Based on a previous study [ 23] that proposed an application of AR to explore contextual
+information about cultural heritage sites, we developed an information modeling framework
+for mobile AR systems and we conducted a user study to identify the specific consumption
+patterns related to the information and contents in the system. To assess the proposed
+approach, we considered a cultural heritage site called Injeongjeon Hall and its vicinity in
+Changdeokgung Palace, Seoul (South Korea). Given particular POIs in Injeongjeon Hall and
+its vicinity, our system can provide various cultural heritage resources to users. These users can
+browse information, such as the person who created the POI and the events that occurred at the
+location, as separate entities organized according to themes and relationships. This information
+originates from heterogeneous web databases, which contain large virtual collections of
+cultural heritage resources that are modeled so they are contextually interconnected with each
+other via the information modeling framework by using a cultural heritage ontology. This
+approach enriches the simple information available for a POI by providing information related
+to various aspects of cultural heritage, both tangible and intangible (e.g., events, persons, and
+artifacts), which are linked to the POI. We also studied the learning and engagement impacts of
+our system to determine whether specific usage patterns might affect the usability and learning
+experience for users. The results of this study could help to guide the design of in situ mobile
+AR systems for providing information related to heritage sites.
+The remainder of this paper is organized as follows. We describe related research in
+Section 2 and our information modeling framework is presented in Section 3. In Section 4,
+we explain the system design for the implemented AR mobile application. In Section 5,w e
+present a user study of Injeongjeon Hall and its vicinity in Changdeokgung Palace. Finally, we
+discuss the results of the user study in Section 6 and present our conclusions in Section 7.
+2 Related work
+2.1 Mobile AR applications for heritage sites
+In general, archaeological sites employ system s to restore and visualize historic scenes over
+ancient ruins by using AR technology. These systems augment a virtual object in the real world
+via real-time image rendering based on the user’s camera position and orientation. For example,
+ARCHEOGUIDE [16] is a mobile AR guide system for Olympia, a Greek archaeological site.
+When tourists are exploring Olympia, this syst em projects restored monuments and artifacts
+(e.g., the stadium and ancient Greek Olympicathletes) in 3D through the AR interface. The AR
+system proposed by Papagiannakis et al. [ 30] targets the heritage site of Pompeii, where it
+Multimed Tools Appl (2017) 76:26001–26029 26003
+
+=== PAGE 4 ===
+provides an AR story by restoring life in ancient Pompeii as represented in frescoes. This system
+reinforces reality with scenarios based on 3D simulations by using video-see-through HMD.
+These systems provide a realistic immersion experience to users, and they help tourists to
+understand and enjoy the historical heritage better and in greater depth. However, these systems
+focus on the augmentation of 3D models rath er than using AR as a medium for delivering
+information. Previous studies have not developed methods for collecting information and
+providing various contents by using AR technology, which was the main objective of this study.
+In addition, AR applications have targeted large areas such as cities. For example,
+CityViewAR [24] provides geographic information about the buildings and historical sites in
+Christchurch, New Zealand, which was destroyed by an earthquake. This system provides
+various geo-located contents for different scenes including two-dimensional (2D) maps, 3D
+building augmentation, and panoramas. When a user selects a POI by choosing one of the
+scenes, a text description, images, and panoramic picture of the POI are provided to the user.
+Moreover, AntarcticAR [ 25] provides an augmented virtual tour of Antarctica in the back-
+ground of the user ’s current environment, where it offers a navigation experience through 2D
+map and AR scenes. These AR scenes are produced by overlaying virtual Antarctica on the
+camera’s input image. Furthermore, a user can watch contents (e.g., text description, image,
+panorama, and video) about a POI, which is indicated by a virtual flag, in a story window.
+These geo-based AR applications provide information and diverse contents about POIs. Thus,
+users can have a greatly enriched experience of a site because they can easily access
+information about the site. However, these applications are limited because users cannot access
+more information than the limit set by the application as its contents are pre-determined and
+stored in a simple isolated database.
+2.2 AR systems combined with Semantic Web technologies
+Several studies have evaluated how to apply the Semantic Web to mobile systems in order to
+overcome the disadvantages of a closed database. Becker et al. [8] developed DBpedia Mobile,
+which is a location-based linked data browser that displays locations close to a mobile device
+based on geographic data obtained from the dataset in DBpedia. A user can explore background
+information about a location and extend the search to other interconnected datasets. Aart et al.
+[1] introduced the Mobile Cultural Heritage Guide to facilitate location-aware semantic search
+based on GPS positioning, where a user can access localized information on their mobile device
+about the current environment, events, artworks, or people, which is enriched using linked open
+data sources. A number of linked open data sources are used as well as various general sources
+from the cultural heritage domain and several Dutch cultural institutions. Matuszka et al. [ 29]
+proposed Alive Cemeteries, which is a mobile guide system that combines AR with the
+Semantic Web. This application targets a graveyard in Budapest and recognizes a specific
+grave in the input image by identifying the location of the user and the site viewed by the
+camera through an embedded sensor in their mobile device. This system augments information
+about graves by submitting a SP ARQL query to a knowledge database, which was established
+using data from various websites, and by exploring more data about graves through intercon-
+nected DBpedia. V ert et al. [34] proposed a mobile AR web application called LOD4AR, which
+uses and displays linked open data. An API connects three open datasets through a linked data
+integration framework as well as extracting data from storage and delivering it to a mobile AR
+browser. LOD4AR provides information, geographic data, and museum information about
+Timisoara, Romania via DBpedia, LinkedGeoData, and Data.Gov.ro, respectively, which are
+26004 Multimed Tools Appl (2017) 76:26001–26029
+
+=== PAGE 5 ===
+independent datasets. It can also subdivide POI selections by using submenus, such as museum,
+shopping, and food submenus.
+Studies that combined AR with the Semantic Web have shown that it is possible to access
+large amounts of data on the web easily and rapidly, even in outdoor situations. If users lack
+prior knowledge of a place, they can access information and perform additional searches via
+AR. In previous studies, the accessibility of information was enhanced on mobile devices, but
+these studies did not consider providing users with information to interpret cultural heritage,
+which was the objective of the present study. Thus, previous studies simply provided more data
+by expanding connections among databases instead of connecting databases by considering the
+contextual relationships among aspects of cultural heritage, which is clearly a weakness.
+2.3 Application of ontologies to support the interpretation of cultural heritage
+Cultural heritage data are interconnected by many extremely complex relationships [ 19].
+Therefore, it is necessary to employ a data model that can integrate, mediate, and exchange
+different types of cultural heritage data according to the cultural heritage context. The
+International Council of Museums proposed CIDOC CRM [ 17], which is a specialized
+ontology for the cultural heritage domain that considers the characteristics of tangible and
+intangible cultural heritage. CIDOC CRM allows conceptual connections to be made between
+tangible heritage (e.g., paintings and buildings) and intangible heritage (e.g., a historical event
+and a historical figure). CIDOC CRM is a simple conceptual reference model. Europeana
+developed the Europeana Data Model (EDM) [ 18] for integrating cultural heritage data and
+web resources in a practical manner. EDM was prepared by adding necessary elements that are
+required to integrate data and resources based on their interoperability with other data models
+(e.g., Dublin Core and SKOS) and ontologies, as well as CIDOC CRM. Data from more than
+3000 cultural heritage institutes are integrated and more than 50 million collections are
+provided through the Europeana portal. 3 In South Korea, the Korea Cultural Heritage Data
+Model (KCHDM) standard [ 14] was developed to aggregate heterogeneous cultural heritage
+data based on the context of cultural heritage. The KCHDM ontology was developed by
+considering the characteristics of South Korean cultural heritage datasets, where it provides
+contextual information as text-based descriptions rather than descriptive metadata. Therefore,
+although it was prepared by referencing CIDOC CRM, the data in KCHDM model elements
+such as classes and properties, which were developed based on the frequently used sentence
+patterns in the descriptions of Korean cultural heritage.
+Studies have been conducted in cultural heritage domains by applying ontologies to cultural
+heritage platforms in order to help users to interpret cultural heritage. Many institutions have
+established a semantic version platform using CIDOC CRM. Thus, the British Museum
+complemented the search function of Collection Online [12], which provides museum collec-
+tions and related data via the web, with a Semantic Web version of the database. Users can
+search the relationships among collections and subdivide the search results according to the
+meaning of a relationship by using cultural heritage contextual data (e.g., location, time, and
+subject) as well as metadata (e.g., type and quality). Moreover, the CLARO System [ 11]
+allows users to explore ancient Greek and Roman artworks via semantic connections among
+collections in major museums and university research institutes. In particular, it marks the sites
+3 www.europeana.eu
+Multimed Tools Appl (2017) 76:26001–26029 26005
+
+=== PAGE 6 ===
+of identified collections on a map in order to show the collections of entire institutions
+according to the temporal and spatial context. The Arches Project [ 5] is a web- and
+geospatial-based information system, which was developed to establish and manage an
+immovable cultural heritage inventory. This system helps users to explore cultural heritage
+linked by archaeological and architectural perspectives via maps. Te Papa Collections Online
+[13] is the web database of Te Papa, the Museum of New Zealand, and it provides information
+about over 500 thousand collections. It provides data about collections as well as the people,
+locations, and themes associated with the collections. These web databases connect cultural
+heritage data by utilizing a cultural heritage ontology and they allow users to explore data
+based on contextual relationships. Moreover, they aim to reuse data extensively by using a
+semantic framework to establish connections with data from other institutes.
+3 Information modeling framework
+In this section, we provide an overview of the information modeling framework. The frame-
+work supports the creation of an information model, which provides a sharable, stable, and
+organized structure for information in the cultural heritage context for mobile AR systems. The
+information model is a representation of concepts and relationships that specify the data
+semantics for a chosen cultural heritage site. The framework exploits a cultural heritage
+ontology for three reasons: i) to integrate heterogeneous cultural heritage information seman-
+tically, ii) to model information based on the inference rules specified with an ontology, and iii)
+to export all semantic information as machine-readable documents in the OWL format.
+3.1 Selecting a cultural heritage ontology and data sources
+KCHDM is the ontology standard for aggregating heterogeneous contextual heritage data
+provided by South Korean cultural institutions. CIDOC CRM and EDM create contextual data
+as descriptive metadata, whereas KCHDM uses the contextual data in text-based descriptions
+as entities rather than employing descriptive metadata. Kim et al. [ 21] proposed the use of
+KCHDM but noted that KCHDM is hindered by a lack of insufficient metadata and contextual
+information provided as informal data. As shown in Fig. 1, the schema (e.g., name, type, and
+age) does not describe cultural heritage information sufficiently well because it only provides
+simple and broad concept metadata. Contextual information including related cultural heritage
+data and their relationships is embedded in the text-based description. Therefore, KCHDM
+extracts contextual information from descriptions and utilizes it as instances and properties in
+order to link cultural heritage information contextually.
+KCHDM comprises 59 classes and 78 properties. The five superclasses are Bactor,^
+Bevent,^ Bobject,^ Btime-span,^ and Bplace,^ which represent the context of cultural heritage
+according to Bwho, when, where, what, and how^ [21]. A property refers to CIDOC CRM by
+considering sentence patterns that are used frequently in descriptions. For example, the term
+Bdecorates^ is used frequently to describe ruins, so it is generated as a property. KCHDM is
+meaningful because it extracts contextual information, which is lacking in domestic cultural
+heritage institutions, from descriptions. Therefore, it can use the contextual information related
+to cultural heritage as an entity instead of informal data. Moreover, it is easy to generate a triple
+form suitable for Korean cultural heritage because it creates properties by analyzing the
+sentence patterns in Korean. Therefore, we selected KCHDM as the ontology for our
+26006 Multimed Tools Appl (2017) 76:26001–26029
+
+=== PAGE 7 ===
+application in order to overcome the deficiencies of Korean cultural heritage data and to
+facilitate the contextual integration of data. Moreover, we selected BCultural Heritage Admin-
+istration of Korea, 4^ BMuseum Portal of Korea, 5^ BEncyclopedia of Korean Culture, 6^
+BNational Palace Museum of Korea, 7^ and BCulture Content8^ as the target web databases
+for integration. Instances for use in the superclasses of KCHDM could be created and their
+associated contents acquired with these five databases. The Cultural Heritage Administration
+of Korea provides information about ruins (place or object), which are the main POIs. The
+BMuseum Portal of Korea ^ and BNational Palace Museum of Korea ^ offer collection infor-
+mation (object). The BEncyclopedia of Korean Culture ^ provides information about historic
+events (event) and people (actor).BCulture Content^ provides various types of digital contents.
+Our method can deliver contents associated with each cultural heritage item because it
+integrates databases that deal with tangible and intangible cultural heritage.
+3.2 Selecting a heritage site and POIs
+Changdeokgung Palace is a UNESCO World Heritage Site and it is the best preserved among
+the remaining palaces built during the Joseon Dynasty. Moreover, this is the palace where the
+4 www.cha.go.kr
+5 www.emuseum.go.kr
+6 encykorea.aks.ac.kr
+7 www.gogung.gokr
+8 www.culturecontent.com
+Fig. 1 Example of cultural heritage data provided by a South Korean cultural institution
+Multimed Tools Appl (2017) 76:26001–26029 26007
+
+=== PAGE 8 ===
+kings lived for the longest period. Due to its symbolic importance, Changdeokgung Palace is
+one of the most interesting cultural heritage sites and it attracts many tourists. We selected
+Changdeokgung Palace to develop a mobile AR application because it is associated with
+various types of cultural heritage due to its long history and it was possible to provide diverse
+and rich information using established databases. Changdeokgung Palace is a large place and a
+distance of approximately 2.1 km must be covered to see the buildings in the palace, excluding
+the back garden. The objective of the present study was to provide contextual cultural heritage
+information about POIs in Changdeokgung Palace. Therefore, we focused on three POIs in
+Injeongjeon and its vicinity in the information design process. Injeongjeon and its vicinity
+comprises Injeongjeon Hall, Jojeong (inner garden), Injeongmun gate, and Oehanenggak
+(outer garden). Injeongjeon is the throne hall in Changdeokgung Palace where important
+national rituals (e.g., assemblies and receiving foreign envoys) occurred. There is an assembly
+yard in front of this hall and the yard contains Pumgyeseok rank stones indicating the rank
+degrees for officials. Civil and military officials were arranged according to these rank stones.
+The gate of Injeongjeon Hall, Injeongmun gate, is located at the end of the yard and
+Oehanenggak is located outside Injeongmun gate. We selected Injeongmun gate (Fig. 2a),
+Pumgyeseok rank stones (Fig.2b), and Injeongjeon Hall (Fig.2c) as POIs after considering the
+ease of camera tracking, which is required for AR.
+3.3 Applying the cultural heritage ontology to information modeling
+Three cultural heritage experts worked collaboratively in the contextual information modeling
+process. Cultural heritage items with possible relationships with each POI were extracted from
+the search results for POIs (keyword-based search) in the five selected web databases. Contextual
+data were manually extracted from the descriptions of each cultural heritage item. This method
+had limitations because it required manual data extraction and information modeling, and thus
+the scope of the information was restricted to cultural heritage items associated directly with a
+POI. However, cultural heritage items related to events associated with the POIs were included
+because the event class contains a wide range of contextual information. Using KCHDM, it is
+possible to create an abstract, formal representation of cultural heritage entities associated with a
+POI, including their properties. However, a knowledge base established with KCHDM only
+includes the relationships among conceptual entities that indicate cultural heritage features and
+not the multimedia contents that express them. Therefore, information modeling must include a
+process for connecting web resources (e.g., text, image, and video resources) to cultural heritage
+entities. Furthermore, if we want to deliver information to users via a mobile interface, it is
+necessary to modify the relationships between thecultural heritage entities, which are modeled in
+Fig. 2 Images of the three POIs considered in this study: ( a) Injeongmun gate, ( b) Pumgyeseok Rank stones,
+and (c)I n j e o n g j e o nH a l l
+26008 Multimed Tools Appl (2017) 76:26001–26029
+
+=== PAGE 9 ===
+the first stage. This is because KCHDM is optimized for aggregating cultural heritage data and
+not for their representation. Therefore, it is necessary to incorporate a stage for modeling
+information by considering the user experience. Information about the three POIs at Injeongjeon
+Hall and in its vicinity was modeled in the first, second, and third stages.
+3.3.1 First stage: aggregation of cultural heritage entities
+We only used six classes (i.e., actor, event, object, time-span, place, and activity) among the 59
+classes in KCHDM because we required a simple and intuitive user interface for mobile
+applications. The top five classes proposed by KCHDM are actor, event, object, time-span, and
+place. Although activity is a sub-class of event, this sub-class represents the human action of
+creating during the history of an object. We added this to distinguish it from an event, which
+indicates a historical event. For example, Bthe Rebellion of Yi in-Jwa^ c o u l db ea ni n s t a n c eo f
+an Bevent^ as a historic event, whereas Bthe production of Injeongjeon^ is an instance of an
+Bactivity^ because it is a human action in the history of Injeongjeon, where these instances
+could include production, modification, and destruction. The activity class in KCHDM was
+used because a POI can connect with an actor, a time-span, or a place via an activity. Instances
+corresponding to the classes and properties of KCHDM were extracted from the descriptions
+of cultural heritage items associated with a POI. For example, if the sentence: BThere is a
+folding screen called BIrworobongdo^ in Injeongjeon Hall …,^ was found in the Cultural
+Heritage Administration of Korea’s description of BInjeongjeon Hall,^ then Irworobongdo and
+Injeongjeon Hall were instances in the object and place classes, respectively. The property
+connecting two instances was designed as Bhas current location (currently holds). ^ The
+knowledge graph of Injeongjeon Hall was obtained after the first modeling stage (Fig. 3)t o
+Fig. 3 Knowledge graph for Injeongjeon Hall
+Multimed Tools Appl (2017) 76:26001–26029 26009
+
+=== PAGE 10 ===
+represent the history of Injeongjeon Hall and various associated artifacts. This graph also
+provides information about people who participated in ritual events, the times of these events,
+and artifacts depicting these events held in Injeongjeon Hall.
+3.3.2 Second stage: linking with web resources
+The knowledge base established in the first stage is a type of dictionary comprising cultural
+heritage entities and their relationships, where it shows the cultural heritage features associated
+with POIs by class and the inference rules for extending them. However, this knowledge base
+does not contain multimedia contents representing cultural heritage items. For example, the
+cultural heritage entity BInjeongjeon Hall ^ has various contents such as Bpictures of
+Injeongjeon Hall ^ and Btext explaining Injeongjeon Hall. ^ These contents are ultimately
+provided to users by the proposed system. Therefore, in the next stage, we linked four types
+of contents (i.e., text, audio, image, and video contents) to a cultural heritage entity. All of the
+contents used in the second stage were created from web resources published in the five
+selected cultural heritage web databases. For example, Injeongjeon Hall has one text-based
+explanation, nine images, four videos, and one type of audio content in the Cultural Heritage
+Administration of Korea, and one text-based explanation and three images in the Encyclopedia
+of Korean Culture. The Bhas description^ and Bhas representation^ properties were added by
+referring to EDM in order to link these web resources. The Bhas description^ property was
+used to link text-based descriptions of a cultural heritage item, while the Bhas representation^
+property was utilized to connect multimedia contents such as images and videos. Multiple
+databases could provide cultural heritage contents, so each web resource had a Bhas reference
+site^ showing the source web database. For example, both the Cultural Heritage Administra-
+tion of Korea and the Encyclopedia of Korean Culture provide descriptions of Injeongjeon
+Hall, so we provided the source web database for each text separately. Moreover, all of the
+contents contained the appropriate uniform resource locator (URL) to allow the mobile AR
+system to load the content using the Bhas URL ^ property. Figure 4 shows an example of
+linking web resources to a cultural heritage entity.
+3.3.3 Third stage: user-centered information modeling
+KCHDM is an ontology for integrating heterogeneous cultural heritage data. Therefore, it is
+designed to integrate as many cultural her itage concept entities as possible through
+Bproperties.^ However, in mobile AR applications, multimedia contents showing cultural
+heritage entities such as text and images are delivered to users. Thus, the model information
+obtained after completing the first and second stages contained several cultural heritage entities
+with no contents. Mobile AR applications provide users with cultural heritage contents based
+on the relationships among cultural heritage items, which are designed according to KCHDM.
+Thus, in some cases, users had to access cultural heritage entities that provided no contents
+simply to access information about other cultural heritage items. In addition, due to the nature
+of cultural heritage items, one entity could be an instance in the object class and place class at
+the same time, thereby providing the same content consecutively. Therefore, we redesigned the
+information so users could access it without unnecessary steps or duplicated contents.
+Object-centric and event-centric approaches KCHDM provides both object-centric and
+event-centric approaches for connecting cultural heritage data with a POI. The object-centric
+26010 Multimed Tools Appl (2017) 76:26001–26029
+
+=== PAGE 11 ===
+approach describes the information for a POI via direct links with various cultural heritage
+items. By contrast, the event-centric approach describes a POI by characterizing the various
+events related to a POI. For example, Injeongjeon Hall can be linked directly to
+BDaemokjang,^ a chief carpenter, by the object-centric approach. However, the event-centric
+approach will link a POI to many cultural heritage items such as BDaemokjang^ and BKing
+Taejong,^ who participated in the construction of Injeongjeon Hall, and theByear 1405,^ when
+Injeongjeon Hall was built, via BProduction of Injeongjeon Hall,^ which is an instance in the
+activity class. Thus, the event-centric approach can create a richer network among cultural
+heritage entities than the object-centric approach by representing the events that make up a
+POI’s history [ 21]. However, the Bproduction of Injeongjeon Hall^ does not have web
+resources, although BDaemokjang^ and BTaejong^ have texts and images. Instances in the
+activity class, which indicate the actions of people, lack web resources to represent them
+because unlike historical events, cultural heritage databases do not treat the history of an
+artifact, such as the production, destruction, and modification of Injeongjeon Hall, as cultural
+heritage entities. Therefore, with the system obtained from the first and second information
+modeling stages, users must access the Bproduction of Injeongjeon Hall^ to see the contents of
+BDaemokjang^ and BTaejong^ in the mobile AR system. The Bproduction of Injeongjeon
+Hall^ had no content so this was an unnecessary step for users. Therefore, the information was
+redesigned by using the object-centric approach to directly connect a POI with cultural heritage
+items but without accessing instances in the activity class.BDaemokjang^ and BTaejong^ were
+previously linked to the Bproduction of Injeongjeon Hall^ as Bhad participant,^ but they were
+given direct relationships with Injeongjeon Hall, a POI, via Bwas produced by ^ and Bwas
+produced by an order from ^ properties after being redesigned using the object-centric ap-
+proach. As shown in Fig. 5, in the third modeling stage, we modified the information so all the
+cultural heritage items connected to instances in the activity class were linked directly to POIs.
+Fig. 4 Example illustrating the linking of resources to Injeongjeon Hall
+Multimed Tools Appl (2017) 76:26001–26029 26011
+
+=== PAGE 12 ===
+However, the event-centric approach was not used only for the activity class. In some cases, a
+POI and a cultural heritage item were connected by focusing on historic events such as
+Btaepyeongyeon,^ which is an instance in the event class. The information for these cases
+was not changed from the event-centric approach to the object-centric approach because web
+resources existed representing historical events. In particular, figures depicting ritual ceremo-
+nies held in Injeongjeon Hall described these events as well as Injeongjeon Hall. Therefore,
+BPainting of Taepyeongyeon,^ BFolding screen of Jodaebi Sasun Chinggyeong Jinhado,^ and
+BFolding screen of Wangseja Tangang Jinhado ^ are cultural heritage items that could be
+accessed using the object- and event-centric approaches.
+Instances in the time-span class Instances in the time-span class represent a specific year,
+month, day, or period, but no web resources describe them. However, a representation of
+conceptual time can help users to understand cultural heritage items over time. In the first
+modeling stage, time-span instances were connected only to instances in the event and activity
+classes instead of POIs. Thus, if a user wants to see the time-span associated with a POI in a
+mobile application, they must access instances in the event or activity classes and they cannot
+view cultural heritage items over time. Therefore, the information was redesigned so users
+could see the time-span via a direction connection with a POI as well as an event. Similar to
+instances in the time class, instances without contents in the activity class were linked to a POI
+via time instances because activity is a subclass of the time-span class.
+Instances in the place class Instances in the place class were determined by referring to the
+locations of immobile objects such as buildings, cities, mountains, and rivers. Injeongmun gate
+and Injeongjeon Hall in Changdeokgung Palace are instances of the object class as artifacts,
+Fig. 5 Final knowledge graph for Injeongjeon Hall
+26012 Multimed Tools Appl (2017) 76:26001–26029
+
+=== PAGE 13 ===
+and instances of the Place class as buildings representing a place. However, these instances
+could have different uniform resource identifiers (URI)s as cultural heritage entities, but the
+contents provided to users were the same. For example, the object Injeongjeon Hall is located
+in the place Injeongjeon Hall and the place Injeongjeon Hall is a part of Changdeokgung
+Palace. Thus, when contents were provided with the relationships as the results from the first
+modeling stage, users had to view the same contents for Injeongjeon Hall even if they were
+considered as an instance of an object or an instance of a place. Therefore, when the contents
+showing a POI and those indicating the place of the POI were identical, the cultural heritage
+items connected via place instances were given a direct link with a POI.
+Information design results Figure 5 shows an example of the Injeongjeon knowledge
+graph for the final information model. Compared with the first knowledge graph, the connec-
+tion orders are different for activity and time-span. BDaemokjang^ and BKing Teajong^ are
+linked directly to the POI by the object-centric approach. BEojwa, the king’s chair,^ BPainting
+of Irworobongdo, ^ and BChangdeokgung Palace^ are linked directly to the POI because
+BInjeongjeon Hall,^ a place instance, is excluded. An additional path is added in the event
+class, which connects the POI to an event through the time-span. In addition to the POI
+BInjeongjeon Hall,^ the POIs BPumgueseok rank stones ^ and BInjeongmun Gate^ have the
+same information design results.
+Table 1 shows the final number of instances and contents for each POI. Place has
+fewer instances compared with the results obt ained after the first modeling stage because
+instances providing duplicated information with POIs were deleted. There are more time-
+spans because instances connected directly to POIs were added. The total contents
+increased or decreased according to the number of mapped contents in the deleted and
+added instances.
+4S y s t e md e s i g n
+Figure 6 shows the overall schematic system for our mobile AR application to illustrate the
+composition of the proposed system. Moreover, this figure shows the process for delivering
+contextual heritage information from web databases to a mobile device.
+Tab le 1 Number of instances and contents for each POI
+Injeongmun Gate Pumgueseok Rank stones Injeongjeon Hall
+Total number of instances 25 10 30
+Object 12 6 11
+Actor 6 1 7
+Event 2 0 4
+Place 2 2 1
+Time-span 3 1 7
+Total number of contents 83 61 96
+Videos 4 4 4
+Images 50 38 58
+Audios 6 5 6
+Text pages 23 14 28
+Multimed Tools Appl (2017) 76:26001–26029 26013
+
+=== PAGE 14 ===
+– Cultural heritage knowledge base: A domain expert models the cultural heritage
+information using an ontology editor by following the information modeling framework.
+The established knowledge is then exported and stored in a repository in OWL format.
+The results are used as the cultural heritage knowledge base.
+– AR engine: The AR engine tracks the registered POI and the relative position of the user’s
+camera in real time by using video captured by the camera as a mobile device input. The AR
+engine estimates the pose of the user’s camera in real time with respect to a local coordinate
+system generated from a pre-registered 2D image of the POI. A virtual object created using
+the same coordinate system augments the scene according to the pose of the camera. In
+particular, the engine can distinguish various POIs according to the local coordinate system
+so it can provide virtual icons permitting access to other types of information for each POI.
+The URI registered in each virtual icon brings up the specific information corresponding to
+the POI. The URI for each POI acts as a trigger for loading data.
+– Semantic query engine: The semantic query engine queries the knowledge base about
+the relationships among cultural heritage entities according to user commands issued via
+the AR viewer. For example, if the engine is queried regarding artifacts depicting
+BInjeongmun Gate, ^ the knowledge base will provide the user with results such as
+BFolding screen of Jodaebi Sasun Shinggyeong Jinhado.^ However, the knowledge base
+only contains the conceptual relationships among cultural heritage entities and not the
+Fig. 6 Overall system architecture
+26014 Multimed Tools Appl (2017) 76:26001–26029
+
+=== PAGE 15 ===
+actual contents regarding these entities. Therefore, a data loader must load the multimedia
+content published in web databases by using the URLs of the web resources related to a
+cultural heritage entity of interest based on the query results.
+– User interface: Figure 7 shows the design of the user interface. The mobile AR
+application begins with a camera video as the input. When a user captures a POI using
+the camera on their mobile device, a virtual finger icon is shown on the screen over the
+POI (Fig. 7a). When the user touches the icon, a detailed view of the POI is overlaid on
+the input camera image with a translucent background. The detailed view provides the
+user with four types of content (i.e., text description, image, audio, and video) to explain
+the POI. The user can view lists of text pages, images, and video thumbnails (Fig. 7b).
+The user can access a text page from various sources by touching a tab showing the name
+of the corresponding cultural heritage web database, as well as enlarging the images or
+playing the videos by touching the thumbnails. Audio can be played using the speaker-
+Fig. 7 U interface design: (a)A Rv i e w ,(b) detailed content view for a POI, ( c) list view, ( d) preview, and (e)
+detailed content view for items related to a cultural heritage item
+Multimed Tools Appl (2017) 76:26001–26029 26015
+
+=== PAGE 16 ===
+shaped icon at the top of the screen. There are five themes that the user can select on the
+right-hand side of the screen: related object, event, actor, place and time span. The user
+can filter the cultural heritage items associated with a POI by selecting a specific theme
+(class) and relationship (property). First, when the user selects a specific theme, all of the
+relationships that connect cultural heritage items corresponding to the theme to the POI
+are shown as a list. If the user selects a specific relationship, all of the cultural heritage
+items associated with the POI via that relationship will appear in the list (Fig. 7c).
+Therefore, a user may subdivide cultural heritage items linked by the same theme
+according to their relationships. When a user selects a specific cultural heritage item, an
+item preview box is shown above the list (Fig. 7d). This preview depicts the selected
+cultural heritage item, with a short description and a representative thumbnail image. If the
+user touches the arrow-shaped icon next to the preview box, the detailed view screen
+appears for the related cultural heritage item. This detailed view presents various types of
+content to explain the associated cultural heritage item in the same manner as the detailed
+view for the POI (Fig. 7e).
+– Implementation: The application was developed using the Google Android operating
+system, and it can run on smartphones and tablet PCs operating Android 5.0 and higher.
+The overall system was implemented using Unity 3D,9 and Vuforia10 was used for the AR
+engine. The cultural heritage knowledge base was established manually using the ontol-
+ogy editor Protégé. 11 Furthermore, SPARQL querie s were performed using the
+doNetRDF12 library in Unity 3D as the semantic engine.
+5 User study
+To evaluate the design of the mobile AR application, we conducted two user studies. First, we
+evaluated our information model in a laboratory environment. Based on the results, we then
+conducted a formal on-site user study.
+5.1 Preliminary survey: information evaluation
+After designed and constructing the information that could be provided by the application, we
+proceeded with the content evaluation. The goal was to determine whether the information was
+representative of the organized knowledge acquired in the defined scope. We presented the
+mobile AR application to participants (N = 21) in a laboratory. We asked them to use the
+application for 30 min and to then answer an evaluation questionnaire.
+The survey questionnaire was adopted from a previously developed ontology content
+evaluation approach [4], which comprises questionnaires based on three different dimensions:
+competency questions, information quality, and educational objectives taxonomy. We only
+9 unity3d.com
+10 www.vuforia.com
+11 protege.stanford.edu
+12 dontnetrdf.org
+26016 Multimed Tools Appl (2017) 76:26001–26029
+
+=== PAGE 17 ===
+used the set of information quality questions (IQQ) to evaluate the ontology content in the
+information quality dimension. The IQQ comprises 36 questions, each of which is answered
+using a five-point Likert scale (1 = do not agree; 5 = agree), and the questions are grouped into
+nine categories: proper volume, credibility, completeness, correctness, interpretation, objectiv-
+ity, updating, relevance, and understanding.
+According to the results, all the categories had satisfactory reliability (Cronbach’s α >0 . 7 ) .
+The weighted mean of the values assigned by participants on the five-point scale in response to
+the IQQ was 3.98. Figure 8 shows that above average ratings were obtained for all categories
+(proper volume: 3.46; credibility: 4.62; completeness: 3.66; correctness: 4.33; interpretation:
+3.51; objectivity: 4.52; updating: 3.86; relevance: 4.17; understanding: 3.83). These results
+indicate that the information system could retrieve knowledge that was relevant to POIs and
+present it an appropriate manner according to the categories assessed.
+5.2 Experimental environment and participants
+A formal experiment was conducted in Injeongjeon Hall and its vicinity in Changdeokgung
+Palace over an area covering approximately 5500 square meters. The three POIs included in
+the application, i.e., Injeongmun Gate, the Pumgyeseok rank stones, and Injeongjeon Hall, are
+located in the area where the user study occurred. As shown in Fig.9, Injeongjeon Hall is 50 m
+from Injeongmun Gate, and the Pumgyeseok rank stones are located between Injeongjeon Hall
+and Injeongmun Gate. The study was conducted over five days (from February 26 to March 2,
+Fig. 8 Results obtained for the information quality questions (Likert scale: 1–5; error bars: ± standard error)
+Multimed Tools Appl (2017) 76:26001–26029 26017
+
+=== PAGE 18 ===
+2016) from around lunch time until approximately 5 pm each day. We used two Samsung
+Galaxy S5 devices with a screen size of 5.1 in. in the experiment.
+The mobile AR application is intended for the general public and it was not designed with
+any specific population or user group in mind. Therefore, we recruited participants via an
+online recruitment system and compensated each of them with a gift voucher worth USD $10.
+The participants comprised 14 males (46.7%) and 16 females (53.3%) (mean age = 26.9 years,
+standard deviation (SD) = 4.79, age range = 19 –39 years). Among the participants, 18 (60%)
+had visited Changdeokgung Palace more than once before, whereas 20 (40%) visited the
+palace for the first time on the day when they participated in the experiment. Twenty-four
+participants (80%) had little or no prior knowledge of Injeongjeon Hall and its vicinity. None
+of the participants had used a guide application at a heritage site before, and only five (16.7%)
+of the participants had used an AR application.
+5.3 Experimental design
+The session started with a brief introduction and instructions about how to use the application.
+Next, the participants were free to explore Injeongjeon Hall and its vicinity using the
+application. The study finished with a questionnaire to obtain demographic data as well as
+responses to personal context questions and the Usability and Learning Outcomes Question-
+naire (ULOQ) [7]. Furthermore, we recorded the mobile device screens to collect usage data
+(e.g., usage duration, and selection of themes and items). The goal of the user study was to
+assess the learning and engagement impacts of the application. In particular, we wanted to
+determine whether specific usage patterns might affect the usability and learning experience
+for users. Therefore, the relationships between the ULOQ results and actual usage behavior
+(e.g., time spent accessing media content and the number of cultural heritage items browsed by
+the user) were investigated in a series of multiple linear regression analyses.
+5.4 Experimental results
+5.4.1 ULOQ
+The ULOQ was developed to evaluate a system for the preservation and presentation of
+cultural heritage. The ULOQ focuses on both the ease of use and ease of learning because
+Fig. 9 Experimental environment: (a) map of Injeongjeon Hall and its vicinity, and ( b) a participant operating
+the application
+26018 Multimed Tools Appl (2017) 76:26001–26029
+
+=== PAGE 19 ===
+these traits are interlinked. The ULOQ comprises 12 questions, which are answered using a
+five-point Likert scale (1 = strongly disagree; 5 = strongly agree), and the questions are
+grouped into three subscales: affective– operating the system should be interesting, enjoyable,
+and fun; cognitive – the system should be educational, and new knowledge should be gained
+through its use; and operative – it should be easy to learn how to operate the system and it
+should not pose technical problems [ 7]. Figure 10 shows that the application provided an
+agreeable and acceptable user experience, with above average ratings for all subscales. For the
+affective aspect, the mean value was 3.79 (SD = 0.95). As shown in Fig. 11, 23.75%, 42.75%,
+and 21.25% of the participants Bstrongly agreed, ^ Bagreed,^ and Bneither agreed nor
+disagreed,^ respectively, with the affective statements, whereas 12% of the participants
+Bdisagreed^ with these statements. For the cognitive aspect, the mean value was 4.12
+(SD = 0.86), which was the highest score among the three subscales. Among the participants,
+76% Bstrongly agreed^ or Bagreed^ with the cognitive statements, whereas 20.25% Bneither
+agreed nor disagreed^ and only 3.75% Bdisagreed.^ These results suggest that the application
+is educational and that new knowledge is gained through its use. For the operative aspect, the
+mean value was 3.51 (SD = 1.20), but some strong disagreement requires further discussion.
+Among the participants, 24%, 32.25%, and 21.5% Bstrongly agreed,^ Bagreed,^ and Bneither
+agreed nor disagreed,^ respectively, with the operative statements, whereas 16.75% and 6.25%
+Bdisagreed^ and Bstrongly disagreed,^ respectively.
+5.4.2 Regression analysis results
+We examined how the usage characteristics of the application were related to the ULOQ
+results via multiple regression analyses. The results of these analyses can provide guidance for
+Fig. 10 Results obtained with the Usability and Learning Outcomes Questionnaire (Likert scale: 1–5, error bars:
+± standard error)
+Multimed Tools Appl (2017) 76:26001–26029 26019
+
+=== PAGE 20 ===
+the design of mobile AR information systems for use at heritage sites. Designers could use this
+guidance to better support particular usage patterns and boost specific usability and learning
+experiences. The three subscale scores were treated as the dependent variables, where the score
+for each subscale was the mean of all ratings for that subscale. The usage characteristics were
+treated as the independent variables and they were classified into three types: demographics,
+personal context, and usage behavior. The values of these variables were measured by
+analyzing the survey results and screen recordings. The independent variables are described
+as follows.
+– Demographics: We used two variables related to demographics: age and gender. Gender is
+a categorical variable so we represented it using a single dummy variable in the regression
+model (men = 0 and women = 1).
+Personal context: We employed the following four variables to represent the personal
+context: number of past visits to Changdeokgung Palace (VisitingCount), prior knowledge
+of Injeongjeon Hall and its vicinity (PriorKnowledge), number of past uses of mobile guides at
+heritage sites (MobileGuideUse), and number of past uses of mobile AR applications
+(ARappUse). All the personal context variables were measured using a five-point Likert scale.
+– Usage behavior: The variables used to describe usage behavior were extracted by
+analyzing the screen recordings: total number of cultural heritage items browsed
+(CHitemTotalCnt); amount of time spent accessing media related to videos, images, audio,
+and text (TimeSpentVideo, TimeSpentImage, TimeSpentAudio, TimeSpentText); and
+total number of steps in the information exploration process (InformationDepth).
+Next, we explain in detail how we measured the information depth. The depth of an
+instance of information is defined as the distance of that instance from the POI. Cultural
+heritage items related directly to the POI are located at the first level of information depth.
+Cultural heritage items related to the cultural heritage items that are also related directly to the
+POI correspond to the second level of information depth [ 23]. At both levels of information
+depth, there are two information viewing steps: the preview and detailed content view.
+Therefore, there are four steps in total in the information exploration process. We were obliged
+Fig. 11 Average percentage degree of agreement for each item
+26020 Multimed Tools Appl (2017) 76:26001–26029
+
+=== PAGE 21 ===
+to analyze the results for selections of Brelated event^ cases because only the Brelated event^
+theme extended to the second information depth level in our information model. Our usage
+analysis elucidated the usage behavior of the participants. Table2 presents descriptive statistics
+based on the results of our survey and screen recording analysis for the personal contexts and
+usage behavior of the study participants. We quantified various types of usage behavior based
+on the analysis of the screen recordings. The average number of cultural heritage items that the
+participants browsed was 27.1. The participants spent 56.6% of their time watching videos
+(mean = 182.7 s), 29% of their time (mean = 94.7 s) reading on-screen text, 7.9% of their time
+viewing images (mean = 25.6 s), and 6.2% (mean = 20.1 s) of their time listening to audio. In
+addition, the average number of steps required by the participants to complete the information
+exploration process was 2.53.
+Several multiple linear regressions were conducted and Table 2 shows the results. Among
+the dependent variables, only the cognitive subscale had significant relationships with some of
+the independent variables (the overall model was significant:p < 0.1, R2 = 0.506). Among the
+demographic variables, gender was negatively correlated with the cognitive subscale, which
+indicates that men tended to gain more new knowledge using the application than women.
+Two personal context variables, i.e., prior knowledge and past AR application use, also had
+significant relationships with the cognitive subscale. Prior knowledge was positively correlated
+with the cognitive subscale, which indicates that users with prior knowledge of the location
+tended to gain more understanding of cultural heritage items by using the application com-
+pared with those who had no prior knowledge. However, past AR application use was
+negatively correlated with the cognitive subscale. In terms of text and media content usage,
+the amounts of time spent accessing video and images were positively associated with the
+cognitive subscale, whereas the amount of time spent accessing text was negatively associated
+with the cognitive subscale. This implies that video and image contents helped the users to
+learn about the location, whereas text had a negative impact on learning. In addition,
+information depth was positively correlated with the cognitive subscale, which indicates that
+those who explored the information provided more deeply by using the application could
+broaden their knowledge and acquire more new information compared with those who did not.
+Tab le 2 Multiple regression analysis results
+Statistics Standardized Beta
+Mean SD Affective Cognitive Operative
+Age 26.9 4.79 −0.433 −2.96 −2.34
+Gender 0.533 0.057 −1.22 −5.63† −2.31
+VisitingCount 1.62 0.67 −0.443 −0.146 −1.67
+PriorKnowledge 1.76 0.77 1.96 4.49 † 4.04
+MobileGuideUse 1.00 0 −0.479 −0.512 −0.779
+ARappUse 1.57 1.25 −1.16 −6.20† −3.38
+CHitemTotalCnt 27.1 6.76 0.468 −0.200 0.221
+TimeSpentVideo 182.7 116.8 2.49 9.54* 4.87
+TimeSpentImage 25.6 22.2 0.040 1.97 † 0.185
+TimeSpentAudio 20.1 37.6 −0.744 −2.76 −2.24
+TimeSpentText 94.7 53.1 −1.13 −6.43* −2.98
+InformationDepth 2.53 1.13 0.894 3.59 † 2.48
+† p <0 . 1 ,* p < 0.05
+Multimed Tools Appl (2017) 76:26001–26029 26021
+
+=== PAGE 22 ===
+5.4.3 Other findings
+We extracted the usage duration by analyzing the screen recordings. The usage duration was
+regarded as a measure of how users explored the interface, and accessed and engaged with
+content [27]. The questionnaire provided a subjective measure of engagement, so we inves-
+tigated the usage duration as an objective measure [ 24].
+The total usage duration ranged between a minimum of 751 s and a maximum of
+1676 s (mean = 1061.09, SD = 254.25). At Injeongmun gate, the usage duration was
+between 110 and 550 s (mean = 317.00, SD = 130.57); in the inner courtyard with the
+Pumgyeseok rank stones, it was between 55 and 420 s (mean = 227.47, SD = 100.96);
+and in Injeongjeon hall, it was between 164 and 500 s (mean = 310.13, SD = 108.64). As
+described in Section 3, each POI had different numbers of associated cultural heritage
+items and multimedia contents. We calculated the correlations between the usage dura-
+tion and the information quantities represented by the numbers of cultural heritage items
+and multimedia content items. The numbers of cultural heritage items and multimedia
+content items had weak positive relationships with the usage duration (number of cultural
+heritage items: p < 0.1, r = 0.284; number of multimedia content items: p < 0.05,
+r = 0.313). However, the interpolation lines in the scatter diagrams (Fig. 12)s h o w e d
+that above a certain number, the positive correlations tended to transform into weak
+negative correlations, which indicates that the participants did not attempt to find more
+information after the amount of information exceeded a certain level.
+The analysis of the screen recordings also provided data regarding losses during the
+exploration process, which indicated the user ’s in-depth engagement with the informa-
+tion. The application provided four exploration steps where each step offered deeper
+information content, but the number of people who completed all four steps was only
+eight (26.7%) among the 30 who selected the Brelated event^ theme. In addition, in terms
+of the frequency of browsing during each step, the first step received the most attention,
+i.e., the initial exploration of the information about cultural heritage items related to the
+POI. Although steps 2 and 2 ′ offered more detailed content, 20% (N = 6) of the
+participants left after each of these steps, thereby questioning whether the visitors
+actually understood the contents of the application. In terms of the number of people
+who left the exhibit, most people left (N = 10, 33.3%) before moving on to the second
+information depth level (before step 3) (Fig. 13).
+Fig. 12 Scatter diagrams showing the information quantity versus the usage duration
+26022 Multimed Tools Appl (2017) 76:26001–26029
+
+=== PAGE 23 ===
+6 Discussion
+We conclude that the mobile AR application developed to provide contextual information
+delivered an agreeable and acceptable user experience, where operating the application was
+interesting and easy to learn. In addition, the application could help users to broaden their
+knowledge and acquire new information about a heritage site. In this section, we summarize the
+results of our analysis and we explain the practicaldesign implications based on the key findings.
+– Dealing with information overload:The results of our screen recording analysis showed
+that users tended to exit the application when the information provided exceeded a certain
+amount. We found that the usage duration increased as the quantity of information (e.g., the
+number of cultural heritage items and multimedia content items) increased until it reached a
+certain amount. However, when the information provided exceeded a certain amount, the
+usage duration decreased slightly. Understanding this phenomenon could be important for
+helping users to deal with information overload. A potential method for mitigating this
+problem could involve implementing a computational mechanism for recommending
+specific relevant items from various cultural heritage items. For example, it may be
+possible to recommend items and content based on the weighted opinions of the social
+media community [ 6] or former users. In addition, using graphic representations of
+information in terms of bubble sizes, colors, and numeric pop-ups [ 10] could help users
+Fig. 13 Frequency of accessing each step in the exploration process
+Multimed Tools Appl (2017) 76:26001–26029 26023
+
+=== PAGE 24 ===
+to navigate large amounts of information. Furthermore, the results of the regression
+analysis indicated that viewing videos and images had a positive relationship with the
+cognitive subscale, whereas reading text had a negative relationship. Presenting videos and
+images before text when users explore the application might help to mitigate cognitive
+overload in users.
+– Promoting the exploration of deeper information: According to the user study, most
+of the participants left the exploration process before entering the second information
+depth level. In the exit interviews, several participants stated that they did not want
+information at a greater depth and that they lost interest when information was not
+related directly to the POI. However, the regression analysis results indicated that the
+number of steps completed in the information exploration process was positively
+related to the cognitive subscale. This finding indicates that those who explored the
+information more deeply tended to gain more new knowledge by using the application
+compared with those who did not. Therefo re, to prevent user di gression, system
+designers should carefully consider methods for inducing users to explore information
+more deeply. Attractive elements such as a narrative or gamification may encourage
+users to explore deeper information. For i nstance, providing narrative stories to
+connect cultural heritage items that depict an event and other events before and after
+the event in a historical context [ 2] could encourage users to explore information more
+deeply. In addition, offering missions and rewards in the form of gamification [ 35]
+could be introduced to induce users to seek deeper information.
+– Presenting information according to the personal context:Our analysis results showed
+that some demographic and personal context variables were significantly related to the
+cognitive subscale. For example, users who had prior knowledge of the location tended to
+gain more understanding of the cultural heritage items by using the application compared
+with the users who did not. Moreover, our exit interviews showed that the preferred
+themes and media content differed according to the users’ personal interests. For instance,
+related object was the preferred theme for 11 users, whereas 10 users stated that related
+event was their preferred theme. In addition, 13 users explained that videos improved their
+understanding, whereas four users considered that text was easier to understand rapidly.
+Therefore, consideration of the personal context and preferences should be supported in
+order to enhance user interest. The possible methods for presenting information according
+to the personal context could include providing items and content that match a user ’s
+knowledge level or visiting style [ 15]. Furthermore, adapting the cultural heritage infor-
+mation provided according to a user’s profile and personal constraints (e.g., time, budget,
+and health) [32] could also encourage personal interest.
+– Facilitating outdoor operation and exploration: Our regression analysis results indi-
+cated that past AR application use had a negative relationship with the cognitive
+subscale. In the exit interviews, some participants noted that the application required
+AR navigation in a similar manner to that provided in traditional mobile AR guide
+systems. Moreover, 12 participants suggested that the interface could be made much
+easier for outdoor use. One participant mentioned that the methods for information
+provision should be more concise and simpler because the application is for outdoor
+use. In addition, we found that the participants wanted to access desired information
+immediately via the object-centric approach, rather than using the time-consuming
+event-centric approach. Therefore, an easy and intuitive method of operation is needed
+to facilitate outdoor operation and exploration. In addition, specific AR guidance to
+26024 Multimed Tools Appl (2017) 76:26001–26029
+
+=== PAGE 25 ===
+the POIs or related artifacts at the site (e.g ., an Ihwamun or cherry-blossom-shaped
+decoration on the roof of the Injeongmun gate POI) could be helpful for facilitating
+the observation and exploration of a heritage site.
+7 Conclusion
+In this study, we developed a mobile AR application to provide contextual information about
+cultural heritage sites. The AR application provides information related to various cultural
+heritage items, both tangible and intangible, linked to the POIs. The user can browse for
+information such as the person who created the POI and events that occurred at that location as
+separate items, which is accomplished by using a cultural heritage ontology that aggregates
+heterogeneous data and reorganizes information in terms of themes and relationships. In the
+case of Injeongjeon Hall and its vicinity in Changdeokgung Palace, we extracted data from
+five South Korean cultural web databases and modeled contextual information using the Korea
+Cultural Heritage Data Model. The information modeling framework comprises three phases:
+aggregating the cultural heritage items, linking web resources, and user-centered information
+modeling. We also implemented a mobile AR application and conducted user studies to
+evaluate the information model and application design. The results obtained using the ques-
+tionnaire indicated that the application was acceptable in terms of affective, cognitive, and
+operative aspects. In addition, we found that specific usage patterns were significantly related
+to the learning experiences of users, where the patterns of video, image, and text usage, and
+information depth were significantly correlated with the cognitive subscale in the ULOQ.
+Finally, our results provide useful guidance for the design of mobile AR information systems
+that can be employed at heritage sites in several respects: dealing with information overload,
+promoting the exploration of deeper information, presenting information according to personal
+context, and facilitating outdoor operation and exploration. This study had the following
+limitations. First, the data extraction and ontology editing processes were performed manually.
+These tasks required interpretation by a domain expert, but this approach is not sufficient for
+handling vast amounts of cultural heritage data. Second, the scope of the implementation was
+limited to three POIs at one heritage site. Thus, it will be necessary to extend the application
+developed in this study to other heritage sites with more POIs to allow wider applications.
+Finally, the user study included only a small number of participants. Conducting a user study
+with more participants will help to generalize the results obtained in this research. To extend
+the knowledge base, it will be necessary to fill in the instances and the properties of the data
+model with actual information from all available heritage resources. We plan to extend this
+study in the future by using a semi-automatic processing module to obtain approximate
+correlations between cultural heritage entities in order to support the work of domain experts.
+This module is based on a previously proposed semantic pattern analysis and correlation
+generation technique [ 22]. To provide more highly curated and personalized information, it
+will also be necessary to integrate a personal context ontology with the cultural heritage
+ontology. In addition, we intend to improve the AR system by integrating an outdoor tracking
+module (as proposed by [ 31]) and AR guidance.
+Acknowledgments This research is supported by Ministry of Culture, Sports and Tourism(MCST) and Korea
+Creative Content Agency(KOCCA) in the Culture Technology(CT) Research & Development Program 2014.
+Multimed Tools Appl (2017) 76:26001–26029 26025
+
+=== PAGE 26 ===
+References
+1. Aart CV , Wielinga B, Hage WR V (2010) Mobile cultural heritage guide: location-aware semantic search.
+Knowledge Engineering and Management by the Masses Lecture Notes in Computer Science:257 –271.
+doi:10.1007/978-3-642-16438-5_18
+2. Akker CVD, Oomen J, Jacobs G, Legêne S, Erp MV , Aroyo L, Segers R, Meij L VD, Ossenbruggen JV ,
+Schreiber G, Wielinga B (2011) Digital hermeneutics. Proceedings of the 3rd International web science
+Conference on - WebSci '11. doi:10.1145/2527031.2527039
+3. Akker CVD, Nuland A V , Meij LVD, Erp MV , Legêne S, Aroyo L, Schreiber G (2013) From information
+delivery to interpretation support. Proceedings of the 5th annual ACM web science Conference on - WebSci
+’13. doi:10.1145/2464464.2464491
+4. Almeida MB (2009) A proposal to evaluate ontology content. Appl Ontol 4(3 –4):245–365
+5. Arches Project. http://archesproject.org/. Accessed 1 Feb 2017
+6. Balduini M, Celino I, Dell ’Aglio D, V alle ED, Huang Y , Lee T, Kim S-H, Tresp V (2012) BOTT ARI: an
+augmented reality mobile application to deliver personalized and location-based recommendations by
+continuous analysis of social media streams. Web Semant Sci Serv Agents World Wide Web 16:33 –41.
+doi:10.1016/j.websem.2012.06.004
+7. Barak M, Herscoviz O, Kaberman Z, Dori YJ (2009) MOSAICA: a web-2.0 based system for the
+preservation and presentation of cultural heritage. Comput Educ 53:841 –852. doi: 10.1016/j.
+compedu.2009.05.004
+8. Becker C, Bizer C (2008) DBpedia mobile-a location-aware semantic web client. Proceedings of the
+semantic web challenge, pp 13-16
+9. Boeuf PL, Doerr M, Ore CE, Stead S (2008) ICOMOS charter for the interpretation and presentation of
+cultural heritage sites. Int J Cult Prop 15:377. doi: 10.1017/s0940739108080417
+10. Chianese A, Marulli F, Piccialli F, Benedusi P , Jung JE (2017) An associative engines based approach
+supporting collaborative analytics in the internet of cultural things. Futur Gener Comput Syst 66:187–198.
+doi:10.1016/j.future.2016.04.015
+11. clarosnet.org - CLAROS: The world of art on the semantic web. http://clarosnet.org/. Accessed 1 Feb 2017
+12. Collection Online - British Museum. https://www.britishmuseum.org/research/collection_online. Accessed
+1 Feb 2017
+13. Collections Online - Museum of New Zealand Te Papa Tongarewa. In: Welcome | Collections Online -
+Museum of New Zealand Te Papa Tongarewa. http://collections.tepapa.govt.nz/. Accessed 1 Feb 2017
+14. Context-based Metadata Model for Cultural Heritage Data Aggregation (TTAK.KO-10.0850). In:
+Telecommunications Technology Association of Korea.http://www.tta.or.kr/English/new/standardization/eng_
+ttastddesc.jsp?stdno=TTAK.KO-10.0850. Accessed 1 Feb 2017
+15. Cuomo S, Michele PD, Piccialli F, Galletti A, Jung JE (2017) IoT-based collaborative reputation system for
+associating visitors and artworks in a cultural scenario. Expert Syst Appl 79:101 –111. doi: 10.1016/j.
+eswa.2017.02.034
+16. Dahne P , Karigiannis J (2002) Archeoguide: system architecture of a mobile outdoor augmented reality
+system. Proceedings International Symposium on Mi xed and Augmented Reality doi:10.1109
+/ismar.2002.1115103
+17. Definition of the CIDOC Conceptual Reference Model. http://cidoc-crm.org/docs/cidoc_crm_version_5.1.2.
+pdf. Accessed 1 Feb 2017
+18. Europeana Data Model Primer. http://pro.europeana.eu/files/Europeana_Professional/Share_your_
+data/Technical_requirements/EDM_Documentation/EDM_Primer_130714.pdf.A c c e s s e d1F e b2 0 1 7
+19. Fresa A (2013) A data infrastructure for digital cultural heritage: characteristics, requirements and priority
+services. International Journal of Humanities and Arts Computing 7:29–46. doi:10.3366/ijhac.2013.0058
+20. Kelley MJ (2013) Urban experience takes an informational turn: mobile internet usage and the unevenness
+of geosocial activity. GeoJournal 79:15–29. doi:10.1007/s10708-013-9482-1
+21. Kim S, Ahn J, Suh J, Kim H, Kim J (2015) Towards a semantic data infrastructure for heterogeneous
+cultural heritage data - challenges of Korean cultural heritage data model (KCHDM). 2015 Digital Heritage.
+doi:10.1109/digitalheritage.2015.7419508
+22. Kim E, Jo J, Kim K, Kim S, Hong S, Kim J-I, Park N-Y , Park H, Matuszka T, Kim J, Woo W (2016) AR
+reference model for K-culture time machine. Human Interface and the Management of Information:
+Applications and Services Lecture Notes in Computer Science:278–28 9. doi:10.1007/978-3-319-40397-7_27
+23. Kim H, Matuszka T, Kim JI, Kim J, Woo W (2016) An ontology-based augmented reality application
+exploring contextual data of cultural heritage sites. IEEE International Conference on Signal-Image
+Technology & Internet-Based Systems 2016:468–475. doi:10.1109/SITIS.2016.79
+26026 Multimed Tools Appl (2017) 76:26001–26029
+
+=== PAGE 27 ===
+24. Lee GA, Dunser A, Kim S, Billinghurst M (2012) CityViewAR: a mobile outdoor AR application for city
+visualization. 2012 I.E. International Symposium on Mixed and Augmented Reality - Arts, Media, and
+Humanities (ISMAR-AMH). doi:10.1109/ismar-amh.2012.6483989
+25. Lee GA, Dunser A, Nassani A, Billinghurst M (2013) AntarcticAR: an outdoor AR experience of a virtual
+tour to Antarctica. 2013 I.E. International Symposium on Mixed and Augmented Reality - Arts, Media, and
+Humanities (ISMAR-AMH). doi:10.1109/ismar-amh.2013.6671264
+26. Lombard M, Ditton T (2006) At the heart of it all: the concept of presence. J Comput-Mediat Commun.
+doi:10.1111/j.1083-6101.1997.tb00072.x
+27. Louw M, Ansari A, Bartley C, Sanford C (2013) Stories in the rock: a design case of an explorable image
+viewer in a natural history museum. International Journal of designs for learning 4(2)
+28. Martínez JL, Álvarez S, Finat-Saez J, Delgado FJ, Finat J (2015) Augmented reality to preserve hidden
+vestiges in historical cities. A case study. ISPRS - International archives of the photogrammetry. Remote
+Sensing and Spatial Information Sciences XL-5(W4):61–67. doi:10.5194/isprsarchives-xl-5-w4-61-2015
+29. Matuszka T, Kiss A (2014) Alive cemeteries with augmented reality and semantic web technologies.
+International Journal of Computer, Information Science and Engineering, pp 32–36
+30. Papagiannakis G, Schertenleib SB, O'kennedy B, Arevalo-Poizat M, Magnenat-Thalmann N, Stoddart A,
+Thalmann D (2005) Mixing virtual and real scenes in the site of ancient Pompeii. Computer Animation and
+Virtual Worlds 16:11–24. doi:10.1002/cav.53
+31. Park N, Kim E, Lee J, Woo W (2016) All-in-one mobile outdoor augmented reality framework for Cutural
+heritage site. IEEE International Conference on Signal-Image Technology & Internet-Based Systems 2016:
+484–489. doi:10.1109/SITIS.2016.81
+32. Silva DPD, Costa CAD, Righi RDR, Costa HM (2015) UbitourAR: a ubiquitous tourism model based on
+augmented reality. J Appl Commun Res. doi:10.4013/jacr.2014.41.03
+33. V ert S, V asiu R (2014) Integrating linked data in mobile augmented reality applications. Communications in
+Computer and Information Science Information and Software Technologies 324 –333. doi:10.1007/978-3-
+319-11958-8_26
+34. V ert S, Dragulescu B, V asiu R (2014) LOD4AR: exploring linked open data with a mobile augmented
+reality web application. InProceedings of the 2014 International Conference on Posters & Demonstrations
+Track-V olume 1272, pp 185–188
+35. Wetzel R, Blum L, Feng F, Oppermann L, Straeubig M (2011) Tidy City: a location-based game for City
+exploration based on Usercreated content. Mensch & Computer 2011:487 –496. doi: 10.1524
+/9783486712742.487
+Hayun Kim received her B.A. in Film, TV , and Multimedia from Sungkyunkwan University in 2012, and her
+M.S. in Culture Technology from KAIST in 2016. She is currently working toward the Ph.D. degree in the
+Graduate School of Culture Technology (GSCT) at Korea Advanced Institute of Science and Technology
+(KAIST), Daejeon, South Korea. Since 2014, she is occupied as student research assistant for the Ubiquitous
+Virtual Reality Lab at KAIST. Her research interests include Human-Computer Interaction (HCI), Digital
+Heritage, Ubiquitous Computing, Augmented Reality (AR) and Culture Technology.
+Multimed Tools Appl (2017) 76:26001–26029 26027
+
+=== PAGE 28 ===
+T amás Matuszkagraduated his Ph.D. in Computer Science from Eötvös Loránd University. During his Ph.D.
+studies, he has worked on several research projects in the field of augmented reality, machine learning and big
+data for small and large companies. In addition, he has taught computer science courses for BSc and MSc
+students at Eötvös Loránd Tudományegyetem. After his Ph.D. studies, he went to KAIST , South Korea as a
+visiting researcher and worked for the Ubiquitous Virtual Reality Lab on a semantically enhanced augmented
+reality system. He has joined to INDE in the end of 2016 after his graduation and he is responsible for
+developing, implementing and maintaining INDE’s Research and Development strategy in areas of augmented
+reality, computer vision and artificial intelligence.
+Jea-In Kim received his M.S. in Culture Technology from Korea Advanced Institute of Science and Technology
+(KAIST) in 2014. He is currently working toward the Ph.D. degree in the Graduate School of Culture
+Technology (GSCT) at KAIST , Daejeon, South Korea. His research interests include Human-Computer Interac-
+tion (HCI), Ubiquitous Computing, and Augmented Reality (AR).
+26028 Multimed Tools Appl (2017) 76:26001–26029
+
+=== PAGE 29 ===
+Jungwha Kim received her D.E.A. in Modern Plastic Art Theory from the University Paris IV Sorbonne and in
+French Literature from the University Paris III Nouvelle-Sorbonne. She has 20 years experience in planning
+museum and museum exhibition. Currently, she is professor at the Graduate School of Culture Technology,
+KAIST and leading a research LAB on management and policy issues of museums and cultural institutions of the
+New Media Era of the 21st century.
+Woontack Wooreceived his B.S. in Electronics Engineering from Kyungpook National University in 1989, and
+his M.S. in Electronics and Electrical Engineering from POSTECH in 1991. In 1998, he received his Ph.D. in
+Electrical Engineering Systems from University of Southern California (USC). In 1999, as an invited researcher,
+he joined Advanced Telecommunications Research (A TR), Kyoto, Japan. From 2001 to 2012, he served as a
+professor in the School of Information and Communications (SIC), and as director of Culture Technology
+Institute (CTI) at Gwangju Institute of Science and Technology (GIST), Gwangju, Korea. Since 2012, he has
+been a professor in the Graduate School of Culture Technology (GSCT) at Korea Advanced Institute of Science
+and Technology (KAIST), Daejeon, Korea. His research interests include 3D computer vision for ubiComp, HCI,
+DigiLog X, context-aware mixed and augmented reality (CAMAR), culture technology (CT), etc.
+Multimed Tools Appl (2017) 76:26001–26029 26029

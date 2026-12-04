@@ -1,0 +1,1235 @@
+
+=== PAGE 1 ===
+Viewpoint-Tolerant Depth Perception for Shared Extended Space
+Experience on Wall-Sized Display
+Dooyoung Kim , Jinseok Hong , Heejeong Ko , and Woontack Woo
+𝑑𝑎
+𝑑𝑣
+𝑑𝑝
+2m-Middle
+2m-Close
+2m-Far
+3m-Close
+3m-Far
+𝐸𝑥𝑡𝑒𝑛𝑑𝑒𝑑 𝑉𝑖𝑟𝑡𝑢𝑎𝑙 𝑆𝑝𝑎𝑐𝑒 𝑃ℎ𝑦𝑠𝑖𝑐𝑎𝑙 𝑆𝑝𝑎𝑐𝑒
+Virtual Wall Wall Display 3D ArtworkDepth Perception Zone
+ Extended Virtual Space
+𝑑𝑣 = 0.8m 𝑑𝑝 = 2.2m
+𝑑𝑎 = 3m
+(a) (b) 
+3m-Middle
+(d)
+(c)
+Fig. 1: (a) Top view and (b) side view of a wall display-based XR space. Human cognitive ability enables perceiving the image on a
+large wall display as an extended virtual space (a, c) within an estimated depth perception zone (b, d), with the appropriate ratio of a
+virtual depth (dv) to a physical distance (dp) at a given absolute viewing distance (da).
+Abstract—We proposed viewpoint-tolerant shared depth perception without individual tracking by leveraging human cognitive
+compensation in universally 3D rendered images on a wall-sized display. While traditional 3D-perception-enabled display systems
+have primarily focused on single-user scenarios—adapting rendering based on head and eye tracking—the use of wall-sized displays
+to extend spatial experiences and support perceptually coherent multi-user interactions remains underexplored. We investigated
+the effects of virtual depths ( dv) and absolute viewing distance (da) on human cognitive compensation factors (perceived distance
+difference, viewing angle threshold, and perceived presence) to construct the wall display-based eXtended Reality (XR) space. Results
+show that participants experienced a compelling depth perception even from off-center angles of 23°–37°, and largely increasing virtual
+depth worsens depth perception and presence factors, highlighting the importance of balancing extended depth of virtual space and
+viewing distance from the wall-sized display. Drawing on these findings, wall-sized displays in venues such as museums, galleries, and
+classrooms can evolve beyond 2D information sharing to offer immersive, spatially extended group experiences without individualized
+tracking or wearables.
+Index Terms—eXtended Reality, depth perception, extended virtual space, cognitive threshold, presence
+1 I NTRODUCTION
+As immersive technologies continue to blur the boundaries between
+physical and virtual environments, wall-sized displays have gained
+attention for their ability to support multi-user engagement and extend
+spatial experiences beyond the limitations of head-mounted displays
+(HMDs). In venues like museums, public installations, and collabo-
+rative workspaces, these large static screens provide a shared canvas
+onto which expanded virtual content can be seamlessly integrated with
+the physical surroundings. Previous research on wall displays has of-
+ten focused on information scalability—displaying large-scale data or
+visually partitioned content for multiple viewers—rather than deliver-
+ing a fully three-dimensional, immersive experience [6, 26]. However,
+as demand grows for collective eXtended Reality (XR) experiences
+• Dooyoung Kim is with KAIST KI-ITC ARRC. E-mail:
+dooyoung.kim@kaist.ac.kr.
+• Jinseok Hong is with KAIST UVR Lab. E-mail: jindogliani@kaist.ac.kr.
+• Heejeong Ko is with KAIST UVR Lab. E-mail: hj.ko@kaist.ac.kr.
+• Woontack Woo is with KAIST UVR Lab and KAIST KI-ITC ARRC. E-mail:
+wwoo@kaist.ac.kr.
+Manuscript received xx xxx. 201x; accepted xx xxx. 201x. Date of Publication
+xx xxx. 201x; date of current version xx xxx. 201x. For information on
+obtaining reprints of this article, please send e-mail to: reprints@ieee.org.
+Digital Object Identifier: xx.xxxx/TVCG.201x.xxxxxxx
+that preserve depth cues and spatial coherence, wall-sized displays are
+increasingly positioned to offer group-level immersion with users’ nat-
+ural viewing perspectives [6, 26]. This potential has sparked renewed
+interest in harnessing wall displays as spatial extension media, particu-
+larly in settings like exhibitions, museums, and co-located collaborative
+environments. Yet, current depth solutions for such displays often
+rely on single-user tracking and adaptive rendering [8], a constraint
+that inherently limits multi-user scalability and leads to suboptimal
+experiences for off-center viewers.
+Despite the growing prominence of wall-sized displays for shared
+immersive experiences, creating a compelling depth perception for
+multiple viewers without head-mounted devices remains a significant
+design challenge. Traditional head-coupled image approaches through
+large displays typically rely on single-user head or eye tracking to
+ensure correct binocular cues [33, 49], thereby constraining their utility
+for group-based or public installations. Even multi-user solutions often
+require additional devices—such as stereoscopic glasses or personal-
+ized shutter systems—to deliver individual perspectives, complicating
+deployment in large-scale settings [44]. While prior studies have ex-
+amined the efficacy of pictorial cues and perspective convergence to
+enhance depth perception in static images [45, 52], many of these in-
+vestigations were conducted under controlled, single-viewer conditions.
+Consequently, the question of how well depth integrity is maintained
+when observers with varied viewing angles share the same display has
+remained underexplored. To address this gap, our work investigates
+arXiv:2508.06889v2  [cs.HC]  28 Aug 2025
+
+=== PAGE 2 ===
+the tolerance of human perception to a fixed-viewpoint rendering. We
+examine how manipulating virtual depth and viewing distance can pre-
+serve a shared sense of depth across a range of vantage points, relying
+on cognitive compensation rather than individualized rendering.
+In this study, we examine the perceptual feasibility of using a single,
+fixed-viewpoint 3D image rendered from a universal setting (eye height
+= 1.5m) to create a shared XR experience through a wall-sized display.
+Fig. 1 shows our wall display-based XR space. We conducted a within-
+subject user study using a Trompe-l’œil-style image [15] that rendered
+a 3D scene from a fixed viewpoint on a large rear-projected wall screen
+(4.2m × 2.36m). We created six experimental conditions by combining
+the absolute viewing distance (da: 2m, 3m) and the virtual depth of
+objects in the extended space (dv: Close = 0.4m, Middle = 0.8m, Far
+= 1.2m). Participants assessed three perceptual metrics: perceived
+distance difference (PDD), viewpoint angular threshold (VAT), and
+perceived presence. By doing so, we leverage the innate capacity of
+human depth perception to tolerate deviations from an optimal view-
+ing distance and angle, thereby distinguishing the convincing depth
+perception zone for multi-user access to extended virtual spaces.
+Our findings from the evaluation support this approach: participants
+reported acceptable depth perception even when viewing the display
+from off-center angles between 23° and 37°, indicating that the convinc-
+ing depth perception region is broader than the traditionally assumed
+sweet spot. Notably, many described the loss of depth perception
+beyond this range as abrupt rather than gradual, suggesting sharply
+defined perceptual boundaries. These results demonstrate the feasibility
+of enabling shared immersive experiences without adaptive rendering or
+individualized tracking, simply by aligning display parameters with the
+natural tolerance of human vision. In line with previous research, we
+also found that PDD was increasingly underestimated as dv increased,
+while da had no significant effect on PDD. Moreover, perceived pres-
+ence factors—such as realness, spatial presence, and visibility—tended
+to worsen with increasing dv. These experimental findings highlight
+the importance of aligning display configurations with human percep-
+tual limits to support effective shared immersive experiences. While
+increasing dv can help convey a larger spatial extent, excessively large
+values may impair depth perception, underscoring the need to carefully
+balance viewer distance and perceived depth. Fig. 1(a,b) conceptu-
+ally illustrates that under our 3 m-Middle experimental condition, it
+is possible to achieve a sufficient off-center angle for viewing while
+maintaining a high level of perceived presence.
+The contributions of this study can be threefold. First, we provide
+empirical evidence that a 3D scene rendered from a fixed viewpoint can
+support shared depth perception across a wider range of viewing angles
+than previously assumed, demonstrating the potential of perceptual
+tolerance as a foundation for wearable-free multi-user XR. Second, we
+present a quantitative analysis of how absolute viewing distance (da)
+and virtual depth (dv) interact to influence depth perception, viewing
+angle threshold, and the user’s sense of perceived presence, offering
+insights into how visual parameters affect immersive experience design.
+Lastly, we analyze these insights into practical design implications
+for constructing XR environments using wall displays, enabling more
+accessible, inclusive, and immersive multi-user experiences in public
+and architectural spaces without relying on head-mounted or adaptive
+systems.
+2 R ELATED WORKS
+2.1 Depth Perception
+Human depth perception relies on binocular disparity along with multi-
+ple monocular cues (e.g., perspective, size, occlusion) [17, 23]. In an
+ideal stereoscopic display, each user’s eyes receive two images corre-
+sponding to the correct viewpoint, yielding a compelling 3D illusion.
+While geometric models predict noticeable distortions when viewers
+deviate from the intended “center of projection,” studies show that
+people often perceive only mild depth distortion even when viewing
+from off-center or on mismatched screen sizes [1]. Additionally, depth
+perception can be achieved through monocular pictorial cues, such as
+vanishing points, shadows, perspective, and color contrast. These cues
+alone can create a sufficient sense of depth, even when viewed binoc-
+ularly [25]. This perceptual robustness in depth perception has been
+attributed to cognitive correction mechanisms, which operate without
+relying solely on geometric precision. Vishwanath et al. [56] proposed a
+scene-inference model in which viewers reconstruct 3D layouts by com-
+bining image-based depth cues with internalized expectations, rather
+than relying solely on geometric accuracy. These findings suggest that
+higher-order perceptual processes support a stable sense of 3D structure
+under spatial distortions—such as off-axis viewing or non-standard
+screen sizes—by compensating for geometric discrepancies [9, 10].
+In XR environments, researchers have explored how visual cues
+enhance depth perception. Heinrich et al. [21] analyzed the effects
+of shadows and contrast in AR, while Hornsey et al. [22] examined
+effective pictorial cues in VR. Vertical disparity tolerance is known to be
+extremely limited—only a few arcminutes—before fusion breaks [27],
+and although horizontal tolerance is greater, depth can still appear
+distorted beyond certain angles. These findings suggest that within a
+certain viewing range, multiple observers may still perceive consistent
+3D structure from a fixed perspective. Our study directly probes this
+perceptual tolerance window for viewpoint variation, building on the
+premise that humans can share a 3D experience without personalized
+rendering.
+2.2 Immersive Displays for Depth Perception
+Prior display research has largely relied on optics-based depth rendering
+techniques derived from the Plenoptic Function [4]. Systems such
+as head-mounted displays (HMDs), and light-field displays provide
+real-time depth perception from multiple viewpoints. More recently,
+multi-user directional backlight panels have enabled glasses-free 3D
+viewing for multiple simultaneous viewers without resolution loss [34].
+While such systems support real-time depth perception, they rely on
+complex optics, head tracking, and dedicated hardware, resulting in
+high installation costs and limited flexibility in viewer positioning and
+scalability [57].
+In contrast, alternative approaches aim to expand virtual space by
+leveraging geometric viewpoint correction and perceptual depth cues,
+rather than relying on specialized light-field hardware [2, 8, 19, 31, 37].
+CA VE systems provide immersive multi-surface projection but suffer
+from cost and scalability constraints [11], while projection-based XR
+enables single-wall experiences [18, 29, 42, 48] but typically requires
+precise user tracking and supports only individual use [31]. Similarly,
+3D anamorphic displays use forced perspective to create depth from
+a fixed “sweet spot,” offering a glasses-free alternative but still con-
+straining the viewer’s position [35, 38, 41]. These limitations raise the
+question of whether shared depth perception can be achieved without
+individualized rendering. In this study, we explore how to evolve the
+function of widely installed wall-sized displays by leveraging human
+cognitive compensation, aiming to support collective 3D experiences
+from a single fixed viewpoint.
+2.3 Cognitive Threshold Estimation
+Numerous studies have investigated how factors such as screen size and
+environmental richness affect distance perception in extended spaces
+viewed through large wall displays and VR HMDs [14,43,55]. Messing
+et al. [40] examined depth perception in virtual environments, finding
+that depth underestimation in VR follows a nearly constant factor. Klein
+et al. [32] compared different protocols for measuring distance percep-
+tion in front of a large-screen immersive display, demonstrating that
+both the timed imagined walking method and verbal estimation method
+are effective in wall-display settings. On one hand, the abundance of
+visual detail and contextual cues on a wall-sized screen might enhance
+the brain’s ability to compensate for viewpoint differences – essentially
+providing more “fodder” for the normalization of depth perception [1].
+The cognitive threshold is widely used to understand how individuals
+perceive specific stimuli in virtual environments [30]. One common
+method is the two-alternative forced choice (2-AFC) task, where par-
+ticipants choose between two options to indicate their perception of
+a stimulus, helping determine sensitivity thresholds [13, 28]. To over-
+come the repetitive nature of 2-AFC tasks while maintaining accurate
+
+=== PAGE 3 ===
+threshold estimates, methods such as the staircase method and the max-
+imum likelihood procedure (MLP) are often employed. The staircase
+method adjusts stimulus intensity based on participants’ responses to
+determine the point at which the stimulus is consistently detected [7,12].
+MLP optimizes data collection by estimating sensory thresholds based
+on observed responses [16, 20]. In this study, we employ the verbal
+response method to estimate distance perception for wall displays and
+use the 2-AFC questionnaire in combination with the staircase method
+to measure angular thresholds.
+3 M ETHODOLOGY
+3.1 Research Questions and Hypotheses
+This study aims to leverage human depth perception to allow users to
+perceive a single image displayed on a large wall as an extension of
+their physical surroundings. We define this illusion as an extended vir-
+tual space, and refer to the overall perceptual environment—including
+both the image and its physical setup—as a wall display-based XR
+space. We investigate how two spatial variables affect user perception:
+virtual depth (dv), the distance between the frontmost part of the virtual
+object in the XR space and the physical wall display; and absolute
+viewing distance (da), the distance between the user and the frontmost
+part of the virtual object in the XR world. It is calculated as the sum
+of dv and the physical distance between the user and the wall display
+(dp), (i.e., da = dp + dv). Our focus is on how changes in these vari-
+ables influence depth perception and the overall viewing experience
+in scenarios where users observe artworks in this XR space. Our goal
+is to identify perceptual thresholds and design principles for enabling
+multiple users to simultaneously experience depth perception without
+head-tracking or individualized rendering. To this end, we employ
+a fixed-perspective image rendered from a universal viewpoint (eye
+height = 1.5m), enhanced with vanishing points, shadows, and lighting
+cues.
+We evaluate the system using three perceptual metrics. First, we
+measure perceived distance difference (PDD), defined as the discrep-
+ancy between the system’s intended virtual depth (camera-to-virtual
+wall distance in the universal setting) and the distance estimated by
+users. This metric reflects how accurately users perceive depth relative
+to the intended da. Second, we assess the viewing angle threshold
+(VAT), the horizontal angle beyond which users begin to lose the sense
+of depth perception. Participants first viewed the image from the center
+(i.e., the intended sweet spot), then gradually changed their angle until
+a noticeable decline in either perceptual factor was reported. Third, we
+evaluate perceived presence, measured through three subcomponents:
+realness (authenticity of the scene), spatial presence (sense of “being
+there”), and visibility (clarity and peripheral awareness). These met-
+rics capture how presence is affected by proximity to the wall, where
+screen resolution, brightness, and limited peripheral vision may reduce
+presence.
+From these constructs, we address the following research questions:
+RQ1. How does PDD vary as virtual depth (dv) and absolute viewing
+distance (da) change?
+RQ2. How does V AT vary as a function ofdv and da?
+RQ3. How is perceived presence affected by changes in dv and da?
+For the first hypothesis (H1), prior studies suggest that users tend
+to underestimate depth as viewing distances increase [32, 40, 52]. We
+therefore expect PDD to increase as either dv or da increases. The
+second hypothesis (H2) is based on how binocular disparity contributes
+to depth perception [17, 23]. As dv increases, the visual mismatch
+between the wall-projected image and the viewer’s depth cues becomes
+more pronounced, potentially narrowing the range in which depth
+perception is maintained. Thus, we hypothesize that V AT will decrease
+with increasing dv. The third hypothesis (H3) is grounded in presence
+literature [46, 47, 51, 53, 60]. When thedv/da ratio increases (i.e., as
+users move closer to the display), the system becomes more likely
+to appear artificial due to visible screen resolution, brightness, and
+reduced peripheral vision [36, 54, 58], which can diminish perceived
+presence.
+We therefore propose the following hypotheses:
+H1. PDD will increase with: H1-1) increasingdv and H1-2) increasing
+da.
+H2. V AT will decrease asdv increases.
+H3. As the ratio dv/da increases, H3-1) realness (preal), H3-2) spatial
+presence (psp), and H3-3) visibility (pvis) will decline, leading to
+reduced perceived presence within wall display-based XR space.
+3.2 Experimental Setup and Apparatus
+Close(𝑑!=0.4)
+Middle(𝑑!=0.8) Far(𝑑!=1.2)
+Physical Setup
+Fig. 2: The physical setup of a wall display-based XR space and the
+three dv conditions (Close, Middle, Far) when da = 2m.
+As illustrated in Fig. 2, we established an experimental environment
+featuring a large wall display using a single short-throw projector (Sam-
+sung The Premiere 9). The projector was ceiling-mounted to illuminate
+the lower portion of the projection wall fully, and blackout curtains
+were installed along the edges of the screen to create the illusion that
+the display extended beyond its physical boundaries, enhancing the im-
+mersive effect. The projector supported a 4K resolution (3840×2160)
+with a throw ratio of 0.189 and a maximum image width of 3.3m. In
+our setup, the projected image spanned approximately 4.2m in width
+and 2.36m in height. Due to this scaling, the effective resolution was
+approximately 78.6% of full 4K. The display setup was monoscopic;
+therefore, depth perception cues from binocular disparity were not
+present. The floor area measured 4.2m by 4m and was enclosed by
+blackout curtains to minimize visual distractions, as shown in Fig. 2.
+All ambient lighting was turned off, and illumination relied solely on
+the projector output to maintain visual consistency.
+The extended virtual space content was implemented in Unity (ver-
+sion 2022.3.33f1) and rendered using an Apple M3 Max MacBook Pro
+16. To support the perception of an extended virtual space by multi-
+ple users, the content was rendered from a fixed viewpoint centered
+horizontally on the screen. For each condition, this virtual camera
+was positioned to correspond with the universal viewpoint for a given
+trial, creating the static, universally rendered image that participants
+observed from their respective physical locations. The scene was illu-
+minated by a single, default directional light to maintain consistent and
+neutral shading across all conditions. The height of a virtual camera
+was positioned at a universal eye height of 1.5m to represent a shared
+viewing perspective. This setup ensured that, when viewed from the
+central position, the virtual space visually aligned with the physical
+environment, forming a coherent wall display-based XR space.
+To estimate the V AT, six concentric arcs were drawn on the floor to
+represent different viewing paths. Each arc was centered at the front
+center point of the stand on which the central virtual object was placed.
+As illustrated in Fig. 3(b), these arcs correspond to the six spatial
+conditions tested in the experiment. The arcs were grouped into two
+sets based on absolute viewing distance da (2 m and 3 m), with each set
+incorporating three virtual depth (dv) levels—Close, Middle, and Far.
+
+=== PAGE 4 ===
+Virtual Wall Wall Display Viewing Path (3m) 3D Artwork
+(a) Experimental Setup
+Viewing Path (2m)
+3m-Middle 3m-Far3m-Close
+2m-Far
+2m-Middle
+(b) Experiment Conditions
+2m-Close
+𝑑𝑣
+𝑑𝑝𝑑𝑎
+𝑑𝑎
+𝑑𝑣
+𝑑𝑝
+(c) Distance Explanation
+Fig. 3: (a) Top view of an experimental setup with six viewing paths with corresponding angles drawn on the floor for VAT estimation, (b) six
+experimental conditions, and (c) distance explanation (da = dv + dp).
+Because the virtual wall position changed with dv, the center point of
+each arc also shifted accordingly. This design ensured that participants
+experienced consistent angular sampling across all conditions while
+maintaining alignment with the intended viewing perspective.
+3.3 Study Design
+We selected two da of 2 m and 3 m to represent typical viewing sce-
+narios in real-world environments with wall-sized displays, such as
+museums and public galleries. The 2 m distance represents an ‘engaged
+viewing’ scenario, where a user steps closer to inspect details of the
+content. In contrast, the 3 m distance represents a ‘casual or group view-
+ing’ scenario, where viewers stand further back to perceive the display
+as part of the larger space. These distances were chosen based on obser-
+vations of public installations and were determined in a pilot study to be
+perceptually distinct while both falling within a range typical for such
+experiences. The three levels of dv were chosen to investigate a range
+of extended space experiences, from subtle to pronounced. The Close
+condition (dv = 0.4m) represented a shallow virtual extension, intended
+to establish a baseline for perceptible depth. The Middle condition
+(dv = 0.8 m) was designed to provide a compelling yet comfortable
+3D experience, informed by our pilot observations as a potential per-
+ceptual sweet spot. Finally, the Far condition (dv = 1.2m) featured a
+significant depth extension designed to push the perceptual limits of the
+shared space experience, allowing us to explore potential degradation
+in perceived quality and presence.
+The participant’s distance from the wall differs according to the dv
+as shown in Fig. 2. As shown in Fig. 3(b), combining the two da and
+three dv values resulted in a total of six conditions. In the extended
+virtual space, three content objects were placed: Fountain (Marcel
+Duchamp), David (Donatello), and Nefertiti Bust (ancient Egyptian
+artifact). To ensure that users’ gaze was not affected by the height of
+the content objects, the heights of the objects were adjusted using a
+1-meter pedestal, in alignment with David’s height, so that users’ gaze
+remained at a consistent level. We followed the display guideline of the
+exhibition design policy from [3, 39].
+Perceived Distance Difference (PDD) The first metric we aimed to
+measure was the perceived distance to the object within the extended
+virtual space to assess how much it deviates from the system-induced
+distance, da. Participants stood at the 0 ° position, where they could
+perceive the most accurate depth perception in each condition, and
+viewed the extended virtual space and the artworks. Afterward, partici-
+pants verbally responded by saying how far they perceived the distance
+to the front of the central object [32]. To measure the PDD, we in-
+formed participants that the distance between the two paths—2 m-Far
+and 2 m-Middle—was 0.4m, and based on this reference, asked them
+how far away the object seemed. Participants verbally responded with
+their perceived distance to the object within the extended virtual space,
+and we recorded these verbal estimations to measure the perceived
+distance. The perceived distance was then used to calculate the PDD
+by subtracting the da from the perceived distance.
+Viewing Angle Threshold (V AT)The goal of the V AT estimation is to
+determine how well the human cognitive ability for depth perception
+correction operates as the viewing angle changes. Through a pilot
+study, we confirmed that people could experience a relatively high level
+of depth perception under 0 ° of each condition. In the main study,
+the objective was to find the angular threshold at which participants
+experience depth perception, using the 0 ° condition as the baseline
+where participants perceive the most realistic depth. To achieve this,
+as shown in Fig. 3(b), we marked a semi-circle on the floor based
+on the front of the central object in the participants’ view, using da
+as the radius. As dv increased, the circle’s center moved deeper into
+the display, bringing the participants closer to the wall display. To
+isolate the effects of static pictorial depth cues, motion parallax was
+intentionally excluded from the perceptual judgment task. Participants
+were instructed to remain stationary at each designated viewing position
+while making their assessment. They only moved between trials when
+instructed to change their viewing location.
+We used the pseudo-2AFC method with staircase procedure [62]
+to estimate V AT. In each angular condition, participants were asked,
+“Do you feel the depth perception from the extended virtual space
+and content through the wall display?” Participants were instructed to
+base their judgment on the sense of stereoscopy they perceived when
+standing at the 0 ° position. Participants were instructed to respond
+“yes” if they felt the same level of depth perception as when viewing
+from the 0° position, and “no” if they felt that the depth perception
+of the extended virtual space and the objects within it had diminished
+in any way. The maximum angle for threshold measurement was
+limited to 50° when the physical depth was 2 m and 40° when it was
+3 m, considering our experiment setup and display size. Angles were
+sampled in 5° increments, with subsequent angles determined using
+the staircase method based on participant responses. If participants
+consistently perceived depth at the maximum angle of a condition for
+three consecutive trials, the staircase method was terminated, and the
+threshold was recorded as the maximum value (e.g., 50° for da = 2m
+and 40° for da = 3m).
+Perceived Presence Factors The last metric we measured was per-
+ceived presence factors—realness, spatial presence, and visibility—to
+examine how users’ presence differs as dv and da change in a wall
+display-based XR space. Two questionnaires commonly used for
+evaluating presence in VR environments—the Igroup Presence Ques-
+
+=== PAGE 5 ===
+Table 1: Mean and standard deviation of perceived distance difference (PDD), viewing angle threshold (VAT), and presence factors.
+Condition da dv PDD [m] V AT-Left [°] V AT-Right [°] preal psp pvis
+2 m-Close 2 m 0.4 m −0.31 (0.48) 37.30 (8.27) 37.83 (8.58) 4.45 (1.25) 4.12 (1.22) 5.03 (0.96)
+2 m-Middle 2 m 0.8 m −0.61 (0.67) 36.78 (8.85) 33.62 (9.89) 4.46 (1.22) 4.11 (1.24) 5.09 (0.97)
+2 m-Far 2 m 1.2 m −0.88 (0.89) 24.34 (10.88) 23.22 (11.26) 3.46 (1.76) 3.32 (1.61) 4.21 (1.46)
+3 m-Close 3 m 0.4 m −0.36 (0.42) 34.93 (6.95) 32.37 (7.93) 5.20 (0.67) 4.84 (0.91) 5.06 (0.92)
+3 m-Middle 3 m 0.8 m −0.54 (0.60) 31.05 (8.83) 31.18 (8.59) 4.82 (1.00) 4.76 (0.96) 5.14 (0.88)
+3 m-Far 3 m 1.2 m −0.73 (0.82) 29.01 (8.57) 27.11 (10.58) 4.64 (0.96) 4.26 (1.11) 4.96 (0.86)
+tionnaire (IPQ) and the Witmer and Singer Presence Questionnaire
+(WSPQ)—were utilized [46, 60]. We adapted and tailored items from
+the IPQ and WSPQ questionnaires to match the perceived presence
+factors we aimed to measure. Below, we explain the selected factors,
+the rationale for choosing them, and how the questionnaire items were
+selected and adapted:
+• Realness (preal) To measure realness in wall display-based XR, it
+is crucial to assess how seamlessly and consistently the extended
+virtual space is integrated with the real-world space. For this, we
+deployed the items from IPQ-REAL, which measures realness.
+Due to the nature of wall display-based XR, which is connected
+to the real world, we excluded item 4, which asks whether the
+environment feels more realistic than the real world. Instead,
+we modified an item to assess how naturally the extended vir-
+tual space appeared when moving during the angular threshold
+measurement task (WSPQ-5).
+• Spatial Presence ( psp) As extended virtual space is projected
+through a display screen in wall display-based XR, to measure
+spatial presence—a sense of being in a place, it is important to
+assess how much users felt physically present in the space, rather
+than simply perceiving it as a screen. For this, we selected items
+from IPQ-SP and IPQ-PRES, excluding item 3, a reverse-scored
+item of 5, in order to maintain a balanced representation across
+the factors. We also excluded item 4, as our study did not involve
+any operation tasks.
+• Visibility (pvis) Visibility plays a significant role in contributing
+to the presence in VR [24, 59, 60]. Especially with wall displays,
+which induce more constraints to delivering immersion and pres-
+ence compared to HMDs, ensuring visibility is even critical [5,50].
+To measure visibility, we adapted items from WSPQ that concern
+visibility factors: visual capability (9), visual clarity (11, 12), and
+visual display quality (17).
+All questionnaire items were based on a 7-point Likert scale. For
+each participant, average values for the four items associated with each
+factor were calculated to derive scores for preal, psp, and pvis. These
+scores were obtained for six conditions, and the full list of questions
+can be found in the table of the supplementary materials.
+3.4 Participants and Task Procedures
+An institutional review board approved the study’s content and proce-
+dures. We recruited 20 participants (11 male and nine female) through
+the local university website, and each was paid $12 in remuneration. All
+participants were at least 18 years old and had normal or corrected-to-
+normal vision. The participants’ ages ranged from 19 to 33 years, with
+a mean age of 25.45 (SD = 3.40). Their heights ranged from 157cm
+to 183cm, with a mean height of 168.93cm (SD = 8.78). Participants
+were first given a basic explanation of the experiment before entering
+our wall display-based XR space. The trial task involved viewing a
+single bust of Augustus artwork on the stand, which is not used for
+the main study, under 3 m-Middle (dv = 0.8m, da = 3m) . This task
+allowed participants to familiarize themselves with verbally respond-
+ing to the perceived distance and the 2-AFC questionnaire for V AT
+estimation. After the trial task, participants proceeded to the main task.
+First, participants stood at the center (0°) of the arc corresponding to
+their assigned condition and verbally reported the perceived distance
+to the artwork. Then, they were guided to move to the left or right
+and answer the 2-AFC questionnaire for V AT estimation. After the
+participant responded with either “yes” or “no” at the given angle, a
+short sound confirmed the response was recorded, and the next angle
+was announced via Google Translate’s text-to-speech system1 based on
+the calculated next angle from the staircase method. Once participants
+had completed responses in both Directions (Left, Right) in a given
+condition, they exited the wall display-based XR space to complete the
+perceived presence questionnaire. This process was repeated for all
+six conditions, with the order of conditions randomized and counter-
+balanced using the Latin square method. After completing all tasks, a
+debriefing interview covered their overall experience, the criteria for
+determining the loss of depth perception, the impact of virtual and phys-
+ical depth, and the most preferred condition. The entire experiment
+took about 45 minutes per participant, and no participants reported
+experiencing motion sickness or difficulty completing the tasks.
+4 R ESULTS
+4.1 Perceived Distance Difference (PDD)
+Tab. 1 shows the mean and standard deviation (SD) of the PDDs for
+each condition, with the corresponding statistical results visualized
+in Fig. 4(A). Results show that participants tend to underestimate the
+distance to the object in the extended virtual space as dv increases.
+To validate our first hypothesis, the Shapiro-Wilk normality test was
+conducted for each combination of da and dv on PDD. Since the as-
+sumption of normality is violated across all groups, we used an Aligned
+Rank Transform (ART) [61] analysis to evaluate the effects ofda and
+dv on PDD, considering the repeated measures design. The analysis
+revealed a significant main effect of dv, F(2,95) =26.71, p < .001.
+However, there was no significant main effect ofda, F(1,95) =2.40,
+p = .125, nor a significant interaction effect between the two factors,
+F(2,95) =1.79, p = .173.
+Post-hoc pairwise comparisons, using Wilcoxon signed-rank tests
+with a Bonferroni correction, were conducted to examine the significant
+main effect of dv. As shown in Fig. 4(A), the analysis revealed a
+significant difference between all three conditions in bothda conditions.
+The PDD in the Middle condition was significantly different from the
+Close condition (p < .001, r = .66). Similarly, the Far condition was
+significantly different from the Close condition ( p < .001, r = .65).
+A significant difference was also found between the Middle and Far
+conditions (p = .008, r = .50). These results indicate that increasing
+the virtual depth at each level led to a significant change in participants’
+depth perception. All significant comparisons yielded large effect
+sizes (r > .5) with a mean of .60, indicating consistent and practically
+meaningful differences between conditions.
+4.2 Viewing Angle Threshold (VAT)
+Tab. 1 shows each condition’s mean and SD of V AT. Results show that
+the range of angular thresholds that could support depth perception
+was distributed from about 23° to 37°. To analyze the effects of our
+independent variables on the V AT, we conducted separate analyses for
+each da. As the normality assumption was met for the 2 m data but
+violated for the 3 m data, a two-way repeated measures ANOV A and
+a non-parametric ART ANOV A were used, respectively. The detailed
+statistical results of these analyses and the corresponding post-hoc tests
+are summarized in Tab. 2.
+1https://translate.google.com/
+
+=== PAGE 6 ===
+(A) Perceived Distance Difference
+(B-1) Realness (B-2) Spatial Presence (B-3) Visibility
+(B) Perceived Presence
+𝑃𝑃𝑃𝑃𝑃𝑃 (m)
+-1
+0
+1
+Close Middle Far
+𝑑𝑑𝑣𝑣
+𝑑𝑑𝑎𝑎
+2m
+3m
+𝑝𝑝𝑟𝑟𝑟𝑟𝑎𝑎𝑟𝑟 (score)
+0
+2
+4
+6
+Close Middle Far
+𝑑𝑑𝑣𝑣
+Close Middle Far
+𝑑𝑑𝑣𝑣
+Close Middle Far
+𝑑𝑑𝑣𝑣
+𝑝𝑝𝑠𝑠𝑠𝑠 (score)
+𝑝𝑝𝑣𝑣𝑣𝑣𝑠𝑠 (score)
+0
+2
+4
+6
+0
+2
+4
+6
+*****
+* * * * **
+* * * ******* *
+Fig. 4: Statistic results of (A) PDD and (B) perceived presence factors (B-1) realness (preal), (B-2) spatial presence (psp), and (B-3) visibility (pvis).
+The median (bold lines in the box plot), means (hollow dots), outliers (filled dots) are drawn, error bars representing the standard error of the mean
+(SEM), and significantly different pairs are marked. (∗ : p < .05; ∗∗ : p < .01; ∗ ∗ ∗: p < .001)
+Table 2: Summary of statistical results for Viewing Angle Threshold (VAT) under2 m and 3 m da conditions.
+Effect / Comparison da = 2 m (Repeated Measures ANOV A) da = 3 m (ART ANOV A)
+Main and Interaction Effects
+dv (Virtual Depth) F(2,36) =19.63, p < .001, η2g = .29 *** F(2,90) =8.80, p < .001 ***
+Direction F(1,18) =1.59, p = .223, η2g = .004 F(1,90) =1.19, p = .279
+dv× Direction F(2,36) =1.44, p = .251, η2g = .006 F(2,90) =0.16, p = .851
+Post-hoc Pairwise Comparisons for dv
+Close vs. Middle t(37) =−7.17, padj < .001, d = −1.16 *** V = 222, padj = .25, r = .29
+Close vs. Far t(37) =−6.56, padj < .001, d = −1.06 *** V = 116, padj = .001, r = .58 **
+Middle vs. Far t(37) =−1.37, padj = .54, d = −0.22 V = 91, padj = .097, r = .38
+Viewing Angle Threshold (VAT) Results
+3m-Middle 3m-Far3m-Close
+2m-Middle 2m-Far2m-Close
+**
+***
+***
+32.37°34.93°
+RL
+31.18°31.05°
+RL
+27.11°29.01°
+RL
+23.22°24.34°
+RL
+33.62°36.78°
+RL
+37.83°37.30°
+RL
+Fig. 5: Mean VAT values of left (L) and right (R) from top views of six
+experimental conditions. (∗∗ : p < .01; ∗ ∗ ∗: p < .001)
+Fig. 5 illustrates the mean V AT for each condition, with statistically
+significant pairwise differences marked at the bottom. The analyses
+revealed a consistent and significant main effect of dv on the V AT for
+both the 2 m and 3 m conditions. Conversely, there was no significant
+main effect of Direction, nor a significant interaction effect between
+the two factors in either condition. Post-hoc tests on the significant
+main effect of dv provided further insight. For the 2 m distance, the
+Close condition produced a significantly different V AT from both the
+Middle and Far conditions. For the 3 m distance, the difference was
+most pronounced between the Close and Far conditions. This suggests
+that while shallower virtual depths consistently allow for a wider range
+of viewpoint tolerance, the specific perceptual thresholds can shift with
+viewing distance. All significant comparisons yielded large effect sizes
+(r > .5, and |d| > .8), indicating practically meaningful differences
+between conditions.
+4.3 Perceived Presence Factors
+Tab. 1 shows the mean and standard deviation of the presence factors
+for each condition. Since the data violated the assumption of nor-
+mality (Shapiro-Wilk test, p < .05), we conducted a non-parametric
+Friedman test for each presence factor. The test revealed significant
+differences for all three factors: preal, χ2(5) = 59.31, p < .001; psp,
+χ2(5) = 62.86, p < .001; pvis, χ2(5) = 64.97, p < .001. To investigate
+these differences, post-hoc Wilcoxon signed-rank tests with a Bonfer-
+roni correction were performed. The detailed results of all pairwise
+comparisons are summarized in Tab. 3.
+A consistent pattern emerged indicating that the Far condition sig-
+nificantly reduced presence factors compared to the Close condition.
+This effect was particularly pronounced for preal across both da, for
+psp at the 3 m distance, and for pvis at the 2 m distance. Additionally,
+the Far condition yielded significantly lower presence factor scores
+than the Middle condition, specifically for preal and pvis within the
+2 m distance and for psp within the 3 m distance. Direct comparisons
+between da conditions further revealed that the 2 m condition resulted
+in significantly lower presence factors than the 3 m condition at Close
+(preal and psp), Middle (psp), and Far (preal and pvis) conditions. The
+effect sizes of statistically significant pairwise comparisons ranged
+from medium (r ≈ .37) to large (r ≈ .48), with a mean effect size of
+r = .43, indicating consistent and practically meaningful differences
+between conditions.
+4.4 Interview
+Perceptual Realness First, participants said they felt depth perception
+through realistic representation in displayed images. They mentioned
+the following as realistic representations: structural methods through
+the size of the artwork for representing dv, light and shadow through
+lighting, texture, color contrast through the resolution, and saturation
+of the artwork on display (P5:“The shadows cast on the cube that the
+
+=== PAGE 7 ===
+Table 3: Post-hoc pairwise comparison results for presence factors (preal, psp, pvis). Results that meet the adjusted significance threshold for each
+comparison type (padj < .017 for dv comparisons within 2 m or 3 m, and padj < .025 for da (2 m vs. 3 m) comparisons) are in bold.
+Comparison Type Pairwise Comparison preal (padj, r) psp (padj, r) pvis (padj, r)
+Within 2 m (dv comparison)
+Close vs. Middle .729, .06 .521, .10 .716, .06
+Close vs. Far .006, .44 .023, .36 .006, .44
+Middle vs. Far .008, .42 .036, .33 .002, .48
+Within 3 m (dv comparison)
+Close vs. Middle .041, .32 .703, .06 .499, .11
+Close vs. Far .007, .43 .009, .41 .403, .13
+Middle vs. Far .187, .21 .009, .42 .286, .17
+Between 2 m vs. 3 m (da comparison)
+at Close .016, .37 .015, .38 .897, .02
+at Middle .192, .21 .008, .42 .868, .03
+at Far .004, .45 .028, .35 .003, .47
+artwork was placed on looked three-dimensional when it made struc-
+tural sense. ”), (P1,8:“The statue in the center has a good resolution
+and realistic reflections from the light, giving it a three-dimensional
+feel. ”).
+They also centered on the immersion and atmosphere that virtual
+spaces projected on the wall create because of the natural connec-
+tion to the physical space (P5: “I realized that I was immersed when
+I saw the connection between the projected screen and the curtain. ”),
+(P19:“When We visit a museum, we’re surrounded by the artwork, and
+this similar view gives me a real museum experience. ” ). Based on
+interview responses, we confirmed that users could not only perceive a
+sense of depth perception, but our design also effectively extended the
+exhibition space in a way that felt realistic to the users.
+Extended Space ExperienceParticipants observed that asdv decreased
+in the Close condition, the range of angles from which they could per-
+ceive depth extended (P13:“As the virtual depth decreased, I felt that
+the range of angles where depth perception was possible extended. ”).
+Particularly, they specifically noted that their experience suddenly felt
+different at certain angles when responding to the perception of depth
+(P8:“As the angle changed, I strongly felt that the space suddenly
+became distorted. ”). As dv increased, participants experienced more
+distortion due to differences in their line of sight, and the sense of
+depth diminished (P10: “As the virtual depth increased, when look-
+ing downwards from a distance, the sense of depth disappeared. ” ),
+(P12,16,20:“When the display was positioned lower and not aligned
+with eye level, the feeling of distortion intensified. ”).
+Additionally, participants emphasized that visibility is crucial for
+accurately understanding the artwork, highlighting the importance of
+maintaining an appropriate distance, along with depth perception, dur-
+ing the viewing experience (P9:“They felt that the object was too far
+away for proper viewing, making the Middle condition the most pre-
+ferred. ”), (P20:“When I stood too far away, it felt like I couldn’t view
+the exhibition properly. I preferred the middle distance." ), (P13:“If
+there’s no significant difference in depth perception, I preferred Middle
+because I could see the details of the artwork better. ” ), (P3:“While
+greater distance increased immersion, it made it harder to explore the
+artwork. ”). As dv decreased, participants indicated enhanced depth
+perception and immersion; however, they found it more difficult to
+examine the artwork closely. For this reason, most participants favored
+the Middle condition.
+Immersion in Virtual Space Within the space we designed, partic-
+ipants could experience an extended sense of space as dv decreased,
+blending the boundaries between the real and virtual environments
+(P10:“As the physical depth increased, the sense of spatial extension
+became more apparent, and the objects felt more three-dimensional. ”),
+(P2:“While angle is important, the greater viewing distance, the
+stronger the immersion. It felt similar to being affected by distance in
+an immersive screen or movie. ”), (P16:“The further the physical depth,
+the more I felt like I was standing in a virtual space. ”). Conversely,
+when dv increased, participants reported a reduction in immersion due
+to the awareness of the screen and surrounding walls (P7:“When the
+physical depth was closer, I felt a greater disconnection between the vir-
+tual wall distance, the person standing, and the edges of the projected
+wall. ”), (P18:“The further the virtual depth, the narrower my field of
+view became, making it harder to feel a sense of space and reducing
+immersion.").
+Additionally, in the 2 m-Far condition, participants felt that the wall
+display was too close, leading to an easily perceive the extended space
+as flat (P13: “When I am close, the flatness of the display becomes
+more noticeable, and I can feel the immersion break significantly. ”),
+(P14,17:“When the physical depth was close, it felt more like looking at
+a screen, but when it was farther, it felt like I was in an actual museum. ”).
+Through this, we confirmed that our extended space configuration,
+connected with the projected 2D image, provided an extended sense of
+space and immersion.
+5 D ISCUSSION
+5.1 Analysis
+We accept H1-1, which hypothesized that as the dv increases, partic-
+ipants would perceive objects in the extended space through a large
+wall display as being closer than the system intended. The results
+support this hypothesis, as all three combinations ofdv had a significant
+effect on PDD. Furthermore, the post-hoc analysis of the interaction
+effect between dv and da showed that all three dv pairs within each da
+condition had a significant effect. There are two main interpretations
+for why users tend to underestimate the distance to objects in the space
+as virtual depth increases. First, human depth perception tends to be
+more accurate at closer distances, but the estimation error increases as
+objects become farther away [43]. The human brain processes depth
+by interpreting the slight differences in the images perceived by each
+eye. However, when viewing a wall display, both eyes receive the
+same image, creating discrepancies. Additionally, observing the space
+from an angle that differs from the user’s eye level introduces depth
+distortion, which likely explains why the error increases as depth grows.
+Our results confirm that when participants view relatively close objects
+through a large wall display, dv significantly impacts PDD.
+We reject H1-2, which hypothesized that as the da increases, par-
+ticipants would perceive objects in the extended space through a large
+wall display as being closer than the system intended. The two da
+conditions did not have a significant effect on PDD, and even in the
+additional post-hoc analysis for the interaction effect between da and
+dv. As shown in Tab. 1, participants tended to underestimate depth
+in all conditions. This aligned with Klein et al. [32]’s results that the
+perceived distance tends to decrease as the da. However, since the two
+da conditions (2 m and 3 m) in our study were relatively close compared
+to Klein’s study investigated from 2 m to 15 m, no significant difference
+between these two conditions was observed. Based on the results, we
+conclude that when da is relatively close, da is not a significant factor
+for judging the distance to the object through the wall display.
+We conditionally accept H2, which hypothesized that asdv increases,
+the V AT at which participants perceive depth from the extended virtual
+space would decrease. As shown in Tab. 1, V AT tends to decrease asdv
+increases. However, statistically significant differences were observed
+only between 2 m-Close vs. 2 m-Middle, 2 m-Close vs. 2 m-Far, and
+
+=== PAGE 8 ===
+3 m-Close vs. 3 m-Far. The primary reason for this result appears to
+be that as dv increases, the difference between the images seen by the
+two eyes on a 2D display and the images they see when viewing real
+objects in a physical space with depth becomes larger. The reason for
+the significant difference only observed between Close and Middle in
+da = 2 m condition is attributed to the fact that when da = 2 m, the dp is
+shorter than the da = 3 m condition by 1 m, results in more pronounced
+image distortion because participants get closer to the display as the
+angle increases. On the other hand, the non-significant results were
+found between Close and Middle across both da conditions. It suggests
+that the effect of dv on V AT is relatively small within thedv range from
+0.4 m to 0.8 m in our experimental setup.
+We conditionally accept H3-1, which hypothesizes that as the ratio
+of dv to da increases (i.e., as user getting close to the wall display)
+in wall display-based XR space, realness worsens. When da was 2m,
+the Far condition showed significantly lower preal values compared
+to both Middle and Close, indicating that realness decreases as dv
+increases. Although the Middle condition had a slightly higher mean
+value than the Close condition, no statistically significant difference
+was observed. As supported by interview results, participants showed a
+preference for the Middle dv, which may interpret the case. When da
+was 3 m, the Far condition again had significantly lower preal compared
+to Close, reflecting a similar pattern as at 2 m. However, no significant
+differences were found between Middle and Far, or Close and Middle,
+possibly due to the smaller interval of ratio of dv to da as the distance
+increased from 2 m to 3 m. Based on comparisons between Middle and
+Close in both da, we infer that when the ratio of dv to da is less than or
+around half, dv does not significantly affect realness. In the comparisons
+of dv across the 2 m and 3 m conditions, significant differences were
+observed between 2 m-Close vs. 3 m-Close, as well as 2 m-Far vs. 3 m-
+Far, with preal values being significantly lower in the 2 m conditions.
+These results further support hypothesis H3-1, indicating that realness
+decreases as the ratio of dv to da increases.
+We conditionally accept H3-2, which hypothesizes that as the ratio
+of dv to da increases in wall display-based XR space, spatial presence
+worsens. When da was 3 m, the Far condition showed significantly
+lower psp values compared to both Middle and Close, indicating that
+spatial presence decreases as dv increases. In comparisons of dv across
+the 2 m and 3 m conditions, significant differences were observed be-
+tween 2 m-Close vs. 3 m-Close, as well as 2 m-Middle vs. 3 m-Middle,
+with psp values being significantly lower in the 2 m conditions than
+in the 3 m conditions. These results further support the hypothesis
+H3-2, indicating that spatial presence decreases as the ratio of dv to
+da increases. In contrast, when comparing dv conditions within the
+2 m, no statistically significant differences were found. Interview re-
+sults—“When close to the wall display, it felt more like looking at a
+screen rather than feeling a sense of being in a place. ”—suggest that
+both the dv conditions in 2 m and the 3 m-Far condition were perceived
+as too close to the screen, leading to a lack of spatial presence.
+We conditionally accept H3-3, which hypothesizes that as the ratio
+of dv to da increases in wall display-based XR space, visibility worsens.
+When da was 2m, the Far condition showed significantly lower pvis
+values compared to both Middle and Close, indicating that visibility
+decreases as dv increases. In comparisons of dv across the 2 m and
+3 m conditions, significant differences were observed between 2 m-Far
+vs. 3 m-Far, with pvis values being lower in the 2 m conditions than
+in the 3 m conditions. These results further support hypothesis H3-3,
+indicating that visibility decreases as the ratio of dv to da increases.
+In contrast, no statistically significant differences were found when
+comparing dv conditions within the 3 m, or between the Middle and
+Close conditions across both 2 m and 3 m. This can be attributed to
+the fact that, as indicated in the interview results, in extreme cases like
+2 m-Far where dv exceeds half of da, the field of view (FoV) narrows,
+leading to reduced visibility. Taking all these findings into account, we
+conditionally accept H3, which hypothesizes that as the ratio of dv to
+da increases, perceived presence within wall display-based XR space
+decreases.
+5.2 Design Implications for Wall Display-based XR Space
+This study explored the potential of a wall display as a medium for
+virtual space extensions by leveraging human cognitive compensation
+to present an extended virtual space for multi-user co-viewing. Based
+on our findings in the context of exhibition-oriented space extension,
+we propose the following design implications for constructing wall
+display-based XR space.
+Calibrating content placement to account for depth underesti-
+mation. The goal of wall display-based XR space is to enable multiple
+users to experience a consistent level of depth perception without re-
+quiring wearable devices. Because both eyes view the same image on
+the screen, participants tended to underestimate perceived depth more
+than in prior studies using stereoscopic glasses. As shown in Tab. 1,
+objects were consistently perceived as being closer than their intended
+positions, with this underestimation becoming more pronounced as dv
+increased. Therefore, when placing content within an extended virtual
+space, designers may consider positioning virtual objects slightly far-
+ther back than mathematically intended, particularly in static scenarios
+such as 3D exhibitions. This calibration may better convey the intended
+sense of depth.
+Using viewing angle thresholds to define depth perception zones.
+A key contribution of our study is the empirical identification of what
+we term a ‘zone of viewpoint tolerance’ — found to be between 23° and
+37° under our specific experimental conditions. This finding should not
+be interpreted as a universal perceptual law, but rather as the first quanti-
+tative baseline for a shared, non-tracked XR experience. This provides
+a crucial, practical guideline for designers of public installations. For a
+given rendered viewpoint on a wall-sized display, our results suggest
+that a compelling 3D experience can be successfully maintained for
+multiple, off-axis users without requiring individual head-tracking, as
+long as they are positioned within this significant viewing cone.
+One notable finding was that participants experienced a convincing
+sense of depth even at larger horizontal viewing angles than expected,
+despite the image not aligning precisely with their eye level. In inter-
+views, several participants expressed surprise at how immersive the
+scene felt without head-mounted displays or adaptive rendering. This
+suggests that wall display-based XR can offer a compelling 3D viewing
+experience from a range of angles. Furthermore, when asked about
+the point at which the image “lost its depth perception,” participants
+often described a sudden drop in depth, rather than a gradual fade.
+This implies that viewers can integrate visual cues effectively up to a
+certain threshold, after which depth collapses. As illustrated in Fig. 5,
+defining and indicating depth perception zones using V AT data and
+qualitative feedback may help ensure shared perceptual experiences
+among multiple users.
+Balancing the ratio of dv to da to support presence. The wall
+display-based XR space enables users to perceive digital content as
+if it is seamlessly extended from the physical environment. However,
+relying solely on visual cues from a single 2D surface means that
+excessive virtual depth can lead to perceptual distortions, especially for
+distant objects. While our results showed that realness, spatial presence,
+and visibility generally worsen as dv increased, interviews revealed
+a nuanced perspective. Some participants reported that overly deep
+scenes felt less immersive or more artificial, while others preferred the
+Middle condition, which maintained visual continuity with the physical
+environment and allowed for better detail recognition. Considering both
+the depth perception area and overall presence under our conditions, the
+3m-middle condition (with dv = 0.8m and da = 3m) was determined
+to be the most appropriate. The optimal dv to da ratio may depend
+on factors such as screen size, content type, and ambient lighting, but
+adjusting it in reference to V AT data and content characteristics can
+enhance overall user experience. Based on this, we suggest that dv be
+carefully balanced—not too shallow, which can not extend the space
+enough, and not too deep, which may reduce presence.
+5.3 Limitations
+While our study presents a preliminary exploration of human depth
+perception to extended virtual spaces projected on a wall-sized display,
+several limitations should be acknowledged to guide future research.
+
+=== PAGE 9 ===
+First, although the system was designed to support multi-user view-
+ing through universal rendering without individual calibration, we did
+not directly evaluate scenarios involving simultaneous co-viewing by
+multiple users. In real-world settings, social interactions, shared at-
+tention, and different body postures can alter perceptual focus and
+cognitive load, potentially influencing V AT. Future work could examine
+how dynamic group interactions affect depth perception in shared XR
+environments.
+Second, while we implemented a holistic set of key visual
+cues—such as vanishing points, shadows, and gradients—to support
+seamless perceptual integration, the effects of each cue were not iso-
+lated or systematically analyzed. This means the 23 °–37° ‘zone of
+viewpoint tolerance’ we identified should be considered a specific out-
+come resulting from the particular combination of cues in our stimulus.
+It is highly probable that this perceptual zone would expand or con-
+tract depending on the strength, weakness, or absence of certain cues.
+Therefore, future research is needed to deconstruct these elements and
+examine how individual visual factors, such as the quality of shadows or
+the presence of motion parallax, quantitatively influence the boundaries
+of viewpoint-tolerant depth perception on wall displays.
+Lastly, our system adopts a universal viewpoint strategy to support
+scalable multi-user experiences without relying on individual calibra-
+tion. While this approach simplifies deployment, it does not fully
+account for variations in user characteristics such as eye height, which
+may influence depth perception. Some participants, particularly those
+with higher eye levels, reported that the extended virtual space felt
+visually misaligned or compressed under higher dv conditions. Rather
+than adapting content to each individual, future systems could explore
+group-based adaptation, where users are clustered by shared physical
+traits (e.g., average eye height), and the viewing configuration is opti-
+mized at the group level. This strategy may strike a balance between
+scalability and perceptual accuracy, offering a practical pathway for
+multi-user XR deployments.
+6 C ONCLUSION AND FUTURE WORK
+This study explored how a wall display-based XR space can enable
+shared depth perception by leveraging a 3D scene rendered from a fixed
+viewpoint rendered from a universal viewpoint. Without relying on
+HMDs or user-specific tracking, we aimed to support multiple users
+in experiencing an extended virtual space using innate visual cues.
+Through a controlled user study, we investigated how variations in
+virtual depth (dv) and absolute viewing distance (da) influenced three
+key perceptual metrics: perceived distance difference (PDD), viewing
+angle threshold (V AT), and perceived presence. Our findings revealed
+that as dv increased, participants significantly underestimated depth,
+V AT narrowed, and perceived presence—including realness, spatial
+presence, and visibility—tended to decline. Despite these limitations,
+participants reported a strong sense of immersion and depth perception
+within a depth perception zone, even without personalized rendering.
+Based on these results, we derived three design implications for creating
+perceptually coherent XR content: (1) adjusting content placement to
+compensate for depth underestimation, (2) using V AT to define shared
+depth perception zones, and (3) calibrating thedv to da ratio to optimize
+presence without perceptual distortion.
+While our system is grounded in universal settings to support scal-
+able multi-user access, several future research agendas remain. First,
+we should explore how group dynamics—such as shared attention, po-
+sitioning, and conversation—affect depth perception. Future research
+should also systematically investigate how individual visual cues (e.g.,
+shadows, vanishing points, motion parallax) quantitatively influence the
+boundaries of this ‘zone of viewpoint tolerance’. Moreover, comparing
+these findings against real-world depth perception and other display
+modalities would fully contextualize the unique perceptual characteris-
+tics of wall-sized XR displays. Finally, although we adopted a universal
+camera height for generalizability, participants’ feedback revealed that
+variations in eye level may influence depth perception. Instead of fully
+individualizing the system, future XR spaces could employ group-based
+adaptation, clustering users by physical traits such as eye height to en-
+sure perceptual consistency while maintaining scalability. Based on
+our findings, future wall display-based XR systems may enable shared,
+immersive experiences that bridge physical and virtual worlds. Such
+systems have the potential to support remote cultural exhibition, col-
+laborative environments, and immersive installations, allowing groups
+of users to access extended virtual spaces together without wearable
+devices or personalized calibration.
+ACKNOWLEDGMENTS
+This research was supported by the Institute of Information & commu-
+nications Technology Planning & Evaluation (IITP) grant funded by the
+Korea government (MSIT) (No. RS-2024-00397663, Real-time XR In-
+terface Technology Development for Environmental Adaptation, 50%),
+National Research Council of Science and Technology (NST) funded
+by the Ministry of Science and ICT (MSIT), Republic of Korea (No.
+CRC 21013, 40%), and by Institute of Information & communications
+Technology Planning & Evaluation (IITP) under the metaverse support
+program to nurture the best talents (IITP-2025-RS-2022-00156435,
+10%) grant funded by the Korea government (MSIT).
+REFERENCES
+[1] R. S. Allison and L. M. Wilcox. Perceptual tolerance to stereoscopic
+3d image distortion. ACM Transactions on Applied Perception (TAP),
+12(3):1–20, 2015. 2
+[2] J. Auda, U. Gruenefeld, S. Faltaous, S. Mayer, and S. Schneegass. A
+scoping survey on cross-reality systems. 56(4), article no. 83, 38 pages,
+oct 2023. doi: 10.1145/3616536 2
+[3] L. Barbieri, F. Bruno, and M. Muzzupappa. User-centered design of a
+virtual reality exhibit for archaeological museums. International Journal
+on Interactive Design and Manufacturing (IJIDeM), 12(2):561–571, 2018.
+doi: 10.1007/s12008-017-0414-z 4
+[4] J. R. Bergen and E. H. Adelson. The plenoptic function and the elements
+of early vision. Computational models of visual processing, 1(8):3, 1991.
+2
+[5] O. Bimber. Interactive rendering for projection-based augmented reality
+displays. 2002. doi: 10.2312/8153 5
+[6] M. Cavallo, M. Dholakia, M. Havlena, K. Ocheltree, and M. Podlaseck.
+Dataspace: A reconfigurable hybrid reality environment for collaborative
+information analysis. 2019 IEEE Conference on Virtual Reality and 3D
+User Interfaces (VR), pp. 145–153, 2019. 1
+[7] T. N. Cornsweet. The staircase-method in psychophysics. The American
+journal of psychology, 75(3):485–491, 1962. 3
+[8] C. Cruz-Neira, D. J. Sandin, and T. A. DeFanti. Surround-screen
+projection-based virtual reality: the design and implementation of the
+cave. In Seminal Graphics Papers: Pushing the Boundaries, Volume 2, pp.
+51–58. 2023. 1, 2
+[9] J. E. Cutting. The shape and psychophysics of cinematic space. Behavior
+Research Methods, Instruments, & Computers, 18(6):551–558, 1986. 2
+[10] J. E. Cutting. Rigidity in cinema seen from the front row, side aisle.
+Journal of Experimental Psychology: Human Perception and Performance,
+13(3):323, 1987. 2
+[11] N. de Vasconcelos, Guilherme, Malard, M. Lucia, van Stralen, Mateus,
+Campomori, Mauricio, C. de Abreu, Sandro, Lobosco, Tales, F. Gomes,
+Isabella, D. C. Lima, and Lucas. Do we still need caves? 2019. doi: 10.
+5151/PROCEEDINGS-ECAADESIGRADI2019_474 2
+[12] W. J. Dixon and A. M. Mood. A method for obtaining and analyzing sen-
+sitivity data. Journal of the American Statistical Association, 43(241):109–
+126, 1948. 3
+[13] G. T. Fechner. Elements of psychophysics, 1860. 1948. 2
+[14] D. Gaines and S. Kuhl. Methods for evaluating depth perception in a large-
+screen immersive display. In Proceedings of the 2020 ACM Symposium
+on Spatial User Interaction, pp. 1–4, 2020. 2
+[15] E. H. Gombrich. Art and Illusion: A Study in the Psychology of Pictorial
+Representation. Princeton University Press, Princeton, NJ, 1960. 2
+[16] D. M. Green, J. A. Swets, et al. Signal detection theory and psychophysics,
+vol. 1. Wiley New York, 1966. 3
+[17] R. L. Gregory. Eye and brain: The psychology of seeing. 2015. 2, 3
+[18] J. Hartmann, C. Holz, E. Ofek, and A. D. Wilson. Realitycheck: Blending
+virtual environments with situated physical reality. CHI ’19, 12 pages, p.
+1–12. Association for Computing Machinery, New York, NY , USA, 2019.
+doi: 10.1145/3290605.3300577 2
+[19] J. Hartmann, Y .-T. Yeh, and D. V ogel. Aar: Augmenting a wearable
+augmented reality display with an actuated head-mounted projector. UIST
+
+=== PAGE 10 ===
+’20, 14 pages, p. 445–458. Association for Computing Machinery, New
+York, NY , USA, 2020. doi: 10.1145/3379337.3415849 2
+[20] L. O. Harvey. Efficient estimation of sensory thresholds. Behavior Re-
+search Methods, Instruments, & Computers, 18(6):623–632, 1986. 3
+[21] F. Heinrich, K. Bornemann, K. Lawonn, and C. Hansen. Depth perception
+in projective augmented reality: An evaluation of advanced visualization
+techniques. In Proceedings of the 25th ACM Symposium on Virtual Reality
+Software and Technology, pp. 1–11, 2019. 2
+[22] R. L. Hornsey and P. B. Hibbard. Contributions of pictorial and binoc-
+ular cues to the perception of distance in virtual reality. Virtual Reality,
+25(4):1087–1103, 2021. 2
+[23] I. P. Howard and B. Rogers. Depth perception. Stevens’ handbook of
+experimental psychology Sensation and Perception, 1:77–120, 2002. 2, 3
+[24] J. Hvass, O. Larsen, K. Vendelbo, N. Nilsson, R. Nordahl, and S. Serafin.
+Visual realism and presence in a virtual reality game. In 2017 3DTV
+conference: The true vision-capture, Transmission and Display of 3D
+video (3DTV-CON), pp. 1–4. IEEE, 2017. 5
+[25] M. Ichikawa, S. Saida, A. Osa, and K. Munechika. Integration of binocular
+disparity and monocular cues at near threshold level. Vision Research,
+43(23):2439–2449, 2003. 2
+[26] R. James, A. Bezerianos, and O. Chapuis. Evaluating the extension of
+wall displays with ar for collaborative work. In Proceedings of the 2023
+CHI conference on human factors in computing systems, pp. 1–17, 2023.
+1
+[27] E. W. Jin, M. E. Miller, and M. R. Bolin. Tolerance of misalignment in
+stereoscopic systems. In Proc. ICIS, pp. 370–373, 2006. 2
+[28] M. Jogan and A. A. Stocker. A new two-alternative forced choice method
+for the unbiased characterization of perceptual bias and discriminability.
+Journal of Vision, 14(3):20–20, 2014. 2
+[29] B. Jones, R. Sodhi, M. Murdock, R. Mehra, H. Benko, A. Wilson, E. Ofek,
+B. MacIntyre, N. Raghuvanshi, and L. Shapira. Roomalive: magical
+experiences enabled by scalable, adaptive projector-camera units. In Pro-
+ceedings of the 27th Annual ACM Symposium on User Interface Software
+and Technology, UIST ’14, 8 pages, p. 637–644. Association for Com-
+puting Machinery, New York, NY , USA, 2014. doi: 10.1145/2642918.
+2647383 2
+[30] D. Kim, S. Kim, J.-e. Shin, B. Yoon, J. Kim, J. Lee, and W. Woo. The
+effects of spatial configuration on relative translation gain thresholds in
+redirected walking. Virtual Reality, pp. 1–18, 2022. 2
+[31] Y .-J. Kim, A. D. Wilson, J. Jacobs, and T. Höllerer. Reality distortion
+room: A study of user locomotion responses to spatial augmented reality
+effects. In 2023 IEEE International Symposium on Mixed and Augmented
+Reality (ISMAR), pp. 1201–1210, 2023. doi: 10.1109/ISMAR59233.2023.
+00137 2
+[32] E. Klein, J. E. Swan, G. S. Schmidt, M. A. Livingston, and O. G. Staadt.
+Measurement protocols for medium-field distance perception in large-
+screen immersive displays. In 2009 IEEE virtual reality conference, pp.
+107–113. IEEE, 2009. 2, 3, 4, 7
+[33] J. Lawrence, R. Overbeck, T. Prives, T. Fortes, N. Roth, and B. Newman.
+Project starline: A high-fidelity telepresence system. In ACM SIGGRAPH
+2024 Emerging Technologies, pp. 1–2. 2024. 1
+[34] X. Li, X. Chen, Y . He, Z. Li, K. Li, J. Hu, X. Liu, S. Zhan, S. Wang,
+D. Deng, et al. Multi-user, high-resolution, high-quality directional back-
+light autostereoscopic display. Optics Communications, 520:128456, 2022.
+2
+[35] F. Linwei and T. S. Yun. Workflow for anamorphic 3d advertising based
+on image distortion. International Journal of Internet, Broadcasting and
+Communication, 16(3):170–183, 2024. 2
+[36] M. Lombard and T. Ditton. At the Heart of It All: The Concept of Presence.
+Journal of Computer-Mediated Communication, 3(2):JCMC321, 09 1997.
+doi: 10.1111/j.1083-6101.1997.tb00072.x 3
+[37] S. Manjrekar, S. Sandilya, D. Bhosale, S. Kanchi, A. Pitkar, and M. Gond-
+halekar. Cave: An emerging immersive technology – a review. In 2014
+UKSim-AMSS 16th International Conference on Computer Modelling and
+Simulation, pp. 131–136, 2014. doi: 10.1109/UKSim.2014.20 2
+[38] K. Matsumoto and T. Honda. Research of 3d display using anamorphic
+optics. In Stereoscopic Displays and Virtual Reality Systems IV, vol. 3012,
+pp. 199–207. SPIE, 1997. 2
+[39] T. J. McNeil. The Exhibition and Experience Design Handbook. Rowman
+& Littlefield Publishers / American Alliance of Museums, 2023. 4
+[40] R. Messing and F. H. Durgin. Distance perception and the visual horizon in
+head-mounted displays. ACM Transactions on Applied Perception (TAP),
+2(3):234–250, 2005. 2, 3
+[41] F. D. Paola, P. Pedone, L. Inzerillo, and C. Santagati. Anamorphic projec-
+tion: Analogical/digital algorithms. Nexus Network Journal, 17(1):253–
+285, April 2015. doi: 10.1007/s00004-014-0225-5 2
+[42] T. Pejsa, J. Kantor, H. Benko, E. Ofek, and A. Wilson. Room2room: En-
+abling life-size telepresence in a projected augmented reality environment.
+In Proceedings of the 19th ACM Conference on Computer-Supported Co-
+operative Work & Social Computing, CSCW ’16, 10 pages, p. 1716–1725.
+Association for Computing Machinery, New York, NY , USA, 2016. doi:
+10.1145/2818048.2819965 2
+[43] J. M. Plumert, J. K. Kearney, J. F. Cremer, and K. Recker. Distance
+perception in real and virtual environments. ACM Transactions on Applied
+Perception (TAP), 2(3):216–233, 2005. 2, 7
+[44] B. Pollock, M. Burton, J. W. Kelly, S. Gilbert, and E. Winer. The right
+view from the wrong location: Depth perception in stereoscopic multi-user
+virtual environments. IEEE transactions on visualization and computer
+graphics, 18(4):581–588, 2012. 1
+[45] J. A. Saunders and B. T. Backus. The accuracy and reliability of perceived
+depth from linear perspective as a function of image size. Journal of
+Vision, 6(9):7–7, 2006. 1
+[46] T. Schubert, F. Friedmann, and H. Regenbrecht. The experience of pres-
+ence: Factor analytic insights. Presence: Teleoper. Virtual Environ. ,
+10(3):266–281, 16 pages, jun 2001. doi: 10.1162/105474601300343603
+3, 5
+[47] V . Schwind, P. Knierim, N. Haas, and N. Henze. Using presence ques-
+tionnaires in virtual reality. In Proceedings of the 2019 CHI Conference
+on Human Factors in Computing Systems , CHI ’19, 12 pages, p. 1–12.
+Association for Computing Machinery, New York, NY , USA, 2019. doi:
+10.1145/3290605.3300590 3
+[48] Z. S. See, B. Matthews, L. Goodman, D. Jones, C. Hight, P. Egglestone,
+M. Amin, and W. H. Ooi. Extended reality interactive wall: User ex-
+perience design research-creation. 10:163–174, 2020. doi: 10.1386/
+VCR_00030_1 2
+[49] S. Shen, S. Xing, X. Sang, B. Yan, and Y . Chen. Virtual stereo content
+rendering technology review for light-field display. Displays, 76:102320,
+2023. 1
+[50] Y . Shu, Y .-Z. Huang, S.-H. Chang, and M.-Y . Chen. Do virtual reality
+head-mounted displays make a difference? a comparison of presence
+and self-efficacy between head-mounted displays and desktop computer-
+facilitated virtual environments. Virtual Reality, 23:437–446, 2018. doi:
+10.1007/s10055-018-0376-x 5
+[51] M. Slater, M. Usoh, and A. Steed. Depth of presence in virtual environ-
+ments. Presence: Teleoperators & Virtual Environments, 3(2):130–144,
+1994. 3
+[52] B. Sweet and M. Kaiser. Depth perception, cueing, and control. In AIAA
+Modeling and Simulation Technologies Conference, p. 6424, 2011. 1, 3
+[53] T. Q. Tran, T. Langlotz, and H. Regenbrecht. A survey on measuring
+presence in mixed reality. In Proceedings of the CHI Conference on
+Human Factors in Computing Systems, CHI ’24, article no. 543, 38 pages.
+Association for Computing Machinery, New York, NY , USA, 2024. doi:
+10.1145/3613904.3642383 3
+[54] C. Vater, B. Wolfe, and R. Rosenholtz. Peripheral vision in real-world
+tasks: A systematic review. Psychonomic Bulletin & Review, 29(5):1531–
+1557, October 2022. doi: 10.3758/s13423-022-02117-w 3
+[55] C. Vienne, S. Masfrand, C. Bourdin, and J.-L. Vercher. Depth perception
+in virtual reality systems: effect of screen distance, environment richness
+and display factors. IEEE Access, 8:29099–29110, 2020. 2
+[56] D. Vishwanath, A. R. Girshick, and M. S. Banks. Why pictures look right
+when viewed from the wrong place. Nature neuroscience, 8(10):1401–
+1410, 2005. 2
+[57] J. P. Wann, S. Rushton, and M. Mon-Williams. Natural problems for
+stereoscopic depth perception in virtual environments. Vision research,
+35(19):2731–2736, 1995. 2
+[58] B. K. Wiederhold and S. Bouchard. Presence, pp. 9–33. Springer US,
+Boston, MA, 2014. doi: 10.1007/978-1-4899-8023-6_2 3
+[59] W. Wirth, T. Hartmann, S. Böcking, P. V orderer, C. Klimmt, H. Schramm,
+T. Saari, J. Laarni, N. Ravaja, F. R. Gouveia, et al. A process model of the
+formation of spatial presence experiences. Media psychology, 9(3):493–
+525, 2007. 5
+[60] B. G. Witmer and M. J. Singer. Measuring Presence in Virtual Environ-
+ments: A Presence Questionnaire. Presence: Teleoperators and Virtual
+Environments, 7(3):225–240, 06 1998. doi: 10.1162/105474698565686 3,
+5
+[61] J. O. Wobbrock, L. Findlater, D. Gergle, and J. J. Higgins. The aligned
+
+=== PAGE 11 ===
+rank transform for nonparametric factorial analyses using only anova
+procedures. In Proceedings of the SIGCHI conference on human factors
+in computing systems, pp. 143–146, 2011. 5
+[62] A. Zenner and K. Ullmann. Andrezenner/staircase-procedure: The unity
+staircase procedure toolkit, Aug 2021. 4

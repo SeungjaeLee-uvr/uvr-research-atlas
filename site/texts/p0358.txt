@@ -1,0 +1,427 @@
+
+=== PAGE 1 ===
+ 
+R. Shumaker (Ed.): VAMR/HCII 2013, Part I, LNCS 8021, pp. 343–350, 2013. 
+© Springer-Verlag Berlin Heidelberg 2013 
+DigiLog Space Generator for Tele-Collaboration  
+in an Augmented Reality Environment 
+Kyungwon Gil, Taejin Ha, and Woontack Woo 
+KAIST UVR Lab., Daejeon 305-701, S. Korea  
+{kgil,taejinha,wwoo}@kaist.ac.kr 
+Abstract. Tele-collaboration can allow users to connect with a partner or their 
+family in a remote place. Generally, tele-collaborations are performed in front 
+of a camera and screen. Due to their fixed positions, these systems have 
+limitations for users who are moving. This paper proposes an augmented-
+reality–based DigiLog Space Generator. We can generate interested space and 
+combine remote space in real time ensuring movement. And our system uses 
+reference object to calculate scale of space and coordinates. Scale and 
+coordinates are saved at Database(DB) and used for realistic combination of 
+space. DigiLog Space Generator is applicable to many AR applications. We 
+discuss the experiences and limitations of our system. Future research is also 
+described. 
+Keywords: Augmented Reality, Tele-collaboration, Human-Computer Interaction. 
+1 Introduction 
+Tele-collaboration technology aims at connecting users in different locations through 
+a network to achieve common goals efficiently by working together. Typical tele-
+collaboration at present involves a user who communicates with remote participants 
+and shares digital information in front of the screen. There are many applications for 
+tele-collaboration: Users "attend" Web conferences with a company partner far away, 
+using video conference or data conference systems; teachers and students look at the 
+same data and study together in their own home or office; and so on. In recent years, 
+tele-medicine enables a distant doctor to provide medical treatment to a patient in his 
+or her own home. These tele-collaboration technologies can overcome the spatial 
+limitations of traditional collaboration, because it can allow collaborators to transcend 
+space. Moreover, tele-collaboration requires no expenditures of time and money for 
+attending meetings.  
+However this experience of remote collaboration is mainly possible within a 
+spatially limited environment where users do not move. For example, in a 2-D display 
+environment, users in fixed location can write and draw together with a remote 
+participant or show marker based-AR information using a monitor or a large display 
+[1-3]. In 2.5-D display environment, users can collaborate in a limited 3-D 
+environment using a curved screen that has been installed in a fixed location [4]. On 
+the other hand, multiple cameras or depth cameras are used in a 3-D display 
+
+=== PAGE 2 ===
+344 K. Gil, T. Ha, and W
+ 
+environment [5-7], but tele
+camera or screen. So we n e
+perfect 3-D interaction.  
+This paper suggests an 
+DigiLog Space Generator c
+and common environment. 
+a mirror world (digitization
+connected bidirectionally. 
+DigiLog Space Generat o
+collaboration through co n
+Generator is composed of 
+Space; the other is the tec h
+concept and procedure is ill
+When we generate spa c
+mirror world is not physic a
+physical scale, and thus u s
+a real world are different, r
+because remote space and v
+the real things. To solve th i
+saved the scale. The user c o
+using the physical scale. W
+space.  
+The remainder of this p a
+design of the DigiLog Sp
+details and experimental r e
+the conclusion and future d
+in Section 4. 
+ 
+Fig. 1. D
+W. Woo 
+-collaborations studied are still possible in front of a f i
+eed a noble method that ensures user's mobility and all o
+augmented reality(AR) based DigiLog Space Gener a
+can generate 3-D collaboration space simply in an arbit r
+DigiLog Space is a combination of the physical world 
+n of the real world) [8]. The real world and mirror world 
+In DigiLog Space, informa tion is shared in real-ti
+or generates these DigiLog Spaces and allows t e
+nverging DigiLog Spaces. That is, the DigiLog S p
+two parts. One is the technology of generating Digi L
+hnology of combining several DigiLog Spaces. The ov e
+lustrated in Figure 1.  
+ce in the real world, we also generate a mirror worl d
+al space, but virtual space. A mirror world does not ha v
+ses an arbitrary scale. If the scale of a mirror world 
+remote space combines with the mirror world unnatur a
+virtual information in the space are bigger or smaller t
+is problem, we calculated the scale of generated space 
+ombines their own space and the remote space realistic a
+We experimented and discussed the accuracy of gener a
+aper is organized as follows: Section 2 explains the sys t
+ace Generator. Section 3 deals with the implementa t
+esults of in situ space modeling and combination. Fin a
+directions of the DigiLog space generator are summar i
+  
+DigiLog Space Generation and combination 
+ixed 
+ows 
+ator. 
+rary 
+and 
+ are 
+me. 
+ele-
+pace 
+Log 
+erall 
+d. A 
+ve a 
+and  
+ally, 
+than 
+and 
+ally 
+ated 
+tem 
+tion 
+ally, 
+ized 
+
+=== PAGE 3 ===
+DigiLog Space Generator for T
+ 
+2 DigiLog Space G
+Figure 2 is a block diagr a
+generation, DigiLog Space 
+The DigiLog Space Gene r
+images from an HMD ca m
+Next, we model an object 
+local coordinates and a sc a
+When the system generates
+space is generated, the sp a
+Space Management. Then 
+space. When a reference o
+sharing to DigiLog Space 
+DB, and combine multiple 
+see the AR information and
+Fig. 2. Ov
+We generate a partial s p
+mobility and share informa
+for camera tracking, the HM
+that we want to share can b
+Generally, conventional me
+takes too much time t o
+reconstruction are separat e
+information only at a fixed 
+arbitrary environment, we p
+DigiLog Space generation. 
+camera and reconstructs t
+Tele-Collaboration in an Augmented Reality Environment 
+Generator 
+am of a total system. It is composed of DigiLog s p
+Combination, and a DigiLog Space Management Mod
+ration Module reconstructs a space in real time thro u
+mera and user input[9]. Then it gains a 3D feature m
+of interest (O o I) as a reference. The modeled object 
+ale. Then a plane is made and extruded through user in p
+ space using the 3D feature map, we can track the spac e
+ace Id, coordinates, scale and pose are stored at Dig i
+the system performs a combination step for bring re m
+object is detected, the system makes a request for s p
+Management. Then the system can bring remote spac e
+spaces based on the reference object. Finally, the user 
+d communicate with a remote partner. 
+ 
+verall procedure of DigiLog Space Generator 
+pace of interest according to the need to ensure the us e
+ation efficiently. Because the generated space contains d
+MD camera can be tracked at the space. Virtual informat
+be registered in the space accurately at the HMD cam
+ethods of space generation are conducted offline becau s
+o reconstruct space. These offline methods of s p
+ed from the step of information sharing. Users can s h
+space that is already made. To define DigiLog space a s
+propose a method of simple space modeling in real time
+Our system captures environmental images using an HM
+the environment with a 3D feature map based on 
+345 
+pace 
+ule. 
+ugh 
+map. 
+has 
+put. 
+e. If 
+ilog 
+mote 
+pace 
+e at 
+can 
+er’s 
+data 
+tion 
+mera. 
+se it 
+pace 
+hare 
+s an 
+e for 
+MD 
+the 
+
+=== PAGE 4 ===
+346 K. Gil, T. Ha, and W. Woo 
+ 
+structure-from-motion (SFM) method. A DigiLog Space is then defined by a user in 
+the physical environment. We model only interested partial space for real time and 
+share information selectively. Information outside the space can be hidden using an 
+occlusion effect by generating partial space. We can define a space range that we 
+want to share. 
+The modeling of an object of interest (OoI) is an important cue to combine remote 
+space and bring augmented information. First we set the reference coordinates on the 
+OoI, because the reference coordinates of space are needed to bring in the remote 
+shared space and AR information. When the user selects a bottom-line reference 
+object, reference coordinates are made at the bottom left corner of an OoI by refining 
+coordinates. Therefore, the OoI is modeled and tracked separately based on the 
+generated DigiLog space, with its own coordinate system. For this, multiple feature-
+vocabulary trees are managed for the space and the objects[10]. If we input the 
+physical scale of the OoI, our system calculates the scale of a generated space using 
+scale of OoI. We know the physical scale of  the mirror world and save that scale at 
+DB. We assume that the user and partner use common OoI as reference objects. The 
+modeled, common OoI has the same feature map, scale, and coordinates, so we can 
+combine difference spaces suitably. In other words, multiple DigiLog spaces are 
+synchronized through connected coordinates. Therefore, sharing of AR information in 
+real time is possible in a combined space.  
+The whole scenario of the DigiLog space generator is shown in Figure 3. User “A,” 
+wearing video see-through HMD, generates his own space and models OoI in situ 
+with the HMD camera and a handheld input device. Input from user “A” in the real 
+world makes the mirror world “A” at the same time. So user “A,” wearing HMD, can 
+see the real world with the mirror world. Then user “B” combines her DigiLog space 
+with remote space “A” based on a modeled dragon poster as a reference object created 
+by the DigiLog Space Generator. User “B,” wearing HMD, can see both the virtual 
+information from herself and from user “A.” Therefore user “B” can share 3D 
+information and live communication in the 3D environment while walking. But there 
+is a limitation in that the reference object is always seen in the user’s view. 
+3 Experiment and Implementation 
+To verify the performance of the DigiLog Space Generator, we measured the 
+accuracy of generated space. We compare scale of physical space and generated 
+space(mirror world) for measuring accuracy. Minimizing the error between of spaces 
+is important to combine realistically. In our experiment, we set the partial space for 
+the experiment as shown in Figure 4. The yellow box shape indicates our partial 
+space. To make the space, the user generates coordinates at a reference object (the 
+poster) through input. Next, the user touches four corners of the front wall to generate 
+a plane. Finally, the plane is extruded by user interaction. Then scale of generated 
+space is calculated and stored at DB. The user conducts the generating-space 
+experiment 10 times. 
+ 
+
+=== PAGE 5 ===
+DigiLog Space Generator for T
+ 
+The scale of real space i
+generate a spatially stable s
+view. Therefore, the user c
+reference image. For stabl e
+experiments were perform e
+HMD was used with 800 ×
+image frames per second. O
+ 
+ 
+Fig. 3. A whole scenario of the
+3D features extraction and spac
+remote shared space and AR in
+camera on a stand was used to d
+                                            
+1 Open computer vision librar y
+  http://sourceforge.
+2 Open scene graph library, ht
+Tele-Collaboration in an Augmented Reality Environment 
+is 180 (x axis) x 170 (y axis) x 90 (z axis) cm. In ord e
+pace, a reference image must show all of the HMD ca m
+creates a space at a spot that is 4 meters away from 
+e tracking, the user only has to move the translation. T
+ed in a typical indoor environment. A video see-thro u
+× 600 pixel resolution. A camera on the HMD capture d
+Our system was implemented using 1OpenCV and 2OSG
+ 
+e DigiLog Space Generator: (a) In-situ DigiLog Space Generat
+ce extrusion; (b) In-situ DigiLog Space Combination: a user bri
+nformation. Optionally in order to view the remote partner, a de
+detect and segment a person. 
+ 
+               
+y,  
+net/projects/opencvlibrary/ 
+ttp://www.openscenegraph.org/projects/osg/
+347 
+er to 
+mera 
+the 
+The 
+ugh 
+d 30 
+G. 
+ 
+tion: 
+rings 
+epth 
+/ 
+
+
+=== PAGE 6 ===
+348 K. Gil, T. Ha, and W
+ 
+Fig. 4. Expe
+Figure 5(a) shows real s
+points are made by user i
+between corner points and b
+real space. Our generated sp
+around the box corners. W
+average errors of x and y w
+However, the average e
+limitation of our system. M
+because the depth value o
+plane standing at the front 
+inaccurately. For accuracy,
+angles. 
+ 
+ 
+Fig. 5. Experiment result: (a) 
+target space is 180 (x-axis) x 
+spaces in each axis. 
+ 
+W. Woo 
+ 
+eriment environment and steps of generating space 
+space (a gray box) and corner points (blue points). Co r
+input. Blue points mean user input. So, if the differ e
+box corner points is small, the generated space is simil a
+pace is pretty accurate because the blue points are cro w
+When analyzed the average of x, y, and z values, and 
+ere under 5 cm.  
+error of z is relatively large at 22.3cm. This points to 
+Maybe user didn’t know the point we set at the z a
+f real space is ambiguous. Also, when the user mak e
+only, it is generated aslant because 3D points are cre a
+ the user should make the plane by moving at a variet y
+Corner points of the space created by the user. The scale o f 
+170 (y-axis) x 90 (z-axis) cm; (b) Distance errors between 
+rner 
+ence 
+ar to 
+wded 
+the 
+the 
+axis 
+es a 
+ated 
+y of 
+ 
+f the 
+two 
+
+
+=== PAGE 7 ===
+DigiLog Space Generator for Tele-Collaboration in an Augmented Reality Environment 349 
+ 
+Fig. 6 shows an implementation of DigiLog space combination. A user combines 
+his or her space with remote space based on modeled objects. This combined DigiLog 
+space enables sharing 3-D information and live communication.  
+ 
+Fig. 6. A user exploits a video see-through HMD for modeling, tracking objects of interest, and 
+sharing DigiLog space. And user can collaborate with remote partner with AR information in 
+combined space. 
+4 Conclusion 
+In this paper, we introduce a novel AR-based tele-collaboration technology. Our 
+method is more effective than a conventional, immovable video-conferencing system 
+using cumbersome equipment and installations. We can generate interested space and 
+combine space in real time. Our system can be used at home, or the classroom, and in 
+other installations. For accurate combination, we use a common reference object. The 
+reference object is important for knowing coordinates and scale of space. So our 
+system can synchronize multiple DigiLog Spaces easily with coordinates and scale 
+information.  
+Currently there are limitations for implementation. Our system does not work well 
+in environments that have repetitive textures, or no textures. And generated space and 
+virtual information are unstable if the OoI is occluded. An ambiguous scale of the z 
+axis is also problematic. For future work we plan to use an RGB-D feature map, 
+including color and depth information, for modeling and tracking. This will make 
+generated space more stable under featureless and variant lighting environments, 
+rather than using RGB feature points only. And if we use a depth value when 
+generating space, the user will have a z scale, obviously. 
+Once our system is updated it can be applicable to many AR applications including 
+experimental education, urban planning, military simulation, collaborative surgery, etc. 
+Acknowledgements. This work was supported by the Global Frontier R&D Program 
+on funded by the National Research Founda tion of Korea grant funded by the Korean 
+Government (MSIP) (NRF-2010-0029751). 
+Remote 
+AR 
+Collaboration
+HMD
+DigiLog space generation
+
+=== PAGE 8 ===
+350 K. Gil, T. Ha, and W. Woo 
+ 
+References 
+1. Kuechler, M., Kunz, A.M.: Collaboard: A remote collaboration groupware device 
+featuring an embodiment-enriched shared worksp ace. In: 16th ACM International 
+Conference on Supporting Group Work, pp. 211–214 (2010) 
+2. Tang, J., Marlow, J., Hoff, A., Roseway, A., Inkpen, K., Zhao, C., Cao, X.: Time Travel 
+Proxy: Using Lightweight Video Recordings to Create Asynchronous, Interactive Meetings. 
+In: SIGCHI Conference on Human Factors in Computing Systems, pp. 3111–3120 (2012) 
+3. Barakonyi, I., Fahmy, T., Schmalstieg, D.: Remote collaboration using augmented reality 
+video conferencing. In: Graphics Interface 2004, pp. 89–96 (2004) 
+4. Benko, H., Jota, R., Wilson, A.: MirageTable: Freehand Interaction on a Projected 
+Augmented Reality Tabletop. In: SIGCHI Conference on Human Factors in Computing 
+Systems, pp. 199–208 (2012) 
+5. Schreer, O., Feldmann, I., Atzpadin, N., Eisert, P., Kauff, P., Belt, H.: 3DPresence - A 
+system concept for multi-user and multi-part y immersive 3D videoconferencing. In: 
+CVMP, pp. 321–334 (2008) 
+6. Kim, K., Bolton, J., Girouard, A., Cooperstock, J., Vertegaal, R.: TeleHuman: Effects of 
+3D perspective on gaze and pose estimation with a life-size cylindrical telepresence pod. 
+In: SIGCHI Conference on Human Factors in Computing Systems, pp. 2531–2540 (2012) 
+7. Lehment, N., Erhardt, K., Rigoll, G.: Interface Design for an InexpensiveHands-Free 
+Collaborative Videoconferencing System. In: ISMAR (2012) 
+8. Ha, T., Lee, H., Woo, W.: DigiLog Space: Real-Time Dual Space Registration and 
+Dynamic Information Visualization for 4D+ Augmented Reality. In: ISUVR, pp. 22–25 
+(2012) 
+9. Ha, T., Woo, W.: ARWand for an Augmented World Builder. In: IEEE 3DUI (in press, 2013) 
+10. Kim, K., Lepetitb, V., Woo, W.: Real-time interactive modeling and scalable multiple 
+object tracking for AR. Computers & Graphics 36(8), 945–954 (2012) 

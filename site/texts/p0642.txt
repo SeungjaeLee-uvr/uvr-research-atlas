@@ -1,0 +1,366 @@
+
+=== PAGE 1 ===
+Z. Pan et al. (Eds.): Transactions on Edutainment I, LNCS 5080, pp. 96–106, 2008. 
+© Springer-Verlag Berlin Heidelberg 2008 
+TMAR: Extension of a Tabletop Interface Using Mobile 
+Augmented Reality  
+Sewon Na1, Mark Billinghurst2, and Woontack Woo1 
+1 GIST U-VR Lab., Gwangju, 500-712, South Korea 
+{sna,wwoo}@gist.ac.kr 
+2 The HITLabNZ, University of Canterbury, New Zealand 
+mark.billinghurst@hitlabnz.org  
+Abstract. Recently, many researchers have worked on tabletop systems. One 
+issue with tabletop interfaces is how to control the table without using conven-
+tional desktop input devices such as a keyboard or mouse. A second issue is al-
+lowing multiple users to simultaneously sh are the tabletop system. In this paper 
+we explore how Augmented/mixed reality  (AR/MR) technology can be used to 
+explore these issues. One advantage of AR technology is being able to bring 3D 
+virtual objects into the real world without needing to use a desktop monitor and 
+allows users to intuitively interact with the objects. In this paper we describe a 
+Tabletop Mobile AR system that combines a tabletop and a mobile interface. The 
+Tabletop system can recognize user gestures and objects and intuitively ma-
+nipulate and control them. In addition, multiple users have equal access for in-
+formation on the table enabling them to easily share digital content. This makes 
+possible unique entertainment and education applications. In this paper we de-
+scribe the technology, sample entertainment interfaces and initial user feedback.  
+Keywords: Tabletop user interface, Mobile augmented reality, Tabletop mobile 
+augmented reality, 3D interaction, Tangible user interface, Mobile interaction.  
+1   Introduction 
+In everyday life, tables provide space for entertainment, education and supporting 
+meetings between multiple persons. For example, we sometimes play games around the 
+table or talk with friends while having drinks on the table. In this case it forces people to 
+concentrate on one point and it allows everyone equal access to the table.  
+Recently, many researchers have worked on electronic tabletop systems. One im-
+portant issue of with tabletop systems is how to control the table without using con-
+ventional desktop input devices such as a keyboard or mouse. Some researchers have 
+proposed input methods using graspable or tangible objects [1][13] while others have 
+developed multi-touch technology.[2] Fo r example, Microsoft’s Surface computing 
+project allows users to intuitively interact tabletop system by using multi-touch tech-
+nology. However, touch screen manufacturing is difficult and the bigger the screen is, 
+the more expensive it is.   
+
+=== PAGE 2 ===
+ TMAR: Extension of a Tabletop Interface Using Mobile Augmented Reality 97 
+In addition, other research has been conducted on how to enable multiple users to 
+share tabletop interfaces simultaneously. Information on the screen is usually shown 
+for only one user from one direction which limits concurrent accessibility from a va-
+riety of direction. The ability to sharing the table with multiple users allows users to 
+access data significantly different way from desktop environments. [14] Some ways of 
+doing this including splitting the table screen according to user number or using a 
+spherical screen which can rotate left or right. [3][4] However, the former is insufficient 
+for accessibility in sharing and collaboration manner because each split screen view is 
+still shown for one person. A spherical screen is also difficult because the users often 
+continuously compete to get the authority of control. Thus it is difficult to ensure si-
+multaneous control opportunity of the table.  
+Augmented/mixed reality (AR/MR) technology has also been studied by many re-
+searchers in mobile and wearable computing field. [15][16] The main advantage of AR 
+technology is to ability to bring virtual 3D objects into real space without having any 
+vertical monitor. In addition, AR interaction technology allows users to intuitively 
+interact with the 3D virtual objects. Since AR technology does not reply on a physical 
+screen in the real world, it may be used to overcome the problems of view sharing and 
+intuitive object manipulation.  
+In the research described in this paper, we present a tabletop mobile AR system 
+which combines a tabletop interface with a mobile interface using AR. It extend ta-
+bletop interface and get out of limitation of sc ope of tabletop screen. It provides intui-
+tively augmented 3D information by using a mobile device with attached camera as 
+well as convenient 2D interaction through recognizing objects put on the table and 
+touch input. The use of personal mobile device ensures that anyone can easily acces-
+sibility the tabletop interface and unlike previous tabletop systems. Users can easily 
+manipulate 3D virtual objects.  
+This paper is organized as six sections. Section 2 explains an initial prototype system 
+called ARTable [13] which identified several problems with tabletop systems. While 
+section 3 explains a novel system we developed to overcome these problems. Section 4 
+explains how to implement the system. Finally we present conclusions in Section 5.  
+2   ARTable [13]  
+We briefly explain an earlier tabletop system we developed called ARTable which 
+identified several problems common to desktop interfaces. Our current research is 
+based on this earlier work and overcomes these problems. The ARTable is consists of a 
+tabletop display with a projector and camera underneath it connected to a computer (see 
+Fig. 1a). The top of the table is a semi transparent material so it can be projected onto 
+and objects placed on it can be seen by the camera underneath. Using computer vision 
+software [9] can recognize and track objects placed on the table.  
+Objects placed on the table have a square fidducial marker on their base which can 
+be detected by the camera under the table and so the object position is known in table 
+coordinates. For each object the 2D position and rotation relative to the table is found 
+and so objects can be used to trigger events on the table. However, with rear-projector, 
+
+=== PAGE 3 ===
+98 S. Na, M. Billinghurst, and W. Woo 
+rear-camera systems, there can be difficulty with marker detection due to projected 
+imagery shown on the marker (see Fig. 1b). This makes it difficult for the marker 
+tracking software to find the fidducial marker. One solution (shown in Fig. 2b) is to 
+project a white circle around the object, enabling the tracking marker to be easily seen. 
+However in order for this to work and initial object position must be known.   
+ 
+Fig. 1. ARTable (a) upper surface of the table (b) back surf ace of the table through underneath 
+camera 
+There are two ways to find the initial object position and so change the projected 
+imagery so that the object can be tracked. First, the system can make the entire screen 
+white and waits until the first object is detected before projecting the application image. If 
+the entire screen color is white, the objects placed on the table are not obscured by any 
+projected images. Once the object is detected, the screen is restored to the desired image, 
+and when the user gets rid of the object from table, the white screen again shown awaiting 
+object detection. Although this is a very simple method, it has a critical problem in that 
+there can be only one tracked object. After one object is detected, the table image is no 
+longer white and further objects are obscured by the projected imagery.  
+A second method is to use additional device for finding the position of objects on the 
+table. In our prototype we used the cost effective NextWindow touch frame [12] placed 
+over the table. This uses cameras in the frame to touch enable any surface and so pro-
+vides an initial position of any object placed on the table. We can use the coordinates 
+given from the touch frame to provide the object position and enables us to project a 
+white circle around the object. The camera under the table can then be used to find the 
+object orientation. The advantage of this approach is that many objects can be tracked 
+at once.  
+Our initial ARTable was used in a number of applications. For example, Dream of 
+Mee-luck was interactive storytelling system on a Korean traditional tale, and ARTable 
+was used as interaction tool for its virtual world navigation. [6]  
+However there were a number of limitations with this system. First users around the 
+table did not have a view of the application aligned to their position, so the ARTable did 
+not solve the view problem mentioned in section 1. Second, users could not see 3D 
+virtual content and there was no intuitive support for 3D interaction. In the next section 
+we describe our current tabletop mobile AR system which overcomes both of these 
+problems.  
+
+=== PAGE 4 ===
+ TMAR: Extension of a Tabletop Interface Using Mobile Augmented Reality 99 
+3   Tabletop Mobile AR SYSTEM  
+3.1   System Overview  
+Our tabletop mobile augmented reality (AR) system consists of two types of interfaces: 
+a table interface (the previous ARTable) and a mobile interface (see Fig. 2). The table 
+interface consists of the modules for input and output, and networking. The mobile 
+interface also consists of the modules for input and output, and networking but it also 
+adds a tracking module which use a camera attached to back of the mobile device.  
+ 
+Fig. 2. The system diagram of the tabletop mobile AR system 
+The tabletop interface is a version of the ARTable previously describe. So the user 
+can interact with projected images on the tabletop by using hand gestures or tangible 
+objects in various ways. However, the mobile device allows the user to see 3D virtual 
+images overlaid on live video from its camera through mobile device’s screen. The user 
+can also manipulate these 3D virtual images on the handheld device.  
+3.2   Table Interface  
+The tabletop interface can recognize and track the user’s hands or other objects using a 
+camera under the table and NextWindow touch frame as described in section 2 (see 
+Fig. 3). The physical objects used are cardboard squares representing materials, selec-
+tion tools or other control widgets (see Fig. 3d). In the future, these could be substituted 
+by real symbolic objects such as a souvenir taken from travels. The NextWindow 
+touch-frame technology can only detect one object position at a time and so will not 
+report the correct position of a second object once the first is placed on the table.  We 
+overcome this by raising the touch frame a centimeter off the table surface (see Fig. 3b). 
+In this way when an object marker is placed on the table its position is detected when it 
+is being placed or removed, but whiles on the table it sits below the touch frame and so 
+does not interfere with the detection of other object positions. Of course, once the 
+object is on the table it can be tracked by the camera under the table.  
+  
+
+=== PAGE 5 ===
+100 S. Na, M. Billinghurst, and W. Woo 
+ 
+Fig. 3. Table system (a) concept of tabletop interface (b) the gap between touch-frame and the 
+screen  
+3.3   The Mobile AR Interface  
+In our interface we use a handheld PC to increase accessibility to the table through the 
+use of mobile AR technology. Using the mobile interface the user can interact in 3D 
+space by using body position and orientation instead of conventional finger interaction 
+on a screen. This allows extending the range of visual distance to users as well as 
+supporting a private space. Moreover, it support for users to equivalent controllability 
+in the mobile device wherever users are.  
+Likewise general AR, mobile interface needs following procedure to employ mobile 
+AR. 
+– Place objects on the table (User place markers on the table)  
+– Object recognition and tracking (by camera attached in mobile device)  
+– Augment 3D contents (User see 3D Contents registered on the video image)  
+– Interact with 3D contents (It is similar with interaction on the table, so user will 
+not be confused the interaction methods and there are no seam between table 
+interaction and mobile interaction)  
+Object Tracking & Augmentation. In order to track and recognize the objects placed on 
+the table,  objects on the table have tracking markers on their top and bottom. The 
+handheld PC tracks the markers on the top using the ARToolkitPlus tracking library. [9] 
+This identifies the specific object being tracked and determines the pose of the hand-
+held PC relative to the tracked objects. In this way 3D virtual imagery can be overlaid 
+on the real objects and viewed through the handheld PC in real time. In the Mobile AR 
+interface we use a Tangible AR user interface metaphor [20] to interact between the 
+table and the mobile device. By using one tangible object as an input object, the users 
+can see 3D virtual objects superimposed over live video on the screen of the mobile 
+display device.  
+Interaction. In the mobile AR, the user will interact with 3D Contents. So, we basically 
+can think selecting and manipulating 3D contents. User can explicitly select 3D objects 
+through touch panel on the mobile interface as well as on the table. Because touch panel 
+is 2D surface, we use ray tracing methodology to select 3D contents. Ray-tracing al-
+gorithm is usually used in the computer graphics area. In addition, user can select 
+implicitly objects placed at the center of mobile devices without any selection because 
+ 
+
+=== PAGE 6 ===
+ TMAR: Extension of a Tabletop Interface Using Mobile Augmented Reality 101 
+ 
+Fig. 4. Mobile Interface (a) sharing table using mobile device around the table (b) users with the 
+handheld device around the tabletop interface 
+it is trivial that object seen through mobile device is user’s interest object. Practically, 
+user carry mobile device on one hand, the hand is not free. So we use button interaction 
+method to manipulate the objects. If the object is selected, mobile device shows buttons 
+about actions with respect to the object.  
+3.4   Common Space  
+One of our goals is to ensure that the users feel as through the two interfaces (tabletop, 
+mobile AR) support seamless interaction in one common space on and above the table. 
+In order to achieve this goal, we have to correctly align the two spatial coordinates 
+systems, and provide temporal synchronization and unified data sharing. Aligning the 
+spatial coordinates can be done through the placing reference objects on the table. As 
+shown in Fig 5a, we can obtain absolute 3D coordinates by the combination of relative 
+3D coordinates of the object in the mobile AR devices frame of reference and 2D 
+Absolute coordinates of objects put on the table. ‘w’ in the figure represents a obtained 
+absolute coordinate result. ‘u’ represents a 2D Absolute coordinate of table. ‘v’ is a 3D 
+coordinate in the mobile AR devices. When two devices transfer the coordinate data 
+through networking, we conduct temporal synchronization to prevent data overflow or 
+congestion by latency. Thus, we make pipe for data serialization as first-in first-out 
+(FIFO) and control data (see Fig. 5b). This structure waste out-of-time data and reduce 
+unnecessary data.  
+ 
+Fig. 5. Constructing common space (a) spatial coordinates correction (b) temporal synchronization 
+
+=== PAGE 7 ===
+102 S. Na, M. Billinghurst, and W. Woo 
+4   Implementation  
+4.1   System Setup  
+We have implemented a prototype tabletop mobile AR interface using the following 
+hardware and software. First of all, the table interface consists of glass with semi trans-
+parent tracing paper attached and the NextWindow touch frame [12] mounted on top. 
+Under the table, there is a NEC short throw projector [21] and Dragonfly camera [10] 
+connected to workstation PC. Secondly, the mobile AR interface was based on a Sony 
+VAIO ultra mobile PC [21] with an embedded USB camera on the back. The two com-
+puters are connected with wireless Ethernet networking. The software running on the 
+tabletop interface was based on the OpenSceneGraph [7] library, while on the handheld 
+PC we used osgART Library. [8] The projected table view was based on the osgViewer 
+module of OSG and all virtual objects are represented as Scene-Graph objects. On the 
+handheld device through the use of osgART library, we can easily represent augment 
+reality areas combined with virtual world and computer vision. In addition, we used Point 
+Grey Library to capture images. [10] To communicate between two interfaces, we em-
+ployed TAO library which follows the CORBA specifications based on ACE. [11]  
+4.2   TMAR System  
+The TMAR system mainly consists of two interfaces: the tabletop interface and the 
+mobile AR interface. The tabletop interface uses two types of input devices from the 
+user. First one is tracking hands by using touch frame as we explained above. The user 
+can intuitively select 3D contents or butto ns (see Fig. 6a). The second one is recog-
+nizing and tracking physical objects on the table by underneath camera. The user usu-
+ally put the physical objects on the 3D contents of the table screen (see Fig. 6b). It plays 
+a role of carriers allowing coupling of both interfaces (mobile/toabletop) seamlessly.   
+While the mobile interface uses touch panel input device. Thus, the user can touch the 
+panel on the handheld device and select 3D contents. 3D contents are displayed on the 
+physical objects as one by one with it. The user can see registered image with video 
+image (see Fig. 7a). After that, Fig. 7b shows that the user selects 3D content (a scribed 
+building represent selected one) and then buttons which are applicable become displayed 
+below it. As push the button, the user can rotate buildings (see Fig. 7c) or raise it (see Fig. 
+7d). Especially, in the case of Fig. 7d, multiple 3D contents are selected and then they are 
+modified at once. Also the user can create or delete the contents (see Fig. 7e). 
+4.3   Urban Planning Application  
+The prototype interface described above could be used in many possible applications. 
+We are particularly interested in how this could facilitate the development of new types 
+of edutainment applications. Our first test application was for an urban planning task 
+(see Fig. 8). Urban planning is to plan the city’s structure or landscapes by architects. It 
+has been utilized by researchers of AR area.  [18][19] We made simple map consist of 
+3x2 roads and 9 sites (shown in Fig. 8a). Users can create buildings on it or manipulate 
+ 
+
+=== PAGE 8 ===
+ TMAR: Extension of a Tabletop Interface Using Mobile Augmented Reality 103 
+ 
+Fig. 6. The tabletop interface (a) tabletop interface recognizing hand gesture (the white circle is a 
+clicked position) (b) physical objects on the table 
+ 
+Fig. 7. Mobile AR interface views and Interactions (a) Augmented buildings on the markers (b) 
+Selection and showing button (c) rotating a building (d) raising buildings (e) deleting a building 
+through tabletop interface (shown in Fig. 8b, 8c). Also it is possible to see and interact 
+through mobile AR interface (shown in Fig. 8d). 
+4.4   User Study  
+To asset usability of the proposed system, we have conducted a simple user study with the 
+prototype application. The experiment goal is to conduct an urban planning project. Each 
+person is tested 3 kinds of system with that goal. First, they use fingers to touch the screen 
+instead of mouse or keyboard. Second, they use some markers and a mobile device to 
+achieve the same goal. Lastly, they will combine the first and second methods.  
+ 
+
+=== PAGE 9 ===
+104 S. Na, M. Billinghurst, and W. Woo 
+ 
+Fig. 8. Tabletop Mobile AR system (a) the simple map for urban planning scenario (b) the ta-
+bletop interface with the map (c) building manipulation in the tabletop interface (d) urban plan-
+ning through the mobile AR interface 
+The user study procedure is like followings. We give them few minutes to freely 
+place 5 buildings. They may use any buttons to make a city that they want, but there is 
+one rule to remember when they are constructing the city: shadows should never 
+overlap. Thus, we are going to be able to compare 3 systems through the task completion 
+time. Currently, we continuously are testing people with the scenario. We are planning to 
+analyze the results. Finally, we expect that the result will be helpful for complement our 
+system and enhancing it.  
+5   Conclusion and Future Work  
+In this paper we have presented a prototype tabletop mobile AR interface which supports 
+AR Interaction between virtual and physical objects. The Tabletop interface can recog-
+nize user’s hand and objects and intuitively manipulate and control them. The advantage 
+and novelty of our research is that multiple users had equal access for information on the 
+table enabling them to easily  share digital content. This made possible unique enter-
+tainment and education applications. In the future, each module is integrated and exe-
+cuted on one mobile device. We are going to study more about mobile collaboration in 
+complex situation. The users may want to reflect a result of their manipulation to only the 
+ 
+
+=== PAGE 10 ===
+ TMAR: Extension of a Tabletop Interface Using Mobile Augmented Reality 105 
+selected user. According to authority or position, the user’s manipulation ability can 
+be differentiated among users. For example, engineers of urban planning system have 
+more power than consumers. Moreover, even if users see same buildings, they may want 
+to see different building or landscapes acco rding to their preference. Therefore, it is 
+necessary to personalize the mobile AR interface. We believe that the proposed system is 
+applicable for both education and entertainment.  
+Acknowledgements  
+This research is supported by the UCN Project, the MIC 21C Frontier R&D Program in 
+South Korea.  
+References  
+1. Ullmer, B., Ishii, H.: The metaDESK: models and prototypes for tangible user interfaces. In: 
+Proceedings of the 10th annual ACM symposium on User interface software and technology, 
+pp. 223–232 (1997) 
+2. Han, J.Y.: Low-Cost Multi-Touch Sensing through Frustrated Total Internal Reflection. In: 
+Proceedings of the 18th Annual ACM Symposium on User Interface Software and Technol-
+ogy, pp. 115–118 (2005) 
+3. Shen, C., Vernier, F.D., Forlines, C., Ringel, M.: DiamondSpin: An Extensible Toolkit for 
+Around-the-Table Interaction. In: ACM Conference on Human Factors in Computing Systems 
+(CHI), pp. 167–174 (2004) 
+4. Scott, S.D., Carpendale, M.S.T., Inkpen, K.: Territoriality in Collaborative Tabletop Work-
+spaces. In: Proceedings of CSCW, pp. 294–303 (2004) 
+5. http://www.microsoft.com/surface/ 
+6. Lee, Y., Kim, D., Lim, Y., Kim, K., Kim, H., Woo, W.: Dream of Mee-luck: Aspiration for a 
+New Dawn. In: Subsol, G. (ed.) ICVS-VirtStory 2005. LNCS, vol. 3805, pp. 280–283. 
+Springer, Heidelberg (2005) 
+7. http://www.openscenegraph.org/projects/osg 
+8. http://www.artoolworks.com/community/osgart/ 
+9. http://studierstube.icg.tu-graz.ac.at/handheld_ar/artoolkitplus
+.php 
+10. http://www.ptgrey.com/ 
+11. http://www.cs.wustl.edu/~schmidt/ACE.html 
+12. http://www.nextwindow.com/ 
+13. Park, Y., Woo, W.: The ARTable: An AR-based Tangible User Interface System. In: Pan, Z., 
+Aylett, R.S., Diener, H., Jin, X., Göbel, S., Li, L. (eds.) Edutainment 2006. LNCS, vol. 3942, 
+pp. 1198–1207. Springer, Heidelberg (2006) 
+14. Carsten, M., Timo, E., Daniel, H.G.: A component based architecture for distributed, perva-
+sive gaming applications. Advances in Computer Entertainment Technology (2006) 
+15. Güven, S., Feiner, S.: Authoring 3D Hypermedia for Wearable Augmented and Virtual Real-
+ity. In: Proc. ISWC 2003 (Seventh International Symposium on Wearable Computers), White 
+Plains, NY, pp. 118-226 (2003) 
+16. Azuma, R.T.: A Survey of Augmented Reality. Presence: Teleoperators and Virtual Envi-
+ronments 6(4), 355–385 (1997) 
+
+=== PAGE 11 ===
+106 S. Na, M. Billinghurst, and W. Woo 
+17. Scott, S., Sheelagh, M., Carpendale, T., Inkp en, K.: Tabletop design: Territoriality in col-
+laborative tabletop workspaces. In: Proceedings of the 2004 ACM conference on Computer 
+supported cooperative work. ACM Press, New York (2004) 
+18. Buchmann, V., Violich, S., Billigust, M., Cock burn, A.: FingARtips: gesture based direct 
+manipulation in Augmented Reality. In: Proceedings of the 2nd international conference on 
+Computer graphics and interactive techniques in Australasia and South East Asia, pp. 212–221 
+(2004) 
+19. Broll, W., Stoerring, M., Mottram, C.: The Augmented Round Table – a new Interface to 
+Urban Planning and Architectural Design. In: Ninth IFIP TC13 International Conference on 
+Human-Computer Interaction, pp. 1103–1104 (2003) 
+20. Ishii, H., Ullmer, B.: Tangible  bits: towards seamless interfaces between people, bits and 
+atoms. In: Proceedings of the SIGCHI conference on Human factors in computing systems, 
+pp. 234–241 (1997) 
+21. http://www.nec.co.jp/techrep/en/journal/g06/n03/060319.html 
+ 

@@ -1,0 +1,429 @@
+
+=== PAGE 1 ===
+Identifying Foreground from Multiple Images⋆
+Wonwoo Lee1, Woontack Woo1, and Edmond Boyer2
+1 GIST U-VR Lab., 500-712, S. Korea
+{wlee, wwoo}@gist.ac.kr
+2 LJK - INRIA Rhˆone-Alpes, Montbonnot, France
+Edmond.Boyer@inrialpes.fr
+Abstract. In this paper, we present a novel foreground extraction
+method that automatically identiﬁes image regions corresponding to a
+common space region seen from multiple cameras. We assume that back-
+ground regions present some color coherence in each image and we exploit
+the spatial consistency constraint that several image projections of the
+same space region must satisfy. Integrating both color and spatial consis-
+tency constraints allows to fully automatically segment foreground and
+background regions in multiple images. In contrast to standard back-
+ground subtraction approaches, the proposed approach does not require
+any ap r i o r iknowledge on the background nor user interactions. We
+demonstrate the eﬀectiveness of the method for multiple camera setups
+with experimental results on standard real data sets.
+1 Introduction
+Identifying foreground regions in singl e or multiple images is a necessary pre-
+liminary step of several computer vision applications in object tracking, motion
+capture or 3D modeling for instance. In particular, several 3D modeling appli-
+cations optimize an initial model obtained using silhouettes extracted as fore-
+ground image regions. Traditionally, foreground regions are segmented under the
+assumption that the background is static and known beforehand in each image.
+This operation is usually performed on an individual basis, even when multiple
+images of the same scene are considered. In this paper, we take a diﬀerent strat-
+egy and propose a method that simultaneously extract foreground regions in
+multiple images without any ap r i o r iknowledge on the background. The inter-
+est arises in many applications where multiple images are considered and where
+background information are not available, for instance when a single image only
+is available per viewpoint.
+The approach we propose relies on a few assumptions that are often satisﬁed.
+First, the region of interest should appear entirely in several images. Second, in
+each image, the background colors should be consistent, i.e. the background is
+homogeneous to some extent, and diﬀer from the foreground colors. Under these
+⋆ This project is funded in part by ETRI OCR and in part by the Korea Research
+Foundation Grant funded by t he Korean Government(MOEHRD)(KRF-2006-612-
+D00081).
+Y. Yagi et al. (Eds.): ACCV 2007, Part II, LNCS 4844, pp. 580–589, 2007.
+c© Springer-Verlag Berlin Heidelberg 2007
+
+=== PAGE 2 ===
+Identifying Foreground from Multiple Images 581
+assumptions, we iteratively segment in each image the 2 regions such that one,
+the background, satisﬁes color consistency constraints, and the second, the fore-
+ground, satisﬁes geometric consistency constraints with respect to other images.
+To initiate the iterative process, we use the ﬁrst assumption above to identify
+regions in the images that are necessarily background. Such regions are sim-
+ply image regions which are outside the projections of the observation volume
+common to all considered viewpoints. These initial regions are then grown itera-
+tively by adding pixels that inconsistently belong to background and foreground
+regions in other images. We adopt an EM scheme for that, where background
+and foreground models are updated in one step, and images are segmented in
+another step using the new model parameters. Some important features of the
+approach are as follows. The method is fully automatic and does not require a
+priori knowledge of any type nor user interactions. In addition, a single camera
+at diﬀerent locations or several cameras can be considered. In the latter, cameras
+do not need to be color calibrated since geometric and not color consistency is
+enforced between viewpoints.
+The remainder of the paper is as follows. In section 2, we review existing
+segmentation methods. Sections 3 and 4 detail the implementation of the pro-
+posed method. Experimental results and conclusions are given in sections 5 and
+6, respectively.
+2 Related Works
+Background subtraction methods usually assume that background pixel values
+are constant over time while foreground pixel values vary at some time. Based on
+this fact, several approaches have been proposed which take into account photo-
+metric information: greyscale, color texture or image gradient among others, in
+a monocular context. For non-uniform backgrounds, statistical models are com-
+puted for pixels. Several statistical models have been proposed to this purpose,
+for instance: normal distributions used in conjunction with the Mahalanobis dis-
+tance [1], or mixture of Gaussian to account for multi-value pixels located on
+image edges or belonging to shadow regions [2,3]. In addition to these models,
+and to enforce smoothness constraints over image regions, graph cut methods
+have been widely used. After the seminal work of Boykov and Jolly [4], many
+derivatives have been proposed. GrabCut reduces the user interaction required
+for a good result by iterative optimization [5]. Liet al. proposed a coarse to ﬁne
+approach in Lazy Snapping. It provides a user interface for boundary editing [6].
+Freedman et al. [7] exploit the shape prior information to reduce segmentation
+error in the area where both the foreground and background have the similar
+intensities . The current graph cut based methods shows good results with both
+static images and videos, but user interaction are often required to achieve good
+results.
+All the aforementioned approaches assume a monocular context and do not
+consider multi-camera cues when ava ilable. An early atte m p ti nt h a td i r e c -
+tion was to add stereo information, i.e. depth information obtained using 2
+
+=== PAGE 3 ===
+582 W. Lee, W. Woo, and E. Boyer
+-
+-
+?
+-0
+Fig. 1.Overall procedure of the proposed foreground extraction method
+cameras, to the photometric information used for classiﬁcation into background
+and foreground [8]. Incorporating depth information makes the process more ro-
+bust, however it does not account for mo re than 2 camera con sistencies. Zeng
+and Quan [9] proposed a method which estimates the silhouette of an object
+from the unknown background. They exploit the relationship between a region
+of an image and the visual hull. The approach requires however a good color
+segmentation, since foreground regions are identiﬁed based on the regions. Sor-
+mann et al. [10] applied the graph cut method to multiple view segmentation
+problem. They combine the color and the shape prior for robust segmentation
+from a complex background but user interactions are still required.
+Our contribution with respect to the aforementioned approaches is to provide
+a fully automatic method that does not require static background prior knowl-
+edge, or user interaction. The diﬀerent steps of the method are depicted in the
+Fig 1 and explained in the following sections.
+3 Probabilistic Modeling
+3.1 Deﬁnitions
+We represent the input color images asI and the segmentation map asS. τ is the
+prior knowledge of the scene. The knowledge of the background and foreground
+are noted as B and F, respectively. F, B,a n dS, are unknown variables, and I
+is the only known variable among all the variables. For a pixel, S has a value
+of either 0 for the background or 1 for the foreground. We use superscript i to
+represent a speciﬁc view. Subscript x indicates a pixel located at x(u, v). Iix
+means the color values of the pixel x in the ith image.
+
+=== PAGE 4 ===
+Identifying Foreground from Multiple Images 583
+3.2 Joint Probability Decomposition
+With the deﬁned variables, we represe nt the problem as a Bayesian network.
+Before we infer the probability of the segmentation map, we need to compute
+the joint probability of the variables. From the dependencies among the variables
+we decompose the joint probability as the equation 1.
+τ
+S
+F
+B
+I
+Fig.2. Bayesian network representing the dependencies among the variables
+Pr (S, F, B, I,τ )= Pr (τ) Pr (B|τ)Pr (F|τ)
+Pr (S|F ,τ ) Pr (I|B, S,τ )( 1 )
+Pr (τ), Pr (B|τ), and Pr (F|τ) are the prior probabilities. Since we give no
+constraints on them, we assume that they have uniform distributions. We don’t
+need to consider these priors to infer the probability of the segmentation map.
+Thus, they are ignored from now on.Pr (S|F ,τ ) is the spatial consistency term.
+It represents the probability of the segmentation map, when the foreground
+information is available. The termPr (I|B, S,τ ) is the image likelihood term. It
+tells us how much the image is related to the background information we know.
+3.3 Spatial Consistency Term
+Although each camera sees its own background diﬀerent from the other’s, the
+foreground should be consistent among all the views under our assumption. For
+a pixel in the ith image Ii, the spatial consistency represents how much the
+other views agree that the pixel belongs to the foreground. It is referred from
+the segmentation maps Sk where i ⁄= k.
+To compute the spatial consistency, we exploit the silhouette calibration ratio
+proposed in [11]. The silhouette ratio computes the probability of a pixel to be
+foreground from the silhouettes of the other views. We use modiﬁed silhouette
+calibration ratio Rx with a Gaussian distribution to give more penalty to the
+low silhouette calibration ratio value.
+Rx = e−(1−Cx)2/σ2 (2)
+where Cx is the silhouette calibration ratio corresponding tox. σ is the standard
+deviation through which we can control the slope of the probability curve.
+σ determines how much penalty is given to the a silhouette calibration ratio
+value. We give a tolerance to the silhouette calibration ratio throughσ,s i n c et h e
+knowledge about the foreground inferred from the other views can be wrong. σ
+
+=== PAGE 5 ===
+584 W. Lee, W. Woo, and E. Boyer
+is computed from the number of camerasm we allow to miss, the corresponding
+silhouette calibration ratio Cm and the expected probability q.
+σ =
+√
+− C2m
+ln (q) (3)
+Since Six has the value of either 0 or 1, the spatial consistency term can be de-
+composed into two terms, whenSix =0a n dSix =1 .W h e nSix = 0, the foreground
+information inferred from the other views does not give any clue about the back-
+ground. In this case, we assume the spatial consistency has a uniform distribution
+Pb.W h e nSix = 1, the spatial consistency term follows the inferred foreground in-
+formation. Thus, we refer the modiﬁed silhouette calibration ratio as the spatial
+consistency term. Consequently,Pr
+(
+Six|Fi,τ ) is computed as the equation 4.
+Pr
+(
+Six|Fi,τ ) =
+{
+Pb if Six =0
+e−(1−Cx)2/σ2 if Six =1 (4)
+3.4 Image Likelihood Term
+The image likelihood term Pr
+(
+Iix|Bi, Six,τ ) measures the similarity between a
+pixel’s color Iix and the background information we know. If a pixel is assumed
+to belong to the background,
+(
+Six =0 ), the likelihood of the pixel color is com-
+puted from the the statistical color model of the background colors. To represent
+the color model of the background, several diﬀerent methods, such as Gaussian
+mixture model or histogram, can be used.
+When the pixel is consid ered as the foreground
+(
+Six =1 ), the knowledge of
+the background color distribution does not provide any information to us. As we
+make no assumptions on the colors of the foreground, we set the image likelihood
+term to a uniform distributionPf in this case. Consequently, the image likelihood
+term is deﬁned as the following equation.
+Pr
+(
+Iix|Bi, Six,τ ) =
+{
+HB
+(
+Iix) if Six =0
+Pf if Six =1 (5)
+where HB represents the statistical model of the background colors.
+3.5 Segmentation Map Inference
+After the joint probability distribution is deﬁned, it is possible to infer the seg-
+mentation map from the given conditions by exploiting Bayes’ rule. What we
+want to know is the probability distribution of the segmentation map S,g i v e n
+the variables, F, B, I,a n dτ.
+For a pixel Iix, the probability of the segmentation map is inferred as the
+equation 6.
+
+=== PAGE 6 ===
+Identifying Foreground from Multiple Images 585
+Pr
+(
+Six|Fi, Bi, Iix,τ ) = Pr (Six, Fi, Bi, Iix,τ )
+∑
+Six=0,1 Pr (Six, Fi, Bi, Iix,τ ) (6)
+= Pr
+(
+Six|Fi,τ )Pr (Iix|Bi, Six,τ )
+∑
+Six=0,1 Pr (Six|Fi,τ )Pr (Iix|Bi, Six,τ )
+4 Iterative Optimization with Graph-Cut
+To compute the optimal segmentation maps of all the views, we exploit the
+graph-cut method. In the same manner of the method proposed in [5], we it-
+eratively update the unknown variables, Fi and Bi, and estimate Si for each
+view.
+We build a graph Gi for every image Ii. The pixels of Ii become the nodes
+of Gi and each pixel has edges connected to its eight neighbors. There are two
+special nodes in Gi, the source S and the sink T which are connected to every
+nodes in the graph. Computing min-cut minimizes the the segmentation energy
+deﬁned in the equation 7.
+Etotal =
+∑
+x∈Ii
+λ1Ep (x)+
+∑
+(x,y)∈N,Sx⁄=Sy
+λ2En (x,y)( 7 )
+where Ep is the prior energy term and En is the neighborhood energy term. N
+is the sets of neighboring pixels.
+The prior energy represents that how much a pixel is close to the foreground or
+the background. The neighborhood energy is for the smoothness of the segmenta-
+tion. If two pixels have large color diﬀerence, there is high probability of the ex-
+istence of the segmentation boundary. Thus,Pr
+(
+Six|Fi, Bi, Iix,τ ) is used as the
+prior energy. We deﬁne the neighborhood energy as the equation 8 in this work.
+En (x,y)= 1
+1+ D (x,y) (8)
+where D(x,y) is a color diﬀerence measurement between two neighboring pixels,
+x and y. According to our experiments, the neighborhood energy is not limited
+to the equation 8. It may have diﬀerent form, if it is designed to have small
+value with large color diﬀerence and large value with the similar colors of the
+two pixels.
+We assign the capacity w (x,y) to every edge between the node x and y in
+Gi. The prior energy assigns the capacities to the edges connected to S and T.
+For the edges connected to S, we set the capacities as shown in the equation 9.
+If a pixel is already known as background, we assign inﬁnity to the edge. If not,
+the capacity follows the inferred probability with with Six =0 ,
+w (x,S )=
+{
+∞ if x is known as the background
+Pr
+(
+Six =0 |Fi, Bi, Iix,τ ) otherwise (9)
+
+=== PAGE 7 ===
+586 W. Lee, W. Woo, and E. Boyer
+If T is one of vertices of an edge, the capacity is set as the inferred probability
+with Six =1 .
+w (x,T )= Pr
+(
+Six =1 |Fi, Bi, Iix,τ ) (10)
+For the edges between two neighboring pixels, we assign the scaled neighbor-
+hood energy to it.
+w (x,y)= λnEn (x,y) (11)
+where λn is a scale factor.
+After the convergence of the iterative optimization process, there can be mis-
+classiﬁed pixels. To remove remaining errors, we perform a graph-cut based
+segmentation again as a post-processing. In the post-processing, the image like-
+lihood term is modiﬁed as the equation 12. We use the foreground color model
+instead of the uniform distribution Pf , in the same manner of the conventional
+graph cut methods.
+Pr
+(
+Iix|Bi, Six,τ ) =
+{
+HB
+(
+Iix) if Six =0
+HF
+(
+Iix) if Six =1 (12)
+where HB and HF represents the color model of the background and the fore-
+ground, respectively.
+5 Experimental Results
+To demonstrate the eﬀectiveness of our method, we performed experiments with
+the ‘Dancer’ and ‘Temple’ data sets wh ich contain one foreground object. The
+‘Dancer’ data set consists of 8 images with the size of 780x582. The ‘Temple’
+data set is the selected 10 images with the size of 640x480.
+Fig. 3. Interim segmentation results with and without the spatial consistency. One
+of the input images(left) Segmentation result with the color diﬀerence only (middle)
+Segmentation result with the color diﬀerence and the spatial consistency(right).
+Fig 3 shows an intermediate segmentation results with and without the spatial
+consistency. In the input image, the foreground contains self shadows under the
+arms and the color of its hair is similar to colors of the background. Thus, some
+part of the foreground is lost, when only t he color diﬀerence criterion is used.
+In contrast, segmentation with the spatial consistency preserves the part of the
+foreground well.
+
+=== PAGE 8 ===
+Identifying Foreground from Multiple Images 587
+Fig. 4.Foreground extraction results with the ‘Dancer’ data set
+Fig 4 shows the results with the ‘Dancer’ data set. The ﬁrst row shows the
+selected images among the 8 input images. The initial segmentation computed
+from the intersection of the viewing v olumes are depicted in the second row.
+The extracted foreground after each iteration is shown from the row 3 to 6.
+The initial segmentations in the row 2 converge to the results in the row 6 by
+the iterative optimization we presented in the previous section. Thanks to the
+spatial consistency, our method removes the background even though there are
+hard edges between the green mat and the gray ﬂoor. After the post-processing,
+we obtain the ﬁnal segmentation maps depicted in the last row.
+Fig 5 shows the experimental results with the ‘Temple’ data set. Since the
+Temple data set has almost black background, the segmentation of the fore-
+ground looks easier. However, the color similarity between the foreground and
+the background causes errors. As shown in the Fig 5, our method extracts the
+foreground successfully. Note that only the selected results among 10 images are
+presented because of the lack of the space.
+
+=== PAGE 9 ===
+588 W. Lee, W. Woo, and E. Boyer
+Fig.5. Foreground extraction results with the ‘Temple’ data set
+Table 1 shows the performance of the proposed method. To measure the per-
+formance, we computed the hit rate of the segmentation results from the ground
+truth. There exist errors in the segmentation, but it still shows good performance
+with the hit rates over 90 %.
+Table 1. Segmentation performance (unit: %)
+View ID
+ 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+ 9
+ 10
+Temple
+ 98.38
+ 98.31
+ 98.20
+ 98.51
+ 98.73
+ 98.25
+ 98.51
+ 98.20
+ 98.05
+ 98.09
+Dancer
+ 93.93
+ 97.74
+ 96.44
+ 93.14
+ 92.41
+ 94.94
+ 97.20
+ 94.93
+ -
+ -
+Fig 6 shows the visual hulls reconstructed from the silhouettes of the ground
+truth that is obtained by manual hand operation and the silhouette obtained
+by the proposed method, respectively. They are not identical because of the
+segmentation errors, but the visual hull computed from our result still preserves
+the 3D shape of the foreground well.
+Fig. 6. Visual hulls reconstructed from the silhouettes of the ground truth(left) and
+the silhouette obtained by our method(right)
+6 Conclusions
+In this paper, we proposed a novel method of foreground extraction from multiple
+images. Our method integrates the spatial consistency with the color information
+
+=== PAGE 10 ===
+Identifying Foreground from Multiple Images 589
+for robust estimation of the foreground from the unknown background. As shown
+in the experimental results, the spatial consistency provides an important clue
+to the separation of the foreground from the background. Since the proposed
+method requires neither the pre-knowledge of the scene nor the user interaction,
+it is more close to an automatic method than others. As a future work, an
+interesting issue is to extend the current work to the multi-view video sequence
+by exploiting both spatial and temporal constraints.
+References
+1. Wren, C., Azarbayejani, A., Darrell, T., Pentland, A.: Pﬁnder: Real-Time Track-
+ing of the Human Body. IEEE Transactions on Pattern Analysis and Machine
+Intelligence 19(7), 780–785 (1997)
+2. Rowe, S., Blake, A.: Statistical mosaics for tracking. IVC 14, 549–564 (1996)
+3. Friedman, N., Russell, S.: Image Segmentation in Video Sequences: A Probabilis-
+tic Approach. In: Proc. Thirteenth Conf. on Uncertainty in Artiﬁcial Intelligence
+(1997)
+4. Boykov, Y.Y., Jolly, M.P.: Interactive graph cuts for optimal boundary and region
+segmentation of objects in n-d images. In: International Conference on Computer
+Vision, vol. 1, pp. 105–112 (2001)
+5. Rother, C., Kolmogorov, V., Blake, A.: Grabcut-interactive goreground extraction
+using iterated graph cuts. In: ACM SIGGRAPH, vol. 24, pp. 309–314 (2004)
+6. Li, Y., Sun, J., Tang, C.K., Shum, H.Y.: Lazy snapping. In: ACM SIGGRAPH,
+vol. 23, pp. 303–308 (2004)
+7. Freedman, D., Zhang, T.: Interactive graph cut based segmentation with shape
+priors. In: IEEE Computer Society Conference on Computer Vision and Pattern
+Recognition, vol. 1, pp. 755–762. IEEE Computer Society Press, Los Alamitos
+(2005)
+8. Gordon, G., Darrell, T., Harville, M., Woodﬁll, J.: Background Estimation and
+Removal Based on Range and Color, 459–464 (1999)
+9. Zeng, G., Quan, L.: Silhouette extraction from multiple images of an unknown
+background. In: Hong, K.S., Zhang, Z. (eds.) Asian Conference on Computer Vi-
+sion. Asian Federation of Computer Vision Societies, vol. 2, pp. 628–633 (2004)
+10. Sormann, M., Zach, C., Karner, K.: Graph cut based multiple view segmentation
+for 3d reconstruction. In: The 3rd International Symposium on 3D Data Processing,
+Visualization and Transmission (2006)
+11. Boyer, E.: On using silhouettes for camera calibration. In: The 7th Asian Confer-
+ence on Computer Vision, pp. 1–10. Springer, Heidelberg (2006)

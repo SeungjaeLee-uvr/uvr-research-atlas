@@ -1,0 +1,86 @@
+{
+  "checked_date": "2026-12-04",
+  "source": "https://uvrlab.org/publications",
+  "catalog_records": 921,
+  "paper_records": 721,
+  "patents_excluded": 200,
+  "year_min": 1991,
+  "year_max": 2026,
+  "status_counts": {
+    "no_link": 76,
+    "excluded_patent": 200,
+    "downloaded": 208,
+    "unavailable": 437
+  },
+  "downloaded_papers": 208,
+  "pdf_bytes": 486370096,
+  "pdf_pages": 1739,
+  "pdf_text_extracted": 196,
+  "pdf_scanned_no_text": 12,
+  "unique_pdf_hashes": 205,
+  "duplicate_pdf_hash_groups": [
+    [
+      "p0707",
+      "p0708"
+    ],
+    [
+      "p0763",
+      "p0764"
+    ],
+    [
+      "p0792",
+      "p0849"
+    ]
+  ],
+  "metadata_matched": 447,
+  "abstracts_available": 306,
+  "additional_title_searches": 324,
+  "request_attempts": 1331,
+  "attempt_results": {
+    "downloaded": 245,
+    "landing_page": 732,
+    "error": 272,
+    "rejected_title_mismatch": 68,
+    "accepted_after_manual_review": 14
+  },
+  "download_errors": {
+    " Forbidden": 125,
+    " Bad Gateway": 28,
+    " Not Found": 7,
+    "<urlopen error [WinError 10061] 대상 컴퓨터에서 연결을 거부했으므로 연결하지 못했습니다>": 1,
+    " GONE": 1,
+    "<urlopen error [Errno 11001] getaddrinfo failed>": 1,
+    " 410": 57,
+    "<urlopen error [WinError 10060] 연결된 구성원으로부터 응답이 없어 연결하지 못했거나, 호스트로부터 응답이 없어 연결이 끊어졌습니다>": 26,
+    "The read operation timed out": 14,
+    "Remote end closed connection without response": 1,
+    " Not Allowed": 1,
+    " Too Many Requests": 4,
+    " NOT FOUND": 3,
+    " Internal Server Error": 3
+  },
+  "initial_rejected_candidates": 51,
+  "manually_confirmed_scan_records": [
+    "p0760",
+    "p0767",
+    "p0796",
+    "p0854",
+    "p0850",
+    "p0877",
+    "p0878",
+    "p0879",
+    "p0881",
+    "p0882",
+    "p0892",
+    "p0895",
+    "p0900"
+  ],
+  "manual_title_variants": {
+    "p0758": "u-Contents: New kinds of realistic contents in ubiquitous smart space",
+    "p0815": "Conflict Management for Media Services by exploiting Service Profile and User Preference"
+  },
+  "remaining_quarantine_files": 37,
+  "coverage_note": "All 34 year pages and all 721 non-patent entries checked. Original publication/project links, author OpenAlex index, verified-title OpenAlex searches, OA repository routes and DOI-specific publisher PDF routes were tried. This is an access audit of these routes, not proof that no other lawful public copy exists. Paywalls/login were not bypassed.",
+  "text_note": "12 scanned PDFs retained after visual title/author verification; OCR not performed. Public author manuscripts may differ from final publisher versions. Bibliographic years follow UVR Lab source.",
+  "pdf_validation_note": "PDF signature, parser page count, SHA-256, and first-page title match checked. Scanned PDFs and two title variants were manually reviewed. Whole proceedings and unrelated linked PDFs were excluded."
+}

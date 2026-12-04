@@ -1,0 +1,666 @@
+
+=== PAGE 1 ===
+User Identiﬁcation Using User’s Walking
+Pattern over the ubiFloorII
+Jaeseok Yun1, Woontack Woo2, and Jeha Ryu1
+1 Dept. Mechatronics, Gwangju Institute of Science and Technology, S. Korea
+{zapper, ryu}@gist.ac.kr
+2 Dept. Info. and Comm., Gwangju Institute of Science and Technology, S. Korea
+wwoo@gist.ac.kr
+Abstract. In this paper, we propose ubiFloorII, a novel ﬂoor-based user
+identiﬁcation system to recognize humans based on their walking pattern
+such as stride length, dynamic range, foot angle, and stance and swing
+time. To obtain users walking pattern from their gait, we deployed photo
+interrupter sensors instead of switch sensors used in ubiFloorI. We de-
+veloped a software module to extract walking pattern from users’ gait.
+For user identiﬁcation, we employed neural network trained with users’
+walking samples. We achieved about 96% recognition accuracy using this
+ﬂoor-based approach. The ubiFloorII system may be used to automati-
+cally and transparently identify users in home-like environments.
+1 Introduction
+With the availability of diverse sensors and computing power, it is becoming pos-
+sible to provide the users with personal location-based services. For providing
+convenient services to users, reliable per son identiﬁcation through automatic,
+transparent, and often remote means is a must. Surrogate representations of
+identity such as password have been successful in conventional computers. How-
+ever, in ubiquitous computing environme nts where computing resources exist
+everywhere, it is necessary to perform user identiﬁcation through various means.
+One approach in user identiﬁcation is RFID (Radio Frequency IDentiﬁcation)
+system [1,2, 3]. RFID system has the potential to accurately recognize humans
+and is robust against environmental factors around an individual like light in-
+tensity. A disadvantage of RFID system is that individuals must always carry or
+attach sensors to their body, and may lose it.
+Biometrics, which refers to automatic recognition of people based on their dis-
+tinctive anatomical (e.g., face, ﬁngerprint, iris, retina, hand geometry) and be-
+havioral (e.g., signature, gait) characteristics, can provide automatic, secure, and
+user-friendly person identiﬁcation solutions. This is because biometric identiﬁers
+cannot be shared or misplaced, and they intrinsically represent the individual’s
+bodily identity [6]. However, the currently available biometrics systems have not
+yet carried out automatic and transparent human recognition because of several
+limitations [4, 5]. For example, the accuracy of camera-based systems is suscep-
+tible to the environmental factors like obstacles, shadow, and light intensity.
+Y. Hao et al. (Eds.): CIS 2005, Part I, LNAI 3801, pp. 949–956, 2005.
+c© Springer-Verlag Berlin Heidelberg 2005
+
+=== PAGE 2 ===
+950 J. Yun, W. Woo, and J. Ryu
+Gait recognition means to recognize an individual based on distinctive per-
+sonal characteristics in gait which refers to the individual’s style of walking.
+Much evidence to support the utility of gait in recognizing people has been re-
+ported in other domains such as biomechanics, mathematics, and psychology
+which suggest that gait is unique [7]. Gait recognition systems can be divided
+into two categories: (i) vision-based [7, 8] and (ii) ﬂoor-based approach [9, 10].
+Although vision-based approach has many advantages, extracted features are
+sensitive to environmental factors and individual’s privacy can be compromised
+because of camera surveillance. On the contrary, ﬂoor-based approach preserves
+privacy and is available without regard to light. Examples of this approach in-
+clude active ﬂoor [9] and smart ﬂoor [10]. These ﬂoors consist of load cells and
+tiles. Features are extracted from the vertical GRF (Ground Reaction Force)
+signals derived from the individual’s footsteps. Experimental results showed re-
+spectively 91% and 93% correct footstep identiﬁcation with 15 subjects. How-
+ever, these systems need expensive load cells to get user’s stepping pattern (i.e.,
+GRF signal). To track a resident, living room should be equipped with a large
+number of tiles. Thus, cost of the recognition system would be high.
+To overcome the shortcomings of previous systems, we proposed the ubi-
+FloorI, peculiar carpet where 144 switch sensors are uniformly arranged [11].
+We extracted walking pattern including stride length, dynamic range, and foot
+angle from switch sensors, and used neural network to identify unknown walking
+samples. The experiments showed 90% recognition with 10 subjects. An advan-
+tage of the ubiFloorI is that it adopts inexpensive switch sensors instead of load
+cells, thus cost of system is reduced. This is because walking pattern is used
+instead of stepping pattern. Nevertheless, we could not use time information
+like stance and swing time, and stepping pattern like transitional footprint be-
+cause of low resolution of the ﬂoor. Moreover, the centralized architecture of
+data acquisition was unfavorable for maintenance and extension of the system.
+In this paper, we propose the ubiFloorII, a new ﬂoor-based user identiﬁcation
+system to recognize humans based on their stepping pattern as well as walking
+pattern. To narrow the scope of the paper, we leave out the detailed organization
+s
+ c
+o
+s
+t
+ o
+f
+ s
+yste
+m
+ i
+s
+ r
+educed
+.
+ Thi
+s
+ i
+s
+ b
+ec
+a
+us
+e
+ w
+a
+lkin
+g
+ p
+a
+tte
+r
+f
+ s
+teppin
+g
+ p
+a
+tte
+r
+n
+.
+ N
+e
+v
+e
+r
+theless
+,
+ w
+e
+ c
+o
+ul
+d
+ n
+o
+t
+ us
+e
+ t
+im
+e
+ inf
+e
+ a
+n
+d
+ swin
+g
+ t
+ime
+,
+ a
+n
+d
+ s
+teppin
+g
+ p
+a
+tte
+r
+n
+ li
+k
+e
+ t
+ra
+nsiti
+o
+n
+a
+l
+ f
+o
+f
+o
+f
+ o
+o
+w
+ reso
+lu
+t
+i
+o
+n
+ o
+f
+ t
+h
+e
+ ﬂ
+o
+o
+r
+.
+ M
+o
+r
+e
+o
+v
+e
+r
+,
+ t
+h
+e
+ ce
+n
+t
+r
+al
+i
+ze
+d
+ a
+r
+c
+h
+itect
+ui
+s
+i
+t
+i
+o
+n
+ w
+a
+s
+ un
+f
+a
+f
+a
+f
+ v
+ora
+bl
+e
+ f
+o
+f
+o
+f
+ r
+ m
+a
+i
+n
+t
+e
+n
+a
+n
+c
+e
+ a
+n
+d
+ e
+x
+t
+e
+n
+s
+i
+o
+n
+ o
+f
+ t
+h
+p
+a
+p
+e
+r
+,
+ w
+e
+ p
+ro
+p
+o
+s
+e
+ t
+h
+e
+ ubiFl
+o
+or
+I
+I
+,
+ a
+ ne
+w
+ ﬂ
+o
+or
+-
+b
+a
+s
+e
+d
+ use
+r
+ ide
+n
+recog
+ni
+z
+e
+ h
+u
+m
+a
+n
+s
+ b
+ase
+d
+ o
+n
+ t
+h
+e
+i
+r
+ s
+t
+e
+ppin
+g
+ p
+a
+tt
+e
+r
+n
+ a
+s
+ w
+e
+l
+l
+ a
+T
+o
+T
+o
+T
+ n
+arr
+o
+w
+ t
+h
+e
+ sc
+o
+p
+e
+ o
+f
+ t
+h
+e
+ p
+a
+p
+e
+r
+,
+ w
+e
+ le
+a
+v
+e
+ o
+u
+t
+ th
+e
+ det
+a
+ile
+d
+ orga
+Fig. 1. Overall structure of the ubiFloorII system
+
+=== PAGE 3 ===
+User Identiﬁcation Using User’s Walking Pattern over the ubiFloorII 951
+Fig. 2.Implemented ubiFloorII
+of the ubiFloorII system [12]. Fig. 1 shows overall structure of the ubiFloorII
+system. The ubiFloorII consists of a 12 × 2 array of wooden tiles. Each wooden
+tile measures 30cm square and 64 photo interrupter sensors are uniformly ar-
+ranged in each tile. A micro-controller is responsible for data acquisition from a
+corresponding tile and transmits obtained information to the host PC through
+CAN (Controller Area Network) cable. Then, the host PC extracts user’s walk-
+ing features from received data and recognizes the user with well-trained neural
+network. Fig. 2 shows our implemented ubiFloorII system.
+2 User Identiﬁcation with the ubiFloorII
+2.1 Walking Pattern Extraction
+The software modules we have developed for extracting walking pattern from
+data sets fall into two categories: (i) step-feature extraction and (ii) walking-
+feature extraction.
+STEP_1 STEP_2 STEP_3 STEP_4 STEP_5 STEP_6
+Fig. 3.An example of searching footprints
+The step-feature extracting software is used to search all footprints in the
+data sets received during one walking over the ubiFloorII as shown in Fig. 3.
+We created the 8× 4 footprint model to cover all probable footprints and chose
+three step-features as follows.
+
+=== PAGE 4 ===
+952 J. Yun, W. Woo, and J. Ryu
+– The X index of the backmost sensor in a footprint
+– The Y index of the backmost sensor in a footprint
+– The footprint model of a footstep
+Fig. 4 displays the footprint model extracted from the STEP
+ 1f o o t p r i n ti nF i g .
+3. As shown in Fig. 4, the backmost sensor in a footprint becomes the seed
+sensor and the other features can be extracted based on the seed sensor. We
+seed
+Fig. 4.An example of footprint model
+extracted walking-features using the fea ture values obtained from step-feature
+extraction as inputs of walking-feature extracting software. We adopted seven
+walking-features as follows.
+– FX :p h y s i c a lX coordinate of the backmost sensor in a footprint
+– FY :p h y s i c a lY coordinate of the backmost sensor in a footprint
+– com
+ FX : compensated X coordinate based on footprint model
+– com
+ FY : compensated Y coordinate based on footprint model
+– nSensor: the number of pressed sensors in a footprint
+– fStart : heel-strike time of a footstep
+– fEnd :t o e - o ﬀt i m eo faf o o t s t e p
+FX and FY represent the physical X and Y coordinates of the seed sensor in
+a footprint with the bottom-left corner of the ubiFloorII as origin. Coordinates
+com
+ FX and com
+ FY represent the center of a footprint based on footprint
+model as shown in Fig. 5. Practically,com
+ FX and com
+ FY comprehend user’s
+stride length, dynamic range, and foot angle. fStart and fEnd imply user’s
+stance and swing time in walking. Finally, to create input vectors to our neural
+network, we need to make the sequences of each walking-feature in terms of
+f o o t s t e p ss u c ha s[com
+ FX 1, com
+ FX 2, com
+ FX 3 ,...] .
+2.2 User Identiﬁcation
+We used multilayer perceptron networks for identifying individuals based on
+extracted walking features. Our neural network consists of three layers as shown
+in Fig. 6: (i) input layerN1 with P1 neurons, (ii) hidden layerN2 with P2 neurons,
+and (iii) output layer N3 with P3 neurons. The input layer N1 represents the
+
+=== PAGE 5 ===
+User Identiﬁcation Using User’s Walking Pattern over the ubiFloorII 953
+x
+y
+STEP_1
+(com_FX1, com_FY1)
+(FX1, FY1)
+STEP_2
+(com_FX2, com_FY2)
+(FX2, FY2)
+Fig.5. Walking feature extraction
+individuals’ walking features space. In the output layer N3,w ec a nc h o o s et h e
+index number of the output node with maximum output values as the user’s
+identiﬁcation number.
+User
+ Number = max(O1,O2, ..., OM )( 1 )
+where Oi denotes the output values of ith node, and M is the number of users.
+For our neural networks, the transfer function for the hidden layer is tangent-
+sigmoid and the transfer function for the output layer is pure-linear.
+1 2 3 M-1 MUser #
+Footstep : SN
+Feature : FN
+N3 : Ouput Layer
+[P3 neurons]
+N2 : Hidden Layer
+[P2 neurons]
+N1 : Input Layer
+[P1 neurons]
+Fig.6. Structure of neural network for user identiﬁcation
+3 Experiments
+3.1 Experimental Population and Conditions
+We had the following related hypotheses for walking samples we gathered.
+– The subjects maintain walking pattern as regularly as possible.
+
+=== PAGE 6 ===
+954 J. Yun, W. Woo, and J. Ryu
+– The target of our proposed system is home where the size of family is smaller
+than 10.
+– While walking, the subjects listen to smooth music so that the variations of
+walking pattern are practically reduced.
+We gathered walking samples for 10 subjects. They were aged between 27 and
+35, and were 165 to 180cm tall. For each subject, we gathered 50 walking samples
+with the ubiFloorII. In total, we collected 500 walking samples. Depending on
+users’ stride length, it took them ﬁve or six footsteps to cross the ubiFloorII.
+Therefore, we only considered ﬁrst ﬁve footsteps (STEP
+ 1-S T E P
+5).
+3.2 Walking Feature Sets
+To verify the dominant walking features we used ﬁve feature sets as inputs to
+the network. Table 1 shows the combinations of features. In Case 1, coordinates
+FX and FY are the inputs to the network. This case is used as the standard
+for evaluating the results with the other feature sets.
+Table 1. Classiﬁcation of feature sets
+Case Features sets # of inputs
+1 FX , FY 10
+2 com
+ FX , com
+ FY 10
+3 com
+ FX , com
+ FY ,a n dnSensor 15
+4 com
+ FX , com
+ FY , fStart ,a n dfEnd 20
+5 com
+ FX , com
+ FY , fStart , fEnd,a n dnSensor 25
+3.3 Results
+We ﬁrst demonstrate how the number of hidden nodes inﬂuences the performance
+of the neural network. In an eﬀort to decide the optimal number of hidden nodes,
+we ran an experiment whereby we increased the number of hidden nodes while
+keeping other parameters ﬁxed, and observed the resulting recognition accuracy.
+An experimental result with com
+ FX , com
+ FY , fStart ,a n dfEnd features are
+shown on the left side in Fig. 7. It shows that about 40 hidden nodes are enough
+for about 95% recognition rate. We also had experiments to decide epoch and
+goal. The right side in Fig. 7 shows that after 1800 epoch, Mean Square Error
+is smaller than 10−4 and this value will be set to the goal.
+We present the results of test with our feature sets and a comparative anal-
+ysis in Table 2. In this experiment, the recognition accuracies were obtained by
+averaging 10 simulation results while changing the seed value. The seed value
+determines the initial values of weights and biases of the network. First, we can
+note that the compensation procedure forcom
+ FX and com
+ FY results in about
+10% improvement in recognition accuracy. Considering Case 2 and 3, Case 3 is
+worse than Case 2 (i.e., withoutnSensor) because nSensor information already
+
+=== PAGE 7 ===
+User Identiﬁcation Using User’s Walking Pattern over the ubiFloorII 955
+0 200 400 600 800 1000 1200 1400 1600 1800
+10
+-6
+10
+-5
+10
+-4
+10
+-3
+10
+-2
+10
+-1
+10
+0
+10
+1
+1800 Epochs
+Training-Blue  Goal-Black
+Performance is 6.86961e-005, Goal is 1e-005
+0 20 40 60 80 100 120 140 160 180 200
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7
+0.8
+0.9
+1
+Choosing the number of hidden nodes
+# of hidden nudes
+Recognition rate
+Fig.7. Results for deciding the number of hidden nodes, epoch, and goal
+inﬂuenced the compensation procedure for com
+ FX and com
+ FY . This result
+is very similar to that in ubiFloorI. We were able to achieve about 96% recogni-
+tion accuracy when com
+ FX , com
+ FY , fStart ,a n dfEnd features were used.
+Therefore, we can note that stance and swing time is also dominant feature for
+user identiﬁcation.
+Table 2. Comparison of recognition accuracy
+Case Features sets Recog. rate(%)
+1 FX , FY 80.75
+2 com
+ FX , com
+ FY 89.05
+3 com
+ FX , com
+ FY ,a n dnSensor 86.85
+4 com
+ FX , com
+ FY , fStart ,a n dfEnd 96.20
+5 com
+ FX , com
+ FY , fStart , fEnd,a n dnSensor 95.20
+We now compare our proposed method with previous ﬂoor-based approaches
+in terms of the recognition accuracy and system architecture. All the ﬂoor-based
+identiﬁcation systems have about same recognition accuracy. Especially, if user
+identiﬁcation would be performed using the stepping pattern as well as walking
+pattern, the performance of recognition could be deﬁnitely improved. Consider-
+ing system architecture, modularized architecture of the ubiFloorII makes the
+ﬂoor favorable for extension and maintenance. Consequently, our proposed iden-
+tiﬁcation method has very wide applications in home-like environments.
+4 Conclusion and Future works
+In this paper, we have presented a ﬂoor-based approach to identify people by
+their walking pattern. We have designed the ubiFloorII system to provide a
+
+=== PAGE 8 ===
+956 J. Yun, W. Woo, and J. Ryu
+way to automatically and transparently recognize users. In the ubiFloorII sys-
+tem, photo interrupter sensors are used to measure the users’ walking pattern
+instead of switch sensors in ubiFloorI. Our achievable accuracy of about 96%,
+although not wholly successful, is nonetheless enough for common applications
+in home-like environments. We are further investigating appropriate ways to im-
+prove recognition accuracy by combining stepping pattern such as the array of
+transitional footprints from heel-strike to toe-oﬀ.
+References
+1. Harter, A., Hopper, A.: A distributed location system for the active oﬃce. IEEE
+Network Mag. 8 (1) (1994) 62–70
+2. Harter, A., Hopper, A., Steggles, P., Ward, A., Webster, P.: The anatomy of a
+context-aware application. Proc. ACM/IEEE International Conference on Mobile
+Computing and Networking (MobiCom’99), Seattle, United States, Aug. (1999)
+59–68
+3. Bahl, P., Padmanabhan, V.N.: RADAR: An in-building RF-based user location and
+tracking system. Proc. IEEE INFOCOM’00, vol. 2, Tel Aviv, Israel, Mar. (2000)
+775–784
+4. Jain, A.K., Hong, L., Pankanti, S.: Biometric identiﬁcation. Commun. ACM, 43
+(2) (2000) 90–98
+5. Jain, A.K., Ross, A., Prabhakar, S.: An introduction to biometric recognition.
+IEEE Trans. Circuits Syst. Video Technol. 14 (1) (2004) 4–20
+6. Jain, A.K., Pankanti, S., Prabhakar, S., Hong, L., Ross, A.: Biometrics: A grand
+challenge. Proc. International Conference on Pattern Recognition, vol. 2, Cam-
+bridge, UK, Aug. (2004) 935–942
+7. Nixon, M.S., Carter, J.N.: Advances in automatic gait recognition. Proc. IEEE
+Conference on Automatic Face and Gesture Recognition, Seoul, S. Korea, May
+(2004) 139–144
+8. Kale, A., Sundaresan, A., Raj agopalan, A.N., Cuntoor, N.P., Roy-Chowdhury,
+A.K., Krugar, V., Chellappa, R.: Identiﬁcation of humans using gait. IEEE Trans.
+Image Process. 13 (9) (2004) 1163–1173
+9. Addlesee, M.D., Jones, A., Livesez, F., Samaria, F.: The ORL active ﬂoor. IEEE
+Personal Commun. Mag. 4 (5) (1997) 35–41
+10. Orr, R.J., Abowd, G.D.: The smart ﬂoor: A mechanism for natural user identiﬁca-
+tion and tracking. Extended abstracts Conference on Human Factors in Computing
+Systems, Hague, Netherlands, Apr. (2000) 275–276
+11. Yun, J., Lee, S., Woo, W., Ryu, J.: The user identiﬁcation system using walking
+pattern over the ubiFloor. Proc. International Conference on Control, Automation,
+and Systems, Gyeongju, Korea, Oct. (2003) 1046–1050
+12. Yun, J., Ryu, J., Woo, W.: ubiFloorII: User tracking and identiﬁcation system
+using photo interrupters. Proc. International Conference on Human-Computer In-
+teraction, Las Vegas, United States, July (2005)

@@ -1,0 +1,382 @@
+
+=== PAGE 1 ===
+TranSlider: User-Controlled Augmented Content
+Presence Visualization in AR Collaboration
+Boram Y oon*
+KAIST UVR Lab
+Seonji Kim†
+KAIST UVR Lab
+Woontack Woo‡
+KAIST UVR Lab
+KAIST KI-ITC ARRC
+TEXT
+Text
+Text
+TEXT
+Label
+Label
+Text
+Text
+Image
+TEXTEXT
+Image
+Initial State
+TEXT
+Text
+Text
+TEXT
+Label
+Label
+Text
+Text
+Image
+Selection
+TEXT
+Text
+Text
+TEXT
+Label
+Label
+Text
+Text
+Image
+Shared
+OK
+Control
+TEXTTEXT
+Text
+Text
+Image
+TEXT
+Remote User’s AR View
+TEXTEXT
+TEXTTEXT
+Text
+Text
+Text
+Text
+Co-located User’s AR View
+Text
+Shared AR Scene
+Real world
+TEXTT XTT XXTEXTT XTT XX
+Textextxtext
+TextTextTTTTTTTTTTTTTTT
+TEXTEXT
+LabelLabLabeel
+TTextTeTeexTT
+Text
+Image
+Textt
+Te
+Te
+Local User
+Remote User
+Co-located 
+User
+(A) AR Collaboration Scenario 
+(B) Local User’s AR View and Interaction
+Figure 1: (A) It illustrates the main idea of the T ranSlider interface: Users can control and more effectively achieve the augmented
+content’s information in a collaborative AR scene. Participating users change each object’s augmentation level and share their scene
+with other users; (B) Interaction process of the T ranSlider: The initial state indicates the local user’s limited cognitive area with a red
+circle. After selecting the desired target with a bare-hand gesture, the user can freely control its presence through the system.
+ABSTRACT
+We present a user interface method called TranSlider, designed for
+an AR collaboration with the concept of customized visualization
+of the user-selected augmented content. In AR, virtual content
+is augmented on top of the real world, so collaborating users are
+inevitably exposed to the diverse-overlapped information layers.
+Because the human recognition system has limited capacity, this
+overloaded information may burden the user to understand fully, and
+it is also challenging to manipulate among occluded objects. To solve
+this issue, we designed the TranSlider that allows users to control
+the presence of augmented content being transparent or highlighted
+*e-mail: boram.yoon1206@kaist.ac.kr
+†e-mail: seonji.kim@kaist.ac.kr
+‡Corresponding author. e-mail: wwoo@kaist.ac.kr
+based on the user interaction. The implemented prototype includes
+UI components, a manipulation function, and a network-connected
+collaboration module, and its applicability was veriﬁed through a
+preliminary interview. We expect that it would effectively support
+general AR collaborations and those with speciﬁc purposes, such as
+designing complex, hierarchical, or made up of many partial assets.
+Index Terms: Human-centered computing—Human computer in-
+teraction (HCI)—Interaction paradigms—Collaborative interaction
+1I NTRODUCTION
+This study proposes the user interface methodology, which enables
+controlling the level of virtual content’s augmentation based on
+the selection of users, for supporting an Augmented Reality (AR)
+collaboration. In the last decades, forward-looking technological
+developments in Head-Mounted Displays (HMDs), tracking devices,
+and 3D social applications have been introduced by commercial
+companies and research ﬁelds. This prodigious improvement makes
+it possible to collaborate between users regardless of their location.
+714
+2022 IEEE International Symposium on Mixed and Augmented Reality Adjunct (ISMAR-Adjunct)
+2771-1110/22/$31.00 ©2022 IEEE
+DOI 10.1109/ISMAR-Adjunct57072.2022.00150
+2022 IEEE International Symposium on Mixed and Augmented Reality Adjunct (ISMAR-Adjunct) | 978-1-6654-5365-3/22/$31.00 ©2022 IEEE | DOI: 10.1109/ISMAR-ADJUNCT57072.2022.00150
+Authorized licensed use limited to: Korea Advanced Inst of Science & Tech - KAIST. Downloaded on July 22,2026 at 04:57:43 UTC from IEEE Xplore.  Restrictions apply. 
+
+=== PAGE 2 ===
+In an AR collaboration, which augments the virtual information
+on the real environment, the local user can communicate with both
+the remote collaborator represented as a virtual avatar and the co-
+located collaborators. For instance, Mahmood et al. [5] showed
+the remote collaborative visualization system to share and discuss
+geospatial information with a distant partner’s avatar. Luo et al. [4]
+and CloudBits [6] supported complex data sharing scenarios between
+co-located users in AR-based collaboration.
+Likewise, the users can freely leverage real space information
+such as layout, furniture, or small movable objects, and virtual infor-
+mation such as text, images, 3D objects, or avatars for more effective
+collaboration. Therefore, during collaboration through the system,
+the users simultaneously face many information layers including
+the real world’s physical environment, augmented information, and
+other users.
+As presented in earlier works, it has a strong advantage in sup-
+porting social activities through various digital artifacts. However,
+some of this information can unconsciously be ignored or disturb
+users because the human cognitive system processes information
+limitedly depending on what they are currently focusing on. Also,
+it can be easily distracted and confused if they get overloaded with
+information at one time. Regarding the system and collaboration
+performance, this ignorance may lead to waste of system cost and
+cognitive burden; It will cause lower user concentration and commu-
+nication effectiveness.
+Therefore, we suggest a user interface method called TranSlider,
+which shows speciﬁc virtual information selected by the user as a
+transparent or highlighted representation through an input gesture. A
+swipe gesture is adopted to control the 3D virtual slider intuitively:
+the user moves their hand in the left or right direction to change the
+level of augmentation. Ahead of it, they ﬁrst select which speciﬁc
+information will be dimmed or highlighted; This customized visual-
+ization can successfully utilize the user’s main interest and present
+the necessary information for a better AR collaboration experience.
+Interaction techniques and visualization methods, which handle
+complex, layered, and occluded information, have been developed
+for VR/AR. Y u et al. [9] designed controller interaction and Siden-
+mark et al. [8] used gaze input to select a fully occluded object in
+VR, and TunnelSlice [3] showed a subspace selection based on a
+free-hand interaction in AR. Furthermore, the following data visu-
+alization methods were investigated: automatically erase the infor-
+mation, make it transparent, change colors, or only reserve the basic
+structure of the object [1, 2, 7]. Unlike TranSlider, however, none of
+these interaction and visualization methods considered 3D collabo-
+rative context or user’s main focus of interest, but only supposed the
+single-user usage scenario.
+In other words, through the adjusted augmentation level of virtual
+content, it will be possible to achieve collaboration effectiveness by
+increasing user attention and understanding of information. Conse-
+quently, the suggested interface will be beneﬁcial for the following
+aspects: First, for the users, it could lessen confusion and cognitive
+load from the information overload. At the same time, the users
+can focus more on the necessary information through the selection.
+Second, it can support more effective AR collaboration and improve
+communication efﬁciency. Also, the system resources may be saved
+because of the conditional rendering in some situations.
+2T RAN SLIDER DESIGN AND IMPLEMENTATION
+2.1 Main Concept and Interaction
+Our TranSlider method has the main feature–controlling the augmen-
+tation level between transparent or highlighted–and is operated by
+the following steps: Initial state, Selection, and Control as explained
+in Figure 1(B). It also includes a collaboration-related feature of
+private and sharing mode and a multiple target control for better
+applicability. For a more intuitive utilization of TranSlider, it is also
+designed the main UI panel to visualize a controlling slider.
+(1) Initial State At ﬁrst, if the user selects none of the aug-
+mented content in the AR collaboration scene, the TranSlider inter-
+face is not activated; The main UI panel is not shown in the user
+interface but gets ready to take input.
+(2) Selection The user can select the target object by posing a
+pinch gesture (as a click) along with the ray-casting method. Once
+the content is selected, the TranSlider control UI is popped up and
+is placed between the user and the selected object within the user’s
+arm’s length. When the user selects other targets, the prior one is
+deselected, and the augmentation level of the new object is ready to
+be adjusted by the TranSlider. To perform multiple selections, the
+user should click the desired objects sequentially, one by one, before
+adjusting the control UI value. If the user cancels the selection of all
+objects by clicking on an empty area in the 3D space, the TranSlider
+UI automatically disappears.
+(3) Control Using the TranSlider, the user can control the aug-
+mentation level of AR content. For example, if the user changes the
+slider level to the left with the pinch and swipe gesture, the selected
+information gets dimmer, which means the transparency gradually
+increases. Conversely, if the user moves the slider to the right side,
+the target gets highlighted; the outline will shine. By adopting the
+familiar object manipulating gesture (pinch and swipe), the user
+does not need to get accustomed to the cumbersome operation.
+Sharing for Collaboration Users can choose the selected target
+in private or shared modes for different accessibility. In the private
+mode, changes on the content will not be shared to their collaborators.
+Otherwise, in the sharing mode, all the visualizing effects will be
+shared to other users. This information-sharing mode can be utilized
+through an option button on the upside of the main UI (Figure 2).
+(A) Transparent (B) Default (C) Highlighted
+Figure 2: The three visualization modes of the T ranSlider: (A) T rans-
+parent, (B) Default, and (C) Highlighted; T op row: main control UI;
+Bottom row: multiple-selected content’s visualization implementation.
+2.2 User Interface Design
+As the main function of the TranSlider interface, the visualization
+changing method is mainly designed. Conceptually, the adopted
+transparent and highlighted mode is shown to users as illustrated in
+Figure 2. The object is always initially started in a default status
+(Fig. 2(B)). To show the selected information at least visible, even
+in the transparent mode, the lowest level of augmentation should
+be more than 0 percent for delivering its presence to the users (Fig.
+2(A)). For the highlighted mode, we added an extra outline effect
+around the selected object so that the original object is preserved
+but emphasized by the outline. From the default status, if the user
+starts changing the slider towards a higher value, the outline ﬁrstly
+appears subtly. After the value increases, the outline material is also
+getting brighter (Fig. 2(C)).
+The represented UI panel is the main component of the TranSlider
+interface, as shown in Figure 2. It consists of several graphical UI
+elements such as buttons, a checkbox, icons, and a back panel.
+715
+Authorized licensed use limited to: Korea Advanced Inst of Science & Tech - KAIST. Downloaded on July 22,2026 at 04:57:43 UTC from IEEE Xplore.  Restrictions apply. 
+
+=== PAGE 3 ===
+The main slider element is located in the center of the panel. The
+circular-shaped thumb in the middle is movable, so the user grabs
+and moves the circular handle; The effect goes to be translucent or
+highlights its outline. On each side of the slider, two icons indicate
+each of the transparent and highlighting modes. On the left top
+of the slider, a text ﬁeld indicates the changing level in numeric
+value–default value of 0.5–for a more concise adjustment. The ‘OK’
+button under the slider works to conﬁrm the changing result on the
+selected object. For the sharing function, a checkbox is used to make
+it on and off: It is located on the top-right side of the panel to avoid
+unnecessary takeaways of the user’s attention. When the user checks
+the checkbox, the sharing mode is activated: If not, it remains as the
+private mode. On the right upper side of the panel, there is a panel
+closing button, which is indicated as an ‘X’ mark. The main UI is a
+movable panel so the user can freely grab and adjust it to the desired
+location in the 3D space.
+(A) Private Mode
+Local User Remote User
+(B) Shared Mode
+Remote
+Avater
+Figure 3: T ranSlider also supports collaboration functions: (A) The
+private mode does not share any changing results (each object is
+shown differently); (B) The visual effect is shared and applied (as
+some objects are shown at the same level). (A red line: the local
+user’s interest; A green line: the remote user’s interest)
+2.3 Setup and Implementation
+For TranSlider interaction and graphical UI implementation, we
+adopted Microsoft HoloLens 2 as an AR HMD. To enable sys-
+tem control, basic manipulation, and visualize UI assets, we also
+used Mixed Reality Toolkit (MRTK 2.5.3) and AR Foundation (ver.
+2.1.18). Our system supposed AR collaboration scenario, so Mi-
+crosoft Azure Spatial Anchor–aligning location and synchronizing
+AR scene between users–and Photon Unity Networking Engine–
+sharing values of the augmented content–were also utilized. For the
+software, we worked on Unity 2019.4.26f LTS.
+Visualization Effect As the primary function, each transparent
+and highlighted visualization effect was implemented by mapping
+the changed slider value to the relevant parameters in the selected
+object’s material information (see Fig. 2). To represent the transpar-
+ent effect, we developed to make a change on an alpha level of the
+object’s color value. In the slider value of 0.5 (default), the alpha
+level is converted to 100 %. Once the user decreases the slider value,
+the alpha level also relatively gets smaller. In our initial design, the
+lowest alpha level was set as 10 %; however, this value was ﬁnally
+set as 5 % based on the trial tests during implementation. If the
+slider handle moves to the left most, the target object’s transparency
+level is ﬁnally mapped to 5 %. On the other hand, if the slider value
+increases, the highlight effect works by lighting the created out-
+line. The slider value was also mapped to the brightness level of
+the outline material. In similar with transparent mode, the highest
+brightness level was also set based on the trial tests.
+Networking and Sharing Each function of private and shared
+mode works based on the checkbox UI component. As illustrated in
+Figure 3(B), when the sharing checkbox is ticked, the subsequent
+changes in the user’s AR scene are shared with their collaborators
+(shared mode). On the other hand, the default checkbox status with-
+out a tick mark means private mode, which does not share the local
+user’s current scene with others (also see Fig. 3(A)). Because the
+TranSlider supports both remote and co-located AR collaboration,
+we developed a networking function through the Unity Photon net-
+working module. Through the wireless network connection, the
+participating users can privately interact with the same augmented
+content within the AR scene or collaborate with others in sharing
+mode. As shown in Figure 3, for example, the default set of collabo-
+ration objects is the same, but the TranSlider results are differently
+applied and shown between collaborating users.
+3D ISCUSSION
+To preliminarily verify the suggested Slider UI concept, we asked
+about the system’s main idea, effectiveness, and applicability
+through an expert interview (Two female experts, ages 29 and 30;
+both have more than six years of experience in VR/AR HMD inter-
+action). They agreed with the TranSlider’s needs and validity, so
+they showed positive responses: E1-“It will be useful in situations
+where the user wants to ignore other real and virtual objects while
+interacting with a speciﬁc and focused object. ” Furthermore, it was
+also mentioned about the TranSlider’s future opportunity for sup-
+porting speciﬁc ﬁelds: E2-“It would be valuable under the scenarios
+if the virtual content has a hierarchical structure, consist of several
+small groups of parts, or have dependencies between objects, for
+example, designing a car model or utilizing an anatomical model of
+the human body. ”
+4C ONCLUSION
+In this poster, we presented the user interface methodology to con-
+trol the visualization level of virtual content according to the user’s
+preference to support better information achievement and AR-based
+collaboration. In AR collaboration, users are easily exposed to
+overloaded information across real and virtual environments. Our
+TranSlider interface displays certain virtual information controlled
+by the user input in a transparent or highlighted form to provide
+selective information acquirement under this issue. To utilize the
+proposed interface, we designed and implemented the TranSlider
+interface with the graphical UI, main interactions, and functions, in-
+cluding collaboration-related modules. From an expert interview, we
+conceptually conﬁrmed the idea would support AR collaborations:
+it will deal with complex information and increase communication
+efﬁciency by greatly applying the user’s core interest. Thus, it may
+be more proﬁtable for ﬁelds with strong 3D design aspects, such as
+layering units and hierarchical structures.
+ACKNOWLEDGMENTS
+This research was supported by National Research Council of Sci-
+ence and Technology (NST) funded by the Ministry of Science and
+ICT (MSIT), Republic of Korea (Grant No. CRC 21011).
+REFERENCES
+[1] N. Elmqvist. Balloonprobe: Reducing occlusion in 3d using interactive
+space distortion. In Proceedings of the ACM symposium on Virtual
+reality software and technology, pp. 134–137, 2005.
+[2] D. Kalkofen, E. V eas, S. Zollmann, M. Steinberger, and D. Schmalstieg.
+Adaptive ghosted views for augmented reality. In 2013 IEEE Interna-
+tional Symposium on Mixed and Augmented Reality (ISMAR), pp. 1–9.
+IEEE, 2013.
+[3] H. Lee, S.-T. Noh, and W. Woo. Tunnelslice: Freehand subspace acqui-
+sition using an egocentric tunnel for wearable augmented reality. IEEE
+Transactions on Human-Machine Systems, 47(1):128–139, 2016.
+716
+Authorized licensed use limited to: Korea Advanced Inst of Science & Tech - KAIST. Downloaded on July 22,2026 at 04:57:43 UTC from IEEE Xplore.  Restrictions apply. 
+
+=== PAGE 4 ===
+[4] W. Luo, A. Lehmann, H. Widengren, and R. Dachselt. Where should
+we put it? layout and placement strategies of documents in augmented
+reality for collaborative sensemaking. In CHI Conference on Human
+Factors in Computing Systems, pp. 1–16, 2022.
+[5] T. Mahmood, W. Fulmer, N. Mungoli, J. Huang, and A. Lu. Improving
+information sharing and collaborative analysis for remote geospatial
+visualization using mixed reality. In 2019 IEEE International Symposium
+on Mixed and Augmented Reality (ISMAR), pp. 236–247. IEEE, 2019.
+[6] F. M ¨uller, S. G ¨unther, A. H. Nejad, N. Dezfuli, M. Khalilbeigi, and
+M. M¨uhlh¨auser. Cloudbits: supporting conversations through augmented
+zero-query search visualization. In Proceedings of the 5th Symposium
+on Spatial User Interaction, pp. 30–38, 2017.
+[7] A. Padilha and V . Teichrieb. Motion-aware ghosted views for single layer
+occlusions in augmented reality. In 2015 IEEE International Symposium
+on Mixed and Augmented Reality Workshops, pp. 60–67. IEEE, 2015.
+[8] L. Sidenmark, C. Clarke, X. Zhang, J. Phu, and H. Gellersen. Outline
+pursuits: Gaze-assisted selection of occluded objects in virtual reality. In
+Proceedings of the 2020 chi conference on human factors in computing
+systems, pp. 1–13, 2020.
+[9] D. Y u, Q. Zhou, J. Newn, T. Dingler, E. V elloso, and J. Goncalves.
+Fully-occluded target selection in virtual reality. IEEE transactions on
+visualization and computer graphics, 26(12):3402–3413, 2020.
+717
+Authorized licensed use limited to: Korea Advanced Inst of Science & Tech - KAIST. Downloaded on July 22,2026 at 04:57:43 UTC from IEEE Xplore.  Restrictions apply. 

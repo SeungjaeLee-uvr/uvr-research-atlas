@@ -1,0 +1,210 @@
+
+=== PAGE 1 ===
+C.-W. Chung et al. (Eds.): HSI 2003, LNCS 2713, pp. 425-431, 2003.
+ Springer-Verlag Berlin Heidelberg 2003
+CESUE: A Cooking Education System
+in ubiHome Environment*
+Minkyung Lee and Woontack Woo
+KJIST U-VR Lab. Gwangju 500-712, South Korea
+{mlee,wwoo}@kjist.ac.kr
+Abstract. In this paper, we propose a cooking education system for the
+ubiHome environment (CESUE). Generally, web-based cooking edu-
+cation system runs without considering the user’s learning state. There-
+fore, if a user misses the lecture, he/she must find the missed part using
+a time bar or other ways. With the help of rapidly deploying ubiquitous
+computing, the proposed CESUE can  provide user-oriented multimedia
+cooking lectures by allowi ng the user to control each step interactively
+over the network. The proposed system consists of three key compo-
+nents; (i) vision-based interface, (ii)  interaction for contents control,
+and (iii) visual and sound feedback . According to the scenario-based
+experiments, CESUE provides a more efficient cooking class than con-
+ventional text-based or web-based classes. The proposed system can be
+used as not only in the education system but also in various media ap-
+plications.
+1 Introduction
+According to the rapid development of  telecommunication and computer-related
+technology, users can access any information comprehensively. For example, a per-
+son can refer his/her stock quotations in real time by using his/her cellular phone or
+PDA. Such technologies also have affected the education environment.
+Long distance education and training has been changing from distance learning (d-
+learning) to electronics learning (e-learning), even to mobile learning (m-learning)
+corresponding to the influence of social revolution [1]. For example, such develop-
+mental stages of the education environment coincide to the Industrial Revolution of
+the 18th and 19th century, the Electronics Revolution of the 1980s, and the Wireless
+Revolution of the late 20th century, respectively. Along with the trends, we expect a
+new trend, ubiquitous learning (u-learning) corresponding to the Ubiquitous Revolu-
+tion of the 21st century.
+Note that even m-learning is not enough to provide effective educational environ-
+ments. Leonardo da Vinci II, the Vocational Training Programme (VTP) of European
+                                                          
+* It was supported in part by BK21 and in part by ICU Digital Media Lab.
+
+=== PAGE 2 ===
+426      Minkyung Lee and Woontack Woo
+Community, is one of the outstanding examples of m-learning projects [1]. In this
+project, it is possible for a user to take lessons comprehensively with the provided
+mobility. Note however that memory storage of a mobile device is not sufficient to
+store information regarding to the lectures, and both process power and battery power
+are also not sufficient to provide various educational multimedia contents just in time.
+In addition, time delays of wireless networking may distract users from concentration
+on the educational contents.
+In this paper, to overcome the disadvant ages of conventional educational environ-
+ments, we propose a u-education system in a smart environment with ubiquitous net-
+working. Specifically, we limit the application area into the kitchen area, and apply
+the concepts to a cooking education class. A camera, which is mounted over a dress-
+ing table, detects menus on a cookbook and cooking materials stored in vessels, by
+recognizing markers that are attached on the cookbook and vessels’ top. Then, a user
+can select a lecture movie and interactively control the lecture using predefined inter-
+action markers.
+CESUE guarantees a more facile cooking environment than before by allowing a user
+to have practical training in the kitchen using an interactive multimedia cooking class.
+Through a new type of tangible user interface,  a user can take a lecture without any
+specific knowledge about computers. Due to its effectiveness, the framework of
+CESUE can be applied to various applications without any modification of system
+modules.
+This paper is organized as follows: In Chap ter 2, we describe the proposed education
+system in detail. Experimental results based on scenario and discussions are followed
+in Chapters 3 and 4, respectively.
+2 Cooking Education System
+CESUE, shown in Figure 1, consists of three modules, (i) a vision-based interface to
+recognize special markers in a cookbook, (ii) tangible interaction to control contents,
+and (iii) visual and sound feedback. We use three types of makers for menu, contents
+and controls, as shown in Figure 1.
+Feedback
+Vision-based Interface
+Interaction
+Feedback
+Vision-based Interface
+Interaction
+Fig. 1. System Configuration
+
+=== PAGE 3 ===
+CESUE: A Cooking Education System in ubiHome Environment      427
+    
+(a) (b)
+(c)
+Fig. 2. Marker grouping, (a) menu markers, (b) material markers, (c) control markers
+We attach content markers on the cookbook and vessels’ top. The system recog-
+nizes the markers and displays a corresponding lecture movie onto the cookbook or
+3D objects on the vessels, respectively. Besi des a user can interact with displayed
+contents, the image of a moving picture augmented onto the cookbook can be dis-
+played on the monitor in front of the user. The front space of monitor is arranged as a
+dressing table.
+In the vision-based interface, CESUE obtai ns position information to augment the
+lecture movies and user’s intention fro m the cookbook. 3D models for each cooking
+material are augmented on top of the marker using ARToolKit. First, through simple
+real-time image processing, camera and mark er coordinates are obtained. ARToolKit
+calculates the relative translation and rotation information of a camera to the marker
+on the fly [2, 4, 5]. Then, the movements (rotations and translations) of a marker are
+traced in real time [3, 6, 7, 8]. Meanwh ile, the system recognizes markers corre-
+sponding to each menu and material by usi ng images obtained from the camera. Fi-
+nally, the user can get corresponding visual and sound feedback through the monitor.
+During the interaction phase, we use three groups of markers to provide the inter-
+active cooking class to the user, as shown in Figure 2. The first group is the menu
+marker for identifying menus to trigger a corresponding lecture. The second group is
+the material marker for displaying 3D CG objects on the vessels that are interactively
+
+=== PAGE 4 ===
+428      Minkyung Lee and Woontack Woo
+selected according to the chosen menu. The third group is the control marker to select
+a menu and control the selected lecture m ovie. The system can provide effective
+cooking training because it is possible to sel ect and repeat specifi c step of a cooking
+lecture, while practicing along the selected cooking class.
+In the feedback module, CESUE provides visual and sound feedback when the
+user interacts with markers. Through the vision-based interface, CESUE recognizes a
+menu marker and a control marker, e.g., a selection marker. If a collision occurs be-
+tween a menu marker and a selection marker , CESUE retrieve the lecture movie cor-
+responding to the menu marker from a server through network. Then, it is augmented
+to be displayed on the menu marker. After the lecture movie is augmented, the user
+can control interactively using other control markers, e.g., replay, rewind, and for-
+ward markers. To provide a more effectiv e class, CESUE displays visual signs as
+well as audio sounds when the interaction, collision between the content makers and a
+control marker is detected. In addition, the multimedia lecture movie is provided as a
+visual feedback
+3 Experimental Results and Applications
+To verify the effectiveness of the CESUE, we create a scenario as follows:
+“A man is preparing a presentation for tomorrow’s meeting. Suddenly, he
+feels somewhat hungry. Thus, he asks his wife to make a snack but she does
+not know how to make it. Thus, she goes into a kitchen and opens a CESUE-
+enabled cookbook. The page of the cookbook includes markers correspond-
+ing to the menu. Near the book, vessels with markers contain cooking ma-
+terial. When she finds out the menu in the cookbook, she chooses it by using
+the selection marker. After the selecti on, the lecture content is retrieved and
+displayed on the monitor lo-cated in front of her. During the first instruction,
+3D models of needed materials to cook are augmented on the corresponding
+vessels. Now, she cooks just by following the instruction of each par. If she
+cannot follow a step for a while because of interruption such as a phone
+call, she can watch the missed step again by using a replay marker. Through
+this procedure, she can make the snack her husband asked.”
+In this section, we show the implementation of the proposed system. Figure 3(a)
+shows a marker-attached cookbook. And Figure 3(b) and (c) show the augmentation
+of a lecture movie as a result of a collision between a menu marker and a selection
+marker.
+Figure 4(a) shows augmented 3D objects on the top of vessels according to the
+selected menu. As shown in Figure 4(b), the augmented CG objects on the selected
+vessel changes as the lecture proceeds.
+
+=== PAGE 5 ===
+CESUE: A Cooking Education System in ubiHome Environment      429
+(a) (b)
+(c)
+Fig. 3. Cooking book, (a) marker attached cooki ng book, (b) cooking book with the selection
+marker, (c) augmented result
+As shown in Figure 5, a user interactively controls the lecture video clip with con-
+trol markers. As a result, different color balls and the controlled lecture file are shown
+as a result of this interaction. Figure 5 (a), (b), (c), and (d) shows how the video clip
+can be changed according to the control markers, respectively.
+(a) (b)
+Fig. 4. Selected material markers (a ) selected materials which is needed to cook the selected
+menu, (b) 3D objects which is displayed as the lecture proceed
+
+=== PAGE 6 ===
+430      Minkyung Lee and Woontack Woo
+(a) (b)
+(c) (d)
+Fig. 5. Interaction with marker, (a), (b), (c), (d) lecture movie controlled by control marker and
+changed state of lecture movie
+The proposed system can recognize a user’s learning state through interaction pat-
+tern with the lecture material. According to preliminary experiments, we observed
+that even users (those who are not familiar with computer and the Internet) can ex-
+ploit the cooking class using CESUE. Also, users felt CESUS was more efficient than
+conventional text-based or web-based cooking classes.
+4 Discussions
+In this paper, we proposed and implemented CESUS, a u-learning system, which pro-
+vides a convenient cooking education environm ent to a user with the help of ubiqui-
+tous computing and augmented reality. The proposed system makes it possible to
+provide effective cooking training to the us er by displaying multimedia lecture con-
+tents according to a menu marker on a CESUS-enabled cookbook in the kitchen.
+Using the CESUS a user can practice in a kitchen according to the procedure in the
+lecture con-tents retrieved through the network and interactively controlled by mark-
+ers. One of the remaining challenges is to develop a cooking education system that
+
+=== PAGE 7 ===
+CESUE: A Cooking Education System in ubiHome Environment      431
+can provide user-centered cooking educati on by exploiting use r’s living pattern or
+diet habits as a context. The framework of the proposed CESUS can be expanded to
+various applications without loss of generality.
+References
+[1] ERICSSON, “From e-learning to m-learning,”
+http://learning.ericsson.net/leonardo/, 2002
+[2] Hirokazu Kato, Mark Billinghurst and Ivan Poupyrev. “ARToolKit PC manual
+version 2.11,” 1999
+[3] Kato H. and Billinghurst, M., “Marke r Tracking and HMD Calibration for a
+video-based Augmented Reality Confer encing System,” Proceedings Interna-
+tional Workshop on Aug-mented Reality (IWAR99). October, 1999
+[4] H. Kato, M. Billinghurst, I. Poupyrev, K.  Imamoto, and K. Tachibana, "Virtual
+object ma-nipulation on a ta bletop AR environment," In Proceedings of the In-
+ternational Symposium on Augmented Reality (ISAR 2000), October 2000
+[5] Billinghurst, M., Kato, H., Poupyrev, I., “The Magi cBook: Moving Seamlessly
+between Re-ality and Virtuality,” IEEE Computer Graphics and Applications, pp.
+2-4, May/June, 2001
+[6] Patrick A. S. Sinclair, Kirk Martinez, “Tangible Hypermedia using the ARTool-
+Kit,” The First IEEE International Augm ented Reality Toolkit Workshop, Sep-
+tember 2002
+[7] José Miguel Salles Dias, Pedro Santos, Rui Silvestre, Rafael Bastos, “Tangible
+Interaction for Conceptual Architectural  Design,” The First IEEE International
+Augmented Reality Toolkit Workshop, September, 2002
+[8] Charles B. Owen, Fan Xiao, Paul Middlin, “What is the best fiducial?,” The First
+IEEE Inter-national Augmented Reality Toolkit Workshop, September, 2002..
+Baldonado, M., Chang, C.-C.K., Gravano, L., Paepcke, A.: The Stanford Digital
+Library Metadata Architecture. Int. J. Digit. Libr. 1 (1997) 108–121

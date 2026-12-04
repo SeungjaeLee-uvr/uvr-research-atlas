@@ -1,0 +1,2053 @@
+[
+  {
+    "id": "p0003",
+    "original": "Seok-Young Kim, Dooyoung Kim, Taejun Son, Young Bin Kim, Woojin Cho, Woontack Woo",
+    "updated": [
+      "Seok-Young Kim",
+      "Dooyoung Kim",
+      "Taejun Son",
+      "Youngbin Kim",
+      "Woojin Cho",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W7225176835",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0027",
+    "original": "Jinseok Hong, Minju Baeck, Seokyoung Kim, Yoonseok Shin, Woontack Woo",
+    "updated": [
+      "Jinseok Hong",
+      "Minju Baeck",
+      "Seok-Young Kim",
+      "Yoonseok Shin",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W7114987631",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0032",
+    "original": "Jinseok Hong, Hyerim Park, Heejeong Ko, Woontack Woo",
+    "updated": [
+      "Jin-Seok Hong",
+      "Hyerim Park",
+      "Heejeong Ko",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W4416403908",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0040",
+    "original": "Taejun Son, Juyoung Lee, Seoyoung Oh, Woontack Woo",
+    "updated": [
+      "Taejun Son",
+      "Juyoung Lee",
+      "Seo Young Oh",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W4416403354",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0042",
+    "original": "Taeyeon Kim, Eunhwa Song, Eunhee Jeong, Hyunjin Lee, Woontack Woo",
+    "updated": [
+      "Taeyeon Kim",
+      "Eunhwa Song",
+      "Eun-Hee Jeong",
+      "Hyunjin Lee",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W4416402939",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0043",
+    "original": "Hyeongil Nam, Seoyoung Kang, Anh Nguyen, Isaac Cho, Woontack Woo, Kangsoo Kim",
+    "updated": [
+      "Hyeongil Nam",
+      "Seoyoung Kang",
+      "Tien Anh Nguyen",
+      "Isaac Cho",
+      "Woontack Woo",
+      "Kangsoo Kim"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W4416183650",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0044",
+    "original": "Minju Baeck, Yoonseok Shin, Dooyoung Kim, Hyunjin Lee, Woontack Woo",
+    "updated": [
+      "Minju Baeck",
+      "Yoonseok Shin",
+      "Dooyoung Kim",
+      "Hyunjin Lee",
+      "Sang Ho Yoon",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "확보한 PDF 저자면 대조",
+      "page": 1,
+      "url": "pdfs/p0044_2025_Visuo-Tactile_Feedback_with_Hand_Outline_Styles_for_Modulating_Affective_Roughness_Perception.pdf#page=1",
+      "verified": true,
+      "note": "확보 PDF 첫 페이지 저자란의 순서와 이름 표기를 대조함."
+    }
+  },
+  {
+    "id": "p0049",
+    "original": "Dooyoung Kim, Taewook Ha, Jinseok Hong, Seonji Kim, Selin Choi, Heejeong Ko",
+    "updated": [
+      "Dooyoung Kim",
+      "Taewook Ha",
+      "Jinseok Hong",
+      "Seonji Kim",
+      "Selin Choi",
+      "Heejeong Ko",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "확보한 PDF 저자면 대조",
+      "page": 1,
+      "url": "pdfs/p0049_2025_Meta-Objects_Interactive_and_Multisensory_Virtual_Objects_Learned_From_the_Real_World_for_Use_i.pdf#page=1",
+      "verified": true,
+      "note": "PDF 첫 페이지 저자 표기를 순서대로 확인. 추출 과정의 글자 간 불필요한 공백만 정규화."
+    }
+  },
+  {
+    "id": "p0061",
+    "original": "Dooyoung Kim, Kangsoo Kim, Cláudio T. Silva, Qi Sun, Dishita Turakhia, Zhu Wang, Keru Wang, Ken Perlin, Steven Feiner, Woontack Woo",
+    "updated": [
+      "Dooyoung Kim",
+      "Kangsoo Kim",
+      "Claudio T. Silva",
+      "Qi Sun",
+      "Dishita G Turakhia",
+      "Zhu Wang",
+      "Keru Wang",
+      "Ken Perlin",
+      "Steven Feiner",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W4409761837",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0064",
+    "original": "Seoyoung Kang, Boram Yoon, Kangsoo Kim, Jonathan Gratch, Woontack Woo",
+    "updated": [
+      "Seoyoung Kang",
+      "Boram Yoon",
+      "Kangsoo Kim",
+      "Jonathan S. Gratch",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W4408725127",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0071",
+    "original": "Heejeong Ko, Kyoungwhan Mheen, Sungjae Choi, Sangho Yoon, Woongtack Woo",
+    "updated": [
+      "Heejeong Ko",
+      "Kyoungwhan Mheen",
+      "Sungjae Choi",
+      "Sangho Yoon",
+      "Woo WoonTack"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W7214637481",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0076",
+    "original": "Juyoung Lee, Seo Young Oh, Minju Baeck, Hui-Shyong Yeo, Hyung-il Kim, Thad Starner, Woontack Woo",
+    "updated": [
+      "Juyoung Lee",
+      "Seo Young Oh",
+      "Minju Baeck",
+      "Hui-Shyong Yeo",
+      "Hyung-Il Kim",
+      "Thad E. Starner",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W4406265764",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0077",
+    "original": "Jinseok Hong, Taewook Ha, Hyerim Park, Hayun Kim, Woontack Woo",
+    "updated": [
+      "Jinseok Hong",
+      "Taewook Ha",
+      "Hyerim Park",
+      "H. C. Kim",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W4406265783",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0081",
+    "original": "Min-yung Kim, Kun-woo Song, Yohan Lim, and Sang Ho Yoon",
+    "updated": [
+      "Minyung Kim",
+      "Kun-Woo Song",
+      "Yohan Lim",
+      "Sang Ho Yoon"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W4403317966",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0082",
+    "original": "Eunhee Jeong, Hankyeol Kim Jaehong Ahn, Seongha Park, Sangho Yoon, Woontack Woo",
+    "updated": [
+      "Eun-Hee Jeong",
+      "Hankyeol Kim",
+      "Seongha Park",
+      "Sangho Yoon",
+      "Jaehong Ahn",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W4404914975",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0083",
+    "original": "Seoyoung Kang, Anh Nguyen, Boram Yoon, Kangsoo Kim, Woontack Woo",
+    "updated": [
+      "Seoyoung Kang",
+      "Tien Anh Nguyen",
+      "Boram Yoon",
+      "Kangsoo Kim",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W4406265785",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0090",
+    "original": "Jae-eun Shin, Hayun Kim, Hyerim Park, and Woontack Woo",
+    "updated": [
+      "Jae-Eun Shin",
+      "Hayun Kim",
+      "Hyerim Park",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W4396832532",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0093",
+    "original": "Juyoung Lee, Minju Baeck, Hui-Shyong Yeo, Thad Starner, Woontack Woo",
+    "updated": [
+      "Juyoung Lee",
+      "Minju Baeck",
+      "Hui-Shyong Yeo",
+      "Thad E. Starner",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W4396536153",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0094",
+    "original": "Taeyeon Kim, Hyun-Song Kwon, Kyunghyun Cho, Woontack Woo",
+    "updated": [
+      "Taeyeon Kim",
+      "Hyun-Song Kwon",
+      "K. Cho",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W4396536270",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0095",
+    "original": "Seonji Kim, Dooyoung Kim, Jae-Eun Shin, Woontack Woo",
+    "updated": [
+      "Seonji Kim",
+      "Dooyoung Kim",
+      "Jae-eun Shin",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "확보한 PDF 저자면 대조",
+      "page": 1,
+      "url": "pdfs/p0095_2024_Object_Cluster_Registration_of_Dissimilar_Rooms_Using_Geometric_Spatial_Affordance_Graph_to_Gen.pdf#page=1",
+      "verified": true,
+      "note": "확보 PDF 첫 페이지 저자란의 순서와 이름 표기를 대조함."
+    }
+  },
+  {
+    "id": "p0109",
+    "original": "Hayun Kim, Maryam Shakeri, Jae-eun Shin, Woontack Woo",
+    "updated": [
+      "H. C. Kim",
+      "Maryam Shakeri",
+      "Jae-Eun Shin",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W4388104832",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0115",
+    "original": "Jae-eun Shin, Woontack Woo",
+    "updated": [
+      "Jae-Eun Shin",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W4366590282",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0119",
+    "original": "Jae-eun Shin, Boram Yoon, Dooyoung Kim, Hyung-il Kim, Woontack Woo",
+    "updated": [
+      "Jae-Eun Shin",
+      "Boram Yoon",
+      "Dooyoung Kim",
+      "Hyung-il Kim",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W4313151318",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0131",
+    "original": "Hyunjin Lee, Woontack Woo",
+    "updated": [
+      "Hvuniin Lee",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W4224263392",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0150",
+    "original": "Jinwoo Park, Ik-Beom Jeon, Sung-Eui Yoon, Woontack Woo",
+    "updated": [
+      "Jinwoo Park",
+      "Ikbeom Jeon",
+      "Sung‐Eui Yoon",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W3139402096",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0151",
+    "original": "Hyunju Kim, Sanghwa Hong, Junki Kim, Taesoo Jang, Woontaek Woo, Seongkook Heo, Byungjoo Lee",
+    "updated": [
+      "Hyunju Kim",
+      "Sanghwa Hong",
+      "Junki Kim",
+      "Taesoo Jang",
+      "Woontack Woo",
+      "Seongkook Heo",
+      "Byungjoo Lee"
+    ],
+    "provenance": {
+      "kind": "확보한 PDF 저자면 대조",
+      "page": 1,
+      "url": "pdfs/p0151_2021_RealityBrush_an_AR_authoring_system_that_captures_and_utilizes_kinetic_properties_of_everyday_o.pdf#page=1",
+      "verified": true,
+      "note": "확보 PDF 첫 페이지 저자란의 순서와 이름 표기를 대조함."
+    }
+  },
+  {
+    "id": "p0152",
+    "original": "Hyung-Il Kim, Taehei Kim, Eunhwa Song, Seo Young Oh, Dooyoung Kim, Woontack Woo",
+    "updated": [
+      "Hyung-il Kim",
+      "Taehei Kim",
+      "Eunhwa Song",
+      "Seo Young Oh",
+      "Dooyoung Kim",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W3213997343",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0153",
+    "original": "Gi-Bbeum Lee, Hyuckjin Jang, Hyundeok Jeong, Woontack Woo",
+    "updated": [
+      "Gi‐Bbeum Lee",
+      "Hyuckjin Jang",
+      "Hyundeok Jeong",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W3213356319",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0154",
+    "original": "Hui-Shyong Yeo, Juyoung Lee, Woontack Woo, Hideki Koike, Aaron J Quigley, Kai Kunze",
+    "updated": [
+      "Hui-Shyong Yeo",
+      "Juyoung Lee",
+      "Woontack Woo",
+      "Hideki Koike",
+      "Aaron John Quigley",
+      "Kai S. Kunze"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W3161959528",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0172",
+    "original": "Jinwoo Park, Hunmin Park, Sung-Eui Yoon, Woontack Woo",
+    "updated": [
+      "Jinwoo Park",
+      "Hunmin Park",
+      "Sung‐Eui Yoon",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W3006470152",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0174",
+    "original": "Richard Li, Juyoung Lee, Woontack Woo, Thad Starner",
+    "updated": [
+      "Chen Li",
+      "Juyoung Lee",
+      "Woontack Woo",
+      "Thad E. Starner"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W3034072135",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0175",
+    "original": "Hui-Shyong Yeo, Juyoung Lee, Andrea Bianchi, Alejandro Samboy, Hideki Koike, Woontack Woo, Aaron Quigley",
+    "updated": [
+      "Hui-Shyong Yeo",
+      "Juyoung Lee",
+      "Andrea Bianchi",
+      "Alejandro Samboy",
+      "Hideki Koike",
+      "Woontack Woo",
+      "Aaron John Quigley"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W3033555630",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0177",
+    "original": "Jinwoo Park, Hunmin Park, Sung-Eui Yoon, Woontack Woo",
+    "updated": [
+      "Jinwoo Park",
+      "Hunmin Park",
+      "Sung‐Eui Yoon",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W3006470152",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0179",
+    "original": "Gabyong Park, Tae-Kyun Kim, Woontack Woo",
+    "updated": [
+      "Gabyong Park",
+      "Tae‐Kyun Kim",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W3113017205",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0196",
+    "original": "Juyoung Lee, Shaurye Aggarwal, Jason Wu, Thad Starner, Woontack Woo",
+    "updated": [
+      "Ju‐Young Lee",
+      "Shaurye Aggarwal",
+      "Jason Wu",
+      "Thad E. Starner",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2972270860",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0199",
+    "original": "Boram Yoon, Hyung-il Kim, Gun A. Lee, Mark Billinghurst, Woontack Woo",
+    "updated": [
+      "Boram Yoon",
+      "Hyung-il Kim",
+      "Gun Lee",
+      "Mark Billinghurst",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2968000842",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0210",
+    "original": "Juyoung Lee*, Eunseok Kim*, Jeongmin Yu, Junki Kim, Woontack Woo",
+    "updated": [
+      "Juyoung Lee",
+      "Eunseok Kim",
+      "Jeongmin Yu",
+      "Junki Kim",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "확보한 PDF 저자면 대조",
+      "page": 1,
+      "url": "pdfs/p0210_2018_Holistic_Quantified_Self_Framework_for_Augmented_Human.pdf#page=1",
+      "verified": true,
+      "note": "확보 PDF 첫 페이지 저자란의 순서와 이름 표기를 대조함."
+    }
+  },
+  {
+    "id": "p0218",
+    "original": "Hyerim Park, Eunseok Kim, Hayun Kim, Jae eun Shin, Junki Kim, Kihong Kim, Woontack Woo",
+    "updated": [
+      "Hyerim Park",
+      "Eunseok Kim",
+      "Hayun Kim",
+      "Jae-eun Shin",
+      "Junki Kim",
+      "Kihong Kim",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "확보한 PDF 저자면 대조",
+      "page": 1,
+      "url": "pdfs/p0218_2018_K-Culture_Time_Machine_A_Mobile_AR_Experience_Platform_for_Korean_Cultural_Heritage_Sites.pdf#page=1",
+      "verified": true,
+      "note": "PDF 첫 페이지 저자 표기를 순서대로 확인. 추출 과정의 글자 간 불필요한 공백만 정규화."
+    }
+  },
+  {
+    "id": "p0228",
+    "original": "Jeongmin Yu, Woontack Woo",
+    "updated": [
+      "Ji‐Man Yu",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2561034995",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0230",
+    "original": "Albrecht Schmidt, Stefan Schneegass, Kai Kunze, Jun Rekimoto, Woontack Woo",
+    "updated": [
+      "Albrecht Schmidt",
+      "Stefan Schneegaß",
+      "Kai S. Kunze",
+      "Jun Rekimoto",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2610274107",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0233",
+    "original": "Kim, Eunseok, Kim, Jungi, Kim, Kihong, Hong, Seungmo, Lee, Jongwon, Park, Noh-Young, Park, Hyerim, Kim, Hayun, Kim, Jungwha, Woo, Woon-Tack,",
+    "updated": [
+      "Eunseok Kim",
+      "Jungi Kim",
+      "Kihong Kim",
+      "Seungmo Hong",
+      "Jongwon Lee",
+      "Noh-young Park",
+      "Hyerim Park",
+      "Hayun Kim",
+      "Jungwha Kim",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "확보한 PDF 저자면 대조",
+      "page": 1,
+      "url": "pdfs/p0233_2017_Wearable_AR_platform_for_K-culture_time_machine.pdf#page=1",
+      "verified": true,
+      "note": "다운로드한 PDF 첫 페이지의 저자 순서 확인. 띄어쓰기 추출 오류만 정규화."
+    }
+  },
+  {
+    "id": "p0235",
+    "original": "Joonhyun Choi, Boram Yoon, Choongho Jung, Woontack Woo",
+    "updated": [
+      "Joon-Hyun Choi",
+      "Boram Yoon",
+      "Choongho Jung",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2765785024",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0239",
+    "original": "Hayun Kim, Lebogang Wame Molefi, Auk Kim, Woontack Woo, Aviv Segev, Uichin Lee",
+    "updated": [
+      "H. C. Kim",
+      "Lebogang Wame Molefi",
+      "Auk Kim",
+      "Woontack Woo",
+      "Aviv Segev",
+      "Uichin Lee"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2610811413",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0240",
+    "original": "J. Shin, J. Kim, W. Woo",
+    "updated": [
+      "Joongi Shin",
+      "Jinhwan Kim",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2601599066",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0249",
+    "original": "이주영, 박진우, 이지호, 우운택",
+    "updated": [
+      "Ju Young Lee",
+      "박진우",
+      "이지호",
+      "우운택"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2464653917",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0255",
+    "original": "Youngkyoon Jang, Ikbeom Jeon, Tae-Kyun Kim, Woontack Woo",
+    "updated": [
+      "Youngkyoon Jang",
+      "Ikbeom Jeon",
+      "Tae‐Kyun Kim",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2531530917",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0256",
+    "original": "Hyeongmook Lee, Seung-Tak Noh, Woontack Woo",
+    "updated": [
+      "Hyeongmook Lee",
+      "Seung‐Tak Noh",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2534680552",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0257",
+    "original": "Junichi Shimizu, Juyoung Lee, Murtaza Dhuliawala, Andreas Bulling, Thad Starner, Woontack Woo, Kai Kunze",
+    "updated": [
+      "Junichi Shimizu",
+      "Juyoung Lee",
+      "Murtaza Dhuliawala",
+      "Andreas Bulling",
+      "Thad E. Starner",
+      "Woontack Woo",
+      "Kai S. Kunze"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2520352456",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0258",
+    "original": "Noh-Young Park, Eunseok Kim, Jongwon Lee, Woontack Woo",
+    "updated": [
+      "Nohyoung Park",
+      "Eun-Seok Kim",
+      "Jongwon Lee",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2607570349",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0259",
+    "original": "Hayun Kim, Tamas Matuszka, Jea-In Kim, Jungwha Kim, Woontack Woo",
+    "updated": [
+      "Hayun Kim",
+      "Tamás Matuszka",
+      "Jea-In Kim",
+      "Jungwha Kim",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2607820865",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0260",
+    "original": "Kiyoshi Kiyokawa, Hideo Saito, Bruce Thomas, Woontack Woo",
+    "updated": [
+      "Kiyoshi Kiyokawa",
+      "Hideo Saitô",
+      "Bruce Hunter Thomas",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2568498784",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0263",
+    "original": "Murtaza Dhuliawala, Juyoung Lee, Junichi Shimizu, Andreas Bulling, Kai Kunze, Thad Starner, Woontack Woo",
+    "updated": [
+      "Murtaza Dhuliawala",
+      "Juyoung Lee",
+      "Junichi Shimizu",
+      "Andreas Bulling",
+      "Kai S. Kunze",
+      "Thad E. Starner",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2548042282",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0268",
+    "original": "Daniel Saakes, Hui-Shyong Yeo, Seung-Tak Noh, Gyeol Han, Woontack Woo",
+    "updated": [
+      "Daniel Pieter Saakes",
+      "Hui-Shyong Yeo",
+      "Seung‐Tak Noh",
+      "Gyeol Han",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2346209507",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0283",
+    "original": "김성실, 박준수, 우운택",
+    "updated": [
+      "Sung Sil Kim",
+      "Junsoo Park",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "확보한 PDF 저자면 대조",
+      "page": 1,
+      "url": "pdfs/p0283_2015_Quantified_Lockscreen.pdf#page=1",
+      "verified": true,
+      "note": "다운로드한 PDF 첫 페이지의 저자 순서 확인. 띄어쓰기 추출 오류만 정규화."
+    }
+  },
+  {
+    "id": "p0291",
+    "original": "Youngkyoon Jang, Seung-Tak Noh, Hyung Jin Chang, Tae-Kyun Kim, Woontack Woo",
+    "updated": [
+      "Youngkyoon Jang",
+      "Seung‐Tak Noh",
+      "Hyung Jin Chang",
+      "Tae‐Kyun Kim",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2082322650",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0292",
+    "original": "Daniel Saakes, Hui-Shyong Yeo, Seung-Tak Noh, Gyeol Han, Woontack Woo",
+    "updated": [
+      "Daniel Pieter Saakes",
+      "Hui-Shyong Yeo",
+      "Seung‐Tak Noh",
+      "Gyeol Han",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W3026994421",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0294",
+    "original": "Youngkyoon Jang, Seung-Tak Noh, Hyung Jin Chang, Tae-Kyun Kim, Woontack Woo",
+    "updated": [
+      "Youngkyoon Jang",
+      "Seung‐Tak Noh",
+      "Hyung Jin Chang",
+      "Tae‐Kyun Kim",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2082322650",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0295",
+    "original": "Eunseok Kim, Jungwha Kim, Woontack Woo",
+    "updated": [
+      "Eun-Seok Kim",
+      "Jungwha Kim",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2318687511",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0300",
+    "original": "Jeongmin Yu, Seungtak Noh, Youngkyoon Jang, Gabyong Park, Woontack Woo",
+    "updated": [
+      "Jeongmin Yu",
+      "Seung‐Tak Noh",
+      "Youngkyoon Jang",
+      "Gabyong Park",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2209043398",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0301",
+    "original": "Daniel Saakes, Hui-Shyong Yeo, Seung-Tak Noh, Gyeol Han, Woontack Woo",
+    "updated": [
+      "Daniel Pieter Saakes",
+      "Hui-Shyong Yeo",
+      "Seung‐Tak Noh",
+      "Gyeol Han",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2017053465",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0316",
+    "original": "길경원, 임지민, 도영임, 우운택",
+    "updated": [
+      "Kyungwon Gil",
+      "임지민",
+      "도영임",
+      "우운택"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W1952550757",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0329",
+    "original": "Jonghyun Han, Hedda R. Schmidtke, Xing Xie, Woontack Woo",
+    "updated": [
+      "Jonghyun Han",
+      "Hedda Rahel Schmidtke",
+      "Xing Xie",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2086333236",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0336",
+    "original": "Kyungyeon Moon, Jonghee Sang, Woonteak Woo",
+    "updated": [
+      "Kyungyeon Moon",
+      "Jonghee Sang",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "확보한 PDF 저자면 대조",
+      "page": 1,
+      "url": "pdfs/p0336_2014_Designing_AR_Game_Enhancing_Interactivity_between_Virtual_Objects_and_Hand_for_Overcoming_Space.pdf#page=1",
+      "verified": true,
+      "note": "PDF 첫 페이지 저자 표기를 순서대로 확인. 추출 과정의 글자 간 불필요한 공백만 정규화."
+    }
+  },
+  {
+    "id": "p0337",
+    "original": "Yang Liu, Youngkyoon Jang, Woontack Woo, Tae-Kyun Kim",
+    "updated": [
+      "Yang Liu",
+      "Youngkyoon Jang",
+      "Woontack Woo",
+      "Tae‐Kyun Kim"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2038987098",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0351",
+    "original": "김재인, 길경원, 이형묵, 우운택, 시정곤",
+    "updated": [
+      "김재인",
+      "Kyungwon Gil",
+      "이형묵",
+      "우운택",
+      "시정곤"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W1924071311",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0393",
+    "original": "Ahyoung Choi, Celso De Melo, Woontack Woo, Jonathan Gratch",
+    "updated": [
+      "Ahyoung Choi",
+      "Celso De Melo",
+      "Woontack Woo",
+      "Jonathan S. Gratch"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2112305629",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0394",
+    "original": "Youngmin Park, V. Lepetit, Woontack Woo",
+    "updated": [
+      "Youngmin Park",
+      "Vincent Lepetit",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2087353037",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0420",
+    "original": "한종현, Xing Xie, 우운택",
+    "updated": [
+      "한종현",
+      "Xie Xing",
+      "우운택"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2165280760",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0422",
+    "original": "강창구, 오유수, 하태진, 우운택",
+    "updated": [
+      "강창구",
+      "하태진",
+      "오유수",
+      "우운택"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W1878898050",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0427",
+    "original": "백운혁, 김기영, 우운택",
+    "updated": [
+      "백운혁",
+      "Giyeong Kim",
+      "우운택"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2264576924",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0428",
+    "original": "한종현, Xing Xie, 우운택",
+    "updated": [
+      "한종현",
+      "Xie Xing",
+      "우운택"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2165280760",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0436",
+    "original": "Hyoseok Yoon, Anton van den Hengel, Gerhard Reitmayr, Joshua Lifton, Sung-Hee Lee, Woontack Woo",
+    "updated": [
+      "Hyoseok Yoon",
+      "Anton van den Hengel",
+      "Gerhard Reitmayr",
+      "Joshua Harlan Lifton",
+      "Sung‐Hee Lee",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2058175331",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0439",
+    "original": "Wonwoo Lee, Woontack Woo, E Boyer",
+    "updated": [
+      "Wonwoo Lee",
+      "Woontack Woo",
+      "Edmond Boyer"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2163046003",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0442",
+    "original": "Youngmin Park, V. Lepetit, Woontack Woo",
+    "updated": [
+      "Young-Min Park",
+      "Vincent Lepetit",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2099741392",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0453",
+    "original": "Hyejin Kim, Gerhard Reitmayr, Woontack Woo",
+    "updated": [
+      "Hye-Jin Kim",
+      "Gerhard Reitmayr",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2046942129",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0454",
+    "original": "Youngmin Park, Vincent Lepetit, Woontack Woo",
+    "updated": [
+      "Young-Min Park",
+      "Vincent Lepetit",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2063978571",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0509",
+    "original": "Wonwoo Lee, Antonio Kr?ger, Bruce H. Thomas, Daniel Wagner, Kari Pulli, Woontack Woo",
+    "updated": [
+      "Wonwoo Lee",
+      "Antonio Krüger",
+      "Bruce Hunter Thomas",
+      "Daniel Wägner",
+      "Kari Pulli",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2016179384",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0510",
+    "original": "Yong-Gu Lee, Hyungjun Park, Woontaek Woo, Jeha Ryu, Hong Kook Kim, Sung Wook Baik, Kwang Hee Ko, Han Kyun Choi, Sun-Uk Hwang, Duck Bong Kim, Hyun Soo Kim and Kwan H. Lee",
+    "updated": [
+      "Yong-Gu Lee",
+      "Hyungjun Park",
+      "Woontack Woo",
+      "Jeha Ryu",
+      "Hong Kook Kim",
+      "Sung Wook Baik",
+      "Kwang Hee Ko",
+      "Han Kyun Choi",
+      "Sun‐Uk Hwang",
+      "Duck Bong Kim",
+      "Hyunsoo Kim",
+      "Kwan H. Lee"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2025411096",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0516",
+    "original": "Hyejin Kim, Woontack Woo",
+    "updated": [
+      "Hye-Jin Kim",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2156051393",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0518",
+    "original": "Hyeongmook Lee, Woontack Woo",
+    "updated": [
+      "Hyeong-Mook Lee",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2167468140",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0519",
+    "original": "Choonsung Shin, Taejin Ha, Kiyoung Kim, Hyejin Kim, Changgu Kang, Youngho Lee, Woontack Woo",
+    "updated": [
+      "Choonsung Shin",
+      "Taejin Ha",
+      "Kiyoung Kim",
+      "Hyejin Kim",
+      "Youngho Lee",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "확보한 PDF 저자면 대조",
+      "page": 1,
+      "url": "pdfs/p0519_2010_Architectural_Support_for_a_Sustainable_Service_Environment_in_Smart_Gallery.pdf#page=1",
+      "verified": true,
+      "note": "다운로드한 PDF 첫 페이지의 저자 순서 확인. 띄어쓰기 추출 오류만 정규화."
+    }
+  },
+  {
+    "id": "p0521",
+    "original": "Jonghee Park, Changgu Kang, Sejin Oh, Hyeongmook Lee, Woontack Woo",
+    "updated": [
+      "Jong-Hee Park",
+      "Changgu Kang",
+      "Sejin Oh",
+      "Hyeongmook Lee",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2020881866",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0522",
+    "original": "Taejin Ha, Woontack Woo, Youngho Lee, Junhun Lee, Jeha Ryu, Hankyun Choi, Kwanheng Lee",
+    "updated": [
+      "Taejin Ha",
+      "Woontack Woo",
+      "Youngho Lee",
+      "Junhun Lee",
+      "Jeha Ryu",
+      "Han-Kyun Choi",
+      "Kwanheng Lee"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2156106848",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0525",
+    "original": "Wonwoo Lee, Youngmin Park, Vincent Lepetit, Woontack Woo",
+    "updated": [
+      "Wonwoo Lee",
+      "Young-Min Park",
+      "Vincent Lepetit",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W1989341879",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0527",
+    "original": "Kiyoung Kim, Youngmin Park, Woontack Woo",
+    "updated": [
+      "Kiyoung Kim",
+      "Young-Min Park",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2053749241",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0579",
+    "original": "J. Leitner, M. Haller, K. Yun, W. Woo, M. Sugimoto, M. Inami, A. D. Cheok, H. D. Been-Lirn",
+    "updated": [
+      "Jakob F. Leitner",
+      "Michael Haller",
+      "Katherine Yun",
+      "Woontack Woo",
+      "Maki Sugimoto",
+      "Masahiko İnami",
+      "Adrian David Cheok",
+      "H. D. Been-Lirn"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2088479982",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0590",
+    "original": "Hyejin Kim, Wonwoo Lee, Woontack Woo",
+    "updated": [
+      "Hye-Jin Kim",
+      "Wonwoo Lee",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2150821598",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0618",
+    "original": "신춘성, 장세이, 우운택, 이상국",
+    "updated": [
+      "Choonsung Shin",
+      "Seiie Jang",
+      "Woontack Woo",
+      "Sang-Goog Lee"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W1922512851",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0622",
+    "original": "윤효석, 김혜진, 우운택, 이상국",
+    "updated": [
+      "Yoon Hyoseok",
+      "Hye-Jin Kim",
+      "Woontack Woo",
+      "Sang-Goog Lee"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W3168812541",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0644",
+    "original": "Dongpyo Hong, Tobias H, Michael Haller, Haruo Takemura, Adrian David Cheok, Gerard Jounghyun Kim, Mark Billinghurst, Woontack Woo, Eva Hornecker, Robert J.K. Jacob, Caroline Hummels, Brygg Ullmer, Albrecht Schmidt, Elise van den Hoven, Ali Mazalek",
+    "updated": [
+      "Dongpyo Hong",
+      "Tobias Höllerer",
+      "Michael Haller",
+      "Haruo Takemura",
+      "Adrian David Cheok",
+      "Gerard Jounghyun Kim",
+      "Mark Billinghurst",
+      "Woontack Woo",
+      "Eva Hornecker",
+      "Robert J.K Jacob",
+      "Caroline Hummels",
+      "Brygg Ullmer",
+      "Albrecht Schmidt",
+      "Elise van den Hoven",
+      "Ali Mazalek"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2088050898",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0645",
+    "original": "Hedda R Schmidtke, Dongpyo Hong, Woontack Woo",
+    "updated": [
+      "Hedda Rahel Schmidtke",
+      "Dongpyo Hong",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2080872143",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0651",
+    "original": "Hyejin Kim, Woontack Woo",
+    "updated": [
+      "Hye-Jin Kim",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2125523305",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0653",
+    "original": "Jakob Leitner, Peter Brandl, Thomas Seifried, Michael Haller, Kyungdahm Yun, Woontack Woo, Maki Sugimoto, Masahiko Inami",
+    "updated": [
+      "Jakob F. Leitner",
+      "Peter Brandl",
+      "Thomas Seifried",
+      "Michael Haller",
+      "Kyungdahm Yun",
+      "Woontack Woo",
+      "Maki Sugimoto",
+      "Masahiko İnami"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W1965656494",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0655",
+    "original": "Youngmin Park, Vincent Lepetit, Woontack Woo",
+    "updated": [
+      "Young-Min Park",
+      "Vincent Lepetit",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2116588463",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0658",
+    "original": "Jakob Leitner, Michael Haller, Kyungdahm Yun, Woontack Woo, Maki Sugimoto, Masahiko Inami",
+    "updated": [
+      "Jakob F. Leitner",
+      "Michael Haller",
+      "Kyungdahm Yun",
+      "Woontack Woo",
+      "Maki Sugimoto",
+      "Masahiko İnami"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2033169899",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0686",
+    "original": "Y. Youngho Lee, W. Woontack Woo",
+    "updated": [
+      "Y. Youngho Lee",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2117382291",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0692",
+    "original": "Hyoseok Yoon, Hyejin Kim, Choonsung Shin, Woojin Jung, Woontack Woo",
+    "updated": [
+      "Hyoseok Yoon",
+      "Hye-Jin Kim",
+      "Choonsung Shin",
+      "Woojin Jung",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W3027231947",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0695",
+    "original": "Choonsung Shin, Hyoseok Yoon, Jonghyun Han, Umar Rashid, Woontack Woo",
+    "updated": [
+      "C. Shin",
+      "H. Yoon",
+      "J. Han",
+      "U. Rashid",
+      "W. Woo"
+    ],
+    "provenance": {
+      "kind": "확보한 PDF 저자면 대조",
+      "page": 1,
+      "url": "pdfs/p0695_2007_Community-based_Harmonious_Media_Space_for_a_Group_of_Users.pdf#page=1",
+      "verified": true,
+      "note": "PDF 첫 페이지 저자 표기를 순서대로 확인. 추출 과정의 글자 간 불필요한 공백만 정규화."
+    }
+  },
+  {
+    "id": "p0696",
+    "original": "Taejin Ha, Mark Billinghurst, Woontack Woo",
+    "updated": [
+      "Taejin Ha",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "확보한 PDF 저자면 대조",
+      "page": 1,
+      "url": "pdfs/p0696_2007_Graphical_Tangible_User_Interface_for_a_AR_Authoring_Tool_in_Product_Design_Environment.pdf#page=1",
+      "verified": true,
+      "note": "다운로드한 PDF 첫 페이지의 저자 순서 확인. 띄어쓰기 추출 오류만 정규화."
+    }
+  },
+  {
+    "id": "p0700",
+    "original": "Hyejin Kim, Sang-goog Lee, Woontack Woo",
+    "updated": [
+      "Hyejin Kim",
+      "Sang-Goog Lee",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "확보한 PDF 저자면 대조",
+      "page": 1,
+      "url": "pdfs/p0700_2007_Cross-ratio_Based_Natural_View_Object_Recognition_for_Mobile_AR.pdf#page=1",
+      "verified": true,
+      "note": "PDF 첫 페이지 저자 표기를 순서대로 확인. 추출 과정의 글자 간 불필요한 공백만 정규화."
+    }
+  },
+  {
+    "id": "p0702",
+    "original": "Youngho Lee, Hedda R. Schmidtke, Woontack Woo",
+    "updated": [
+      "Youngho Lee",
+      "Hedda R. Schmidtke",
+      "Youngjung Suh",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "확보한 PDF 저자면 대조",
+      "page": 1,
+      "url": "pdfs/p0702_2007_Realizing_Seamless_Interaction_a_Cognitive_Agent_Architecture_for_Virtual_and_Smart_Environment.pdf#page=1",
+      "verified": true,
+      "note": "확보 PDF 첫 페이지 저자란의 순서와 이름 표기를 대조함."
+    }
+  },
+  {
+    "id": "p0704",
+    "original": "Youngjung Suh, Kiyoung Kim, Jounghyun Han, Woontack Woo",
+    "updated": [
+      "Youngjung Suh",
+      "Kiyoung Kim",
+      "Jonghyun Han",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "확보한 PDF 저자면 대조",
+      "page": 1,
+      "url": "pdfs/p0704_2007_Virtual_Reality_in_Ubiquitous_Computing_Environment.pdf#page=1",
+      "verified": true,
+      "note": "다운로드한 PDF 첫 페이지의 저자 순서 확인. 띄어쓰기 추출 오류만 정규화."
+    }
+  },
+  {
+    "id": "p0705",
+    "original": "Dongpyo Hong, Hedda R. Schmidtke, Woontack Woo",
+    "updated": [
+      "Dongpyo Hong",
+      "Hedda Rahel Schmidtke",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W84023031",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0706",
+    "original": "Jaeseok Yun, Gregory Abowd, Woontack Woo, Jeha Ryu",
+    "updated": [
+      "Jaeseok Yun",
+      "Gregory D. Abowd",
+      "Woontack Woo",
+      "Jeha Ryu"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2103220221",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0716",
+    "original": "홍동표, 우운택",
+    "updated": [
+      "홍동표",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2205627257",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0718",
+    "original": "김세환, 우운택",
+    "updated": [
+      "Sehwan Kim",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2548029162",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0746",
+    "original": "Donpyo Hong, Woontack Woo",
+    "updated": [
+      "Dongpyo Hong",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "확보한 PDF 저자면 대조",
+      "page": 1,
+      "url": "pdfs/p0746_2006_A_Framework_for_Virtual_Reality_with_Tangible_Augmented_Reality-based_User_Interface.pdf#page=1",
+      "verified": true,
+      "note": "PDF 첫 페이지 저자 표기를 순서대로 확인. 추출 과정의 글자 간 불필요한 공백만 정규화."
+    }
+  },
+  {
+    "id": "p0749",
+    "original": "Namgyu Kim, Woontack Woo, Gerard J. Kim, Chan-Mo Park",
+    "updated": [
+      "N. Kim",
+      "Woontack Woo",
+      "G.J. Kim",
+      "Chan‐Mo Park"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2096976835",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0769",
+    "original": "김세환, 우운택",
+    "updated": [
+      "Sehwan Kim",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2227844383",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0799",
+    "original": "Kiyoung Kim, Mikyung Lee, Youngmin Park, Jongweon Lee, Woontack Woo",
+    "updated": [
+      "K Kim",
+      "Minjae Lee",
+      "Y Park",
+      "Jinwoo Lee",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2150740330",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0808",
+    "original": "Yoosoo Oh, Choonsung Shin, Woogin Jung, Woontack Woo",
+    "updated": [
+      "Yoosoo Oh",
+      "Choonsung Shin",
+      "Woojin Jung",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "확보한 PDF 저자면 대조",
+      "page": 1,
+      "url": "pdfs/p0808_2005_The_ubiTV_application_for_a_Family_in_ubiHome.pdf#page=1",
+      "verified": true,
+      "note": "PDF 첫 페이지 저자 표기를 순서대로 확인. 추출 과정의 글자 간 불필요한 공백만 정규화."
+    }
+  },
+  {
+    "id": "p0813",
+    "original": "Yoosoo Oh, Choonsung Shin, Woojin Jung, Youngmi Kim, Woontack Woo",
+    "updated": [
+      "Yoosoo Oh",
+      "Choonsung Shin",
+      "Woojin Jung",
+      "Woontack Woo",
+      "Young Eun Kim"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2794358912",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0815",
+    "original": "Choonsung Shin, Woontack Woo",
+    "updated": [
+      "Choonsung Shin",
+      "Daeho Han",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "확보한 PDF 저자면 대조",
+      "page": 1,
+      "url": "pdfs/p0815_2005_Conflict_Management_for_Media_Services_by_exploiting_Service_History_and_User_Preference.pdf#page=1",
+      "verified": true,
+      "note": "다운로드한 PDF 첫 페이지의 저자 순서 확인. 띄어쓰기 추출 오류만 정규화."
+    }
+  },
+  {
+    "id": "p0816",
+    "original": "Seiie Jang, Woontack Woo",
+    "updated": [
+      "Seiie Jang",
+      "Eun-Jung Ko",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "확보한 PDF 저자면 대조",
+      "page": 1,
+      "url": "pdfs/p0816_2005_Unified_User-Centric_Context_Who_Where_When_What_How_and_Why.pdf#page=1",
+      "verified": true,
+      "note": "다운로드한 PDF 첫 페이지의 저자 순서 확인. 띄어쓰기 추출 오류만 정규화."
+    }
+  },
+  {
+    "id": "p0817",
+    "original": "Youngjung Suh, Woontack Woo",
+    "updated": [
+      "Youngjung Suh",
+      "Dongoh Kang",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "확보한 PDF 저자면 대조",
+      "page": 1,
+      "url": "pdfs/p0817_2005_Context-based_User_Profile_Management_for_Personalized_Services.pdf#page=1",
+      "verified": true,
+      "note": "PDF 첫 페이지는 Youngjung Suh, Dongoh Kang, Woontack Woo 순서이다. 10쪽 약력은 같은 두 번째 저자를 Dong-Oh Kang으로 표기한다."
+    }
+  },
+  {
+    "id": "p0818",
+    "original": "Dongpyo Hong, Youngmin Park, Jeongwon Lee, Vladimir Shin, Woontack Woo",
+    "updated": [
+      "Dongpyo Hong",
+      "Yun-Kyung Park",
+      "Jeongwon Lee",
+      "Vladimir Shin",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "확보한 PDF 저자면 대조",
+      "page": 1,
+      "url": "pdfs/p0818_2005_Personalized_Information_Retrieval_Framework.pdf#page=1",
+      "verified": true,
+      "note": "PDF 첫 페이지 저자 표기를 순서대로 확인. 추출 과정의 글자 간 불필요한 공백만 정규화."
+    }
+  },
+  {
+    "id": "p0819",
+    "original": "Usman Sargaana, Woontack Woo, Hossein S. Farahani, Jeha Ryu, Jongweon Lee",
+    "updated": [
+      "Usman Sargaana",
+      "Woontack Woo",
+      "Hossein Sarbandi Farahani",
+      "Jaeho Ryu",
+      "J Lee"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2899555115",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0853",
+    "original": "Yoosoo Oh, Minkyung Lee, Seokmin Jung, Woontack Woo",
+    "updated": [
+      "Yoosoo Oh",
+      "Minkyung Lee",
+      "Seokmin Jung",
+      "Woontack Woo",
+      "Sanggook Lee"
+    ],
+    "provenance": {
+      "kind": "확보한 PDF 저자면 대조",
+      "page": 1,
+      "url": "pdfs/p0853_2004_Dynamic_Contents_Provision_for_aPost-it.pdf#page=1",
+      "verified": true,
+      "note": "PDF 첫 페이지 저자 표기를 순서대로 확인. 추출 과정의 글자 간 불필요한 공백만 정규화."
+    }
+  },
+  {
+    "id": "p0868",
+    "original": "이승헌, 우운택",
+    "updated": [
+      "S. Lee",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2789660781",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0880",
+    "original": "Sehwan Kim, Eun-Young Chang, Chung-Hyun Ahn, Woontack Woo",
+    "updated": [
+      "Sehwan Kim",
+      "Eun-Young Chang",
+      "Chunghyun Ahn",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W1556162256",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0881",
+    "original": "Seiie Jang, Sanggoog Lee, Woontack Woo",
+    "updated": [
+      "Seiie Jang",
+      "Woontack Woo",
+      "Sanggoog Lee"
+    ],
+    "provenance": {
+      "kind": "확보한 PDF 저자면 대조",
+      "page": 1,
+      "url": "pdfs/p0881_2003_Digital_Message_Sharing_System_in_Public_Places.pdf#page=1",
+      "verified": true,
+      "note": "PDF 첫 페이지 저자면을 대조했으며 인쇄된 순서를 보존함. 스캔 페이지 시각 확인."
+    }
+  },
+  {
+    "id": "p0890",
+    "original": "Sehwan Kim, Woontack Woo",
+    "updated": [
+      "Se‐Heon Kim",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2022611481",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0896",
+    "original": "Se-Hwan Kim, Woontack Woo, Yo-Sung Ho",
+    "updated": [
+      "Sehwan Kim",
+      "Woontack Woo",
+      "Yo‐Sung Ho"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W1651931042",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0897",
+    "original": "Woontack Woo, A. Ortega",
+    "updated": [
+      "Woontack Woo",
+      "Antonio Ortega"
+    ],
+    "provenance": {
+      "kind": "확보한 PDF 저자면 대조",
+      "page": 1,
+      "url": "pdfs/p0897_2000_Overlapped_block_disparity_compensation_with_adaptive_windows_for_stereo_image_coding.pdf#page=1",
+      "verified": true,
+      "note": "PDF 첫 페이지 저자 표기를 순서대로 확인. 추출 과정의 글자 간 불필요한 공백만 정규화."
+    }
+  },
+  {
+    "id": "p0901",
+    "original": "Woontack Woo, Namgyu Kim, Yuichi Iwadate",
+    "updated": [
+      "Woontack Woo",
+      "N. Kim",
+      "Yuichi Iwadate"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2115667193",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0903",
+    "original": "Woontack Woo, Namkyu Kim, Yuichi Iwadate",
+    "updated": [
+      "R. Suzuki",
+      "Y. Iwadate",
+      "M. Inoue",
+      "Woontack Woo"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2142485599",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0904",
+    "original": "Namgyu Kim, Woontack Woo, Makoto Tadenuma",
+    "updated": [
+      "Namgyu Kim",
+      "Woontack Woo",
+      "眞 蓼沼"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2295719563",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0905",
+    "original": "Woontack Woo, Namgyu Kim, Karen Wong, Makoto Tadenuma",
+    "updated": [
+      "Woontack Woo",
+      "Namgyu Kim",
+      "Karen Wong",
+      "眞 蓼沼"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2018374296",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0906",
+    "original": "Woontack Woo, A. Ortega",
+    "updated": [
+      "Woontack Woo",
+      "Antonio Ortega"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W2105280918",
+      "verified": false
+    }
+  },
+  {
+    "id": "p0909",
+    "original": "Woontack Woo, Antonio Ortega, Yuichi Iwadate",
+    "updated": [
+      "Woontack Woo",
+      "Antonio Ortega",
+      "Y. Iwadate"
+    ],
+    "provenance": {
+      "kind": "OpenAlex 일치 서지정보",
+      "url": "https://openalex.org/W1569865300",
+      "verified": false
+    }
+  }
+]

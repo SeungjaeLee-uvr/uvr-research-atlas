@@ -1,0 +1,750 @@
+
+=== PAGE 1 ===
+V. Roca and F. Rousseau (Eds.): MIPS 2004, LNCS 3311, pp. 72–83, 2004.
+© Springer-Verlag Berlin Heidelberg 2004
+Scalable Stereo Video Coding for Heterogeneous
+Environments†
+Sehchan Oh, Youngho Lee, and Woontack Woo
+GIST U-VR Lab.
+Gwangju 500-712, South Korea
+{soh, ylee, wwoo}@gist.ac.kr
+Abstract. In this paper, we propose a new stereo video coding scheme for het-
+erogeneous consumer devices by exploiting the concept of spatio-temporal
+scalability. We use MPEG standard for coding the main sequence and interpo-
+lative prediction scheme for predicting the P- and B-type pictures of the auxil-
+iary sequence. The interpolative scheme predicts matching blocks by interpo-
+lating both motion predicted macro-block and disparity predicted macro-block
+and employs weighting factors to minimize the residual errors. To provide
+flexible stereo video service, we define both a temporally scalable layer and a
+spatially scalable layer for each eye’s view. The experimental results show the
+efficiency of proposed scheme by comparison with already known methods and
+advantages of disparity estimation in the view of scalability overhead. Accord-
+ing to the experimental results, we expect the proposed functionalities will play
+a key role in establishing highly flexible stereo video service for ubiquitous
+display environment where device and network connections are heterogeneous.
+1   Introduction
+Recent advancements in Internet and multim edia services have enabled immersive
+display, such as stereo and panoramic video display. Stereo video enables user feel
+more natural and immersed, but bandwidth requirement for stereoscopic transmission
+is twice that for conventional monocular transmission. The objective on a bandwidth-
+limited transmission system is to develop an efficient coding scheme that exploits the
+redundancies of the stereo image sequences.
+A typical compression scenario of stereo video is exploiting both the effective mo-
+tion compensation of individual image sequences and the reduction of disparity be-
+tween the reference and target frames [1][ 2]. The reference (or left-view) frame is
+encoded by using conventional compression st andard. However, the target (or right-
+view) frame is encoded by using disparity vector (DV) estimated from the reference
+frame and displacement compensated difference (DCD) instead of encoding the target
+frame itself. Therefore, estimating and representing DV and motion vector (MV)
+accurately are main objectives in a compression technique for stereo video.
+                                                          
+† This work was supported by Korea Research Foundation Grant (KRF-2002-003-D00221).
+
+=== PAGE 2 ===
+Scalable Stereo Video Coding for Heterogeneous Environments         73
+Moreover, the availability of multimedia service, such as stereo video service,
+strongly depends on the network infrastructu re and display environments of clients.
+For example, high quality video services require high-resolution display and
+broadband network. As shown in Fig. 1, th ere exist various types of consumer devices
+such as TV, LCD/CRT monitor, PDA, HMD,  etc. Therefore, a new coding algorithm
+is needed to represent and deliver stereo video accordi ng to available network and
+display devices.
+Stereo video 
+service
+3D Screen
+Notebook BL, EL1, EL2, EL3,EL4,EL5BL, EL1, EL2, EL3,EL4,EL5
+GSMGSM
+VSDLVSDLPSTNPSTN
+ADSLADSL
+BLBL
+2D Monitor
+Projector
+BL, EL1
+BL, EL2, EL3BL, EL2, EL3
+PDA
+Fig. 1. Heterogeneous network and display systems with stereo video service
+There are many research activities about stereo video comp ression using block
+matching algorithm (BMA) or its alternative implementations. The most general
+implementation method for motion/disparity estimation is BMA which is used in
+motion estimation of MPEG standard [3-5]. Recently, several stereoscopic video
+compression schemes have been develope d by using multi-resolution based BMA in
+order to reduce a searching complexity of vectors and hierarchi cal disparity estima-
+tion which uses variable block size instead of using fixed block size, to raise accuracy
+of disparity estimation [6][7].  Most of the compression techniques of stereo video
+mainly focused on the developing the modified coding algorithm using the MPEG-2
+multi-view profile [4][5]. These schemes modified various types of scalability to be
+suitable for stereo video and concentrated on improving a compression ratio using the
+similarity between the two views. Few research activities on coding scheme for pro-
+viding flexible stereo video service have been reported [8]. However, they have a
+limitation of flexibility because of combining stereo coding scheme with individual
+scalability technique.
+In this paper, we propose a highly scalable yet efficient stereo video coding
+method for various heteroge neous devices by exploiting the concept of spatio-
+temporal scalability. The proposed scheme uses MPEG-2 standard for encoding the
+left image and an interpolation based motion-disparity prediction scheme for predict-
+ing macro block (MB) of P- and B-type pictures of the right image sequence.  Each
+MB of every target B-picture in auxiliary sequence is predicted by interpolating both
+bi-directional (forward and backward) motion predicted MB from I- and P-type pic-
+tures and disparity predicted MB from corresponding reference picture. Similarly,
+each MB of every target P-picture in auxiliary sequence is predicted by forward mo-
+tion predicted MB and disparity predicted MB. In this scheme, we apply same
+weighting factor to each mo tion predicted MB and disparity predicted MB for esti-
+mating the best matching blocks.
+
+=== PAGE 3 ===
+74         S. Oh, Y. Lee, and W. Woo
+To provide efficient stereo video service among heterogeneous clients, the pro-
+posed scheme uses the functionalities of spatio-temporal scalability [3][9][10]. The
+encoder produces one base layer (BL) bit- stream and several enhancement layer (EL)
+bit-streams. The BL bit-stream represents lower resolution of main sequences. The
+EL bit-streams provide frames of auxiliary-view as well as additional information for
+reproduction of the lower resolution frame with high spatial and temporal resolution.
+In general, spatial scalability offers flexibility of spatial resolution, but on the other
+hand, there is bit-rate overhead due to scalability. In stereo video coding, the spatial
+scalability overhead can be decreased by reducing redundancies between stereo pair.
+The rest of this paper is organized as follows. In Chapter 2, we present system con-
+figuration and the proposed st ereo video coder with sp atio-temporal scalability. We
+evaluate the proposed coding scheme and analyze the experimental results in Chapter
+3. Finally, some concluding remarks and possible extension of the proposed scheme
+are mentioned in Chapter 4.
+2   Stereo Video Coding with Spatio-temporal Scalability
+To deliver stereo video efficiently among heterogeneous display systems, we define
+one BL and several ELs as shown in Fig. 2. The BL and EL3 represent the lower
+resolution of left and right sequences re spectively. The BL encoder performs motion
+compensation prediction (MCP) based encoding to remove unnecessary data, which
+is temporal redundancy, between current frame and previous decoded frame. The EL3
+encoder performs disparity compensation prediction (DCP) based encoding as well as
+MCP based encoding. More specifically, it employs two types of prediction, one
+referencing a decoded left-view frame and the other referencing decoded right-view
+frames.  The EL1 and EL4 generate additi onal data for providing full temporal reso-
+lution. The EL2 and EL5 encoder perform Intra coding to encode additional data,
+needed for providing full spatial resolution, without any prediction.
+P P P P
+P P P P
+P
+P
+MCP
+DCP
+DCP
+DCP
+DCP
+DCP
+MCP
+MCP MCP
+Spatial up-sampling
+Left
+Right
+EL5
+EL4
+EL3
+EL2
+EL1
+BL B P
+BB
+I
+BPI
+B B
+Fig. 2. Prediction for motion and disparity compensation
+The proposed scalable stereo video coder is an extended version of compatible
+stereoscopic coding methods and can be divide d into (1) stereo video coder, (2) spa-
+tial scalability coder, and (3) temporal scalability coder.
+
+=== PAGE 4 ===
+Scalable Stereo Video Coding for Heterogeneous Environments         75
+2.1    Stereo Video Coder
+The structure of proposed stereo video coder is shown in Fig. 3(a). The reference
+frames are encoded by MPEG-2 standard. To en code the target frames, stereo encoder
+calculates DV with respect to temporally coincident left-view frame and estimates
+MV from the temporally closed right-vie w frames. The stereo encoder determines
+whether DV or MV provides higher compression efficiency, and finally, encodes both
+selected vector and residual information.
+Disparity is the vectorial distance between the two points of a superposed stereo
+pair that correspond to the same point in the 3D scene. The estimation of disparity is
+indispensable for the prediction of the targ et image from the re ference image. Then,
+the DCD is evaluated as follows:
+]][[]][[),,( yDVxIyxIDVyxDCD LR +−= (1)
+where IR and I L are pixel intensity value of right and left frames. The DV is defined
+as:
+),,(minarg),( DVyxDCDyxDV
+Sdv∈
+= (2)
+where S means size of window searching area. As described in the expression (3), to
+find DV in real image, we calculate SAD fo r every macro block in the image and find
+a best matching-block which has minimum S AD. The DV is defined as coordinate of
+the point (x,y) of matching- block. However, y is around zero according to the general
+characteristic of DV.
+Characteristics of the proposed coding scheme are as follows:
+● The reference or left video sequence are coded by non-scalable MPEG-2
+video encoder.
+● I-picture in the right-view sequence is coded by using a frame which re-
+sults in disparity compensated prediction.
+● P-picture of the right-view is coded by using the predicted frame which re-
+sults in one of forward, disparity and bi-directionally (forward and back-
+ward) interpolated predictions. More specifically, the stereo encoder se-
+lects one prediction having minimum SSD to determine predicted frame.
+● As shown in Fig. 4, B-picture is coded by using the predicted frame which
+results in one of forward, backward, disparity, and tri-directionally (for-
+ward, backward and disparity) interpolated predictions. Indeed, three ref-
+erence frames used for prediction are the left-view frame coincidental with
+the right-view frame to be predicted, and the previous and next right-view
+frames in display order. The encoder selects one prediction according to
+its SSD.
+In case of P-picture, the interpolated prediction is generated by a weighted combi-
+nation of a motion predicted frame and disparity predicted frame. The encoder uses
+interpolated prediction when a predicted macroblock with interpolated vector has
+minimum SSD. A macroblock predicted by the interpolated scheme is described as:
+)()(),( ddrecdffrecfdfpred vRWvRWvvP += (3)
+
+=== PAGE 5 ===
+76         S. Oh, Y. Lee, and W. Woo
+where P, v, W represents predicted macroblock of P-picture, vector, and weighting
+factor respectively, and R rec is a reconstructed macroblock of I- or P-picture. Each
+indexes, f and d denote forw ard, disparity respectively,  and each weighting factors,
+Wf, Wd are given as 0.5 and 0.5.
+In case of B-picture, the predicted macroblock is specified as:
+)()()(),,( ddrecdbbrecbffrecfdbfpred vRWvRWvRWvvvB ++= (4)
+where B, v, W represents predicted macroblock of B-picture, vector, and weighting
+factor respectively. Each indexes, f, b, d denotes forward, backward, disparity re-
+spectively. In this case, the weighting factors, Wf, Wb, Wd are given as 0.25, 0.25, and
+0.5.
+Fig. 3(b) shows the stereo video decoder. The right-view frame is decoded with re-
+spect to the decoded left-view frame, coincidental with the right-view frame.
+Right view
+Bit-stream
+mv
+Left view
+Bit-stream
+In_right
+FS
+Motion/Disparity
+Compensated
+Predictor
+ME
++ DCT Q VLC
+IQ
+IDCT
++
+In_left MPEG-2 Non-scalable Encoder
+Disparity Estimator
+dv
+Disparity and Motion Compensated DCT Encoder
+Right view
+Bit-stream
+mv
+Left view
+Bit-stream
+In_right
+FS
+Motion/Disparity
+Compensated
+Predictor
+ME
++ DCT Q VLC
+IQ
+IDCT
++
+In_left MPEG-2 Non-scalable Encoder
+Disparity Estimator
+dv
+Disparity and Motion Compensated DCT Encoder
+(a)
+Right-View
+Bit-stream VLC IQ IDCT +
+FS
+M otion/Disparity
+Compensated
+Predictor
+Right-View
+Sequence
+MPEG-2 Non-scalable Decoder
+Disparity and Motion Compensated DCT Decoder
+Base Layer
+Bit-stream VLC IQ IDCT +
+FS MCP
+mvdv
+Left-View
+Sequence
+Right-View
+Bit-stream VLC IQ IDCT +
+FS
+M otion/Disparity
+Compensated
+Predictor
+Right-View
+Sequence
+MPEG-2 Non-scalable Decoder
+Disparity and Motion Compensated DCT Decoder
+Base Layer
+Bit-stream VLC IQ IDCT +
+FS MCP
+mvdv
+Left-View
+Sequence
+(b)
+Fig. 3. Stereo video coder (a) Encoder (b) Decoder
+I-frame
+(k-1)th
+B-frame
+(k)th
+P-frame
+(k+3)th
+B-frame
+(k)th
+RR R
+L
+dW×
++
+fW×
+bW×
+¼
+½
+1 
+0
+¼
+½
+1 
+0
+dbf WWW //
+Weighs Table
+Fig. 4. Predictions in B-picture of right sequence
+
+=== PAGE 6 ===
+Scalable Stereo Video Coding for Heterogeneous Environments         77
+2.2   Spatial Scalability Coder
+In addition to the bit-stream for lower spatial resolution image, spatial scalability EL
+encoder generates additional bit-stream fo r providing full resolution image as shown
+in Fig. 5(a). Stereo sequence is fed to the spatial scalability BL encoder after spatial
+downsampling. A locally decoded BL frame is spatially upsampled to the same sam-
+pling grid as the spatial scalability EL, and then subjected to EL encoder. The spatial
+scalability EL encoder encodes the difference between the decoded image from BL
+and original image at full resolution. Sin ce the residual image lo ses the characteristics
+of natural image, it is Intra coded without MCP. In general, residual image has Lapla-
+cian distribution, which is highly peaked around zero, meaning that it can be com-
+pressed more easily than the original imag e. Therefore, a block having variance less
+than specific threshold value is skipped without encoding process in order to allot
+more bits to a block having large variance.
+The decoding process of spatial scalability is the reverse of the encoding process as
+described in Fig. 5(b). To reconstruct the EL bit-stream, the bit-stream of temporally
+coincident frame in spatial scalability BL should be decoded first. The decoded frame
+in BL can be directly displayed in the client equipped with lower resolution display
+system. For example, when a client isn’t equipped with 3D display and can provide
+only lower resolution display, it is efficient to provide directly lower resolution video
+decoded from spatial scalability BL decoder. However, to provide with full resolution
+video to a client equipped with high-resolution display system, it is resampled to full
+resolution and combines with the result from the spatial scalability EL.
+BL Bit-stream
+mv
+_
++ EL Bit-stream
+In
+Spatially Scalable EL Encoder
+Spatially Scalable BL Encoder
+Spatial down-sampling Spatial up-sampling
+VLCQDCT+
+FSMCP
+ME
++ DCT Q VLC
+IQ
+IDCT
++
+(a)
+BL Bit-stream
+EL Bit-stream
+VLC IQ IDCT +
+FSMCP
+VLC IQ IDCT +
+Base SR
+Full SR
+Spatially Scalable EL Decoder
+Spatially Scalable BL Decoder
+Spatial up-sampling
+(b)
+Fig. 5. Spatial scalability coder (a) Encoder (b) Decoder
+
+=== PAGE 7 ===
+78         S. Oh, Y. Lee, and W. Woo
+2.3   Temporal Scalability Coder
+Temporal scalability allows a video sequence to display as different temporal resolu-
+tions or frame rates according to the type of display and available channel capacity. In
+general, for temporal scalability providing a full and a half frame rate, an odd number
+of B-pictures is necessary [11]. In propos ed temporal scalability  encoder, the tempo-
+ral demux (demultiplexer) splits up B-pictures, which are not used as reference frame,
+into temporal scalability BL and EL. For motion compensation, a BL frame is pre-
+dicted only from the previous BL frames, whereas an EL frame can be predicted from
+both BL and EL frames. The clients can sel ectively receive the encoded frames of BL
+and ELs according to their display types and network connections. The decoded
+frames at the output of the temporal scalability BL can be shown by themselves at
+half frame rate of input video or can be temporally multip lexed in the temporal remux
+(remultiplexer) with the output of the EL decoder to provide full frame rate, the same
+as that of the input video.
+2.4   Stereo Video Delivery
+The proposed stereo video coding scheme aims at providing mu lticast-based stereo
+video streaming service. If a server provides stereo video service to N number of
+clients, unicast method require s each client to have its own video stream, separate
+from the others. Therefore, multiple e nd-to-end unicast cannot use network band-
+width efficiently because th e network channel carries re dundant portions of the same
+video stream. However, multicast-based method can remove these redundancies be-
+cause the intermediate node copies the r eceived bit-streams and sends selectively to
+its clients according to their capabilities.
+Fig. 6 shows an example of stereo video streaming service. The video server cap-
+tures stereo video from the stereo camera and then, encodes it. When an intermediate
+node requests one specific stereo video contents to server, the server sends relevant
+layered bit-streams. The intermediate node  copies the received bit-streams and sends
+a portion or all the bit-streams to its clients. For example, client C in Figure 3.6 needs
+full resolution of mono video and accordi ngly the intermediate node provides BL,
+EL1 and EL2 bit-streams. Th e multicast clients can receive  stereo video with various
+resolutions and can display stereo or mono video according to thei r types of display
+and bandwidth.
+3   Experimental Results and Analysis
+The experiments have been made with progressive scan 480640× , 24Hz refresh rate,
+and 4:2:0 chroma format test sequences. The picture structure is frame picture and the
+length of group of picture (GOP) is 15. A GOP structure includes 3 B-pictures be-
+tween I- and P-pictures (M=3).  Fig. 7 shows arbitrary left and right frames of the test
+sequence, Laboratory and UbiHome.
+
+=== PAGE 8 ===
+Scalable Stereo Video Coding for Heterogeneous Environments         79
+Stereo Camera
+Video 
+stream
+BL
+EL1 EL2
+EL5
+3D Screen
+Projector
+Client A Client B Client C Client D
+Video 
+serverStereo Camera
+Video 
+stream
+BL
+EL1 EL2
+EL5
+3D Screen
+Projector
+Client A Client B Client C Client D
+Video 
+server
+Fig. 6.  An example of stereo video service using proposed stereo video coder
+(a)
+ (b)
+(c)
+ 
+(d)
+Fig. 7. Test Sequences (a) Left-view of Laboratory (b) Right-view of Laboratory (c) Left-view
+of UbiHome (d) Right-view of UbiHome
+In Fig. 8, we compare proposed scheme with two already known methods, which
+are defined in MPGE-2 multi-view profile . We can easily observe that the proposed
+method provides a better overall performance compared with simulcast method and
+compatible method. In this experiment, the test sequences, Laboratory and UbiHome,
+are coded at 3 and 6 Mbps respectively. Th e bit-rates assigned to the left and right
+sequences are same. In this case, only spatial scalability BLs of right-view sequences
+are compared i.e. EL3 and EL4 layers.
+In Table 1, the proposed coding scheme is compared with non-scalable MPEG-2
+coder. We assigned same fixed bit-rate, 1M pbs, to left and right sequence. For com-
+parison of the efficiency of spatial scal ability, we controlled bit-rate of the proposed
+scalability coder to yield the same quality. In general, the spatial scalability video
+coder needs more bits to provide same im age quality as non-scalable coder. The ad-
+ditional data rate is defined as spa tial scalability overhead. The proposed coding
+
+=== PAGE 9 ===
+80         S. Oh, Y. Lee, and W. Woo
+scheme combines stereo coder with spatial scalability. Therefore, it can reduce spatial
+scalability overhead because the quality of right sequence is improved by DCP.
+(a)
+ (b)
+Fig. 8.  Mean PSNR of right sequence w ith lower spatia l resolution (a) Laboratory (b) Ubi-
+Home
+The first results in the Table 1 show the spatial scalability overhead for the test se-
+quence, Laboratory, whose motion is relatively slow. In  this case, since most of mac-
+roblocks are coded with MV, the compression efficiency getting by the DCP is low.
+In case of UbiHome having fast motions and scene changes, however, most of mac-
+roblocks are affected by DCP instead of MCP. Therefore, the compression efficiency
+of sequence, Laboratory, is much improved when compar ed with that of simulcast
+coding. As a result, DCP in the proposed coding scheme can reduce the spatial scal-
+ability overhead.
+Table 1. The spatial scalability overhead for test sequence Laboratory
+40.61
+14
+43
+0.49
+40.81
+1.14
+40.62
+41.03
+1.0
+Left
+Laboratory
+43
+0.49
+40.43
+1.14
+40.25
+1.0
+Right
+36.44
+4.5
+39.2
+0.41
+36.83
+1.045
+36.42
+36.50
+1.0
+Left
+UbiHome
+39.2
+0.41
+36.07
+1.045
+36.33
+1.0
+Right
+Mean PSNR [dB]
+Spatial scalability overhead [%d]
+Base layer bits-rate as percent of 
+total bit-rate  [%]
+Base layer bit-rate [Mb] 
+Average PSNR for luminance [dB]
+Bit-rate [Mbps]Proposed 
+Scalable 
+Stereo 
+Coder
+Mean PSNR [dB]
+Average PSNR for luminance [dB]
+Bit-rate [Mbps]Single 
+Layer 
+Encoder
+Sequence
+40.61
+14
+43
+0.49
+40.81
+1.14
+40.62
+41.03
+1.0
+Left
+Laboratory
+43
+0.49
+40.43
+1.14
+40.25
+1.0
+Right
+36.44
+4.5
+39.2
+0.41
+36.83
+1.045
+36.42
+36.50
+1.0
+Left
+UbiHome
+39.2
+0.41
+36.07
+1.045
+36.33
+1.0
+Right
+Mean PSNR [dB]
+Spatial scalability overhead [%d]
+Base layer bits-rate as percent of 
+total bit-rate  [%]
+Base layer bit-rate [Mb] 
+Average PSNR for luminance [dB]
+Bit-rate [Mbps]Proposed 
+Scalable 
+Stereo 
+Coder
+Mean PSNR [dB]
+Average PSNR for luminance [dB]
+Bit-rate [Mbps]Single 
+Layer 
+Encoder
+Sequence
+Fig. 9 shows degree of disparity compensation and corresponding compression ef-
+ficiency with PSNR of right sequence. Figure 9(a), shows the comparison of the re-
+sults from the proposed scheme with simulcast and compatible coding, for the test
+sequences to correspond to a GOP. Since, the proposed stereo video scheme exploits
+both DCP and MCP, the compression efficien cy is improved when  it compared with
+existing schemes. The Fig. 9(b) and 9(c) show the percentage of encoded macroblock
+types of test sequences. In case of a slow motion sequence, Laboratory, most of mac-
+roblocks are coded with MCP instead of DC P, because of its small prediction errors,
+
+=== PAGE 10 ===
+Scalable Stereo Video Coding for Heterogeneous Environments         81
+whereas most macroblocks of sequence, UbiHome, are coded with DCP. As a result,
+in case of Laboratory, there is a little compression efficiency when compared with
+simulcast coding. However, in case of UbiHome, the compression efficiency is im-
+proved in proportion to the number of macroblock which referred to DCP.
+(a)
+0 5 10 15
+0
+20
+40
+60
+80
+100
+I BBBPBBBPBBBPBBB
+Right Sequence[EL3+EL4] of Laboratory
+Frame Number
+Percentage of MB Type
+Intra        
+Forward      
+Backward     
+Disparity    
+Interpolated 
+Without MC/DC
+(b)
+0 5 10 15
+0
+20
+40
+60
+80
+100
+I BBBPBBBPBBBPBBB
+Frame Number
+Right Sequence[EL3+EL4] of UbiHome
+Percentage of MB Type
+Intra        
+Forward      
+Backward     
+Disparity    
+Interpolated 
+Without MC/DC
+(c)
+Fig. 9. The number of disparity estimated macroblock types according to the motion rate (a)
+PSNR comparison (b) Percentage of macroblock types for Laboratory (c) Percentage of mac-
+roblock types for UbiHome
+Unlike non-scalable coding approach, the compression efficiency of scalable video
+coding varies according to the change of bit- rate to be allotted to each layer even if
+the total bit-rate is same. Therefore, it is need to find the best bit-rate partitioning
+point for each scalability layer. The mean PSNRs for left and right are differed ac-
+cording to the changes of bit allocations as  presented in Table 2. In this case, the
+effects of the spatial scalability are not considered. Therefore, the layers for the left
+and right sequences are the spatial scalability BLs which are [BL+EL1] and
+[EL3+EL4]. A total bit-rate allotted to left and right sequences is 2Mbps. The com-
+pression efficiency is improved when we assign more bits to the layer for left se-
+quence, instead of assigning same bits to le ft and right sequences. In the experiments,
+we can observe that the image quality is most high when the bit-rate for the left se-
+quence is about 60% of the total bit-rate. This partition is well balanced for the over-
+all test sequences.
+
+=== PAGE 11 ===
+82         S. Oh, Y. Lee, and W. Woo
+Table 2. Mean PSNR according to bit partition in left and right sequences
+Left[BL+EL1]/
+Right[EL3+EL4]
+1.4 / 0.6
+[Mbps]
+1.2 / 0.8
+[Mbps]
+1/1
+[Mbps]
+0.8 / 1.2
+[Mbps]
+0.6 / 1.4
+[Mbps]
+Laboratory 43.02 43.85 43.83 43.61 42.74Sequence
+UbiHome 34.52 34.49 34.13 33.48 32.94
+We can see in Table 3 and Table 4 that  the mean PSNR accord ing to the allotted
+bit-rate of spatial scalability BL and EL. When the total bit-rate is 1Mbps, the quality
+is increased as the spatial scalability BL bit-rate increases and the spatial scalability
+EL bit-rate decrease. However, when the total bit-rate is 6Mbps, the quality is in-
+creased as the spatial scalability BL bit-rate is reduced. If total bit-rate is low, the
+mean PSNR is affected by BL quality, but if total bit-rate relatively high, the mean
+PSNR is adversely affected by EL quality. The results suggest that to choose a parti-
+tion point for the system, we need a meas ure which takes into account the qualities of
+both layers.
+Table 3.  Mean PSNR according to bit partition in spatial scalability base and enhancement
+layers (Total bit-rate = 1Mbps)
+Base[(BL+EL1),
+(EL3+EL4)] /
+Enhancement[EL2+EL5]
+0.7/0.3
+[Mbps]
+0.6/0.4
+[Mbps]
+0.5/0.5
+[Mbps]
+0.4/0.6
+[Mbps]
+0.3/0.7
+[Mbps]
+Laboratory 35.36 35.06 34.69 33.91 33.2
+3
+Se-
+quence
+UbiHome 32.38 32.32 32.34 32.36 32.3
+2
+Table 4.  Mean PSNR according to bit partition in spatial scalability base and enhancement
+layers (Total bit-rate = 6Mbps)
+Base[(BL+EL1),
+(EL3+EL4)] / Enhance-
+ment[EL2+EL5]
+4.2/1.8
+[Mbps]
+3.6/2.4
+[Mbps]
+3/3
+[Mbps]
+2.4/3.6
+[Mbps]
+1.8/4.2
+[Mbps]
+Laboratory 45.54 45.95 46.10 46.32 46.58Se-
+quence UbiHome 41.34 41.92 42.23 42.31 42.32
+4   Summary and Future Work
+We have proposed stereo video coding sc heme for heterogeneous consumer devices
+by exploiting the concept of spatio-tempor al scalability. The proposed scheme ex-
+ploits interpolation based motion-disparity compensation and prediction to improve
+coding efficiency. The experimental results show the efficiency of proposed interpo-
+lative coding scheme by comparison with already known methods, compatible stereo
+and simulcast stereo, and the advantages of disparity estimation in terms of scalability
+overhead. To provide flexible stereo video service, we define both a temporally scal-
+able layer and a spatially scalable layer fo r each eye-view. With this scheme, clients
+in the system are able to decode the stereo video based on their own display size,
+bandwidth availability and processing power  by selectively receiving layered streams.
+
+=== PAGE 12 ===
+Scalable Stereo Video Coding for Heterogeneous Environments         83
+According to the experimental results, we expect the proposed functionalities will
+play a key role in establishing highly flexible stereo video service for ubiquitous
+display environment where devices and network connections are heterogeneous.
+Currently, we are pursuing a new quantizer for the residual images which are input of
+spatial scalability ELs.
+References
+[ 1 ] M.G.Perkins, “Data Compression of Stereopairs,” Proc. of IEEE Tr. on Communications ,
+vol. 40, no. 4, pp. 684-696, April 1992.
+[ 2 ] A.Kopernik, D.Pele, “Improved disparity estimation for the coding of stereoscopic televi-
+sion,” Proc. of SPIE Visual Communications and Image Processing , vol. 1818, pp. 1155-
+1166. 1992.
+[ 3 ] M.Doma ski, S. Ma kowiak, “Modified MPEG-2  video coders with efficient multi-layer
+scalability,” Proc. of ICIP, vol. 2, pp. 1033-36, Oct. 2001.
+[ 4 ] A.Puri, R.V.Kollarits, and B.G.Haskell, “Basics of Stereoscopic Video, New Compres-
+sion Results with MPEG-2 and a Proposal for MPEG-4,” Proc. of Image Communica-
+tions, vol. 10, pp. 201-234, 1997.
+[ 5 ] Y.Song, “Improved Disparity Estimation Algorithm with MPEG-2 Scalability for Stereo-
+scopic Sequences,” Proc. of IEEE Tr. on CE, vol. 42, no. 3, Aug. 1996.
+[ 6 ] S.Sethuraman, M.W.Siegel, A.G.Jordan, “A  multiresolution framework for stereoscopic
+image sequence compression,” Proc. of ICIP, vol. 2, pp. 361-365, Nov. 1994.
+[ 7 ] S.Sethuraman, A.G.Jordan, M.W.Siegel, “Multiresolution based hierarchical disparity
+estimation for stereo image pair compression,” Proc. of the Symposium on Application of
+subbands and wavelets, 1994.
+[ 8 ] W.Woo, “http://vr.kjist.ac.kr/~3D/”.
+[ 9 ] M.Domanski, A.Luczak, S.Mackowiak, R.Swierczynski, “Hybrid coding of video with
+spatio-temporal scalability using subband decomposition,” Proc. of SPIE, vol. 3653, pp.
+1018-1025, 1999.
+[10] U.Benzler, “Spatial Scalable Video Coding using a Combined Subband-DCT Approach,”
+Proc. of IEEE Tr. Circuits and Systems for Video Tech. , vol. 10, pp. 1080-1087, Oct.
+2000.
+[11] M.Narroschke, “Functionalities and costs of scalable video coding for streaming serv-
+ices,” Proc. of Asilomar Conference on Signals, Systems, and Computers , Pacific Grove,
+Nov. 2002.

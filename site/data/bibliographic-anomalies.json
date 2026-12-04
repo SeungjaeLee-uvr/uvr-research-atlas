@@ -1,0 +1,37 @@
+[
+  {
+    "id": "p0335",
+    "source_title": "Smart Wristband: Touch-and-Motion?",
+    "verified_title": "Smart Wristband: Touch-and-Motion–Tracking Wearable 3D Input Device for Smart Glasses",
+    "evidence": "https://api.crossref.org/works/10.1007%2F978-3-319-07788-8_11",
+    "reason": "UVR catalog title truncated; official DOI metadata supplies full title"
+  },
+  {
+    "id": "p0438",
+    "source_title": "Enhancing and evaluating users",
+    "verified_title": "Enhancing and evaluating users’ social experience with a mobile phone guide applied to cultural heritage",
+    "evidence": "https://api.crossref.org/works/10.1007%2Fs00779-010-0344-2",
+    "reason": "UVR catalog title truncated; official DOI metadata supplies full title"
+  },
+  {
+    "id": "p0883",
+    "source_title": "User Identification Using User?",
+    "verified_title": "User Identification Using User’s Walking Pattern over the ubiFloorII",
+    "evidence": "https://api.crossref.org/works/10.1007%2F11596448_141",
+    "reason": "UVR catalog title truncated; official DOI metadata supplies full title"
+  },
+  {
+    "id": "p0758",
+    "source_title": "u-Contents: New Kinds of Realistic and Affective Contents in Ubiquitous Smart Space",
+    "verified_title": "u-Contents: New kinds of realistic contents in ubiquitous smart space",
+    "evidence": "pdfs/p0758_2006_u-Contents_New_Kinds_of_Realistic_and_Affective_Contents_in_Ubiquitous_Smart_Space.pdf",
+    "reason": "Catalog-linked PDF has a slightly different title"
+  },
+  {
+    "id": "p0815",
+    "source_title": "Conflict Management for Media Services by exploiting Service History and User Preference",
+    "verified_title": "Conflict Management for Media Services by exploiting Service Profile and User Preference",
+    "evidence": "pdfs/p0815_2005_Conflict_Management_for_Media_Services_by_exploiting_Service_History_and_User_Preference.pdf",
+    "reason": "Catalog-linked PDF has a slightly different title"
+  }
+]

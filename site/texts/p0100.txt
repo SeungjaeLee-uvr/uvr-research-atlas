@@ -1,0 +1,1536 @@
+
+=== PAGE 1 ===
+Vol.:(0123456789)1 3
+Virtual Reality (2023) 27:3033–3050 
+https://doi.org/10.1007/s10055-023-00852-6
+ORIGINAL ARTICLE
+User behavior modeling for AR personalized recommendations 
+in spatial transitions
+Maryam Shakeri1 · Hyerim Park2  · Ikbeom Jeon2 · Abolghasem Sadeghi‑Niaraki3  · Woontack Woo2,4 
+Received: 1 August 2022 / Accepted: 15 August 2023 / Published online: 24 October 2023 
+© The Author(s), under exclusive licence to Springer-Verlag London Ltd., part of Springer Nature 2023
+Abstract
+There have been studies on personalized augmented reality (AR) systems taking users’ contexts and histories into account. 
+However, there is insufficient research on incorporating real-time user behavior and interactions into the personalized recom-
+mendations in spatial transitions, which can be used for new users without user history data. The spatial transitions, distances 
+between two Point of Interests (POIs) of an AR tour trajectory through which users should pass to visit AR contents, need 
+to be filled using the personalized AR contents to reduce the discontinuity experience. This paper aims to propose a user 
+behavior model to recommend personalized contents in the AR tour trajectory to create a personalized experience. First, we 
+model three interactions, including staring, skipping, and liking, using mathematical methods; and two spatial behaviors, 
+including standing and moving, using a rule engine. Second, a content filtering-based recommendation method is presented 
+to apply the proposed user model to recommend personalized AR contents in the spatial transitions. The experiment results 
+showed that the proposed real-time user behavior model brought notable improvements in creating a personal experience of 
+the AR tour system. The proposed method outperformed the conventional method in terms of recommendation performance 
+metrics, so that it achieved an average of 15% more precision and recall scores and an average of 32% more personalization 
+scores than those of the conventional method. Furthermore, the level of personalization perceived by the proposed user 
+model demonstrated significant positive relationships with the level of decision effectiveness, system trustworthiness, and 
+perceived recommendation transparency. The findings showed the effectiveness of the proposed framework in solving the 
+cold-start recommendation problem.
+Keywords Augmented reality · Personalized recommendation · Tour trajectory · User behavior model · Spatial transitions
+1 Introduction
+Augmented reality (AR)-based tour guide systems enhance 
+visitors’ exploration and engagement with their surroundings 
+(Seo et al. 2010). With the AR guide systems, visitors can 
+access information about Points of Interest (POIs) using a 
+new method of visualization (Kim et al. 2017; Kelley 2014). 
+AR technology in these systems creates a unique, informa-
+tive, intuitive, and realistic experience, thereby establishing 
+the systems as indispensable tools for enhancing visitors’ 
+experiences. The systems need to fulfill potential visitors’ 
+requirements to be successfully accepted for visiting a place 
+(Koo et al. 2019) because visitors bring diverse preferences 
+and requirements when exploring a POI. This is where the 
+personalization approach becomes crucial, which is needed 
+to dynamically adapt information to align with the user’s 
+preferences and interests (Fogli and Sansonetti 2019). Per -
+sonalized AR guide systems play a key role in achieving 
+personalization by recommending personalized contents 
+with the utilization of user models (Aksenov et al. 2016; 
+Dhelim et al. 2020). The models are used to predict what a 
+visitor may or may not like among a list of available contents 
+(Renjith et al. 2020).
+ * Abolghasem Sadeghi-Niaraki 
+ a.sadeghi@sejong.ac.kr
+1 Geodesy and Geomatics Engineering, K.N. Toosi University 
+of Technology, Tehran, Iran
+2 KAIST UVR Lab, #2325, N5, 291, Daehak-ro, Yuseong-gu, 
+Daejeon, Republic of Korea
+3 Department of Computer Science and Engineering, 
+and Convergence Engineering for Intelligent Drone, Sejong 
+University, Seoul, Republic of Korea
+4 KAIST KI-ITC Augmented Reality Research Center, 
+#303, E4, 291, Daehak-ro, Yuseong-gu, Daejeon, 
+Republic of Korea
+
+=== PAGE 2 ===
+3034 Virtual Reality (2023) 27:3033–3050
+1 3
+Personalized recommendation during spatial transitions 
+stands as a critical challenge in the AR guide systems due to 
+changes in user interests. Spatial transitions, as defined in the 
+realm of Human–Computer Interaction (HCI), introduce a 
+potential risk of disrupting the creation of a continuous and 
+coherent experience (Bristow and Jenkins 2020). The spatial 
+transitions occur when moving from one POI to another in 
+an AR trajectory, following the predefined path to access 
+AR contents. To fill the transitions and create a continuous 
+enjoyable experience, recommending personalized AR con-
+tents has been introduced as a feasible solution (Park et al. 
+2022). This approach has been evaluated in cinematic AR 
+(Kim et al. 2018; Park et al. 2022) and cinematic VR (Jaller 
+and Serafin 2020). However, there is no attempt to recom-
+mend personalized AR contents during spatial transitions in 
+the AR tour guide systems to enhance visitors’ experience. 
+Moreover, the previous studies have not accurately reflected 
+user interests in personalized recommendations due to not 
+considering dynamic changes in user interests. They also 
+utilized conventional recommendation methods, such as con-
+tent-based and collaborative-based filtering methods, which 
+have faced a cold-start problem when there is not enough 
+information about the users to estimate their interests. This 
+issue is more important in AR systems, potentially making 
+a suboptimal experience for the users, and, as a result, it 
+impacts AR system acceptance (Zhang et al. 2013).
+To fill the above-mentioned gaps, the paper aims to pro-
+pose a user behavior model to recommend personalized 
+contents during the spatial transitions for the AR tour guide 
+systems. The model estimates the user’s interests through 
+real-time user interactions and behaviors, which can reveal 
+the dynamic changes in the user’s interests (Rana and Jain 
+2015), and dynamically adjust the AR trajectory based on 
+the user’s content and spatial exploration. Real-time user 
+behaviors and interactions can improve the accuracy of the 
+personalization (Xu et al. 2018; Cui et al. 2020). First, we 
+defined the user model, which contains three interactions 
+with the mobile AR system and two spatial behaviors in the 
+trajectory experience. Second, we enhanced an item-based 
+content recommendation method to apply the proposed user 
+behavior model for recommending personalized AR con-
+tents. Third, a user study was conducted to evaluate the pro-
+posed personalized AR guide system. In the user study, we 
+compared the proposed user model-based recommendation 
+method and a conventional method, which was applied in 
+previous studies such as (Park et al. 2022), in four condi -
+tions. Finally, we designed an efficient AR tour guideline 
+to implement a coherent AR tour guide system according 
+to our findings.
+The results showed that the proposed user model 
+enhanced the performance of the personalized AR content 
+recommendation. From the recommendation viewpoint, 
+user behavior model-based recommendation methods 
+outperformed the conventional method. The results demon-
+strated that the user behavior model-based recommendation 
+methods improved on average 12.7% and 17.4% of the preci-
+sion and recall of the conventional recommendation method. 
+The main contributions of the study are as follows:
+• We introduce a user behavior model to recommend per-
+sonalized additional AR contents during spatial transi-
+tions.
+• We propose a recommendation method to incorporate the 
+proposed real-time user behavior and interactions in AR 
+tour guide systems.
+• We prove that the user behavior-based recommendation 
+outperformed the conventional method in personalized 
+recommendations for spatial transitions of AR tour tra-
+jectories through a user study.
+2  Literature review
+The rapid advance of AR technology in recent years has 
+increased research on developing the AR system to visit a 
+place to significantly enhance the visitors’ experiences. Koo 
+et al. (2019) developed a tour guide system for a cultural her-
+itage site with AR-based navigation and information visuali-
+zation services. Lee et al. (2020) evaluated an AR tour guide 
+service containing a content provider and a spatial behavior 
+visualizer. Ramos et al. (2016) proposed a location-based 
+AR system to recommend religious and spiritual routes and 
+itineraries. However, they have not designed any solution 
+for the spatial transitions of the routes. Park et al. proposed 
+an on-site AR/VR-based location-based trajectory, in which 
+the video clips are mapped into the real-world, in a cultural 
+heritage site (Park and Woo 2015, 2017; Park et al. 2018a, 
+b). The studies focused on evaluating the AR services to 
+improve the user experience while they have not taken per-
+sonalization into account.
+The success of evaluating AR technology on user engage-
+ment in visiting a place (Tsai 2020) has enticed some 
+researchers to concentrate on personalized AR systems. 
+Jung et al. (2015) revealed that the personalized AR services 
+improve the user satisfaction and affect on the AR adoption 
+to visit a place. Seo et al. (2010) presented an AR-based 
+personalized tour guide framework to recommend historical 
+information and virtual characters at a Korean site using the 
+user location and profile. Rezaee et al. (2021) developed an 
+AR system to rank the POIs based on the demographic infor-
+mation (age, gender, and education) and time and location 
+contexts. Vlahakis et al. (2002) developed the personalized 
+AR system for archaeological sites by considering the user 
+profile, including age, interests, education, and archaeologi-
+cal knowledge. Kourouthanassis et al. (2015) developed a 
+personalized AR system by clustering the users based on 
+
+=== PAGE 3 ===
+3035Virtual Reality (2023) 27:3033–3050 
+1 3
+their user profiles to extract their interests. These studies 
+have utilized the user profile and demographic information 
+that cannot reflect the changes over the user interests as they 
+have not considered user behavior and interactions. Torres-
+Ruiz et al. (2020) developed an AR recommender system to 
+generate indoor and outdoor itineraries by considering the 
+user opinions and assessments from social media. However 
+they have not provided any solution for the personalized 
+recommendation when there is no opinion related to a user.
+In addition, user models have been proposed by research-
+ers to ensure personalization in AR-based systems. The mod-
+els that track user behavior improve the quality of the user 
+experience and engagement because the user’s behavior and 
+interests change over time (Thornton et al. 1997; Zheng et al. 
+2017; Duan et al. 2020). Tsai and Huang (2018) developed a 
+user behavior framework to effectively manage the display of 
+augmented multimedia content in AR applications. The user 
+behaviors were utilized to adapt how AR content is displayed 
+on AR browsers. They have not quantified the user behavior 
+for AR content recommendation. Makolkina and Paramonov 
+(2020) designed a user model based on the features of the 
+user’s movement, location, direction, and speed, to deliver 
+the AR service in the right location. In this research, the user 
+interaction with the mobile AR system was not included in 
+the user model. Shin (2019) proposed an AR user model 
+based on eight latent variables: immersion, social presence, 
+flow, utility, hedonism, confirmation, satisfaction, and inten-
+tion, which influence user satisfaction and continued inten-
+tion. However, they have not got into detail for the spatial 
+user behaviors and interactions. Kaghat et al. (2020, 2018) 
+presented a visitor model to capture the visitor’s preferences, 
+interests, and behavior for developing a personalized audio 
+AR system. The model included a profile (age, language, and 
+interests) and movement (position, orientation, speed, and 
+time), which were used to recommend location-aware audio 
+content, while it was not contained the user behavior during 
+the experience a trajectory.
+Meanwhile, in the AR system development, some stud-
+ies focused on spatial transitions to create a continuous 
+enjoyable experience in visiting an AR trajectory. Jaller and 
+Serafin (2020) proposed an advanced trajectory framework 
+that included a spatial design for the transitions in mixed 
+reality applications. The framework has not been developed 
+and evaluated. Kim et al. (2018) focused on managing in 
+local trajectories in a developed mobile virtual reality (VR) 
+application. Park et al. (2022) proposed a method for filling 
+spatial transitions on cinematic AR-based trajectories that 
+are created by mapping location-based TV show scenes to 
+the real world. They dealt with spatial transitions by filling 
+them with additional AR-based TV scenes that were rec-
+ommended based on scene and episode numbers and user 
+history. Their proposed recommendation module was based 
+on user history, which had cold-start problems for new users 
+who had not submitted any history data. In addition, they 
+have not evaluated their module for AR tour system for visu-
+alizing the information of buildings.
+In conclusion, although previous studies cover differ -
+ent aspects of developing an AR tour system, they have not 
+developed a user behavior model that is adapted to the AR 
+tour systems for personalized AR content recommendation 
+in spatial transitions. This research will model user spa-
+tial–temporal behaviors and interactions for personalized 
+recommendations so that additional AR contents are aug-
+mented in the spatial transitions of an AR-based trajectory. 
+We will evaluate the effect of the new model on creating 
+personal experience in the AR systems.
+3  Methods
+This section describes the concepts of AR tour trajectory, 
+user behavior model for filling spatial transitions, and per -
+sonalized additional AR content recommendation, which 
+Fig. 1 reflects them and their relations.
+3.1  AR tour trajectory
+In tour planning, an itinerary/ a trajectory is a sequence of 
+POIs or locations that are selected according to the user’s 
+interests (Yoon et al. 2012; Li et al. 2016). In HCI, a trajec-
+tory is a journey of passing through different places, times, 
+roles, and interfaces, which creates a continuous and coher-
+ent experience for a user (Benford et al. 2009; Park et al. 
+2022; Jaller and Serafin 2020). In this study, we adapted both 
+concepts of trajectory to define an AR tour. The AR tour tra-
+jectory aims to provide a set of AR contents A ={ ai} based 
+on the contextual and semantic information of the different 
+POIs P ={ pj} that are sequentially created as a trajectory to 
+experience a site in the physical world. The AR content ai 
+is a multimedia content that is located at a point associated 
+with a POI, pj , and it includes a title, description, source, 
+location, and tags. Tags are (key, value) items to reflect dif-
+ferent aspects of the AR content. In our system, some tags 
+are terms or words that specify the topic scope of the AR 
+content according to the title and description. In addition, 
+the AR content has a tag containing the name of POI, called 
+the place tag.
+The key objective of the AR tour trajectory is the con-
+tinuity and coherence of the user experience. Transitions 
+between POIs risk the continuity and coherence of the 
+trajectory. This paper focuses on the spatial transition as 
+the AR tour is considered both spatial and interactional. 
+Spatial transition occurs when the user must travel in the 
+real world from one POI ( pj ) to the next POI ( pj+1 ) in 
+order to access the AR contents. The spatial transitions 
+should be filled by recommending additional AR contents 
+
+=== PAGE 4 ===
+3036 Virtual Reality (2023) 27:3033–3050
+1 3
+to create a continuous trajectory, according to (Park et al. 
+2022). The recommendation is made when the user experi-
+ences the tour in the mobile application.
+Figure 2 shows a part of the tour trajectory with two POIs. 
+According to the figure, there are some POIs between the 
+two consecutive POIs of the trajectory ( pj and pj+1 ). These 
+middle POIs are denoted by mpq . Although the user needs 
+Fig. 1  Personalized recommendation methodology based on the user behavior model
+Fig. 2  A tour trajectory and AR content types
+
+=== PAGE 5 ===
+3037Virtual Reality (2023) 27:3033–3050 
+1 3
+to follow the path to visit POIs that are included in the tra-
+jectory (such as pj and pj+1 ), she/he is free to visit the AR 
+contents of POIs alongside the path that are not included in 
+the trajectory (such as mp1 and mp2 ). Therefore, while rec-
+ommending additional AR content, the user might interact 
+with three kinds of AR content during the experience: tra-
+jectory contents, non-trajectory contents, and additional AR 
+contents. Trajectory contents are AR contents located around 
+the POIs of the trajectory. The AR contents that are located 
+around the POIs alongside the trajectory path are called non-
+trajectory contents in this research. Additional AR contents 
+which are recommended during the spatial transitions are 
+explained in detail in Sect. 3.2.1.
+3.2  User behavior modeling
+User interests change over time, so that the most recent user 
+interests and preferences have a greater influence on precise 
+personalized recommendations (Xu et al. 2018; Cui et al. 
+2020). We design a user behavior model that reflects real-
+time user interests and preferences for additional AR content 
+recommendations. The model manages not only time-based 
+changes in user behavior but also the cold-start problem in 
+the recommendations when there is not enough informa-
+tion about the user. User behavior modeling using context 
+information for additional AR content recommendations, as 
+shown in Fig. 1, consists of two parts: (1) user interactions 
+and (2) spatial user behavior. Interactions with AR content, 
+both implicit and explicit, provide a clearer conceptualiza-
+tion of user-centered development of AR systems and an 
+approach for incorporating context into the personalized 
+recommendation process. Spatial user behavior that can be 
+implicitly tracked by mobile AR applications makes contex-
+tual modeling possible in providing personalized AR con -
+tent, as there is so much hidden information in user behavior.
+The user model is quantified in order to personalized 
+additional AR content recommendations based on a list of 
+AR contents H = {(h un, tun, lun, gun)} , where hun is the nth content 
+that the user u visited during tour experience at the location 
+lun with visit time duration tun and the given like rate gun . The 
+list is empty before the user starts to experience the AR-
+based trajectory and is dynamically filled during the trajec-
+tory experience.
+3.2.1  Interaction modeling
+Two implicit interactions, staring and skipping, and one 
+explicit interaction, liking, are modeled to measure the user 
+interest rate. The implicit interactions are implied by the 
+visit time of the AR content. We defined the staring and 
+skipping interactions according to two assumptions related 
+to the visit time. Staring means that users spend more time 
+visiting an AR content than the minimum required time if 
+they have been fascinated by the content. In contrast, skip-
+ping means that users skip AR content or spend a very short 
+time visiting the content if they have been dissatisfied with 
+it. Although there are various reasons to skip AR content 
+by the user such as being in rush, we can assume it means 
+the low interest in the AR content in the situation that the 
+user is free in selecting and closing AR content without any 
+time limitation.
+The staring and skipping interactions are formulated 
+mathematically as a function of the user time factor tfn . The 
+user time factor is the ratio of the user visit time tun to the 
+AR content time tn , which is the minimum time required to 
+visit the AR content hn . The tn is calculated by multiplying 
+the total number of words by the normal speed of reading a 
+text, as well as considering a specific time for opening and 
+viewing the image. The total number of words is the number 
+of words in title and description of hn . The value of tfn is 
+between 0 and 1 in the skipping interaction, while it is larger 
+than 1 in the staring interaction. The staring vn is quantified 
+using an inverse quadratic function and the skipping cn using 
+an exponential function, adapted from (Pavlidis 2018).
+The value of staring is in [1, 2] according to the inverse 
+quadratic function. The value of staring is 1 when tfn = 1 
+and it approaches two slowly by increasing tfn (Fig. 3a). The 
+value of staring is zero when tfn < 0 . The value of skip-
+ping is in [0, 1] based on the exponential function. It is one 
+when tfn = 1 and it approaches zero by decreasing tfn . We can 
+control the speed of decaying of the skipping value with 𝜆 , 
+which is the exponential function steepness factor (Fig. 3b). 
+(1)tfn =
+tun
+tn
+(2)vn = 2 − 1tf 2n
+(3)cn = exp /parenleft.s1−𝜆(tfn − 1)2/parenright.s1
+Fig. 3  The function graphs for modeling skipping and staring interac-
+tions
+
+=== PAGE 6 ===
+3038 Virtual Reality (2023) 27:3033–3050
+1 3
+We considered 5 for 𝜆 in this study with which the skipping 
+value is decayed with low speed.
+The interactional score is computed as the average of 
+the staring, skipping, and liking values. The like value ln is 
+normalized value of the user’s rate for the AR content gn . 
+To normalize the value of gn , we divide it to the maximum 
+range the like rate so that the value of the liking is achieved 
+in [0, 1]. Finally, the interactional feedback score is calcu-
+lated using Eq. (4) in [0, 1].
+3.2.2  Spatial behavior modeling
+Two spatial behaviors are modeled to estimate the user’s 
+interest for additional AR content recommendations during 
+spatial transitions: standing and moving. Our aim in defin-
+ing spatial behaviors was to consider a wide range of user 
+actions and differ from the interactions, which could poten-
+tially reflect their interests. The rationale behind defining 
+these behaviors is rooted in the principle that users have 
+the freedom to engage with AR contents based on their 
+personal interests. The behaviors are determined using the 
+concepts of tour trajectories and AR contents. The standing 
+behavior happens when the user visits the trajectory contents 
+related to the trajectory POIs ( ∀pj ). The moving behavior 
+is designated when the user moves between two consecu-
+tive trajectory POIs and visits either the not-trajectory con-
+tents (related to the not-trajectory POIs ∀mpq ) or additional 
+contents.
+We use a rule-based engine to model the spatial behav -
+iors, which is designed based on the trajectory concept. It 
+is supposed that the users visit the trajectory POIs (trajec-
+tory AR contents), while they can optionally visit the non-
+trajectory POIs (non-trajectory contents) and additional AR 
+contents. Since the users optionally select the non-trajectory 
+or additional contents throughout the trajectory, their selec-
+tion is used as an indicator of their higher interest in those 
+contents. We can infer that the users may not be fascinated 
+with the trajectory contents and they prefer to visit the 
+non-trajectory or additional contents in the transitions. We 
+convert the knowledge to the rules using the most popular 
+“premise ⇒ conclusion” logic form. In this form, the rules 
+are the “IF-THEN” clauses: the IF (antecedent) THEN (con-
+sequent) format. Three main rules to model spatial behaviors 
+are as Fig. 4 shows.
+The values of 𝛼 , 𝛽 , 𝛾 are selected between 0 and 1 accord-
+ing to the expert knowledge so that 𝛼<𝛾<𝛽  . The value 
+of 𝛽 and 𝛾 are greater than that of alpha because the non-
+trajectory and additional AR contents are optionally selects 
+by the users to visit. The value of 𝛽 is greater than the value 
+(4)fn = vn + cn + ln4 of 𝛾 because level of personal optionality of non-trajectory contents is greater than additional contents that are recom-
+mended using the proposed recommendation method in the 
+user’s path.
+To calculate the spatial score bn , we use the user loca-
+tion ln where the user visited the AR content hn , the list of 
+trajectory POIs P , and the list of non-trajectory POIs MP  
+(Algorithm 1). The locations of the user, trajectory POIs, 
+and non-trajectory POIs are used to figure out the user’s 
+spatial behavior. The near-spatial analysis is used to find in 
+which status the user visited content. The type of the AR 
+contents is recognized by the place tag of the AR content 
+and the list of recommended additional AR contents during 
+the tour experience, denoted by R. For three rules, we do as 
+follows: (1) If the place tag of the hn is in the list of place 
+tags of trajectory POIs, the content is trajectory content; 
+and (2) if the place tag of the hn is in the list of place tags of 
+non-trajectory POIs and the AR content is not included in 
+R, the content is non-trajectory content; and (3) If the place 
+tag of the hn is in the list of place tags of non-trajectory POIs 
+and the AR content is included in R, the content is additional 
+content.
+Fig. 4  Rules for spatial behavior
+
+=== PAGE 7 ===
+3039Virtual Reality (2023) 27:3033–3050 
+1 3
+3.3  Personalized AR content recommendation
+This section describes how additional AR contents are rec-
+ommended in spatial transitions using the proposed user 
+model in the previous section. Given the three interac-
+tions (staring, skipping, and liking), two spatial behaviors 
+(standing and moving), and three types of AR content (tra-
+jectory contents, non-trajectory contents, and additional 
+AR contents), nine spatial and interactional user behav -
+iors occur totally during the tour trajectory experience. 
+As the non-trajectory contents and additional AR contents 
+are only accessible while moving between the trajectory 
+POIs, and trajectory contents are only accessible while 
+standing in the POIs of the trajectory, we have only nine 
+behaviors. Table  1 shows all the spatial and interaction 
+behaviors. One of the nine behaviors happens when the 
+user visits an AR content. The behaviors are quantified 
+using the equations described in the previous section to 
+recommend additional AR contents.
+The Top-k AR contents R ={ rk} , which achieved the highest 
+weight wm , are recommended to the users as the additional 
+contents. The additional AR contents are recommended 
+from a set of candidate AR contents {cam} , which are all 
+AR contents related to the POIs located within a buffer area 
+of 𝜂 meters around the transition distance. Transition dis-
+tance (Fig.  2), denoted by dtr , is considered as a shortest 
+distance to fill the spatial transition. The transition distance 
+is selected according to the distance between POIs in the 
+trajectory. The candidate AR contents can persuade the user 
+to visit the POIs located in the spatial transitions.
+The AR content weight wm reflects a user’s rate of 
+interest in the AR content cam and represents the temporal 
+dynamics of user interests and preferences. The weight is 
+calculated using a modified item-based content filtering 
+based on similarity and the proposed user model.
+(5)R → arg maxcam (wm)
+The weighted sum method is applied to predict the weight 
+wm by taking the similarity between all AR content in H 
+and the candidate content ( cam ) and their user model-based 
+scores: the interactional score fn and spatial score bn . We 
+explained how the scores are calculated in Sects. 2.3.1 and 
+3.2.2. The tag similarity Smn by adopting the cosine similar-
+ity compares tags between hn and cam . By considering the 
+unique tags of both AR contents ( hn and cam ) as the set of 
+T ={ tage} , the similarity value se is 1 if tage is included in 
+tags of hn and cam otherwise is 0.
+where E is the total number of unique tags in hn and cam , Thn 
+is the tag set of hn , and Tcam is the tag set of cam . Additional 
+AR contents are recommended in the middle of the transi-
+tion distance, according to the locations of pj and pj+1 . The 
+distance between pj and pj+1 is split by dtr to achieve the 
+locations of additional contents. Analysis of splitting line 
+features, which is a geospatial analysis, is used to find the 
+middle points of the transition distances.
+3.4  Personalized recommendation scenario
+This section presents a specific scenario to illustrate how the 
+components of the proposed method work to recommend 
+personalized AR contents in spatial transitions. In the exam-
+ple scenario, we consider that a visitor experiences a trajec-
+tory with four POIs, P ={ p1, p2, p3, p4} . For this trajectory, 
+the distances between POIs are designated as the transition 
+distances ( dtr ). Between each pair of trajectory POIs, there 
+are two middle POIs that are not part of the trajectory (see 
+Fig. 2). The visitor engages with the trajectory through the 
+mobile AR application that actively tracks the user’s spatial 
+and interactional behaviors with the AR contents. At the 
+(6)wm =
+∑N
+n=1 Smn(fn + bn)∑N
+n=1 Smn
+(7)Smn = 1E
+E/uni2211.s1
+e=1
+se, se =
+/braceleft.s3 1, if tage ∈ Thn &tage ∈ Tcam
+0, otherwise
+Table 1  The spatial and 
+interactional user behaviors N Spatial and interactional behaviors
+1 The user stands at a trajectory POI to stare at a trajectory AR content
+2 The user stares at an additional content while moving between two trajectory POIs
+3 The user stares at a non-trajectory content while moving between two trajectory POIs
+4 The user stands at a trajectory POI while skips a trajectory AR content
+5 The user skips an additional content while moving between two trajectory POIs
+6 The user skips a non-trajectory content while moving between two trajectory POIs
+7 The user stands at a trajectory POI and likes a trajectory AR content
+8 The user likes an additional AR content while moving between two trajectory POIs
+9 The user likes a non-trajectory content while moving between two trajectory POIs
+
+=== PAGE 8 ===
+3040 Virtual Reality (2023) 27:3033–3050
+1 3
+initiation of the tour, the list of visited contents is empty, 
+denoted by H , which indicates a lack of prior preferences 
+or behaviors. The tour starts at the first POI ( p1 ), where 
+the user visits three different AR contents with different 
+interactions, including staring at one of them while skip-
+ping two others. These AR contents and their associated 
+behaviors are recorded in the visited content list, added to H, 
+for recommending AR contents during the first spatial transi-
+tion between p1 and p2 . Using this list, the system employs 
+Eq. (6) to assign weights to potential candidate AR contents 
+and Eq. (6) to generate the list of recommendation, denoted 
+by R. The candidates include contents related to the upcom-
+ing non-trajectory POIs (within a 100-m buffer of the transi-
+tion distance between p1 and p2).
+User behaviors are accumulated during the experience 
+the AR trajectory to recommend AR contents in the sub-
+sequent spatial transitions. After visiting p1 , the visitor has 
+the freedom to explore the middle POIs and recommended 
+additional contents. In the scenario, the user visits two AR 
+contents through the stare interaction at the mp1 , one rec-
+ommended AR content with the like interaction, and two 
+AR contents with the skip and like interactions at the p2 . 
+These contents are merged with the previous visited con-
+tents, added to H, resulting in a compilation of eight visited 
+AR contents. This list is then utilized for recommending 
+AR contents during the second spatial transition between p2 
+and p3 . For the second recommendation, the candidate AR 
+contents are those related to POIs between p2 and p3 . These 
+steps are conducted to recommend additional AR contents 
+in the next spatial transitions.
+4  Experimental settings
+4.1  Experimental dataset and development
+To design user studies, we used two official tours in the 
+north and east parts of the campus. We selected four main 
+POIs in each tour as the main points in the trajectories. We 
+collected the AR contents not only for the main POIs but 
+also for all POIs located within 100 m of each trajectory. 
+The tour trajectories and AR contents were implemented 
+by desktop-based authoring tools that we developed using 
+the Java programming language and MariaDB 10.4 database 
+[more information in (Park et al. 2022)]. The AR contents 
+were collected in six categories according to Andri et al. 
+(2018), Alqahtani and Kavakli (2017), Prandi et al. (2020), 
+and Andri et al. (2019), which are campus life, about, admis-
+sion, research, news, and education categories. To define 
+the tags for the collected contents, we used the TF-IDF 
+weighting method (Qaiser and Ali 2018) in addition to the 
+category. Image content was used as the basic AR content 
+of the trajectories, which were geo-referenced on the map 
+using the authoring tools. Table 2 shows the characteristics 
+of the collected data for each trajectory.
+We designed and developed a mobile AR Tour appli-
+cation using Unity 3D 2020.3.21f1. The AR Foundation 
+framework, Mapbox, and ARKit XR plugin were used to 
+implement a location-based AR tour guide application. We 
+chose to develop the AR tour application on smartphones 
+due to their widespread usage and accessibility for users. 
+For our user study, we utilized devices with the latest ARKit 
+capabilities, including iPhone XS MAX, iPhone 8 Plus, and 
+iPhone 12. Figure  6 shows some snapshots of the AR tour 
+mobile application. We used GPS and magnetic sensors to 
+develop a global localization function that tracks the posi -
+tion and orientation of the users in real-world space. The 
+recommendation and user model modules were implemented 
+using Java on the server side. The Geotools Java library was 
+utilized for implementing geospatial analysis. For the imple-
+mentation, we considered the distances between the POIs as 
+the transition distances because the distances between the 
+POIs were not very long in both trajectories. In addition, 
+the buffer area of 100 m was selected ( 𝜂 = 100 m ) because 
+if users visit the POI of the additional AR contents, it is not 
+a far distance to return to the trajectory. Figure  5 depicts a 
+sequence diagram illustrating how personalized AR contents 
+are recommended in the developed application.
+4.2  Experimental conditions
+We designed four conditions to evaluate the proposed 
+method: (1) basic tour (BT); (2) additional history-based 
+tour (AHT); (3) additional behavior-based tour (ABT); and 
+(4) additional hybrid/combined-based tour (ACT). The top-
+three personalized AR contents were recommended in spa-
+tial transitions with three different personalization methods 
+in the ABT, AHT, and ACT, while there was no personal-
+ized AR content in the BT. We compared the performance 
+of the proposed personalization method in the ABT and 
+ACT to that of the AHT. The AHT was designed using a 
+Table 2  The characteristics of the experiment data
+Characteristics North tour East tour
+The total number of POIs 14 10
+The total number of trajectory POIs 4 4
+The total number of AR contents 346 346
+The total number of tags 900 900
+The total number of about contents 12 19
+The total number of admission contents 22 24
+The total number of campus life contents 110 78
+The total number of education contents 59 43
+The total number of news contents 78 69
+The total number of research contents 65 113
+
+=== PAGE 9 ===
+3041Virtual Reality (2023) 27:3033–3050 
+1 3
+conventional method, which has been used in previous stud-
+ies to recommend personalized items.
+The BT condition is a tour trajectory in which users need 
+to experience the AR contents of the four main POIs of a tra-
+jectory. The AHT condition recommends additional AR con-
+tents between two consecutive main POIs according to the 
+user history. We extract the user’s interest and recommend 
+AR contents using a content-based filtering method (Ali 
+et al. 2018) that is based on the cosine similarity method. It 
+means that the textual tag similarity is calculated between 
+the candidate AR contents and the user history for the per -
+sonalized recommendation. The ABT condition provides 
+additional AR contents based on the user’s behavior. We 
+extract the user’s interest using the proposed user model, and 
+we recommend additional AR contents using the proposed 
+method (e.g., Eq.  6). The proposed method enhanced the 
+textual tag similarity with both interaction and behavior fac-
+tors (f and b), which are obtained from the user model. The 
+ACT is a combination of the second and third conditions. It 
+means that both the user history method and the proposed 
+user behavior-based method are used to calculate the weights 
+of AR contents. To achieve a balanced approach, we assign 
+equal scores to both methods, resulting in the average of the 
+user model-based weight (e.g., Eq. 6) and the history-based 
+weight (e.g., Ali et al. 2018) for determining the final weight 
+of each AR content. This ensures that both the user history 
+and the user behaviors play an equal role in shaping the 
+recommendations in the ACT condition.
+In the user study, all users experienced four conditions in 
+four days, with a 1-day washout period between each condi-
+tion. They started with the BT condition on the first day for 
+collecting the AR contents visited by the user as the user’s 
+history for the history-based recommendation. We used the 
+user history in the AHT and ACT conditions, while the user 
+behavior and interaction were collected in real-time in the 
+ABT and ACT conditions. The other conditions (ABT, ACT, 
+and AHT) were experienced in a random order based on the 
+counterbalancing approach, so examples of the order of con-
+ditions were BT-AHT-ABT-ACT, BT-ABT-ACT-AHT, and 
+BT-ACT-ABT-AHT. Randomizing the order of conditions 
+is designed to distribute potential carryover effects or learn-
+ing effects of the recommendation methods on participants’ 
+behavior evenly across participants.
+We examined the BT conditions on one tour (the east tour 
+or the north tour) and the rest of the conditions on another 
+tour. For instance, if a user experiences the east tour in the 
+BT condition, she/he experiences the north tour in the other 
+three conditions. So, the participants experience the same 
+tour trajectory for the ABT, AHT, and ACT conditions. 
+This design is aimed at ensuring a controlled comparison 
+Fig. 5  Sequence diagram of the proposed personalized AR system
+Fig. 6  AR tour mobile application
+
+=== PAGE 10 ===
+3042 Virtual Reality (2023) 27:3033–3050
+1 3
+between the proposed method and the conventional method. 
+As it is crucial to account for potential confounding vari-
+ables that could impact users’ behavior, we designed the 
+study to involve the same tour trajectory across different 
+recommendation conditions. This approach eliminates the 
+variability introduced by varying tour contexts, allowing us 
+to isolate the effects of the recommendation strategies on 
+participants’ behavior.
+4.3  Experimental procedure
+We designed a within-subject study for the user study. We 
+had two user study groups for each experimental area (north 
+and east). The experimental procedure was designed under 
+the Institutional Review Board regulations. The participants 
+signed consent forms regarding the experimental procedure 
+and for recording their behavior and interactions. The exper-
+iment procedure is as follows.
+First, we briefly introduced the experiment and how to 
+use the mobile AR application. We registered and logged in 
+each participant with a unique user ID and selected the tour 
+trajectory randomly assigned to the participant. We fixed 
+the user location using the provided keys in the application 
+(Fig. 6a). Then, the participants spent 5 min getting familiar 
+with the application.
+Second, the participants experienced the AR tour trajec-
+tory and AR content. They were asked to follow the AR nav-
+igation route between the POIs (Fig.  6b) and to visit seven 
+AR contents (Fig.  6c) before clicking on the POI content 
+(Fig. 6d) in all conditions. The POI contents were provided 
+to specify the trajectory POIs to be sure that the user vis-
+its trajectory POIs. They were associated with a number to 
+show the POI number in the trajectory. They did not have 
+information and tags and were not included in the user his-
+tory for the recommendation. Our system saved data during 
+the experiment in the users’ profiles, including visited AR 
+contents, their visit time, and the like.
+Third, the participants were asked to fill in three question-
+naires using the online Google Forms for evaluating perceived 
+personalization (Smink et al. 2020), perceived system compe-
+tence, decision effectiveness, system trustworthiness, system 
+satisfaction (Chen et al. 2019), and system usability (Olsson 
+and Salo 2011). In addition, they were asked to rate the AR 
+contents on a scale of 1 to 10 according to their level of interest 
+to evaluate the recommendation performance after each condi-
+tion. To this end, we developed a web-based application to list 
+randomly the top-10 recommended AR contents in each spatial 
+transition. It should be noted that this evaluation method effec-
+tively reduces any potential influence that may result from the 
+repetition of the same tour across the three conditions. Notably, 
+even if participants chose to visit specific contents to avoid 
+repetition in a condition, these contents should not receive high 
+rates of their true level of interest.
+Fourth, open-ended interviews were conducted to reflect 
+the participants’ feedback on the AR tour guide. Following the 
+experiment, all participants received compensation in the form 
+of gift vouchers, amounting to approximately 50$.
+4.4  Experimental evaluation
+The user behavior model was designed according to the fact 
+that the users’ interests change over time. We considered that 
+the proposed user behavior model contained the behaviors and 
+interactions that changed during time. To verify it, we illus-
+trated the user behaviors and similarity between them in four 
+conditions, which were conducted over four days. To this end, 
+the differences in the frequencies of visited content categories 
+and user likes among the four conditions were calculated using 
+Friedman’s ANOVA. The similarities of the user behaviors in 
+the visit time, like, and content category among the conditions 
+are presented using the cosine similarity. We also mapped a 
+user’s tracks on a map to compare the spatial behaviors.
+In order to evaluate recommendation performance, we 
+adopted top-k precision, recall, F 1-score (Herlocker et al. 
+2004), normalized discounted cumulative gain (NDCG) 
+(Zhang et al. 2019), and personalization (Yu et al. 2016) as 
+the evaluation metrics of the personalized recommendation. 
+It should be noted that NDCG is for evaluating the qual-
+ity and relevance of the ranked recommendation list to the 
+user’s ranked interested contents. They were calculated by 
+examining whether the participants were interested in the 
+recommended additional AR contents, which we asked using 
+the forms, in three conditions: ABT, AHT, and ACT. We 
+expected that the user behavior model-based recommenda-
+tions, including ABT and ACT, achieved the better perfor -
+mance than the history similarity-based recommendation, 
+AHT condition.
+The user behavior model was designed to improve per -
+ceived personalization in the experience of the AR trajec-
+tory. In this situation, we hypothesized that the high per -
+ceived personalization of the user model would enhance the 
+user experience in the decision effectiveness, system trust-
+worthiness, system usability, user satisfaction, and perceived 
+recommendation transparency. To determine the effective-
+ness of the perceived personalization on the user experience, 
+we used both the Pearson correlation coefficient and a linear 
+regression coefficient.
+5  Experimental results
+In this section, we provide results of the experiments con-
+ducted on a campus to verify our method and evaluate its 
+performance on the AR tour experience.
+
+=== PAGE 11 ===
+3043Virtual Reality (2023) 27:3033–3050 
+1 3
+5.1  Participant analysis results
+We recruited a total of 36 participants from the bulletin 
+boards of universities and part-time job websites, 18 in each 
+group, according to the complete counterbalancing method. 
+However, as the experiment continued for four days, some 
+participants did not participate in all conditions. Thus, the 
+total number of experimenters used in the final result analy-
+sis was 27 (15 participants for the north area, 12 participants 
+for the east area). Participants’ ages ranged from 21 to 49 
+years (M=27.76, SD=5.897), and of those, 14 were identi-
+fied as females and 13 as males. Most of them were univer-
+sity and graduate students: 8 university students, 15 graduate 
+students, and 4 office workers.
+In the experiment, the duration of a tour was carefully 
+controlled. Any data that could be considered outliers in 
+terms of tour time were excluded from the analysis. The AR 
+trajectory experience took about 24 min (M = 23.993, SD = 
+8.46) for the north trajectory and about 21 min (M = 20.97, 
+SD = 6.19) for the east trajectory. As a result, there were no 
+outliers in the experimental data regarding the duration of 
+the tour. After data processing, the final sample consisted 
+of 27 participants.
+Figure  7 shows the difference between the frequencies 
+of visited and liked AR contents by the participants in each 
+category. There was a significant difference in the number 
+of liked AR contents between the categories in the ABT, 
+AHT, and ACT. Admission contents (p = 0.029) in the ABT, 
+education contents (p = 0.011) in the AHT, and about con-
+tents (p = 0.040) in the ACT were significantly liked more 
+than other content categories. In terms of the frequency of 
+the visited contents, campus life contents visited more fre-
+quently in all conditions.
+We calculated the similarity between the user behaviors 
+in three recommendation-based conditions for all users 
+(Table 3), in terms of the visited contents, liked contents, and 
+visit time. According to the findings, the majority of users 
+exhibit low levels of similar behaviors. The dissimilarity of 
+the behaviors between conditions is much higher for the visit 
+time and user like behaviors, as there are positive skews and 
+median ratings of around 2.230.
+Figure 8 depicts the locations where the user visited AR 
+contents and the path between two POIs of the north tra-
+jectory for a participant, U41. It provides support for the 
+research premise that user behavior changes occurred in our 
+study. With dashed lines, we connected each user location 
+(yellow points) to the associated location of the visited con-
+tent on the maps. The user visited a variety of contents, not 
+only in the trajectory POIs but also in a POI in the transition. 
+We can see that the user did not view any content in P 2 in 
+the ABT condition and visited two transition POIs in the 
+AHT. In P1, the AR contents of three categories (research, 
+campus life, and education) were viewed in the ABT, while 
+Fig. 7  The frequencies of AR contents in six content categories
+Table 3  Statistical measures of user behavior similarities between 
+conditions
+Parameter AR content User like Visit time
+M 0.355 0.237 0.225
+STD 0.069 0.117 0.079
+Q1 0.316 0.177 0.170
+Q2 0.354 0.229 0.230
+Q3 0.402 0.314 0.266
+IQR 0.086 0.136 0.096
+Skewness −0.387 0.037 0.476
+kurtosis 0.31 −0.522 0.859
+Fig. 8  Spatial behavior maps of a user
+
+=== PAGE 12 ===
+3044 Virtual Reality (2023) 27:3033–3050
+1 3
+two more contents from the news and admission categories 
+were visited in the ACT, and two more contents from the 
+admission and about categories were visited in the AHT. 
+The contents that the user selected in each category were 
+almost different among the conditions. In the transition POI, 
+the user viewed campus life contents in the ACT and both 
+campus life and news contents in the ABT and AHT.
+5.2  Recommendation performance results
+We generated the precision–recall curves (Fig.  9a) by plot-
+ting the scores associated with the various numbers of k. The 
+ACT achieved the highest precision and recall scores when 
+k = 3 , with a precision of 0.447 and a recall of 0.321, k = 5 , 
+with a precision of 0.557 and a recall of 0.436, and k = 10 , 
+with a precision of 0.662 and a recall of 0.697. The precision 
+and recall scores are optimal in the ACT for all numbers of 
+k, so they are 5.5% better than in the ABT and 18.2% better 
+than the AHT on average. The ABT’s precision and recall 
+scores are 12.03% better than those of the AHT. In addition, 
+there are increasing trends in both precision and recall scores 
+with the increasing k values for all conditions.
+The ACT stands out in terms of F1-score in all numbers 
+of k. From Fig. 9b, the F1-score value improves significantly 
+for three conditions as the number of k  increases. The F 1-
+score was obtained with a value of 0.373 for k = 3 0.489 
+for k = 5 , and 0.680 for k = 10 . When k = 3 , the highest 
+improvement occurred in the F 1-score value for the ACT 
+and ABT compared to the AHT. For different k  values, the 
+ACT’s F1-score is 21.5%, 19.8%, and 14.2% higher than 
+the AHT, while the ABT’s value is 15.0%, 12.2%, and 9.9% 
+higher than the AHT.
+There was an obvious improvement in the NDCG evalua-
+tion metric in the ACT (Fig. 9c). We can see that the recom-
+mendation order in the ACT outperforms that of the AHT 
+so that the average NDCG of the ACT was obtained at 8.2% 
+more than the AHT for all values of k . In contrast, there 
+was no significant promotion in the recommendation rank -
+ing based on the ACT compared to the ABT. The ACT had a 
+nearly one-time higher average NDCG score than the ABT. 
+Besides, there was a decreasing trend in the NDCG with 
+increasing k values for all conditions, resulting in 0.696, 
+0.639, and 0.506 based on the ACT for k = 3, 5, and 10.
+The ABT outperforms two other conditions in terms of 
+recommending different AR contents for different users, as 
+shown in Fig.  9d. The personalization scores of the ABT 
+were obtained at 0.799, 0.757, and 0.708 for different values 
+of k, 3, 5, and 10, respectively. It is clear that the personali-
+zation score is the highest when k = 3 , compared to others 
+k values, not only for the ABT but also for the AHT, with a 
+personalization score of 0.507, and the ACT, with a person-
+alization score of 0.696. For various values of k, the average 
+personalization score of the ABT is 42.3% higher than that 
+of the AHT and 22.9% higher than that of the ACT.
+5.3  User experience evaluation results
+The linear regression was carried out to determine a rela-
+tionship between the perceived personalization and the user 
+experience in the AR tour trajectory. We found that the per-
+ceived personalization of the user model has positive effects 
+on the decision effectiveness, system trustworthiness, and 
+system usability (Table 4). There was a positive linear rela-
+tionship between the perceived personalization and decision 
+effectiveness, which was confirmed with a Pearson’s corre-
+lation coefficient of more than 0.680 in all conditions. Per -
+ceived personalization explained a significant portion of the 
+variance in decision effectiveness in the ACT condition with 
+a R2 value of 57.6%. The regression coefficient indicated that 
+an increase of personalization in one score corresponded, on 
+average, to an increase in the decision effectiveness score of 
+0.512 points with a confidence level of p < 0.001 . This is 
+while the regression coefficients of the ABT and AHT con-
+ditions were achieved to be less than that of ACT (Fig. 10a).
+Fig. 9  The top-k recommendation performance results
+
+=== PAGE 13 ===
+3045Virtual Reality (2023) 27:3033–3050 
+1 3
+Perceived personalization had a positive linear relation-
+ship with the system’s trustworthiness in all conditions, with 
+Pearson’s correlation coefficient scores of more than 0.584. 
+The linear regression coefficient showed a significant rela-
+tionship between them in the ABT condition with p < 0.001 
+and R2 = 0.6 . Figure 10b shows that the slope coefficient 
+for personalization was 0.501 in the ABT, so the system’s 
+trustworthiness increased by 0.501 level for each extra level 
+of perceived personalization in the ABT. The ABT’s regres-
+sion coefficient was the highest among the conditions; it was 
+0.489 in the ACT and 0.449 in the AHT.
+There was a positive linear relationship between per -
+ceived personalization and system usability in all conditions, 
+which was confirmed with a Pearson’s correlation coefficient 
+of more than 0.626 (Fig.  10c). The ABT condition’s lin-
+ear regression coefficient showed a significant relationship 
+between perceived personalization and usability with a R2 
+value of 0.668 and a confidence level p < 0.001 . The slope 
+coefficient for the ABT was 0.616, so the usability increased 
+by 0.616 for each extra score of perceived personalization, 
+which was much higher than other conditions.
+There was a positive correlation between the perceived 
+personalization and user satisfaction with a Pearson’s 
+correlation coefficient of more than 0.646 in all condi-
+tions. Figure  10d shows a significant relationship between 
+them in the ABT condition, which was confirmed with 
+p < 0.001 and R2 = 0.537 . The condition’s regression coef-
+ficient for perceived personalization was 0.643 in the ABT, 
+which was higher than other conditions, so the satisfac-
+tion level increased by 0.643 for each score of perceived 
+personalization.
+There was a positive correlation between perceived per -
+sonalization and perceived recommendation transparency in 
+all conditions, with Pearson’s correlation coefficient scores 
+of more than 0.662. The ABT and ACT’s linear regression 
+coefficients showed a significant relationship between them 
+in a confidence level of p < 0.001 . According to Fig. 11, the 
+slope coefficient of the ABT was 0.729, which is the highest 
+among the conditions, while that of the ACT was 0.695 and 
+that of the AHT was 0.641.
+5.4  Qualitative analysis
+We found that in the ABT condition the participants clearly 
+understood why the content was recommended to them in 
+terms of recommendation transparency (U4: “ I thought that 
+the system recommended content based on how I clicked 
+‘like’ button. I was able to see the information I wanted.”, 
+U8: “I think my interest was reflected well because I clicked 
+news on a specific field in the beginning, and it recom-
+mended content of that domain to me.”, U18: “I think it was 
+well recommended. When I clicked mainly on content related 
+to lectures at the Industrial Design department building, 
+Table 4  The linear regression coefficient results between the per -
+ceived personalization and the user experience
+Dependence Condition R2 B p-value
+Perceived transparency ABT 0.627 0.729 0.000
+ACT 0.439 0.695 0.000
+AHT 0.447 0.641 0.000
+Decision effectiveness ABT 0.462 0.423 0.000
+ACT 0.576 0.512 0.000
+AHT 0.486 0.484 0.000
+System trustworthiness ABT 0.600 0.501 0.000
+ACT 0.341 0.489 0.010
+AHT 0.395 0.449 0.000
+System usability ABT 0.668 0.616 0.000
+ACT 0.391 0.442 0.000
+AHT 0.443 0.426 0.000
+Satisfaction ABT 0.537 0.643 0.000
+ACT 0.417 0.482 0.000
+AHT 0.582 0.559 0.000
+Fig. 10  The correlation between perceived personalization and the user experience in the AR trajectory
+
+=== PAGE 14 ===
+3046 Virtual Reality (2023) 27:3033–3050
+1 3
+the system recommended information on the general elective 
+subjects. On the other hand, when I clicked mainly on events 
+such as seminars and freshman orientation, it recommended 
+information of the club events.”).
+In the AHT condition, experimental participants less 
+clearly recognized the reason why the content was recom-
+mended to them. However, they felt that the recommenda-
+tion results reflected their interest to some extent (U17: “For 
+some of the recommended contents, they were similar fields 
+and similar types of content to what I previously viewed.”, 
+U26: “The recommendation was related to my interest.”). 
+Some participants pointed out that the time to collect their 
+data is too short to recommend content that reflects their 
+interests (U14: “It was a short time, and I was curious 
+about the content around me. So, I clicked on this and that. 
+It seems that’s why the data was accumulated randomly and 
+the recommendation doesn’t seem to reflect my interests.”).
+In the ACT condition, experimental participants were 
+generally satisfied with the recommendation results in terms 
+of perceived personalization, information usefulness, and 
+recommendation novelty (U20: “I think it is well recom -
+mended. A lot of recommended content was about school 
+events, probably because I clicked most of the content such 
+as school information or subject description. Also, unlike 
+the first day, today all recommended contents are in Korean, 
+not English, so I think I tracked my data history well.”, U22: 
+“I thought it was well recommended because it was related 
+to the type of content I wanted to see.”, U23: “It was fun 
+because it seemed like it gave many recommendations about 
+things I didn’t know.”, U25: “I think the recommendation 
+was good because I got very relevant information about the 
+IE department in today’s experiment.”).
+On the other hand, there were additional suggestions 
+for a location-based content recommendation method. 
+Due to the nature of location-based content, information 
+on a specific field can be concentrated depending on the 
+characteristics of the surrounding POI. In this case, since 
+the content viewed by the user may not be their interest, 
+it is necessary to infer the user’s interest in consideration 
+of this (U15: “When there is only content with a similar 
+topic in a specific area, it seems that the application may 
+mistakenly understand my interests and recommend con-
+tent.”). In addition, users may view or like content based 
+on their interests in a POI itself. If the application simply 
+recommends content based on the previously viewed con-
+tent without considering users’ interest in a POI, it may not 
+be able to recommend proper content for other POIs (U12: 
+“There was a difference between the content I was inter -
+ested in depending on the study area. For example, on the 
+first day, I was more interested in laboratory and research 
+as there was the Industrial Design department building. 
+However, from the next day, the experimental area was 
+changed to near the Electrical Engineering department 
+building and I was not relatively interested in the research 
+topic of that building.”).
+Some participants gave their idea for a visualization of 
+augmented reality content. In our system, users had to go 
+to the place where the content was embedded in order to 
+click and see it. However, many experiment participants 
+felt it was uncomfortable (U12: “If I use the app, I don’t 
+think I’ll walk to see the content far away from the route 
+I’m on.” U14: “It was inconvenient to have to get close to 
+click the icon.”). As a way to solve this, they proposed a 
+zoom in and out function for AR contents (U15: “It would 
+be more convenient if there is a zoom in and out func -
+tion to check the contents, without going to the location 
+where the icons are.”). In addition, when there were many 
+AR contents, it was hard to identify or click them as the 
+icons were overlaid. Thus, participants wanted to catego-
+rize content based on theme or topic instead of showing 
+all AR content icons (U14: “In a place where content is 
+concentrated, it is necessary to group content icons rather 
+than individually displaying them. When the user clicks 
+on a group of content they are interested in, it can show a 
+list of content.”).
+In addition, the system received a positive evaluation 
+in that it was possible to obtain various information and 
+news on campus without visiting the website or entering 
+the building (U8: “I think it will be of great help as I will 
+be able to find the information I need without having to 
+go into the building!”, U20: “It was very convenient to be 
+able to see information that was only available through the 
+portal website (cf. business hours and menus of various 
+cafeterias or franchises located on campus, etc.”).
+Fig. 11  Relation between perceived personalization and perceived 
+recommendation transparency
+
+=== PAGE 15 ===
+3047Virtual Reality (2023) 27:3033–3050 
+1 3
+6  Discussions
+To further explore the potential of the proposed user model 
+and recommendation method, we discuss the following 
+main aspects of our experiment. We considered AR-based 
+user behaviors and interactions to enhance the creation of 
+a personalized experience and, as a result, the creation of 
+a continuous and engaged experience. We assumed that 
+the proposed user behavior model reflected the real-time 
+user interests in the AR contents. When comparing three 
+recommendation-based conditions in terms of the recom-
+mendation performance, we found that the methods based 
+on the user model were more accurate than the conven-
+tional method:
+• The relevant accuracy The participants were more sat-
+isfied in the user model-based conditions since they 
+experienced a higher number of relevant AR contents 
+in spatial transitions in the ACT and ABT than in the 
+AHT. The ACT outperformed the ABT for the reason 
+that the ACT integrates general user interests and tem-
+poral dynamics in the user interests at the same time.
+• The sequence’s accuracy The sequences of the rec-
+ommended additional AR contents demonstrated a 
+better improvement in accordance with user prefer -
+ences in both ACT and ABT, as indicated by higher 
+NDCG (around 8.7% on average better performance 
+than AHT). We can infer that users can engage more 
+with their truly preferred contents (high personalized 
+quality) in the ACT and ABT compared to the AHT 
+when the number of recommendations is low. There-
+fore, the proposed method outperformed the conven-
+tional approach, making it better suited for AR tour 
+guide systems. This feature is important for mobile 
+AR applications due to the limitations of visualizing a 
+large number of AR contents on the mobile screen. It 
+necessitates an efficient presentation of AR contents, 
+especially in applications designed to visualize a small 
+number of personalized AR contents.
+• The personalization accuracy The ABT and ACT 
+provided significantly more personalized content in 
+spatial transitions. Then, the proposed recommenda -
+tion method enhanced user engagement because the 
+improvement of user engagement is one of the impacts 
+of personalization according to Zanker et al. (2019).
+Three conditions, the ABT, AHT, and ACT, visualized 
+top-three personalized additional AR contents in spatial 
+transitions. The difference among conditions was how the 
+user’s interests in the AR contents were estimated and the 
+personalized AR contents were recommended. The user’s 
+interests were estimated from the proposed AR-based user 
+model in the ABT, from the user history in the AHT, and 
+from both the user history and the user model in the ACT. 
+AHT achieved the worst performance of the evaluation 
+metrics, which can prove that the proposed user behavior 
+model presented improvement in personalization.
+We found that user liking, visit time, and spatial behav -
+iors changed between the conditions, while there was not 
+much difference in the visited content categories (Fig.  7b). 
+Content categories of the AR contents were used in the AHT 
+condition to estimate the user’s interests using the cosine 
+similarity. The liking, visit time, and spatial behaviors were 
+used in the proposed user model to model dynamic temporal 
+user’s interests. While the behavior changes observed in our 
+study could be influenced by repetition of content, it does not 
+invalidate the research premise because this could be seen as 
+a simulation of the real user preference changes. This feature 
+emphasizes on the necessity for the recommendation method 
+that dynamically adjust the recommended contents to the 
+user preferences. As the ACT and ABT achieved the bet-
+ter performance of the evaluation metrics, we can conclude 
+that the proposed user model successfully reflected the user 
+interests’ changes over time.
+We hypothesized that the high level of perceived per -
+sonalization of the user model would affect decision effec-
+tiveness as the participants were recommended the AR 
+contents that were more relevant to their needs. The ACT 
+supported the claim that high levels of personalization on 
+the recommendation allowed participants to focus more 
+on the decision and, as a result, achieve higher levels of 
+decision effectiveness. The difference between the ACT 
+and other conditions was that the ACT achieved the high-
+est quality of recommendation due to the highest scores of 
+precision, recall, and NDCG. Personalized AR contents are 
+more accepted by participants, which leads to participants’ 
+making perceptions being certain about what they actually 
+like and need. This finding is consistent with the prior study 
+proving that personalization has a significant influence on 
+users’ decision-making (Tam and Ho 2005).
+We expected that the perceived personalization of the 
+user model would affect the system’s trustworthiness, sys-
+tem usability, and user satisfaction. The ABT condition 
+has significant power in influencing the participants’ trust-
+worthiness, usability, and satisfaction. This can be inferred 
+with the results of the personalization metric in which the 
+participants received the most personalized content in the 
+ABT condition. In the interview, the participants said that 
+it was more obvious why they received the recommended 
+AR contents in the ABT than in the AHT and ACT. This 
+participants’ feedback corresponds to the linear regression 
+coefficient results between perceived personalization and 
+perceived recommendation transparency. It means that the 
+participants received more relevant additional AR contents 
+in the ABT, so they could understand why the AR contents 
+
+=== PAGE 16 ===
+3048 Virtual Reality (2023) 27:3033–3050
+1 3
+were recommended to them more than other conditions. We 
+can imply that when the participants could understand how 
+personalized recommendations work, they could rely more 
+on the AR system’s expertise to believe in its integrity and 
+be satisfied more with the system. Our finding is compatible 
+with the prior study that proved high personalization exerts 
+a significant influence on participants’ trustworthy (Bleier 
+and Eisenbeiss 2015).
+According to the results, we found the effectiveness of 
+the proposed method in dealing with the cold-start problem, 
+which is more crucial in AR systems (Zhang et al. 2013), 
+due to the lack of dependence on the user history. The ABT 
+that recommended additional AR contents using only the 
+user model outperformed the AHT. This study extended the 
+additional content recommendations for spatial transitions in 
+(Park et al. 2022) by proposing and verifying how to incor-
+porate AR-based user behaviors and interactions into the 
+recommendation.
+The insights gained from the interviews provide a valu-
+able understanding of the strength of our recommenda -
+tion method and its potential to enhance user experiences 
+in real-world scenarios. Participants’ positive perceptions 
+of personalized recommendations based on the user model 
+highlight the model’s effectiveness in capturing both general 
+user preferences and temporal dynamics. Additionally, they 
+provided valuable suggestions for extending the proposed 
+recommendation system, including the possible integration 
+with personalized POI recommendations, as discussed in 
+(Gao et al. 2020).
+Finally, based on both the interview findings and the 
+evaluation results of the study, the proposed real-time user 
+model has achieved success in recommending personalized 
+AR contents. Consequently, we suggest researchers focus 
+on quantifying additional gestures and interactions within 
+the recommendation process. Techniques like visual atten-
+tion tracking through eye-tracking methods (Brousseau et al. 
+2018, 2020) can be quantified to extract users’ preferences 
+and interests in AR contents, thereby enhancing the preci-
+sion of recommendations.
+7  Conclusion
+We quantified the real-time user behaviors and interac-
+tions to recommend personalized additional AR contents 
+in spatial transitions using content filtering and probabil-
+istic methods. The user behavior model contained three 
+interactions with AR contents, staring, skipping, and lik -
+ing, and two spatial behaviors, standing and moving. The 
+results validated the effectiveness of the proposed model 
+in discovering the temporal dynamics of the user’s inter -
+ests in AR content and thus recommending personalized 
+recommendations in spatial transitions as well as address-
+ing the cold-start recommendation problem. The proposed 
+method achieved better performance, in which precision 
+and recall scores were an average of 15% and the personal-
+ization score was an average of 22% more than those of the 
+history-based method. The regression coefficient results 
+demonstrated that the level of perceived personalization 
+from the user behavior model was significantly and posi-
+tively related to decision effectiveness, system trustworthi-
+ness, usability, satisfaction, and perceived recommenda -
+tion transparency. The results proved the potential of the 
+proposed method in recommending personalized contents 
+in spatial transitions without using the user history.
+While it is believed that the proposed user model and 
+method contribute efficiently, there are limitations that can 
+be addressed in future work. The additional AR contents 
+were related to the POIs located within a buffer around 
+the transition distance. As we have not implemented a 
+dynamic navigation service to those POIs, future work is 
+needed to develop such a service that guides users not only 
+to the middle POIs but also updates the next POIs based on 
+real-time user behaviors. Interviews revealed that person-
+alized visualization of theme-based AR content categories 
+can be more effective than visualizing all categories. We 
+will research how to retrieve and visualize the personal-
+ized AR content categories by developing AR-based per -
+sonalized spatial queries, which is applicable for big data 
+(Sharma et al. 2021 ) and spatial data infrastructure (Shak -
+eri et al. 2022). The study’s effectiveness in terms of spa-
+tial transition management and user engagement was not 
+fully demonstrated. In future research, we will specifically 
+investigate how personalization reduces spatial transitions 
+and improves the level of user engagement in personal-
+ized AR tour systems. While the current spatial behavior 
+model, “standing” and “moving,” is based on tour trajec-
+tories and AR content concepts, future research intends 
+to incorporate data from AR tracking systems to better 
+capture user preferences. Finally, conducting compari-
+sons between the proposed personalized AR system and 
+non-AR technologies, like paper-based guides or mobile 
+guide applications, can provide valuable insights for future 
+research. This will be evaluated in terms of perceived use-
+fulness, ease of use, and user satisfaction (according to 
+Yavuz et al. 2021) contributing to a better understanding 
+of the proposed system’s effectiveness.
+Funding This research is supported by Ministry of Culture, Sports 
+and Tourism and Korea Creative Content Agency (Project No.: 
+R2021080001). This work was also supported by Institute of Infor -
+mation & communications Technology Planning & Evaluation (IITP) 
+grant funded by the Korea government (MSIT) (No. 2019-0-01270, 
+WISE AR UI/UX Platform Development for Smartglasses).
+
+=== PAGE 17 ===
+3049Virtual Reality (2023) 27:3033–3050 
+1 3
+Declarations 
+Ethical approval This study and all procedures were approved by the 
+Korea Advanced Institute of Science and Technology (KAIST) Insti-
+tutional Review Board (KH2021-175).
+References
+Aksenov P, Kemperman A, Arentze T (2016) A personalised recom-
+mender system for tourists on city trips: concepts and imple-
+mentation. In: Intelligent interactive multimedia systems and 
+services 2016’, Springer, pp 525–535
+Ali SM, Nayak GK, Lenka RK, Barik RK (2018) Movie recommen-
+dation system using genome tags and content-based filtering. In: 
+Advances in data and information sciences, Springer, pp 85–94
+Alqahtani H, Kavakli M (2017) Imap-campus: developing an intel-
+ligent mobile augmented reality program on campus as a ubiqui-
+tous system. In: Proceedings of the 9th international conference 
+on computer and automation engineering, pp 1–5
+Andri C, Alkawaz MH, Sallow AB (2018) Adoption of mobile aug-
+mented reality as a campus tour application. Int J Eng Technol 
+7(4):64
+Andri C, Alkawaz MH, Waheed SR (2019) Examining effectiveness 
+and user experiences in 3d mobile based augmented reality for 
+msu virtual tour. In: 2019 IEEE international conference on 
+automatic control and intelligent systems (I2CACIS)’, IEEE, 
+pp 161–167
+Benford S, Giannachi G, Koleva B, Rodden T (2009) From interac-
+tion to trajectories: designing coherent journeys through user 
+experiences. In: Proceedings of the SIGCHI conference on 
+human factors in computing systems, pp 709–718
+Bleier A, Eisenbeiss M (2015) The importance of trust for personal-
+ized online advertising. J Retail 91(3):390–409
+Bristow RS, Jenkins IS (2020) Spatial and temporal tourism con -
+siderations in liminal landscapes. Tour Geogr 22(2):219–228
+Brousseau B, Rose J, Eizenman M (2020) Hybrid eye-tracking on 
+a smartphone with CNN feature extraction and an infrared 3d 
+model. Sensors 20(2):543
+Brousseau B, Rose J, Eizenman M (2018) Smarteye: An accurate 
+infrared eye tracking system for smartphones. In: 2018 9th IEEE 
+annual ubiquitous computing, electronics & mobile communica -
+tion conference (UEMCON), IEEE, pp 951–959
+Chen L, Yan D, Wang F (2019) User evaluations on sentiment-based 
+recommendation explanations. ACM Trans Interact Intell Syst 
+(TiiS) 9(4):1–38
+Cui Z, Xu X, Fei X, Cai X, Cao Y, Zhang W, Chen J (2020) Personal-
+ized recommendation system based on collaborative filtering for 
+iot scenarios. IEEE Trans Serv Comput 13(4):685–695
+Dhelim S, Aung N, Ning H (2020) Mining user interest based on 
+personality-aware hybrid filtering in social networks. Knowl 
+Based Syst 206:106227
+Duan Z, Gao Y, Feng J, Zhang X, Wang J (2020) Personalized tour -
+ism route recommendation based on user’s active interests. In: 
+2020 21st IEEE international conference on mobile data man-
+agement (MDM), IEEE, pp 729–734
+Fogli A, Sansonetti G (2019) Exploiting semantics for context-
+aware itinerary recommendation. Personal Ubiquitous Comput 
+23(2):215–231
+Gao K, Yang X, Wu C, Qiao T, Chen X, Yang M, Chen L (2020) 
+Exploiting location-based context for poi recommendation when 
+traveling to a new region. IEEE Access 8:52404–52412
+Herlocker JL, Konstan JA, Terveen LG, Riedl JT (2004) Evaluating 
+collaborative filtering recommender systems. ACM Trans Inf Syst 
+(TOIS) 22(1):5–53
+Jaller C, Serafin S (2020) Transitioning into states of immersion: transi-
+tion design of mixed reality performances and cinematic virtual 
+reality. Digit Creativity 31(3):213–222
+Jung T, Chung N, Leue MC (2015) The determinants of recommenda-
+tions to use augmented reality technologies: the case of a korean 
+theme park. Tourism Manag 49:75–86
+Kaghat FZ, Azough A, Fakhour M (2018) Sarim: a gesture-based 
+sound augmented reality interface for visiting museums. In: 2018 
+International conference on intelligent systems and computer 
+vision (ISCV), IEEE, pp 1–9
+Kaghat FZ, Azough A, Fakhour M, Meknassi M (2020) A new audio 
+augmented reality interaction and adaptation model for museum 
+visits. Comput Electr Eng 84:106606
+Kelley MJ (2014) Urban experience takes an informational turn: mobile 
+internet usage and the unevenness of geosocial activity. GeoJour-
+nal 79(1):15–29
+Kim H, Matuszka T, Kim J-I, Kim J, Woo W (2017) Ontology-
+based mobile augmented reality in cultural heritage sites: 
+information modeling and user study. Multimed Tools Appl 
+76(24):26001–26029
+Kim H, Bang S, Woo W (2018) Authoring personal interpretation in 
+a 3d virtual heritage site to enhance visitor engagement. In: 2018 
+3rd digital heritage international congress (DigitalHERITAGE) 
+held jointly with 2018 24th international conference on virtual 
+systems & multimedia (VSMM 2018), IEEE, pp 1–8
+Koo S, Kim J, Kim C, Kim J, Cha HS (2019) Development of an aug-
+mented reality tour guide for a cultural heritage site. J Comput 
+Cult Herit (JOCCH) 12(4):1–24
+Kourouthanassis P, Boletsis C, Bardaki C, Chasanidou D (2015) Tour-
+ists responses to mobile augmented reality travel guides: the role 
+of emotions on adoption behavior. Pervasive Mobile Comput 
+18:71–87
+Lee CI, Xiao FR, Hsu YW (2020) Using augmented reality technol-
+ogy to construct a venue navigation and spatial behavior analy -
+sis system. In: Augmented reality and virtual reality, Springer, 
+pp 161–170
+Li X, Zhou J, Zhao X (2016) Travel itinerary problem. Transp Res Part 
+B Methodol 91:332–343
+Makolkina M, Paramonov A (2020) Modeling and investigation of the 
+movement of the user of augmented reality service. In: Internet of 
+things, smart spaces, and next generation networks and systems, 
+Springer, pp 217–228
+Olsson T , Salo M (2011) Online user survey on current mobile aug-
+mented reality applications. In: 2011 10th IEEE international 
+symposium on mixed and augmented reality, IEEE, pp 75–84
+Park H, Shakeri M, Jeon I, Kim J, Sadeghi-Niaraki A, Woo W (2022) 
+Spatial transition management for improving outdoor cinematic 
+augmented reality experience of the TV show. Virtual Real. 
+https:// doi. org/ 10. 1007/ s10055- 021- 00617-z
+Park H, Kim J, Bang S , Woo W ( 2018) The effect of applying film-
+induced tourism to virtual reality tours of cultural heritage sites. 
+In:‘018 3rd digital heritage international congress (DigitalHER -
+ITAGE) held jointly with 2018 24th international conference on 
+virtual systems & multimedia (VSMM 2018), IEEE, pp 1–4
+Park H, Kim E, Kim H, Shin JE, Kim J, Kim K, Woo W (2018) 
+K-culture time machine: a mobile ar experience platform for 
+Korean cultural heritage sites. In: International conference on 
+human interface and the management of information, Springer, 
+pp 167–180
+Park H, Woo W (2015) Metadata design for location-based film expe-
+rience in augmented places. In: 2015 IEEE international sympo-
+sium on mixed and augmented reality-media, art, social science. 
+Humanities and design, IEEE, pp 40–45
+
+=== PAGE 18 ===
+3050 Virtual Reality (2023) 27:3033–3050
+1 3
+Park H, Woo W (2017) Metadata design for ar spacetelling experi-
+ence using movie clips. In: 2017 IEEE international conference 
+on consumer electronics (ICCE), IEEE, pp 388–391
+Pavlidis G. ( 2018) , Towards a novel user satisfaction modelling for 
+museum visit recommender systems, in ‘International Conference 
+on VR Technologies in Cultural Heritage’, Springer, pp. 60–75
+Prandi C, Monti L, Ceccarini C, Salomoni P (2020) Smart campus: 
+Fostering the community awareness through an intelligent envi-
+ronment. Mobile Networks and Applications 25(3):945–952
+Qaiser S, Ali R (2018) Text mining: use of tf-idf to examine the rel-
+evance of words to documents. Int J Comput Appl 181(1):25–29
+Ramos CM, Henriques C, Lanquar R (2016) Augmented reality for 
+smart tourism in religious heritage itineraries: tourism expe-
+riences in the technological age. In: Handbook of research on 
+human-computer interfaces, developments, and applications, IGI 
+Global, pp 245–272
+Rana C, Jain SK (2015) A study of the dynamic features of recom-
+mender systems. Artif Intell Rev 43(1):141–153
+Renjith S, Sreekumar A, Jathavedan M (2020) An extensive study on 
+the evolution of context-aware personalized travel recommender 
+systems. Inf Process Manag 57(1):102078
+Rezaee S, Sadeghi-Niaraki A, Shakeri M, Choi S-M (2021) Personal-
+ized augmented reality based tourism system: big data and user 
+demographic contexts. Appl Sci 11(13):6047
+Seo BK, Kim K, Park JI (2010) Augmented reality-based on-site tour 
+guide: a study in gyeongbokgung. In: Asian conference on com-
+puter vision, Springer, pp 276–285
+Shakeri M, Sadeghi-Niaraki A, Choi SM ( 2022) Augmented reality-
+based border management. Virtual Real pp 1–21
+Sharma L, Anand S, Sharma N, Routry SK (2021) Visualization of big 
+data with augmented reality. In: 2021 5th International conference 
+on intelligent computing and control systems (ICICCS)’, IEEE, 
+pp 928–932
+Shin D (2019) How does immersion work in augmented reality games? 
+a user-centric view of immersion and engagement. Inf Commun 
+Soc 22(9):1212–1229
+Smink AR, van Reijmersdal EA, van Noort G, Neijens PC (2020) 
+Shopping in augmented reality: the effects of spatial presence, 
+personalization and intrusiveness on app and brand responses. J 
+Bus Res 118:474–485
+Tam KY, Ho SY (2005) Web personalization as a persuasion strat-
+egy: an elaboration likelihood model perspective. Inf Syst Res 
+16(3):271–291
+Thornton P, Williams A, Shaw G (1997) Revisiting time-space diaries: 
+an exploratory case study of tourist behaviour in Cornwall, Eng-
+land. Environ Plann A 29(10):1847–1867
+Torres-Ruiz M, Mata F, Zagal R, Guzmán G, Quintero R, Moreno-
+Ibarra M (2020) A recommender system to generate museum 
+itineraries applying augmented reality and social-sensor mining 
+techniques. Virtual Real 24(1):175–189
+Tsai S-P (2020) Augmented reality enhancing place satisfaction for her-
+itage tourism marketing. Curr Issues Tourism 23(9):1078–1083
+Tsai C-H, Huang J-Y (2018) Augmented reality display based on user 
+behavior. Comput Stand Interfaces 55:171–181
+Vlahakis V, Ioannidis M, Karigiannis J, Tsotros M, Gounaris M, 
+Stricker D, Gleue T, Daehne P, Almeida L (2002) Archeoguide: 
+an augmented reality guide for archaeological sites. IEEE Comput 
+Graph Appl 22(5):52–60
+Xu K, Zhang W, Yan Z (2018) A privacy-preserving mobile applica-
+tion recommender system based on trust evaluation. J Comput 
+Sci 26:87–107
+Yavuz M, Çorbacıoğlu E, Başoğlu AN, Daim TU, Shaygan A (2021) 
+Augmented reality technology adoption: case of a mobile applica-
+tion in Turkey. Technol Soc 66:101598
+Yoon H, Zheng Y, Xie X, Woo W (2012) Social itinerary recommen-
+dation from user-generated digital trails. Personal Ubiquitous 
+Comput 16(5):469–484
+Yu F, Zeng A, Gillard S, Medo M (2016) Network-based recommenda-
+tion algorithms: a review. Phys A Stat Mech Appl 452:192–208
+Zanker M, Rook L, Jannach D (2019) Measuring the impact of online 
+personalisation: past, present and future. Int J Hum Comput Stud 
+131:160–168
+Zhang J, Yang Y, Zhuo L, Tian Q, Liang X (2019) Personalized 
+recommendation of social images by constructing a user inter -
+est tree with deep features and tag trees. IEEE Trans Multimed 
+21(11):2762–2775
+Zhang Z, Shang S, Kulkarni SR, Hui P (2013) Improving augmented 
+reality using recommender systems. In: Proceedings of the 7th 
+ACM conference on Recommender systems, pp 173–176
+Zheng W, Liao Z, Qin J (2017) Using a four-step heuristic algorithm 
+to design personalized day tour route within a tourist attraction. 
+Tourism Manag 62:335–349
+Publisher's Note Springer Nature remains neutral with regard to 
+jurisdictional claims in published maps and institutional affiliations.
+Springer Nature or its licensor (e.g. a society or other partner) holds 
+exclusive rights to this article under a publishing agreement with the 
+author(s) or other rightsholder(s); author self-archiving of the accepted 
+manuscript version of this article is solely governed by the terms of 
+such publishing agreement and applicable law.

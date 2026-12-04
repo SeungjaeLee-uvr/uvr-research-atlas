@@ -1,0 +1,1146 @@
+
+=== PAGE 1 ===
+Streamlined Facial Data Collection based on Utterance and
+Emotional Data for Human-to-Avatar Reconstruction
+Seoyoung Kang , Seokhwan Y ang , Hail Song , Boram Y oon , Jinwook Kim , Kangsoo Kim , Woontack Woo
+&%JSFDU&NPUJPOBM
+&YQSFTTJPO
+'BDJBM%BUB"DRVJTJUJPOBOE1FSGPSNBODF&WBMVBUJPO
+	B
+ 6UUFSBODF%BUB
+64QPOUBOFPVT
+4QFFDI
+61SPOVODJBUJPO
+$BQUVSF
+64DSJQU3FBEJOH
+&&NPUJPO
+CBTFE'"$4
+5SBJOJOHUJNF­	WT$
+
+"DRVJTJUJPOUJNF­	WT$
+
+%BUBWPMVNF­	WT$
+$6UUFSBODFPOMZ	6
+
+$&YUFOTJWF%BUB
+$6UUFSBODF&NPUJPO	&
+6TFS&WBMVBUJPO
+3FBMJTN$ℵ$
+/BUVSBMOFTT$ℵ$
+5FMFQSFTFODF$ℵ$
+$6UUFSBODFPOMZ
+$6UUFSBODF&NPUJPO
+$&YUFOTJWF%BUB
+&YQFSJNFOU$POEJUJPOT	C
+ &NPUJPOBM%BUB 	D
+ $PNQSFIFOTJWF
+Fig. 1: (Left) Optimizing facial data collection by identifying essential expressions: spontaneous speech from (a) utterance data
+experiment, and direct emotional expression from (b) emotional data experiment were integrated into (c) comprehensive experiment for
+the Utterance only (C1) and Utterance + Emotion (C2). (Right) The user evaluation simulated a real face-to-face conversation.
+Abstract—This study explores a streamlined facial data collection method for conversational contexts, addressing the limitations of
+existing approaches that often require extensive datasets and prioritize technical metrics over user perception and experience. We
+systematically investigate which facial expression data are essential for reconstructing photorealistic avatars and how they can be
+captured efficiently. Our research employs a two-phase methodology to identify efficient facial data collection strategies and evaluate
+their effectiveness. In the first phase, we conduct facial data acquisition and evaluate reconstruction performance using utterance data
+and emotional data. In the second phase, we carry out a comprehensive user evaluation comparing three progressive conditions:
+utterance only, utterance and emotional data, and a control condition involving extensive data. Findings from 24 participants engaged in
+simulated face-to-face conversations reveal that targeted utterance and emotional data achieve comparable levels of perceived realism,
+naturalness, and telepresence, while reducing training time and data usage when compared to the extensive data collection approach.
+These results demonstrate that targeted data inputs can enable efficient avatar face reconstruction, offering practical guidelines for
+real-time applications such as AR/VR telepresence and highlighting the trade-off between data quantity and perceived quality.
+Index Terms—Avatar, Photorealistic Avatar, Face Reconstruction, Facial Expression, Facial Data Collection, Realism, Naturalness,
+Telepresence, Utterance, Emotion.
+1 INTRODUCTION
+As Augmented Reality (AR) and Virtual Reality (VR) technologies
+advance, 3D avatars have become essential for immersive environ-
+ments, enabling users to express themselves and maintain their identi-
+ties [25,42]. Demand for realistic and expressive avatars is growing, par-
+ticularly in telepresence applications [40, 47] such asProject Starline 1,
+where authentic interactions are critical. However, current methods
+for generating photorealistic avatars remain computationally intensive,
+often relying on extensive facial data collection [32]. Although recent
+approaches can achieve high technical fidelity, they do not fully ad-
+dress which types of facial data are truly necessary to support effective
+conversational interaction. Therefore, reconstruction processes typi-
+• Seoyoung Kang is with KAIST UVR Lab. E-mail:
+seoyoung.kang@kaist.ac.kr.
+• Seokhwan Yang is with KAIST UVR Lab. E-mail: ysshwan147@kaist.ac.kr.
+• Hail Song is with KAIST UVR Lab. E-mail: hail96@kaist.ac.kr.
+• Boram Yoon is with KAIST KI-ITC ARRC. E-mail:
+boram.yoon1206@kaist.ac.kr.
+• Jinwook Kim is with KAIST GSCT. E-mail: jinwook.kim31@kaist.ac.kr.
+• Kangsoo Kim is with the University of Calgary. E-mail:
+kangsoo.kim@ucalgary.ca.
+• Woontack Woo is with KAIST UVR Lab and KAIST KI-ITC ARRC.
+Corresponding Author. E-mail: wwoo@kaist.ac.kr.
+Manuscript received xx xxx. 201x; accepted xx xxx. 201x. Date of Publication
+xx xxx. 201x; date of current version xx xxx. 201x. For information on
+obtaining reprints of this article, please send e-mail to: reprints@ieee.org.
+Digital Object Identifier: xx.xxxx/TVCG.201x.xxxxxxx
+1Google Project Starline: https://starline.google/ (Accessed 2026-
+01-04)
+cally require large datasets and powerful hardware, making them less
+practical for everyday users [1, 7].
+While technical metrics such as accuracy and similarity [22, 49, 53]
+are essential for evaluating avatars, they do not fully capture the user
+experience. A key gap in photorealistic avatar research lies in under-
+standing how variations in data collection strategies translate into user
+perception during communication [36]. High technical performance
+does not guarantee user satisfaction; an avatar that looks flawless might
+still cause discomfort or trigger the uncanny valley [38], ultimately
+reducing engagement and immersion [21]. Our study addresses this
+challenge by examining the minimal yet perceptually adequate facial
+expression data required for conversational avatar reconstruction, fo-
+cusing on two key inputs: utterance and emotional data. Rather than
+assuming that more data always leads to better results, we emphasize
+the advantages of a streamlined data collection process. By identifying
+the optimal combination of utterance and emotional inputs, we aim to
+demonstrate that high-quality avatars can be built without relying on
+extensive datasets or excessive computational resources.
+Importantly, our research incorporates user evaluation, recognizing
+that technical metrics alone are insufficient for understanding avatar
+effectiveness in real-world contexts. By integrating user perceptions of
+realism, naturalness, communication synchrony, and telepresence, we
+ensure that avatars are not only efficient to build but also comfortable
+and engaging for users. Accordingly, our study focuses on the following
+research questions:
+RQ1. How do different methods of collecting utterance data influence
+the accuracy and efficiency of avatar facial reconstruction in
+conversational contexts?
+RQ2. Which combination of utterance and emotional data results
+arXiv:2602.01729v1  [cs.HC]  2 Feb 2026
+
+=== PAGE 2 ===
+in avatars that maintain high realism while minimizing data
+collection and computational costs?
+RQ3. How do different data collection strategies (utterance only,
+utterance + emotion, and extensive data) shape user perceptions
+of avatar naturalness, realism, synchrony, and telepresence?
+To answer these questions, we designed a two-phase study (Figure
+1) aimed at identifying the essential data for high-fidelity avatar recon-
+struction. The first phase systematically evaluates facial data acquisition
+by comparing different utterance (U) and emotional (E) data types to
+determine the most efficient combination. The second phase serves as
+a validation study addressing RQ3, comparing three conditions:ut-
+terance only(C1),utterance + emotion(C2), and anextensive data
+combination(C3), to assess how these data collection strategies impact
+user perceptions in simulated face-to-face conversations. Our findings
+demonstrate that a strategic combination of spontaneous speech and di-
+rect emotion achieves perceptual equivalence to extensive datasets. By
+reducing data requirements without sacrificing realism, we show that a
+targeted approach is more effective than simply collecting more data,
+suggesting that a streamlined data collection strategy can effectively
+support high-quality avatar communication.
+2 RELATEDWORK
+2.1 Avatars for Telepresence in AR/VR
+Recent advancements in immersive 3D telepresence systems have sig-
+nificantly enhanced the ability of remote AR/VR users to engage in
+shared environments, supporting seamless communication and collab-
+oration across physical distances [15, 23, 40]. In these environments,
+avatars serve as digital representations that allow users to interact in
+real-time from a first-person perspective [3], facilitating telepresence—
+defined as the psychological sense of being there in an environment by
+means of a communication medium [48]. The visual and behavioral
+realism of these avatars is critical to the quality of communication,
+as they serve as the primary medium of interaction [2, 29, 46]. Early
+research introduced generic avatars with customizable features [8, 50],
+but these fell short of reflecting the distinctive and photorealistic fea-
+tures of individual users. The shift toward avatars that more accurately
+reflect real-world appearance has brought new challenges, particularly
+the time and effort required to capture and process facial expressions.
+Carrigan et al. [6], for example, proposed expression packing, an effi-
+cient blendshape transfer method that minimizes the number of training
+expressions needed while still supporting personalization.
+Recent technological innovations have advanced high-fidelity volu-
+metric rendering techniques, allowing for more efficient capture of dy-
+namic facial expressions [33]. Alongside these developments, Gaussian-
+splatting methods have emerged to render intricate structures with
+greater efficiency [26, 37, 52]. On-device computation has also seen
+significant progress, enabling real-time avatar generation without the
+need for powerful external hardware. For example, applications like
+Apple Vision Pro’s Persona (beta)2 demonstrate how integrated sys-
+tems are making avatar creation more accessible for telepresence [34].
+Nevertheless, while photorealistic avatars can enhance immersion in
+telepresence [14], creating them in real time remains computation-
+ally demanding. Capturing and reproducing facial expressions from
+head-mounted cameras demands substantial computational power, and
+current pipelines often depend on lengthy and complex data collection
+sessions. These requirements constrain scalability and make avatar use
+less practical for everyday users.
+Despite the advances, the data collection phase itself often remains a
+bottleneck. Many approaches still overlook practical concerns such as
+time and complexity, which can affect adoption among general users.
+Our work addresses this issue by exploring conversational scenarios
+and introducing techniques that streamline data capture, reducing both
+the duration and complexity of the process. By simplifying this stage,
+our approach lowers barriers to adoption while maintaining realism and
+expressiveness, ultimately supporting more practical and accessible
+avatar-based telepresence.
+2Apple Vision Pro’s Persona: https://support.apple.com/guide/
+apple-vision-pro/dev934d40a17/visionos(Accessed 2026-01-04)
+2.2 Photorealistic Avatars and Face Reconstruction
+Photorealistic avatar face generation has advanced significantly since
+the introduction of 3D Morphable Models (3DMM) [5], which used
+principal component analysis (PCA) to represent facial appearance
+and expressions in a low-dimensional subspace. By simplifying the
+complexity of facial models into manageable vectors, 3DMM became
+the cornerstone for facial reconstruction techniques and has been ex-
+panded with parametric head models like FLAME [31], incorporating
+expressions, shape, and pose for more comprehensive face represen-
+tations. Neural Radiance Fields (NeRF) have revolutionized avatar
+reconstruction, enabling high-quality 3D Scenes from limited inputs
+like monocular RGB videos [16, 17, 54]. Gafni et al. [16] introduced
+Dynamic NeRF for 4D avatars, improving movement and viewpoint
+consistency. Further improvements by Grassal et al. [17] and Zheng
+et al. [54] refined neural head avatars with implicit morphable mod-
+els, increasing realism and versatility. Recent works such as Gaussian
+Head Avatar [52] and HyperGaussians [43] have advanced avatar repre-
+sentations with greater realism, while methods like RGBAvatar [30],
+SplattingAvatar [44], and FlashAvatar [51] have focused on reducing
+computational demands while maintaining high-fidelity avatars.
+Despite these technical advances, a key gap remains in understanding
+how these improvements impact user perception. Most research focuses
+on technical metrics such as accuracy and similarity [22, 49, 53], often
+overlooking how these translate into real-world applications in terms
+of perceived realism, naturalness, and expressiveness for avatar-based
+interactions. Subtle gains in fidelity may not meaningfully enhance
+the overall user experience, leaving a disconnect between high techni-
+cal performance and user expectations. Our approach addresses this
+by focusing on everyday, conversation-driven scenarios where the ef-
+ficiency of avatar creation is more crucial. By prioritizing essential
+inputs such as utterance and emotional data, we generate expressive,
+realistic avatars while reducing computational demands. This balance
+of technical performance and user experience makes our avatars ideal
+for scalable, real-time AR/VR applications, ensuring immersive com-
+munication without excessive resource use.
+3 METHODOLOGY
+This study examines the optimization of data collection for photore-
+alistic avatar face reconstruction by identifying essential inputs that
+balance realism, expressiveness, and computational efficiency. We
+adopted a two-phase design: Phase 1 evaluated the performance of dif-
+ferent methods for capturing utterance and emotional data, while Phase
+2 compared user perceptions of avatars generated from these methods.
+This structure enables us to assess whether reductions in data complex-
+ity lead to perceptible differences in avatar quality, thereby identifying
+cost-efficient strategies without compromising user experience.
+3.1 Facial Data Acquisition and Evaluation
+Our study focuses on investigating two key inputs,utterance dataand
+emotional data, to determine which facial expressions are essential for
+conversational avatars. We aimed to test different acquisition methods
+and identify the most effective techniques for capturing natural and
+expressive facial movements.
+3.1.1 Utterance Data Acquisition
+Utterance-related expressions are fundamental in generating avatars that
+can accurately replicate the facial dynamics of everyday conversational
+behaviors [41]. Utterance data refers to speech-driven facial move-
+ments captured during active speech, reflecting coordinated articulatory
+dynamics associated with phoneme production [20]. All three methods
+included baseline recordings of head and eye movements to capture
+essential conversational dynamics. To explore different acquisition
+strategies, we tested three methods:
+• Pronunciation Capture (U1):Participants articulated key Ko-
+rean consonants and vowels (e.g., “Ga-Na-Da-Ra" and “A-E-I-O-
+U"). This method examined whether a minimal dataset of core
+articulations could yield realistic conversational avatars.
+
+=== PAGE 3 ===
+• Script Reading (U2):Participants read aloud pre-written scripts
+consisting of news articles, capturing structured and consistent
+speech patterns. A script was provided to ensure uniformity across
+participants. This controlled approach helped us assess whether
+standardized data improves reconstruction quality.
+• Spontaneous Speech (U3):Participants delivered unscripted,
+informative speeches on freely chosen topics, producing more
+dynamic and naturally varying expressions. This approach cap-
+tures the natural flow of conversation, investigating how well
+avatars trained on free-topic, spontaneous speech data captured
+real-world variability.
+3.1.2 Emotional Data Acquisition
+To complement the utterance data, we conducted emotional expression
+experiments. Each utterance method was paired with two emotion-
+capture approaches, Direct Emotional Expression and Emotion-based
+FACS, resulting in six data-collection strategies: U1E1, U1E2, U2E1,
+U2E2, U3E1, and U3E2.
+• Direct Emotional Expression (E1):Participants expressed basic
+emotions [11], using Paul Ekman’s facial expression images as
+visual references, which guided them in producing the target
+expressions. The emotions included happiness, sadness, anger,
+fear, disgust, surprise, and neutral, capturing immediate and direct
+facial expressions [9].
+• Emotion-based FACS (E2):Participants reproduced Facial Ac-
+tion Units (AUs) associated with basic emotions [10, 13], follow-
+ing GIF animations as guides. This method targeted the fine-
+grained muscle movements across the brows, eyes, nose, cheeks,
+lips, and jaw, capturing the subtle dynamics that underlie the
+emotional expressions.
+3.2 Comprehensive Experiment
+The second phase of our research compared three conditions based
+on the most effective acquisition methods from Phase 1 (described in
+Section 3.1). This experiment allowed us to test whether streamlined
+approaches could perform comparably to data-intensive methods in
+both technical and user-centered evaluations.
+• Utterance only (C1):Based on the utterance data experiment
+results, we used the most effective for capturing natural facial
+expressions. This condition evaluated whether avatars generated
+using only utterance data could achieve sufficient realism and
+naturalness in conversational interactions.
+• Utterance and Emotion (C2):This condition combined the best-
+performing methods from the utterance and emotional data ex-
+periment. We tested whether this optimal combination enhanced
+avatar performance while maintaining computational efficiency.
+• Extensive Data Combination (C3):This condition incorporated
+a comprehensive range of facial expressions beyond the focused
+methods used in C1 and C2. It served as a baseline for compar-
+ison, helping us evaluate whether collecting substantially more
+data provided meaningful improvements over the streamlined
+approaches.
+3.3 Apparatus
+Data were collected with the Microsoft Azure Kinect 3, positioned
+0.6 meters in front of participants to capture clear facial movements
+(as shown in Figure 2). While the device supports both RGB and
+depth, only RGB video was recorded to match the requirements of our
+reconstruction pipeline [55]. All videos were originally captured at a
+resolution of 3840 × 2160 pixels with a frame rate of 30 fps, and were
+later resized to 512 × 512 pixels during preprocessing to meet the input
+requirements of the reconstruction pipeline. The camera was calibrated
+to ensure consistent and accurate data capture across all sessions. We
+3Microsoft Azure Kinect: https://learn.microsoft.com/en-us/
+azure/kinect-dk/(Accessed 2026-01-04)
+Fig. 2: (Left) Data collection setup showing the front-facing participant
+from the front view and (Right) the side view.
+recorded facial expression video data and combined them to generate
+each experimental condition, which was then used to reconstruct the
+avatar’s face from the video frames. Additionally, we recorded test
+videos for both quantitative evaluation and the user study. These videos
+captured conversational scenarios simulating everyday communication,
+enabling us to assess the avatar’s reconstruction performance.
+Video acquisition was performed on a desktop system equipped with
+an NVIDIA GeForce RTX 3090 GPU (24 GB VRAM) and an Intel(R)
+Core(TM) i9-10900K CPU, which was used exclusively for data record-
+ing and storage. The recorded videos were subsequently transferred
+to a server for avatar reconstruction and further processing. Avatar
+reconstruction and rendering were conducted on a server equipped with
+an NVIDIA A40 GPU (40 GB VRAM) and an Intel Xeon Gold 6326
+CPU. During the reconstruction process, up to approximately 98% of
+the available GPU VRAM was allocated, whereas system memory
+usage remained low, with at most about 5% of the total 256 GB RAM
+utilized.
+3.4 Procedure
+After collecting the datasets under diverse conditions, we reconstructed
+avatars using PointAvatar [55], a neural point cloud–based method well
+suited for high-fidelity expression modeling in conversational settings.
+In accordance with the PointAvatar framework, which operates solely
+on RGB video inputs, depth data was not recorded. The reconstruction
+process began with preprocessing, which involved background removal,
+segmentation, and video normalization. All videos were resized to a
+resolution of 512 × 512 pixels, and frame lengths were standardized
+to match the longest sequence in the dataset. These steps ensured
+that the data were both clean and comparable across conditions. To
+construct experimental conditions, we leveraged PointAvatar’s con-
+figuration system to systematically include or exclude specific data
+components during training. By selectively incorporating utterance or
+emotion data, we ensured that only the data composition changed, while
+temporal synchronization and computational environments remained
+identical, enabling a controlled ablation study that preserves natural
+conversational dynamics.
+Next, parametric modeling was performed using FLAME [31] to
+extract facial structures and expressions from the preprocessed frames.
+These parameters were then applied to deform canonical point clouds,
+allowing us to replicate a full range of facial movements. The de-
+formed point clouds were then rendered into high-quality images. This
+stage applied shading and detail preservation techniques to capture
+the fine-grained facial details, resulting in high-quality rendered out-
+puts. Finally, the reconstructed frames were integrated into the Unity
+environment. Each frame sequence was exported as a .ply file and
+configured to play back at 30 frames per second, ensuring temporal
+consistency. This step enabled smooth animation and realistic avatar
+representation for evaluation in conversational scenarios. Together, this
+pipeline provided a consistent and rigorous framework for comparing
+different data collection strategies across both quantitative analyses and
+user evaluations.
+
+=== PAGE 4 ===
+3.5 Measures
+3.5.1 Performance Evaluation
+To evaluate the performance of different methods, we assessed both
+reconstruction quality and computational cost using quantitative image
+comparison metrics and computational cost measures. This dual ap-
+proach enabled a comprehensive comparison of reconstruction quality
+as well as the efficiency and feasibility of each method.
+For image comparison, we employed four widely used metrics:
+MAE (Mean Absolute Error), SSIM (Structural Similarity Index Mea-
+sure) [49], PSNR (Peak Signal-to-Noise Ratio) [22], and LPIPS
+(Learned Perceptual Image Patch Similarity) [53]. MAE captures
+pixel-level accuracy by measuring the average absolute difference be-
+tween the rendered and original images. SSIM evaluates how well
+the structural details of the original image are preserved, with higher
+scores indicating greater similarity. PSNR measures image quality in
+terms of signal-to-noise ratio, where higher values indicate clearer, less
+noisy reconstructions. LPIPS assesses perceptual similarity based on
+deep learning features, with lower scores representing closer perceptual
+alignment with the original.
+For computational costs, we measured Training Time, Data Acquisi-
+tion Time, and the Amount of Data collected. Training Time recorded
+the duration required to train each avatar model. Data Acquisition Time
+captured the time spent collecting facial video data for each condi-
+tion. The Amount of Data was measured by the total file size of the
+captured videos, providing a practical view of storage and processing
+requirements.
+3.5.2 User Evaluation
+In addition to performance metrics, we conducted a user study to
+capture both quantitative ratings and qualitative feedback on avatars
+generated with different data collection methods. The primary objective
+was to understand how users perceived these avatars and to identify
+factors that influence the overall experience. Adapted from Fraser et
+al. [12], we evaluated Facial Animation Realism to assess the avatar’s
+facial expressions and movements. We utilized this scale to measure
+realism (“The facial expressions of the avatar looked realistic”) and
+naturalness (“The facial expressions of the avatar looked natural”). To
+facilitate a more detailed analysis of user perception, we analyzed re-
+alism and naturalness as distinct sub-dimensions. We also assessed
+telepresence [39] with questions such as, “How involving was the expe-
+rience?” and “To what extent did you feel immersed in the environment
+you saw/heard?” Finally, drawing upon Kang et al. [24], we evaluated
+synchrony of communication cues, examining how well the avatar’s
+expressions aligned with the intended conversational signals. Since the
+avatar interactions (stimuli) were one-way and identical across condi-
+tions, we excluded questions related to communication efficacy, which
+could have been affected by repetitive speeches. Instead, the study fo-
+cused on naturalness, realism, synchrony of communication cues, and
+telepresence, investigating whether avatars felt engaging, believable,
+and immersive in conversational scenarios.
+4 STUDYI: FACIALDATAACQUISITION ANDPERFORMANCE
+EVALUATION
+Following the data collection phases described in Section 3.1, we re-
+constructed 3D avatars using PointAvatar [55] to replicate participants’
+facial features and expressions. In each experiment, all sequences were
+resampled to match the length of the longest sequence to ensure com-
+parable computational load across conditions. The goal of Study 1 was
+to identify the most effective data acquisition strategies for generating
+realistic avatars. Accordingly, we conducted two experiments:
+• Utterance Data Experiment:testing three methods of capturing
+facial expressions during speech: pronunciation capture (U1),
+script reading (U2), and spontaneous speech (U3).
+• Utterance and Emotional Data Experiment:combining each
+utterance method with two emotional data acquisition techniques:
+direct emotional expression (E1) and emotion-based FACS (E2).
+This resulted in six conditions (U1E1, U1E2, U2E1, U2E2, U3E1,
+U3E2) for evaluation.
+Table 1: Performance evaluation in the Utterance data experiment, com-
+paring three data collection methods: Pronunciation Capture (U1), Script
+Reading (U2), and Spontaneous Speech (U3).
+Subject Method MAE↓PSNR↑SSIM↑LPIPS↓
+male_1
+U1 0.0048 30.2 0.969 0.0434
+U2 0.0046 30.6 0.966 0.0511
+U3 0.0046 31.3 0.969 0.0425
+female_1
+U1 0.0104 24.4 0.958 0.0562
+U2 0.0092 25.2 0.963 0.0480
+U3 0.0083 26.0 0.966 0.0447
+male_2
+U1 0.0040 33.6 0.985 0.0111
+U2 0.0026 36.4 0.989 0.0093
+U3 0.0023 37.7 0.990 0.0086
+female_2
+U1 0.0070 28.2 0.972 0.0291
+U2 0.0059 29.5 0.975 0.0247
+U3 0.0051 30.3 0.980 0.0219
+4.1 Phase 1: Utterance Data Experiment
+Table 1 reports the reconstruction performance of U1–U3 across four
+subjects (average±std) using MAE, PSNR, SSIM, and LPIPS. Pair-
+wise t-tests were used to examine statistical differences between meth-
+ods. Overall, U3 (Spontaneous Speech) consistently achieved the
+best performance across all metrics. It showed the lowest reconstruc-
+tion error (MAE = (0.0051±0.0025) ), reflecting higher accuracy and
+more stable results across participants. Pairwise analysis confirmed
+that U3 significantly outperformed U1 ( t=3.72,p<0.05 ), while
+the difference between U3 and U2 was not statistically significant
+(t=2.24,p=0.113 ). In terms of image quality, U3 achieved the high-
+est PSNR (PSNR = (31.33±4.82) ), with significant improvements
+over U1 (t=−3.58,p<0.05 ) but only marginal differences compared
+to U2 (t=−2.48,p=0.089 ). U3 also obtained the highest structural
+similarity (SSIM = (0.976±0.010) ), indicating better structural align-
+ment, and significantly outperformed U1 (t=4.15,p<0.05 ). Finally,
+U3 yielded the lowest perceptual error (LPIPS = (0.0294±0.0161) ),
+showing the closest perceptual match to original images. Pairwise tests
+showed that U3 significantly outperformed U1 (t=−3.85,p<0.05 ),
+with marginal but statistically non-significant advantages over U2
+(t=−2.52,p=0.088).
+To sum up, U3 emerged as the most effective utterance method,
+achieving significantly higher accuracy and perceptual quality than
+U1. Compared to U2, U3 also demonstrated consistently stronger
+performance across all measures, although the differences did not
+always reach statistical significance.
+4.2 Phase 2: Utterance and Emotional Data Experiment
+Table 2 shows the results for six combinations of utterance and
+emotional data collection methods. The U3E1 condition (Sponta-
+neous Speech + Direct Emotional Expression) achieved the strongest
+overall performance. It produced the lowest reconstruction error
+(MAE = (0.0049±0.0024) ) and significantly outperformed both
+U1E1 (t=3.85,p<0.05 ) and U1E2 (t=4.02,p<0.05 ). Although
+U3E1 also outperformed U2E1 and U2E2, these differences were
+not statistically significant. U3E1 further achieved the highest PSNR
+(31.65±4.96) ), significantly surpassing U1-based conditions (U1E1
+(t=−3.82,p<0.05 ) and U1E2 (t=−3.95,p<0.05 )), and reached
+the highest SSIM (SSIM = (0.978±0.0101) ), again with significant
+improvements over U1 combinations. Its perceptual similarity was
+also strongest (LPIPS = (0.0282±0.016) , with clear advantages over
+U1 conditions and marginal improvements over U2. Overall, these
+results indicate that combining spontaneous speech with direct emo-
+tional expression is the most effective strategy for capturing rich and
+natural facial dynamics. Across all objective metrics, U3E1 signifi-
+cantly outperformed U1-based methods and showed clear trends toward
+improved performance compared to U2. The results further suggest
+
+=== PAGE 5 ===
+Table 2: Avatar facial reconstruction performance across six data col-
+lection methods. Methods combine utterance data (U1: Pronunciation
+Capture, U2: Script Reading, U3: Spontaneous Speech) with emotional
+expression data (E1: Direct Expression, E2: FACS-based Emotion),
+resulting in six combinations (U1E1, U1E2, U2E1, U2E2, U3E1, U3E2)
+Subject Method MAE↓PSNR↑SSIM↑LPIPS↓
+male_1
+U1E1 0.0051 30.5 0.969 0.0410
+U1E2 0.0049 30.4 0.967 0.0466
+U2E1 0.0051 30.5 0.967 0.0434
+U2E2 0.0052 30.0 0.964 0.0496
+U3E1 0.0044 31.7 0.972 0.0397
+U3E2 0.0047 31.2 0.969 0.0443
+female_1
+U1E1 0.0093 25.1 0.963 0.0501
+U1E2 0.0099 24.7 0.960 0.0536
+U2E1 0.0086 25.7 0.967 0.0459
+U2E2 0.0087 25.6 0.965 0.0470
+U3E1 0.0080 26.3 0.968 0.0431
+U3E2 0.0085 25.8 0.966 0.0443
+male_2
+U1E1 0.0027 35.5 0.988 0.0103
+U1E2 0.0031 35.1 0.987 0.0102
+U2E1 0.0028 35.9 0.988 0.0090
+U2E2 0.0026 36.7 0.989 0.0087
+U3E1 0.0021 38.2 0.991 0.0079
+U3E2 0.0025 37.1 0.990 0.0087
+female_2
+U1E1 0.0066 28.5 0.973 0.0280
+U1E2 0.0068 28.3 0.973 0.0287
+U2E1 0.0060 29.4 0.975 0.0253
+U2E2 0.0061 29.2 0.974 0.0263
+U3E1 0.0050 30.4 0.980 0.0221
+U3E2 0.0054 30.1 0.979 0.0225
+that direct emotional expression (E1) generally yields better outcomes
+than FACS-based expression (E2), particularly when paired with spon-
+taneous speech.
+4.3 Comprehensive Experiment
+We additionally evaluated the computational costs associated with each
+facial data collection condition: C1 (utterance only), C2 (utterance +
+emotion), and C3 (extensive data combination), using data averaged
+across four participants. Three key efficiency-related metrics were con-
+sidered: training time, acquisition time, and amount of data collected.
+As shown in Table 3, the results show differences in computational and
+data efficiency across the three conditions.
+C1 required the least resources, with a training time of 34 minutes
+56 seconds, an acquisition time of 60.8 seconds, and a data volume
+of 209.36 MB. C2 took 44 minutes 24 seconds to train, 77.0 seconds
+for acquisition, and generated 264.11 MB of data. C3, which involved
+extensive data collection, was the most resource-intensive, with a train-
+ing time of 1 hour 53 minutes 2 seconds, an acquisition time of 197.5
+seconds, and 682.25 MB of data.
+5 STUDYII: USEREVALUATION
+Addressing RQ3, we investigated how different facial data collection
+approaches affect people’s perceptions of avatars during conversational
+interactions, focusing on four key aspects of user experience: real-
+ism, naturalness, synchrony of communication cues, and telepresence.
+While Study 1 (described in Section 4) mainly assessed technical per-
+formance using metrics such as MAE, PSNR, SSIM, and LPIPS, these
+measures alone cannot capture how users perceive avatars in conversa-
+tion. To address this, we conducted a user study that emphasized the
+human perspective, collecting both quantitative ratings and qualitative
+Table 3: Comparison of computational costs across conditions, averaging
+data from four participants. Training time refers to the total time required
+to train the model. Acquisition time indicates the duration needed to
+gather data, and the amount of data represents the volume collected for
+each condition.
+Method Training Time Acquisition Time Amount of Data
+C1 34m 56s 60.8 seconds 209.36 MB
+C2 44m 24s 77.0 seconds 264.11 MB
+C3 1h 53m 2s 197.5 seconds 682.25 MB
+X 
+Fig. 3: Unity view of the avatars used in the user evaluation. (Top) Male
+Avatar, (Bottom) Female Avatar. (Left) Utterance only, (Middle) Utterance
+and Emotion, (Right) Extensive Data Combination.
+feedback to evaluate how participants perceived avatars generated from
+three different data collection methods.
+5.1 Study Design
+We implemented a within-subject design in which each participant
+experienced all three avatar conditions:
+•C1:utterance only,
+•C2:utterance + emotion,
+•C3:extensive data combination.
+This approach allowed direct comparison of the avatars while control-
+ling for individual differences. Participants provided both quantitative
+ratings and qualitative feedback, offering insights into the strengths and
+weaknesses of each condition and guiding directions for future avatar
+development.
+5.2 Experimental Setup
+The study was conducted in an immersive environment featuring a large-
+scale projection on a wall display powered by Samsung’s Premiere 9
+short-throw projector (4K: 3840 ×2160, max width: 330cm, throw
+ratio: 0.189). When fully utilized, the display projected an area of
+approximately 420 cm by 236 cm, covering 78.6% of the full 4K
+resolution. To enhance immersion, the experimental space (4.2 meters
+by 4 meters) was enclosed with blackout curtains and fully darkened.
+Avatars were displayed at a life-sized scale and positioned 2 meters
+from participants, corresponding to the typical social distance [19].
+We chose the wall display over head-mounted devices to ensure a
+stable operational environment for the high-fidelity avatars, maintaining
+consistent resolution and visual quality while eliminating hardware-
+induced variability. While our avatars are reconstructed as deformable
+3D point clouds using PointAvatar [55], we presented them as fixed-
+viewpoint sequences (Figure 3) to ensure visual stability. Regarding
+auditory stimuli, pre-recorded speech was delivered through speakers
+synchronized with the facial animations. The system ran on a desktop
+with an NVIDIA GeForce RTX 3090 GPU and an Intel Core i9-10900K
+CPU.
+
+=== PAGE 6 ===
+C1: Utterance only
+ C2: Utterance and Emotion
+ C3: Extensive Data Combination
+1
+2
+3
+4
+5
+6
+7
+C1 C3 C1 C2 C3 C1 C2 C3 C1 C2 C3C2
+ (a) Realism
+1
+2
+3
+4
+5
+6
+7
+(b) Naturalness
+1
+2
+3
+4
+5
+6
+7
+(c) Telepresence
+1
+2
+3
+4
+5
+6
+7
+(d) Synchrony
+−0.6 −0.4 −0.2 0.2 0.4 0.60.0
+Equivalence bounds −0.575 and 0.575
+Mean difference = −0.01 
+ TOST: 90% CI [−0.567;0.547] significant 
+−0.6 −0.4 −0.2 0.2 0.40.0
+Equivalence bounds −0.55 and 0.55
+Mean difference = 0 
+ TOST: 90% CI [−0.533;0.533] significant
+−0.6 −0.4 −0.2 0.2 0.4 0.60.0
+Equivalence bounds −0.582 and 0.582
+Mean difference = −0.01 
+ TOST: 90% CI [−0.575;0.554] significant
+0.6
+Mean Difference
+(e) Realism (f) Naturalness (g) Telepresence
+Mean DifferenceMean Difference
+Fig. 4: (Top) Results of Likert scale ratings (1: strongly disagree – 7: strongly agree) for (a) Realism, (b) Naturalness, (c) Telepresence, and (d)
+Synchrony of Communication cues. (Bottom) Equivalence testing results comparing C2 and C3 for (e) Realism, (f) Naturalness, and (g) Telepresence.
+5.3 Participants
+For the main experiment, a new group of 24 participants (12 males and
+12 females, M=27.8 , SD=4.36 ) was recruited to evaluate the recon-
+structed avatars. All participants had normal or corrected-to-normal
+vision and hearing, ensuring their full engagement with the immersive
+environment and avatar interactions. All participants self-identified
+as Asian, reflecting the demographic background of the subject used
+for avatar reconstruction and ensuring consistency between the recon-
+structed avatar and the evaluators. All participants reported varying
+levels of prior VR/AR experience, with 13 participants (54.2%) hav-
+ing engaged in 10 or more VR/AR sessions, 5 participants (20.8%)
+reporting 5–10 sessions, 1 participant (4.2%) reporting 3–5 sessions, 3
+participants (12.5%) reporting 1–3 sessions, and 2 participants (8.3%)
+reporting no prior experience. Regarding specific experiences, 22 par-
+ticipants (91.7%) had prior experience with 2D video-based remote
+collaboration, 21 participants (87.5%) had experience with avatar-based
+video games, and 5 participants (20.8%) had experience with 3D-based
+remote collaboration platforms. Each participant completed all experi-
+mental conditions. The study was approved by KAIST’s Institutional
+Review Board (IRB) [KH2024-144].
+5.4 Procedure
+Upon arrival, participants received an overview of the experiment and
+then completed the informed consent form. They then engaged in con-
+versational listening tasks with both male and female avatars under all
+three conditions (C1–C3). The order of conditions was randomized us-
+ing a balanced Latin square design. After each interaction, participants
+rated the avatars on Realism, Naturalness, Synchrony of communica-
+tion cues, and Telepresence. After completing all six sessions (male
+and female avatars × three conditions), participants identified their most
+and least preferred avatars and provided reasoning for their choices.
+Open-ended responses captured detailed feedback on what felt natural
+or unnatural and what improvements were needed. The full session,
+including the introduction, lasted approximately 45 minutes.
+5.5 Results
+We used a two-step approach to evaluate differences in participants’
+ratings for four measures: Realism, Naturalness, Synchrony, and Telep-
+resence. First, we performed a Friedman’s test [45], a non-parametric
+approach, which revealed no statistically significant differences in
+participant perceptions across the three conditions (p> .05 for all mea-
+sures). However, non-significant results from a standard hypothesis
+test cannot prove that the conditions are equivalent; they only indi-
+cate a lack of sufficient evidence for a difference. To address this, we
+conducted equivalence testing using the Two One-Sided Tests (TOST)
+procedure [28] to determine if the differences between conditions were
+negligibly small. This is crucial for determining if different data col-
+lection methods can produce avatars perceived as equally realistic and
+natural, even with reduced data and computational demands. For all
+equivalence tests, we defined the equivalence bounds (∆) at ±0.5 on
+the 7-point Likert scale. This threshold represents half a scale step,
+which we considered to be the minimal meaningful difference in user
+perception [27]. Any mean difference that falls within this range is
+treated as negligible, supporting the conclusion that the conditions are
+practically equivalent. The TOST analysis revealed that two conditions,
+C2 (utterance and emotion data) and C3 (extensive data combination),
+were statistically equivalent across multiple user perception measures
+(see Figure 4).
+For all tests, the conclusion of equivalence was reached because the
+90% confidence interval for the mean difference fell entirely within the
+predefined equivalence bounds. This result provides strong evidence
+that reducing data and computational demands (from C3 to C2) does
+not negatively impact user perception.
+• Realism:Equivalence was demonstrated between C2 (M=3.865 ,
+SD=1.093 ) and C3 (M=3.875 , SD=1.202 ). The TOST pro-
+cedure confirmed a negligible difference in perceived realism
+(pTOST < .05). The 90% confidence interval for the mean differ-
+ence [−0.567;0.547] fell entirely within the equivalence bounds
+of ±0.575, indicating that users perceive the avatars generated
+using these two data collection methods as equally realistic.
+• Naturalness:A similar finding of equivalence was observed
+between C2 ( M=3.594 , SD=1.158 ) and C3 ( M=3.594 ,
+SD=1.039 ). The TOST procedure indicated a negligible dif-
+ference in perceived naturalness (pTOST < .05). The 90% confi-
+dence interval for the mean difference [−0.533;0.533] fell within
+the equivalence bounds of ±0.55, demonstrating that adding ex-
+tensive data (C3) did not lead to a perceptible improvement in
+avatar naturalness compared to the more efficient C2.
+• Telepresence:Equivalence was also confirmed for telepres-
+
+=== PAGE 7 ===
+ence when comparing C2 ( M=4.031 , SD=1.155 ) and C3
+(M=4.041 , SD=1.174 ). The TOST procedure indicated a neg-
+ligible difference (pTOST < .05). The 90% confidence interval for
+the mean difference [−0.575;0.554] fell within the equivalence
+bounds of ±0.582. This implies that users felt equally immersed
+in telepresence environments when interacting with avatars cre-
+ated using the less data-intensive C2 as they did with those from
+the more comprehensive C3.
+5.6 Qualitative Feedback
+The qualitative feedback provided detailed insights into how partici-
+pants experienced the avatars’ facial expressions and behaviors, high-
+lighting both engaging features and areas needing refinement.
+5.6.1 Positive Feedback
+Participants consistently reported that the avatars felt more engaging
+and lifelike when facial expressions, body movements, and speech
+content were well-aligned. This synchrony helped the avatars appear
+more human, avoiding the artificial or static quality often associated
+with avatars. Subtle facial changes (e.g., cheeks, brows, or forehead)
+that matched the emotional tone of speech were also appreciated.
+Realistic Expression and MovementA central source of posi-
+tive feedback was the avatars’ ability to generate natural and contextu-
+ally appropriate facial expressions. Participants noted that the avatars’
+faces were not static but responded dynamically to conversational cues.
+For example, P7 praised the avatar for“switching between a neutral ex-
+pression and a gentle smile in response to the conversation, ”noting that
+this transition felt smooth and credible. Other participants highlighted
+the avatar’s ability to capture subtle details. P5 commented that the
+avatar“accurately reflected even micro muscle movements, especially
+around the eyes and nose, ”which enhanced realism. Similarly, P19
+noted that the“lower-face muscles and the muscles under the eyes
+moved naturally, making it feel most realistic. ”Participants also high-
+lighted nonverbal cues beyond the face, including head and upper-body
+movements, that mirrored real conversational patterns. P19 observed
+that“small forward-back motions that matched the speech made the
+interaction feel authentic. ”P5 similarly noted that“the movements of
+the head and upper body enhanced the realism. ”P12 even observed
+that the avatar’s body language conveyed mental states, stating that
+“the shoulders and head would tilt forward slightly when listening, which
+helped me feel present in the dialogue. ”
+Synchrony Between Expression and Speech ContentAn-
+other key aspect of positive feedback was the avatars’ ability to align
+facial expressions with speech content, enhancing emotional congru-
+ence. P8 stated that“the avatar’s expressions perfectly matched the
+tone of what was being said, making it feel like I was talking to a real
+person. ”P14 appreciated that“even brief utterances triggered subtle
+but appropriate facial responses, ”highlighting the system’s responsive-
+ness and nuance. P20 mentioned that the avatar“never felt frozen or
+out of place during pauses or when switching topics, ”emphasizing the
+smooth and continuous nature of the expression-speech integration.
+Overall, participants emphasized that the combination of accu-
+rate micro-expressions, synchronized head and body movements, and
+context-aware facial responses created an avatar experience that felt
+immersive, engaging, and convincingly human. These results suggest
+that careful attention to expression dynamics and behavioral synchrony
+is critical for enhancing user perception in avatar-mediated communi-
+cation.
+5.6.2 Areas for Improvement
+Despite these strengths, participants identified three critical areas where
+avatars fell short: emotional expressiveness, facial coordination, and
+eye movements.
+Emotional Expressiveness and Subtle MovementsAvatars in
+C1 (Utterance only) were often described as static or expressionless. P6
+remarked that“the avatar’s face appeared unresponsive, which made
+it feel less realistic, ”and P9 noted“little variation, making it feel like
+it wasn’t truly engaging in a conversation. ”Participants emphasized
+the importance of subtle emotional dynamics, such as small muscle
+movements during pauses, to foster empathy and naturalness. P19
+explained,“subtle movements of the facial muscles during speech
+pauses would make the avatar feel more realistic, like conversing with
+a real person. ”
+Facial Coordination and Micro-expressionsSeveral partici-
+pants stressed the need for smooth coordination across the eyes, cheeks,
+and mouth to avoid disjointed expressions. Micro-expressions, such
+as eyebrow twitches or mouth-line shifts, were viewed as especially
+important for conveying nuanced emotions. P5 highlighted that“it is
+important to capture the subtle movements of facial muscles that occur
+during changes in emotional expression. ”
+Eye Movements and GazeEye behavior was repeatedly empha-
+sized as critical for realism and engagement, echoing prior findings
+on photorealistic avatars [16, 55]. P22 noted that“the sense of com-
+munication comes more from whether we made eye contact than from
+changes in facial muscle movements. ”Others (e.g., P5, P18, P19) rein-
+forced that natural eye contact is“crucial in creating the feeling that
+the avatar is actually engaging in a conversation with me. ”Fixed gazes
+were described as unnatural, with P23 pointing out that“unconscious
+movements, such as blinking and subtle shifts, are crucial in creating
+a sense of realism. ”P16 added that“when real humans engage in
+conversation, they naturally focus on the eyes and mouth. The lack of
+eye movement in the avatar felt unnatural. ”
+Uncanny Valley RisksParticipants mentioned that because the
+avatars were highly photorealistic, even small distortions could be
+unsettling. P23 described how“leaning too far forward broke facial
+proportions, making it look disturbing. ”P15 mentioned glitches that
+caused“a cartoon-like distortion, ”and several participants emphasized
+how minor awkwardness in facial expressions could quickly evoke
+discomfort. As P1 explained,“because the avatar closely resembles a
+real person, it could trigger the uncanny valley effect, making it crucial
+to ensure facial depiction is as close to real human facial appearance
+as possible. ”Similarly, P3 stressed that“Since it’s a photorealistic
+avatar rather than a standard 3D character, facial expressions become
+even more crucial. Even the slightest awkwardness can quickly trigger
+the discomfort associated with the uncanny valley. ”
+6 DISCUSSION
+6.1 Findings and Implications
+Efficient Data Acquisition for Avatar GenerationThis study
+demonstrates that photorealistic avatar generation does not necessarily
+require large-scale data collection. Focusing on conversational contexts,
+we show that a curated dataset can produce avatars that are both realistic
+and computationally efficient. In particular, the combination of sponta-
+neous speech (U3) and direct emotional expression (E1) achieved the
+best balance between quality and efficiency, reducing data requirements
+by approximately 61% compared to extensive data collection methods
+while maintaining comparable performance. These findings challenge
+the prevailing assumption that exhaustive datasets are essential for high-
+quality avatars and highlight the value of targeted, context-specific data
+collection.
+Impact of Utterance and Emotional Data AcquisitionForRQ1,
+which examines the influence of utterance data acquisition methods on
+avatar accuracy and efficiency, our results indicate that spontaneous
+speech (U3) consistently outperformed pronunciation capture (U1) and
+script reading (U2). While U1 had the lowest computational cost, it
+produced the least accurate results, whereas U3 offered a well-balanced
+tradeoff between output quality and computational efficiency, making it
+the most effective method for capturing utterance data in conversational
+contexts.
+ForRQ2, which evaluates the combined role of utterance and emo-
+tional data, we assessed six combinations of utterance and emotional
+data (U1E1, U1E2, U2E1, U2E2, U3E1, U3E2). Our analysis revealed
+that direct emotional expression (E1) combined with U3 outperformed
+other methods across key metrics (Table 2). Based on these insights,
+
+=== PAGE 8 ===
+we identified U3E1 (spontaneous speech + direct emotional expression)
+as the optimal combination for subsequent evaluation.
+Impact of Data Collection Strategies on User PerceptionAd-
+dressingRQ3, we compared three data collection strategies: utterance-
+only (C1), utterance + emotion (C2), and extensive data combination
+(C3). Equivalence testing showed that C2 avatars were rated equally
+realistic, natural, and immersive to those generated with C3, despite re-
+quiring substantially less data and computation. This demonstrates that
+beyond a certain threshold, additional data yield diminishing perceptual
+returns, challenging the prevailing assumption [18, 56] that extensive
+datasets are necessary for high-quality photorealistic avatars.
+From a user-experience perspective, these findings emphasize that
+realism is not linearly correlated with dataset size. Participants’ eval-
+uations revealed that once the core conversational expressions were
+captured, additional details did little to enhance perceived naturalness
+or telepresence. Instead, users responded more positively to avatars
+that conveyed timely, synchronized, and contextually appropriate ex-
+pressions, which can be achieved with a targeted dataset.
+Taken together, these insights highlight that prioritizing essential
+expressions enables the generation of avatars that are not only techni-
+cally feasible but also socially effective. This approach is particularly
+relevant for AR/VR telepresence, where computational resources and
+bandwidth are often constrained. By emphasizing efficiency with-
+out sacrificing perceptual quality, our framework supports scalable,
+real-time deployment across platforms and devices, advancing the ac-
+cessibility of expressive avatars for everyday communication.
+6.2 Limitations and Future Work
+While this study offers valuable insights, several limitations should be
+addressed in future work. First, the facial expression data and user
+evaluations were limited to a single cultural group. Because cultural
+factors strongly influence both the production and interpretation of
+facial expressions [4, 35], this constrains the generalizability of our
+findings. Future studies should therefore incorporate data from diverse
+cultural groups to assess the cross-cultural validity of our methods and
+improve the robustness of avatar performance. Second, our user eval-
+uation involved one-way conversational listening tasks with identical
+stimuli across conditions. Although this design ensured control and
+consistency, it restricted our ability to examine how avatars facilitate
+interactive communication. Future research should explore more dy-
+namic, interactive scenarios involving communication to gain a deeper
+understanding of avatar facial expressions. In addition, we conducted
+the study on a large wall display simulatingProject Starline 4, using
+pre-recorded Unity scenes instead of real-time rendering. This con-
+trolled setup minimized technical issues such as latency and rendering
+delays, but does not fully reflect real-world XR conditions. Future
+studies should evaluate performance across different hardware configu-
+rations and address constraints such as real-time rendering, bandwidth
+limitations, and device variability. Such investigations will clarify how
+effectively photorealistic avatars can be deployed in practical AR/VR
+applications. Lastly, we plan to prepare an anonymized version of the
+dataset for public release, enabling broader adoption and facilitating
+reproducibility.
+7 CONCLUSION
+This study demonstrates that focusing on essential data inputs, specif-
+ically utterance and emotional expression data, can generate realistic
+avatars with significantly reduced data requirements. By targeting ex-
+pressions most relevant to conversational interaction, we streamlined
+the data acquisition process, improving efficiency without compromis-
+ing avatar quality. A key contribution of this work is the identification
+of core facial expressions for everyday communication, enabling a
+simplified reconstruction process while preserving high realism and
+naturalness. We compared three data collection approaches and evalu-
+ated their impact on computational performance and user perceptions,
+including realism, naturalness, and telepresence. Results showed that
+4Google Project Starline: https://starline.google/ (Accessed 2026-
+01-04)
+focused data collection improves performance while maintaining user
+satisfaction. By integrating quantitative metrics with qualitative feed-
+back, we offer a comprehensive understanding of avatar performance
+in real-world contexts and provide practical guidelines for efficient
+avatar creation in AR/VR environments. In conclusion, our streamlined
+approach to photorealistic avatar generation reduces data demands with-
+out sacrificing quality, making high-quality avatars more accessible for
+real-time communication across devices and platforms. This advances
+the feasibility of more immersive and engaging AR/VR communication
+experiences.
+ACKNOWLEDGMENTS
+This work was supported by the National Research Council of Science
+& Technology (NST) (No.CRC21015) and Institute of Information &
+communications Technology Planning & Evaluation (IITP) under the
+metaverse support program to nurture the best talents (IITP-2025-RS-
+2022-00156435), both funded by the Korea government(MSIT). We
+also acknowledge the support of the Natural Sciences and Engineering
+Research Council of Canada (NSERC) [RGPIN-2022-03294, ALLRP
+590555-23] and Alberta Innovates.
+REFERENCES
+[1] Z. Bai, F. Tan, Z. Huang, K. Sarkar, D. Tang, D. Qiu, A. Meka, R. Du,
+M. Dou, S. Orts-Escolano, et al. Learning personalized high quality
+volumetric head avatars from monocular rgb videos. InProceedings of the
+IEEE/CVF Conference on Computer Vision and Pattern Recognition, pp.
+16890–16900, 2023. 1
+[2] J. N. Bailenson, A. C. Beall, J. Loomis, J. Blascovich, and M. Turk.
+Transformed social interaction: Decoupling representation from behavior
+and form in collaborative virtual environments.Presence: Teleoperators
+and Virtual Environments, 13(4):428–441, 2004. 2
+[3] S. Baker, J. Waycott, R. Carrasco, R. M. Kelly, A. J. Jones, J. Lilley,
+B. Dow, F. Batchelor, T. Hoang, and F. Vetere. Avatar-mediated commu-
+nication in social vr: an in-depth exploration of older adult interaction in
+an emerging communication platform. InProceedings of the 2021 CHI
+conference on human factors in computing systems, pp. 1–13, 2021. 2
+[4] C. Blais, R. E. Jack, C. Scheepers, D. Fiset, and R. Caldara. Culture
+shapes how we look at faces.PloS one, 3(8):e3022, 2008. 8
+[5] V . Blanz and T. Vetter. A morphable model for the synthesis of 3d faces.
+InSeminal Graphics Papers: Pushing the Boundaries, Volume 2, pp.
+157–164. 2023. 2
+[6] E. Carrigan, E. Zell, C. Guiard, and R. McDonnell. Expression packing:
+As-few-as-possible training expressions for blendshape transfer. InCom-
+puter Graphics Forum, vol. 39, pp. 219–233. Wiley Online Library, 2020.
+2
+[7] C. Chen, M. O’Toole, G. Bharaj, and P. Garrido. Implicit neural head
+synthesis via controllable local deformation fields. InProceedings of the
+IEEE/CVF Conference on Computer Vision and Pattern Recognition, pp.
+416–426, 2023. 1
+[8] T. Combe, R. Fribourg, L. Detto, and J.-M. Normand. Exploring the
+influence of virtual avatar heads in mixed reality on social presence, per-
+formance and user experience in collaborative tasks.IEEE Transactions
+on Visualization and Computer Graphics, 2024. 2
+[9] P. Ekman. Pictures of facial affect.(No Title), 1976. 3
+[10] P. Ekman and W. V . Friesen. Facial action coding system.Environmental
+Psychology & Nonverbal Behavior, 1978. 3
+[11] P. Ekman and D. Keltner. Universal facial expressions of emotion.Cali-
+fornia mental health research digest, 8(4):151–158, 1970. 3
+[12] A. D. Fraser, I. Branson, R. C. Hollett, C. P. Speelman, and S. L. Rogers.
+Expressiveness of real-time motion captured avatars influences perceived
+animation realism and perceived quality of social interaction in virtual
+reality.Frontiers in Virtual Reality, p. 177, 2022. 4
+[13] W. V . Friesen, P. Ekman, et al. Emfacs-7: Emotional facial action cod-
+ing system.Unpublished manuscript, University of California at San
+Francisco, 2(36):1, 1983. 3
+[14] Y . Fu, Y . Li, C. Li, J. Saragih, P. Zhang, X. Dai, and Y . C. Lin. Auto-card:
+Efficient and robust codec avatar driving for real-time mobile telepresence.
+InProceedings of the IEEE/CVF Conference on Computer Vision and
+Pattern Recognition, pp. 21036–21045, 2023. 2
+[15] H. Fuchs, A. State, and J.-C. Bazin. Immersive 3D telepresence.Computer,
+47(7):46–52, 2014. 2
+
+=== PAGE 9 ===
+[16] G. Gafni, J. Thies, M. Zollhofer, and M. Nießner. Dynamic neural radiance
+fields for monocular 4d facial avatar reconstruction. InProceedings of the
+IEEE/CVF Conference on Computer Vision and Pattern Recognition, pp.
+8649–8658, 2021. 2, 7
+[17] P.-W. Grassal, M. Prinzler, T. Leistner, C. Rother, M. Nießner, and J. Thies.
+Neural head avatars from monocular rgb videos. InProceedings of the
+IEEE/CVF Conference on Computer Vision and Pattern Recognition, pp.
+18653–18664, 2022. 2
+[18] M. Habermann, W. Xu, M. Zollhofer, G. Pons-Moll, and C. Theobalt.
+Deepcap: Monocular human performance capture using weak supervision.
+InProceedings of the IEEE/CVF Conference on Computer Vision and
+Pattern Recognition, pp. 5052–5063, 2020. 8
+[19] E. T. Hall, R. L. Birdwhistell, B. Bock, P. Bohannan, A. R. Diebold Jr,
+M. Durbin, M. S. Edmonson, J. Fischer, D. Hymes, S. T. Kimball, et al.
+Proxemics [and comments and replies].Current anthropology, 9(2/3):83–
+108, 1968. 5
+[20] Z. S. Harris. Structural linguistics. 1963. 2
+[21] D. Higgins, D. Egan, R. Fribourg, B. Cowan, and R. McDonnell. Ascend-
+ing from the valley: Can state-of-the-art photorealism avoid the uncanny?
+InACM Symposium on Applied Perception 2021, pp. 1–5, 2021. 1
+[22] Q. Huynh-Thu and M. Ghanbari. Scope of validity of psnr in image/video
+quality assessment.Electronics letters, 44(13):800–801, 2008. 1, 2, 4
+[23] S. Kang, A. Nguyen, B. Yoon, K. Kim, and W. Woo. Gender differences in
+perceiving avatar face and interpersonal distance: Exploring realism and
+social presence in mixed reality. In2024 IEEE International Symposium
+on Mixed and Augmented Reality (ISMAR), pp. 101–110, 2024. doi: 10.
+1109/ISMAR62088.2024.00024 2
+[24] S. Kang, H. Song, B. Yoon, K. Kim, and W. Woo. The influence of
+emotion-based prioritized facial expressions on social presence in avatar-
+mediated remote communication. In2024 IEEE International Symposium
+on Mixed and Augmented Reality (ISMAR), pp. 1147–1156. IEEE, 2024. 4
+[25] S. Kang, B. Yoon, K. Kim, J. Gratch, and W. Woo. How collaboration
+context and personality traits shape the social norms of human-to-avatar
+identity representation.IEEE Transactions on Visualization and Computer
+Graphics, 2025. 1
+[26] B. Kerbl, G. Kopanas, T. Leimkühler, and G. Drettakis. 3d gaussian
+splatting for real-time radiance field rendering.ACM Trans. Graph.,
+42(4):139–1, 2023. 2
+[27] D. Lakens. Equivalence tests: A practical primer for t tests, correlations,
+and meta-analyses.Social psychological and personality science, 8(4):355–
+362, 2017. 6
+[28] D. Lakens, A. M. Scheel, and P. M. Isager. Equivalence testing for
+psychological research: A tutorial.Advances in methods and practices in
+psychological science, 1(2):259–269, 2018. 6
+[29] S. U. Lee, J. Kim, and J. Lee. Effects of reward schedule and avatar
+visibility on joint agency during vr collaboration.IEEE Transactions on
+Visualization and Computer Graphics, 2023. 2
+[30] L. Li, Y . Li, Y . Weng, Y . Zheng, and K. Zhou. Rgbavatar: Reduced
+gaussian blendshapes for online modeling of head avatars. InProceedings
+of the Computer Vision and Pattern Recognition Conference, pp. 10747–
+10757, 2025. 2
+[31] T. Li, T. Bolkart, M. J. Black, H. Li, and J. Romero. Learning a model of
+facial shape and expression from 4d scans.ACM Trans. Graph., 36(6):194–
+1, 2017. 2, 3
+[32] S. Lombardi, J. Saragih, T. Simon, and Y . Sheikh. Deep appearance models
+for face rendering.ACM Transactions on Graphics (ToG), 37(4):1–13,
+2018. 1
+[33] S. Lombardi, T. Simon, G. Schwartz, M. Zollhoefer, Y . Sheikh, and
+J. Saragih. Mixture of volumetric primitives for efficient neural rendering.
+ACM Transactions on Graphics (ToG), 40(4):1–13, 2021. 2
+[34] S. Ma, T. Simon, J. Saragih, D. Wang, Y . Li, F. De La Torre, and Y . Sheikh.
+Pixel codec avatars. InProceedings of the IEEE/CVF Conference on
+Computer Vision and Pattern Recognition, pp. 64–73, 2021. 2
+[35] T. Masuda, P. C. Ellsworth, B. Mesquita, J. Leu, S. Tanida, and E. Van de
+Veerdonk. Placing the face in context: cultural differences in the perception
+of facial emotion.Journal of personality and social psychology, 94(3):365,
+2008. 8
+[36] A. Mollahosseini, B. Hasani, and M. H. Mahoor. Affectnet: A database
+for facial expression, valence, and arousal computing in the wild.IEEE
+Transactions on Affective Computing, 10(1):18–31, 2017. 1
+[37] A. Moreau, J. Song, H. Dhamo, R. Shaw, Y . Zhou, and E. Pérez-Pellitero.
+Human gaussian splatting: Real-time rendering of animatable avatars. In
+Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern
+Recognition, pp. 788–798, 2024. 2
+[38] M. Mori, K. F. MacDorman, and N. Kageki. The uncanny valley [from
+the field].IEEE Robotics & automation magazine, 19(2):98–100, 2012. 1
+[39] K. Nowak. The effect of the agency and anthropomorphism on users’ sense
+of telepresence, copresence, and social presence in virtual environments,
+2003. 4
+[40] S. Orts-Escolano, C. Rhemann, S. Fanello, W. Chang, A. Kowdle, Y . Degt-
+yarev, D. Kim, P. L. Davidson, S. Khamis, M. Dou, et al. Holoportation:
+Virtual 3D Teleportation in Real-time. InProceedings of the 29th Annual
+Symposium on User Interface Software and Technology, pp. 741–754,
+2016. 1, 2
+[41] C. Pelachaud, N. I. Badler, and M. Steedman. Generating facial expres-
+sions for speech.Cognitive science, 20(1):1–46, 1996. 2
+[42] A. Schäfer, G. Reis, and D. Stricker. A survey on synchronous augmented,
+virtual, andmixed reality remote collaboration systems.ACM Computing
+Surveys, 55(6):1–27, 2022. 1
+[43] G. Serifi and M. C. Bühler. Hypergaussians: High-dimensional gaussian
+splatting for high-fidelity animatable face avatars.arXiv, 2507.02803,
+2025. 2
+[44] Z. Shao, Z. Wang, Z. Li, D. Wang, X. Lin, Y . Zhang, M. Fan, and Z. Wang.
+Splattingavatar: Realistic real-time human avatars with mesh-embedded
+gaussian splatting. InProceedings of the IEEE/CVF Conference on Com-
+puter Vision and Pattern Recognition, pp. 1606–1616, 2024. 2
+[45] M. R. Sheldon, M. J. Fillyaw, and W. D. Thompson. The use and interpre-
+tation of the friedman test in the analysis of ordinal-scale data in repeated
+measures designs.Physiotherapy Research International, 1(4):221–228,
+1996. 6
+[46] M. Slater, B. Spanlang, M. V . Sanchez-Vives, and O. Blanke. First person
+experience of body transfer in virtual reality.PloS one, 5(5):e10564, 2010.
+2
+[47] M. Stengel, K. Nagano, C. Liu, M. Chan, A. Trevithick, S. De Mello,
+J. Kim, and D. Luebke. Ai-mediated 3d video conferencing. InACM
+SIGGRAPH 2023 Emerging Technologies, pp. 1–2. 2023. 1
+[48] J. Steuer et al. Defining virtual reality: Dimensions determining telepres-
+ence.Journal of communication, 42(4):73–93, 1992. 2
+[49] Z. Wang, A. C. Bovik, H. R. Sheikh, and E. P. Simoncelli. Image quality
+assessment: from error visibility to structural similarity.IEEE transactions
+on image processing, 13(4):600–612, 2004. 1, 2, 4
+[50] M. A. Witherow, C. Butler, W. J. Shields, F. Ilgin, N. Diawara, J. Keener,
+J. W. Harrington, and K. M. Iftekharuddin. Customizable avatars with
+dynamic facial action coded expressions (cadyface) for improved user
+engagement.arXiv preprint arXiv:2403.07314, 2024. 2
+[51] J. Xiang, X. Gao, Y . Guo, and J. Zhang. Flashavatar: High-fidelity head
+avatar with efficient gaussian embedding. InProceedings of the IEEE/CVF
+Conference on Computer Vision and Pattern Recognition, pp. 1802–1812,
+2024. 2
+[52] Y . Xu, B. Chen, Z. Li, H. Zhang, L. Wang, Z. Zheng, and Y . Liu. Gaussian
+head avatar: Ultra high-fidelity head avatar via dynamic gaussians. In
+Proceedings of the IEEE/CVF conference on computer vision and pattern
+recognition, pp. 1931–1941, 2024. 2
+[53] R. Zhang, P. Isola, A. A. Efros, E. Shechtman, and O. Wang. The unreason-
+able effectiveness of deep features as a perceptual metric. InProceedings
+of the IEEE conference on computer vision and pattern recognition, pp.
+586–595, 2018. 1, 2, 4
+[54] Y . Zheng, V . F. Abrevaya, M. C. Bühler, X. Chen, M. J. Black, and
+O. Hilliges. Im avatar: Implicit morphable head avatars from videos. In
+Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern
+Recognition, pp. 13545–13555, 2022. 2
+[55] Y . Zheng, W. Yifan, G. Wetzstein, M. J. Black, and O. Hilliges. Pointavatar:
+Deformable point-based head avatars from videos. InProceedings of the
+IEEE/CVF conference on computer vision and pattern recognition, pp.
+21057–21067, 2023. 3, 4, 5, 7
+[56] Z. Zheng, X. Zhao, H. Zhang, B. Liu, and Y . Liu. Avatarrex: Real-time
+expressive full-body avatars.ACM Transactions on Graphics (TOG),
+42(4):1–19, 2023. 8

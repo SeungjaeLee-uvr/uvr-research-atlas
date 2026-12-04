@@ -1,0 +1,193 @@
+
+=== PAGE 1 ===
+A User Survey on: How to Deal with Conflicts Resulting from 
+Individual Input Devices in  
+   Context-Aware Environments? 
+Friederike Otto², Choonsung Shin¹, Woontack Woo¹ and Albrecht Schmidt² 
+ ¹GIST U-VR Lab. 
+Gwangju 500-712,  S.Korea 
+{cshin, wwoo}@gist.ac.kr  
+²Ludwigs- Maximilians- University 
+Dep. of Mediainformatics 
+Munich, Germany 
+{ottof, albrecht.schmidt}@informatik.uni-muenchen.de  
+Abstract.  In this paper we investigate how to deal with mult iple input devices 
+in context-aware environments. We look at how confl icts, resulting from 
+contradictory explicit user inputs can be handled a nd we introduce and assess 
+four different conflict resolution strategies in de tail. These strategies are then 
+evaluated with a questionnaire and a laboratory experiment.  
+1 Introduction 
+If there are multiple users in a smart environment,  each one using a personal device 
+to control and interact with it, conflict may occur . This happens when different users 
+want to explicitly interact with the same service o f a system at the same time. 
+Typical reasons for explicit interaction are: 
+/square4 The user should always have control over the system. [2] 
+/square4 The user must be able to administrate the system. 
+/square4 The user should be able to correct potential wrong decisions of the system. 
+ Considering multiple user inputs it is important t o remain consistency when 
+different people with different goals interact with  the same system. This shows that 
+besides various conflict resolution techniques for implicit user interaction it is 
+equally important to consider conflict resolution t echniques for explicit user 
+interaction. Although many researches are concentra ting on implicit user 
+interactions [1] when assessing conflict resolution. Up to now some researches [3][6] 
+have pointed out problems with multiple explicit us er interactions, but no resolution 
+techniques were presented. In our work we introduce  four different approaches for 
+how to solve or prevent potential conflicts from mu ltiple explicit input devices. The 
+goal will be to find explicit interaction technique s which react on the base of social 
+relationships in home environments.  
+
+=== PAGE 2 ===
+2 Explicit Interaction Conflict Resolution Techniques 
+To remain consistency in multi-user context-aware e nvironments it is important that 
+only one person at a time owns the input channel. T he upcoming techniques ensure 
+that only one person can interact with the system ( or service) or that at least all 
+conflicting persons agree about the input. The firs t three of the four approaches are 
+based on priority assignment; the last is a distrib uted one involving all users. 
+1) Hierarchical  priority assignment: 
+At all times there is one person in control of the system.  
+2) First Come First Serve (FCFS)  priority assignment:  
+The first person within a certain context area owns  the input channel. 
+3) Scheduled priority assignment:  
+There is a dedicated time for every person where she owns the input channel.  
+4) Technology augmented social mediation (TASM): 
+Every person involved in the conflict can actively take part in the resolution 
+mediated through a technical device. The system rea cts only on input, every 
+conflict participant agrees with.         
+The first three approaches are simple to implement and are very effective for 
+avoiding conflicts. Furthermore they reflect the or dinary behaviour of families at 
+home (e.g. the first one in the living room has the  remote control, similar to FCFS). 
+The TASM works as follows: If a conflict occurs, a recommdation list of all users 
+preferences is displayed on the user’s PDAs. The us ers can select their choice which 
+is displayed to the other persons, now they can dec ide whether to agree with this 
+choice or to select a different item. The system on ly reacts on input, all conflicting 
+persons agree with. The TASM is of most interest, w hen the conflicting persons can 
+not solve the problem via a face-to-face communicat ion (e.g. they are in different 
+locations). In this case TASM can mediate the inter ests of the conflicting persons 
+and no verbal discussion is needed. Furthermore it can help to bridge the social gap 
+between family members to find a convenient resolut ion for all conflicting persons, 
+by providing an equitable input device.          
+3   User Study and Laboratory Experiment 
+The goal of the user study was to find out which of  the introduced resolution 
+techniques the users may prefer and how smart homes  can adopt social habits of 
+family members. To get a first feedback in a short time we decided to carry out a 
+questionnaire, a laboratory experiment will follow when these first results are 
+evaluated. The questionnaire was carried out in S. Korea and Germany with 59 
+participants (30 Germans, 29 Koreans). It correspon ded to a context-aware TV 
+application. It was important to get information fr om various kinds of people, so the 
+age ranges from 20 to 66 (avarage age 29), differen t kinds of technical skills and a 
+wide range of occupations. First we wanted to find out how families are actually 
+resolving conflicts regarding the TV program that o ccur with conventional 
+
+=== PAGE 3 ===
+Korea 
+Germany  
+PDA mediated  
+Only notification  
+*
+***
+The person which has the control   Scheduled   FCFS  Hierarchical   FCFS  
+ Scheduled   PDA mediated   We discuss about it  
+Notice on PDA  I don't care  
+ PDA mediated  
+Korea 
+I don't care  
+Korea 
+Germany 
+Dicussion + Priority based resolution  PDA mediated  
+Korea 
+Germany  
+Hierarchical  
+Korea  
+Germany  Germany 
+Korea  
+Germany  
+* * * 
+* 
+technologies. Furthermore we were interested in how  they want such a conflict to be 
+resolved in future systems. For analysing the data we also were interested in the 
+dependencies of different variables, like nationality, age or gender.  
+In the questionnaire we detailly described the usag e of TASM considering a 
+context- aware TV application. Because of that we c ould, additionally to questions 
+about the participants TV watching habits at home, ask about new input devices like 
+the TASM. The results show a high need to discuss a bout the TV content and to 
+allocate the input channel by a priority based meth od; Fig. 1c, 1d. The opinions 
+about a specific priority based approach differ, but the survey clearly indicates that a 
+hierarchical approach is not wanted by potential us ers (Germany 3%, S. Korea 0%), 
+Fig. 1b.  
+ 
+ 
+ 
+ 
+  
+ 
+ 
+    (a)                       (b)   (c) 
+     Who owns the input channel?               How would you like it to be?              Who decides over the program?  
+                    
+ 
+ 
+ 
+    
+   
+ 
+ 
+   (d)               (e)                                 (f) 
+Conflict resolution in a Home scenario  Conflict re solution for proactive tasks                Age Correlation  
+Fig. 1. Results of the user study  (*PDA Mediation is an instance of the TASM. The PDA acts as a 
+mediator and is an equitable input device. ) 
+  Surprisingly the data shows not many distinctions  between the two nationalities, 
+but a few significantly differences were observed. For Koreans it is much more 
+important to take part in a conflict resolution eve n when they are not at home; 73% 
+want to participate in any kind. In contrast to Ger mans, were 58% answered that 
+they do not want to be involved. And 31% Koreans ev en want to solve the conflict 
+with TASM (Germans: 9%), see Fig. 1e. Comparing Fig . 1a and 1c reveals that a 
+hierarchical approach is more common in Germany (21 %), but the decision over the 
+TV content is based on discussion (88%). In contras t the input device allocation in 
+Korea is alternating (FCFS 46%, Scheduled 50%), but  the choice is often made by 
+the person who has the control (42%).  No inherent differences were discovered in 
+view of the correlation between the answers and the  age of the participants (>25, 
+<=25). We only mention one further interesting issu e; 51% of the younger people do 
+not want to take part in a conflict resolution when  they are not directly affected. In 
+contrast to the older people were only 30% do not w ant to be involved, Fig.1f. 
+
+=== PAGE 4 ===
+Assessing the correlation between the answers and t he gender, one interesting 
+tendency was observed. In three different questions the participants could choose the 
+TASM. Averagely 24% male but only 17% of the females chose this technique.  
+Additionally we did an experiment to take a closer look at the potential of the TASM. 
+As an instance we integrated the PDA mediation into  the ubi-UCAM 2.0 [5] and 
+invited 12 persons (Korean) to experience this tech nique as an example on the TV 
+application in the ubiHome [4]. They answered the q uestionnaire before and after 
+testing the PDA mediated conflict resolution. This was chosen to see, if the 
+experience of this new technology changes the opini on of the users. In this case we 
+were interested in their opinion about a shared, te chnical assisted content decision 
+technique. The answers for the PDA mediation triple d after the users were able to 
+experience it (before: 8%, after: 24%), Fig. 2. Thi s strong shift may result from the 
+problem that it is hard to form an opinion about an  input technique without 
+experiencing it. Based on these results we will res earch the potential of TASM in 
+context- aware environments. 
+Fig. 2.  How would you like to solve a conflict about the TV content?  
+4   Conclusion 
+In this paper we introduced four easy to implement approaches for conflict 
+resolution. Our research shows that it is important  to consider explicit user conflicts 
+as well. When dealing with multiple input devices a nd multiple users it is crucial to 
+provide means to handle such conflicts. To ensure c onsistency between several 
+explicit input devices, the user’s habits should be  observed to build convenient input 
+possibilities and to support the decision making pr ocess.  
+References  
+1. A. Schmidt. Implicit Human Computer Interaction Through Context. Personal and Ubiquitous Computing 4 
+(2/3): (2000) 
+2. Ringbauer, Heidemann, Biesterfeldt. When a House  Controls its Master – Universal Design for Smart 
+Living Environments. Proceedings of HCI03, S. 1228 – 1232: (2003) 
+3. Dey, Ljungstrand, Schmidt; Distributed and Disap pearing User Interfaces in Ubiquitous Computing. 
+Conference on Human Factors in Computing Systems: (2001) 
+4. S. Jang, C. Shin, Y. Oh, W. Woo; Introduction of  “UbiHome” Testbed. Workshop on Ubiquitous 
+Computing and Networking Systems: (2005) 
+5. Y. Oh, C. Shin, S. Jang, W. Woo; ubi-UCAM 2.0: A  Unified Context-aware Application Model for 
+Ubiquitous Computing Environments. Proceedings of  UbiCNS: (2005) 
+6. A. Dey, J. Mankoff, G. Abowd, S. Carter; Distrib uted mediation of ambiguous context in aware 
+environments. Proceedings of  UIST 2002. 
+Discussion + Priority based  
+conflict resolution  
+PDA mediated  
+After  Before  

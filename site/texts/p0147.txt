@@ -1,0 +1,480 @@
+
+=== PAGE 1 ===
+A-UDT: Augmented Urban Digital Twin
+for Visualization of Virtual and Real IoT
+Data
+Seungyoub Ssin, Hochul Cho, and Woontack Woo
+Abstract This paper introduces a method for developing Augmented Urban Digital
+Twin (A-UDT) for virtual and real Internet-of-Things (IoT) visualization and its
+beneﬁts. It presents a method for generating virtual data using the Virtual IoT (VI)
+based on real IoT data, which can be used with cloud services. An urban digital twin
+is developed to ﬁnd and simulate various problems arising in the city by extracting
+and visualizing data of the city. Designing urban digital twin has some challenging
+issues such as the difﬁculty of processing environmental information in real-time
+due to the absence of IoT support. This absence of IoT support can make problems
+like developing urban digital twin without knowing the types and scope of visual-
+ization. To overcome this limitation, we propose the augmented city miniature that
+uses generation system, process, storage, and network system of the component that
+generates VI with the same data structure as real IoT to generate and send data, and it
+simulates information on a 3D geographic map by sending the generated virtual data
+to the visualization part using Augmented Reality (AR). Urban digital twin based
+on the virtual data can make various simulations of city visualization that can be
+performed to discover required IoT and reduce development costs. A-UDT system
+can be applied to monitor and simulate diverse environmental information such as
+air quality, energy efﬁciency, object movements, and temperature distribution.
+Keywords Digital twin · Smart city · IoT · Augmented reality · Visualization ·
+Simulation · 360 images
+S. Ssin · H. Cho · W. Woo (B)
+KAIST KI-ITC ARRC, Daejeon, Republic of Korea
+e-mail: wwoo@kaist.ac.kr
+S. Ssin
+e-mail: youb1649@kaist.ac.kr
+H. Cho
+e-mail: chc2212@kaist.ac.kr
+W. Woo
+KAIST UVR Lab, Daejeon, Republic of Korea
+© The Author(s), under exclusive license to Springer Nature Switzerland AG 2021
+M. C. tom Dieck et al. (eds.), Augmented Reality and Virtual Reality , Progress in IS,
+https://doi.org/10.1007/978-3-030-68086-2_17
+221
+
+=== PAGE 2 ===
+222 S. Ssin et al.
+1 Introduction and Literature Review
+Until now, Augmented Reality (AR) technologies have mainly been developed by
+the entertainment industry and researchers for pure research and short-term services
+(Nguyen & Meixner, 2020). In the Fourth Industrial Revolution era, attempts have
+been made to use AR technologies as solutions to solve problems in diverse areas of
+society and for the development of various industries (Nunes et al., 2017; Pereira &
+Romero, 2017). In the future, AR technologies will be applied in various industries
+in a city and used as a tool that manages and monitors diverse urban spaces (Kim
+et al., 2017; White et al., 2019). The AR technologies for managing and monitoring
+urban space can be harmonized with digital twin which is a virtual representation of
+the real world containing all the information and knowledge of it, in order to collect
+city data in real-time (Schroeder et al., 2016).
+However, an initial Internet-of-Things (IoT) support is absent in the digital twin
+development of a city that uses city data; thus, environmental information to be
+visualized is hard to be determined. It is one of the challenging issues to develop
+urban services using AR techniques (Ham & Kim, 2020). This rise in ambiguity
+leads to the time delay of AR simulation system developments, composed of data
+platforms and digital twins based on IoT (Kaur et al., 2020). Virtual IoT (VI) can be
+an alternative by supplementing the problems arising from the absence of real IoT.
+With VI, a problem may occur in the development of digital twins dependent on the
+information of IoT because the deﬁnitions and development methods of initial VI
+are not clear (Perera et al., 2014).
+This paper proposes the A-UDT system that uses a virtual-city miniature using VI
+as a method of overcoming the ambiguity and time delay in the development of AR
+digital twins of a city constructed using 3D maps. A virtual-city miniature consists of
+three layers in the early development: IoT system, cloud system, digital twin using
+AR technologies. These layers are constructed using VI in the early development
+stage when there is no real IoT and use the virtual simulation data of VI to facilitate
+the development with a data structure similar to real IoT without a development
+time delay. Furthermore, with respect to digital twin developed for the simulation of
+environmental information using VI, the VI domain is replaced by real IoT after the
+real IoT is supported. Hence, real data are applied to the digital twin without time
+delay in development.
+As well as visualization of a macro-perspective with city miniatures, we adopt 360
+images visualization techniques as a micro-perspective. 360 image-based visualiza-
+tion shows person-view, which shows more detail on urban structures with realistic
+expression (Rhee et al.,2017). Further, the system structure of a virtual-city miniature
+is examined in detail.
+Figure 1 shows the concept of the A-UDT system with an example of use cases
+at home. A person in the living room uses the A-UDT system with a Head-Mounted
+Display (HMD) to check the trajectory of movement and useful information by
+watching the city miniature augmented on the table. The person monitors activities
+
+=== PAGE 3 ===
+A-UDT: Augmented Urban Digital Twin for Visualization … 223
+Fig. 1 The concept of the A-UDT application
+of the past day with an augmented graph generated from IoT like a smartphone as a
+GPS device.
+2 Smart City Services Based on A-UDT
+The ﬁnal goal of A-UDT is to improve parts of smart city services which are manage-
+ment, play, work, and life. In this paper, we depict urban digital twin can provide
+useful information for daily life, effective collaboration in the workplace, entertain-
+ment in urban space, and the management of problems that are difﬁcult to recognize.
+Figure 2. shows the concept of smart city services based on A-UDT through hier-
+archical layers. In A-UDT, the digital twin is constructed by the real world and it
+consists of virtual city miniature, Virtual IoT data, real IoT data, data platform, AR
+visualization.
+For a virtual-city miniature, commercial cloud services, such as Microsoft Azure,
+AWS, and Google Cloud, have separate integrated processing parts for IoT, such as
+MS Azure’s IoT Hub and IoT Edge Devices (“IoT Edge: Microsoft Azure”, 2020;
+“IoT Hub: Microsoft Azure”, 2020). This paper provides a description based on MS
+Azure. An IoT Hub in cloud services controls the bidirectional communication for
+transmitting data to the data platform and manages IoTs connected on a large scale.
+
+=== PAGE 4 ===
+224 S. Ssin et al.
+Fig. 2 The concept of smart city services based on A-UDT
+Meanwhile, the IoT Edge Devices part performs the functions of authenticating and
+controlling all types of IoT devices connected to the cloud service.
+VI is also explained using MS Azure’s device simulation as an example (“Device
+simulation solution—Azure,” 2020). The VI part is mainly divided as follows: a
+user-script part, in which a user has deﬁned an IoT’s ID, location, signal generating
+cycle, intensity, direction, type, etc.; a data-generator part, which generates data
+according to the user deﬁnition; a processing and storage system part, which is used
+for temporary storage and processing of the initial data generated; a network system
+part, which is used for the transmission of data (Datta & Bonnet, 2017; Datta et al.,
+2016).
+RI part uses real IoT devices and is a part that will ﬁnally be replaced or added
+after using the VI. It is divided into a geo-information part, which becomes the basis
+of location-based services, such as GPS, a human sensor part that corresponds to the
+location information and media information produced by people, and data produced
+from RI.
+The data platform part corresponds to a stage of pure data beyond the stage of IoT.
+The data platform part is divided into aggregation, analysis, simulation, visualization,
+management, and storage components. The digital twin part consists of monitoring,
+planning, simulation, visualization, veriﬁcation, and operation components.
+
+=== PAGE 5 ===
+A-UDT: Augmented Urban Digital Twin for Visualization … 225
+The augmented city miniature part performs the task of constructing the miniature
+expressed with AR and overlapping the AR information. To express the monitoring
+and simulation information created in the digital twin as AR decorations, it should be
+possible to construct a world using a 3D map service. A map can be either 2D or 3D;
+however, buildings and structures constituting a city are expressed as 3D objects on
+the map. Furthermore, the data created by the VI and ﬁnally reaching the digital twin
+are simulated, and through the interaction part, new values are sometimes applied
+again. The data produced by the RI and received at the digital twin are provided by
+a variety of AR information and media services.
+Through this system as explained above, diverse types of smart city services can
+be designed for citizens. First of all, an urban city management system can be built
+on the A-UDT system that visualizes the current city environment through real IoT
+updated in real-time and also simulates data from virtual IoT that helps decisions to
+change the city environment. Secondly, the A-UDT system supports development
+environments that can make new entertainment AR applications based on the city
+environment, making citizens enjoy their space anywhere with a smartphone. It can
+also enhance work efﬁciency by using remote collaboration, which can be designed
+from the AR system with the digital twin. Lastly, citizens’ daily lives can be changed
+by using personalized information, including geolocation data on the urban digital
+twin.
+3 Architecture and Design of System
+This section shows the three layers of the system which are IoT system, Cloud
+system, and Digital Twin Layers required for A-UDT to operate as a control center
+for monitoring urban spaces. Figure 3 shows the relations and connections between
+the layers to develop A-UDT. We describe the details of ﬁve subsystems that make
+up the A-UDT system in Fig. 3.
+3.1 Real IoT Area
+Figure 4 shows a real world part in the system architecture of the A-UDT that collects
+IoT data from companies and institutions in various urban spaces. The co-relations
+of components in Fig. 4 contain a data storage to store geo-location data, Human/IoT
+sensing data, and authoring data through web services (Ben-Daya et al.,2019). Then,
+the last data is converted to JSON format and transmitted to the data platform.
+
+=== PAGE 6 ===
+226 S. Ssin et al.
+Fig. 3 The system architecture of the A-UDT
+Fig. 4 The components of
+Real IoT system
+3.2 Virtual IoT Area
+It belongs to the part of (b) Virtual World of the system architecture of the A-UDT
+and it generates IoT data through the server’s self-routine. From the relationship
+of components in Fig. 5, it combines geo-information data, recorded environmental
+data, and authoring data through a Game Engine on a 3D geo-graphical map (Datta
+
+=== PAGE 7 ===
+A-UDT: Augmented Urban Digital Twin for Visualization … 227
+Fig. 5 The components of
+Virtual IoT system
+et al., 2016). Then, the ﬁnal data is converted to JSON format and transmitted to the
+data platform.
+3.3 Data Platform Area
+In the data platform area, the system receives heterogeneous structured data obtained
+from real and virtual IoT as (c) in the Fig. 3. The data platform area of A-UDT plays
+a role in integrating data generated in Virtual and Real IoT. Then, it serves to send
+data on the digital twin system using TCP/IP network.
+3.4 AR Visualization Area
+T h eD TS e r v e ri nF i g .3 connects the tabletop system with interaction and AR
+visualization system to browse the urban space with AR HMD like HoloLens 2. Also,
+it plays a role of relaying network packets generated for control from the tabletop
+of the Interaction area. Then, the 3D AR map in the city miniature synchronizes the
+position with the screen on the tabletop system and shows the objects on the AR map
+such as buildings, vehicles, notices/events boards, and graphs. Furthermore, we use
+360 image-based visualization to show a micro-perspective view with a person-view
+in the urban city miniature (Fig. 6).
+
+=== PAGE 8 ===
+228 S. Ssin et al.
+Fig. 6 The components of
+AR visualization system
+3.5 Interaction Area
+Figure 7 shows the components of the interaction system in (e) of Fig.3 which is used
+by the administrators of the control center to slide or zoom the map of the speciﬁc
+location of the city miniature in the A-UDT, and select and track one object. The
+both AR HMD and Tabletop system support the same functions like drag-and-drop
+and selection. The 2D menu of the tabletop is used for selecting speciﬁc objects that
+the view of AR HMD keeps on tracking, which is especially helpful to show certain
+objects out of the AR HMD’s view.
+Fig. 7 The components of
+interaction system
+
+
+=== PAGE 9 ===
+A-UDT: Augmented Urban Digital Twin for Visualization … 229
+4 Implementation
+We implemented the A-UDT system with multiple system areas (Fig. 8). The real
+world information consists of time based geo-location data for vehicle movement
+data and building energy consumption data. The virtual world generates virtual IoT
+data as vehicle movement simulation data by using a Game Engine. The cloud system
+receives the real and virtual IoT data and transmits it to the UDT server after post-
+processing the two types of data. The tabletop system is used for operating the 2D
+map which is synchronized with AR UDT through UDP networks. AR UDT provides
+a visualization function that shows real and virtual IoT data on 3D city miniatures
+and directly manipulates the objects through air gestures of AR HMD. In this section,
+we describe the details of the implementation with two types of applications that are
+representative of micro and macro perspective views in urban spaces.
+4.1 The Macro-perspective of the Urban Spaces
+The AR city miniature part of A-UDT was developed to observe the urban space from
+a giant perspective (Lee et al., 2016; Piumsomboon et al., 2018a, 2018b, 2018c)a t
+a look and view multiple heterogeneous IoT data (Zhang et al., 2018). We adopted
+this respect and represented AR city miniature as a macro-perspective view with
+3D models. The IoT information is visualized on AR city miniature, such as vehicle
+movement and building energy consumption, and graphs of IoT analysis information
+are also visualized over AR city miniature.
+Fig. 8 The overview of the A-UDT implementation
+
+=== PAGE 10 ===
+230 S. Ssin et al.
+4.1.1 V ehicle Movements
+There is a service in the recent urban spaces that informs the arrival time of public
+transport buses at the near station. However, the current service does not support
+informing the number of passengers on the bus in real-time. If it is able to inform
+the count of passengers with IoT devices, the other public transportation can induce
+people in advance when the bus is occupied.
+However, the data generated by the real IoT server is transmitted at one-minute
+intervals and the type of data is two-dimensional coordinates composed of Longitude
+and Latitude like Table 1. The real IoT data is expressed as points without directions
+because showing the direction of vehicles is difﬁcult due to one-minute intervals that
+are too long term for our real-time system, especially at intersections in which the
+direction is rapidly changed. The number of passengers is generated virtually on the
+Data platform.
+Virtual IoT Server reproduces simulation data of the tram that can be serviced in
+the future. Altitude data was created with Longitude and Latitude data to express
+the movement over objects which are not represented on a 2D map such as a bridge.
+Moreover, the vehicle’s position is updated once a second to generate the vehicle
+direction as a vector by linking the previous position with the current location in the
+Virtual IoT area like Table 1.
+Table 1 Real and virtual IoT data structure of vehicle movements
+IoT Parameter Type Images
+Virtual IoT Altitude Double
+Current passenger Int
+Max passenger Int
+Update interval Int
+Action state Int
+Real IoT ID Int
+Number String
+V ehicle type Int
+Latitude Double
+Longitude Double
+Date String
+Time String
+Engine state Bool
+
+=== PAGE 11 ===
+A-UDT: Augmented Urban Digital Twin for Visualization … 231
+Fig. 9 The expression of building energy consumption
+4.1.2 Building Energy Consumption
+A-UDT was created as an AR visualization system that can be used for remote
+control centers that need to monitor city data (Lock et al., 2019). There are several
+scenarios in which a city manages trace and manages data in the city control center.
+For instance, we can apply to security data such as closed-circuit television (CCTV),
+energy consumption data in urban buildings, and ﬁne dust concentrations in crowded
+areas (Zhang et al., 2018).
+We have been provided real IoT data which is electricity usage of buildings
+recorded per hour on a daily basis from the managers of actual city buildings. The
+electricity usage data was provided as readable ﬁles such as csv type ﬁles. These ﬁles
+are integrated with the Virtual IoT server in real-time. Figure 9 shows the building
+energy consumption visualization system we implemented in the A-UDT.
+Figure 9a shows the energy consumption in a graph when a speciﬁc building is
+selected. Figure 9b shows a selected building and reports the power usage status
+by changing color. Figure 9c shows all buildings where real and virtual IoT data is
+provided, changing color from white as a minimum value to red as a maximum value.
+4.2 The Micro-perspective of the Urban Spaces with 360
+Visualization
+We used 360 image based visualization to express a micro-perspective view of the
+urban spaces. 360 image supports surrounding views that can make perspective views
+at all angles with only one 360 camera. The scene development process with 360
+images is cost-effective compared to modeling high-quality 3D objects and it also
+
+=== PAGE 12 ===
+232 S. Ssin et al.
+Fig. 10 360 visualization with AR city miniature in Hololens 2
+gives realism with real images. So, we implemented 360 image-based visualization
+to show street-level outdoor visualization and indoor visualization into the A-UDT
+system as the micro-perspective.
+Figure 10a shows a User Interface (UI) system using a sphere in the A-UDT
+system. We added 360 spheres mapped by 360 images and it is positioned to exactly
+match the geo-location of the connected scene. When a sphere that has a blue
+outline is clicked by air gestures of AR HMD, the scene jumps to the connected
+360 visualization scene.
+In the 360 visualization scene, the street-level 360 scene is visualized with a city
+miniature that shows the position of the 360 scene with the red arrow (Fig. 10b). We
+used a game engine for this 360 visualization, 360 images are mapped to spheres, and
+the virtual camera in the game engine is located in the sphere to render the camera’s
+ﬁeld-of-view images. Then, this rendered virtual camera’s ﬁeld-of-view image is
+visualized on Hololens 2. Furthermore, we implemented a novel-view synthesis
+method (Cho et al., 2019) to give freedom of movement that is able to be off the
+camera captured path by synthesizing novel view image. So, a person who wears
+Hololens 2 can walk around as well as have a free-viewpoint.
+
+=== PAGE 13 ===
+A-UDT: Augmented Urban Digital Twin for Visualization … 233
+Figure 10c shows the multiple gray spheres that have estimated position and
+rotation information of 360 images captured and point clouds made by integrating
+pixels of multiple 360 images. The camera estimation and point cloud generation is
+processed by Structure from Motion (SfM) algorithm (Koenderink & V an Doorn,
+1991) that is based on feature matching of images. Even though we do not directly
+visualize the point clouds to a user, we use it to give the freedom of movement by
+synthesizing novel view images with estimated camera poses.
+4.3 Interactions Using Tabletop System
+A-UDT is a tool designed for city managers to easily access city information and
+monitor necessary information in the control center. Therefore, we needed to develop
+the UI to be easily accessible to non-technical experts. It is necessary to give a
+comfortable, less tired touchable feeling to those who are not entirely adopted in-air
+gestures (Ssin et al., 2017, 2019). The interaction system with the tabletop in the A-
+UDT is designed to control the AR city miniature using the touch and drag-and-drop
+functions of the tabletop’s digital screen.
+If the tabletop system connects to the UDT server in Fig. 8, the UDT server
+transmits the sophisticated data received from the Data Platform to the tabletop
+system. The tabletop system represents the 2D information on the screen as the
+information combines the object lists with the position and state data of vehicles
+and buildings. The selected item in the 2D menu on the screen is transmitted to the
+AR city miniature through the UDT server. The AR city miniature presents the city
+information as a 3D visualization in the HoloLens 2 (Lee et al., 2016).
+Figure 11a shows a user is using the touch function of the tabletop system. The
+geographic map under the 2D menu can be drag-and-drop for sliding the map, and
+the 2D map position is synchronized the location and zoom in/out level with them of
+the AR city miniature. Figure 11b presents that a user is selecting a building directly
+using the ray-casting function in HoloLens 2.
+Fig. 11 The interaction with Tabletop system
+
+=== PAGE 14 ===
+234 S. Ssin et al.
+5 Discussion and Conclusion
+The goal of A-UDT is to develop an urban digital twin of a city for monitoring and
+simulating the city data. VI is used as substitutes of real IoT in the early stage of
+development and plays a role in pre-design of smart city services. The advantage of
+A-UDT can be listed as follows:
+ Increasing IoT application and development speed: Determining which IoT infor-
+mation should be visualized in the initial development stage of the digital twin of
+a city is a critical factor. Moreover, the use of VI can improve the development
+speed because results can be produced immediately.
+ Easy testing for heterogeneous IoTs: As VI can be used to produce various IoT in
+software, IoT can be tested widely when developing a data platform. Furthermore,
+if the same data structure as real IoT, then the VI can be easily replaced when the
+real IoT is ready.
+ Visualizing simulation of the city environment: If a urban digital twin of a city
+is fabricated using VI, it is possible to simulate IoT data that has not actually
+occurred in real IoT.
+ Monitoring to help understand urban circumstances: The ﬁnal goal of a virtual-
+city miniature is the production of an urban digital twin of a city that facilitates the
+investigation and understanding of the urban circumstances. The environment of
+the entire city can be browsed by viewing the city at a glance in 3D city miniature.
+ The cost-effective development process of an urban digital twin: Constructing
+real IoT in a city is installing hardware with high costs, which does not guarantee
+the effectiveness of IoT compared to the cost. VI can reduce such a waste of
+developmental costs and time.
+ Realistic visualization of a micro-perspective with 360 visualization technique:
+Monitoring street-level and indoor view with realistic 360 visualizations as a
+micro-perspective. The streaming 360 videos can support real-time monitoring
+systems of each urban space that the manager would like to look into in detail.
+ Real-time pedestrian and vehicle reconstruction from 360 visualization: 360 visu-
+alization can be applied for reconstructing pedestrians and vehicles in the streets by
+using 3D pose estimation algorithm as a real IoT, which can make moving objects
+in the urban digital twin. This information can be used as diverse types of appli-
+cations such as trafﬁc analysis, parking space information, passenger information
+of transportation.
+When VI is used in a virtual-city miniature, a system load test can be conducted as
+a performance test. Unless real IoT sensors are constructed and operated, it is usually
+difﬁcult to simulate how much IoT data are produced (Balakrishna et al., 2020). In
+this case, VI can support the load test of a server quantitatively.
+Real smart services support the visualization of IoT data on the AR 3D map, but
+the ﬁnal goal is to discover the usefulness of services to be provided to the citizens
+of a city through their visualization. For example, the air quality of a city can be
+visualized for a manager by using the information received from IoT, and a service
+
+=== PAGE 15 ===
+A-UDT: Augmented Urban Digital Twin for Visualization … 235
+can be provided for the citizens to ﬁnd optimal moving paths by avoiding places of
+bad air quality on AR devices. Hence, various tests can be performed using A-UDT
+based on VI to discover smart services using IoT for citizens.
+Acknowledgements The work was supported by the KAIST GCORE (Global Center for Open
+Research with Enterprise) grant funded by the Ministry of Science and ICT (Project No. 11200019).
+As an external collaboration, it was funded by the AST Holdings Co., Ltd.
+References
+Balakrishna, S., Solanki, V . K., Gunjan, V . K., & Thirumaran, M. (2020). Performance analysis of
+linked stream big data processing mechanisms for unifying IoT smart data, Singapore.
+Ben-Daya, M., Hassini, E, & Bahroun, Z. (2019). Internet of Things and supply chain management:
+A literature review.International Journal of Production Research, 57(15–16), 4719–4742.https://
+doi.org/10.1080/00207543.2017.1402140
+Cho, H., Kim, J., & Woo, W. (2019, March). Novel view synthesis with multiple 360 images for
+large-scale 6-DOF virtual reality system. In 2019 IEEE Conference on Virtual Reality and 3D
+User Interfaces (VR) (pp. 880–881). IEEE.
+Datta, S. K., & Bonnet, C. (2017, 21–23 June 2017). Extending Datatweet IoT architecture for
+virtual IoT devices. In Paper presented at the 2017 IEEE International Conference on Internet
+of Things (iThings) and IEEE Green Computing and Communications (GreenCom) and IEEE
+Cyber , Physical and Social Computing (CPSCom) and IEEE Smart Data (SmartData ).
+Datta, S. K., Bonnet, C., Da Costa, R. P . F., & Härri, J. (2016, May). Datatweet: An architecture
+enabling data-centric IoT services. In: 2016 IEEE Region 10 Symposium (TENSYMP) (pp. 343–
+348). IEEE.
+Device simulation solution—Azure. (2020). Try and run a device simulation solution—Azure.
+Microsoft Docs.
+Ham, Y ., & Kim, J. (2020). Participatory sensing and digital twin city: Updating virtual city models
+for enhanced risk-informed decision-making. Journal of Management in Engineering, 36 (3),
+04020005. https://doi.org/10.1061/(ASCE)ME.1943-5479.0000748.
+IoT Edge: Microsoft Azure. (2020). IoT Edge: Microsoft Azure. Retrieved from https://azure.mic
+rosoft.com/en-us/services/iot-edge/
+IoT Hub: Microsoft Azure. (2020). IoT Hub: Microsoft Azure. Retrieved from https://azure.micros
+oft.com/en-us/services/iot-hub/
+Kaur, M. J., Mishra, V . P ., & Maheshwari, P . (2020). The Convergence of digital twin, IoT, and
+machine learning: transforming data into action. In M. Farsi, A. Daneshkhah, A. Hosseinian-Far,
+& H. Jahankhani (Eds.), Digital twin technologies and smart cities (pp. 3-17). Cham: Springer
+Kim, T.-H., Ramos, C., & Mohammed, S. (2017). Smart city and IoT.Future Generation Computer
+Systems, 76, 159–162. https://doi.org/10.1016/j.future.2017.03.034.
+Koenderink, J. J., & V an Doorn, A. J. (1991). Afﬁne Structure from Motion.JOSA A, 8(2), 377–385.
+Lee, H., Noh, S. T., & Woo, W. (2016). Tunnelslice: Freehand subspace acquisition using an egocen-
+tric tunnel for wearable augmented reality. IEEE Transactions on Human-Machine Systems,
+47(1), 128–139.
+Lock, O., Bednarz, T., & Pettit, C. (2019, November). HoloCity–exploring the use of augmented
+reality cityscapes for collaborative understanding of high-volume urban sensor data. In The 17th
+International Conference on Virtual-Reality Continuum and its Applications in Industry(pp. 1–2).
+Nguyen, D., & Meixner, G. (2020). Comparison user engagement of gamiﬁed and non-gamiﬁed
+augmented reality assembly training, Cham.
+
+=== PAGE 16 ===
+236 S. Ssin et al.
+Nunes, M. L., Pereira, A. C., & Alves, A. C. (2017). Smart products development approaches for
+Industry 4.0. Procedia Manufacturing, 13, 1215–1222. https://doi.org/10.1016/j.promfg.2017.
+09.035.
+Pereira, A. C., & Romero, F. (2017). A review of the meanings and the implications of the Industry
+4.0 concept. Procedia Manufacturing, 13, 1206–1214. https://doi.org/10.1016/j.promfg.2017.
+09.032.
+Perera, C., Zaslavsky, A., Christen, P ., & Georgakopoulos, D. (2014). Sensing as a service model
+for smart cities supported by Internet of Things. Transactions on Emerging Telecommunications
+Technologies, 25(1), 81–93. https://doi.org/10.1002/ett.2704.
+Piumsomboon, T., Lee, G. A., Ens, B., Thomas, B. H., & Billinghurst, M. (2018a). Superman versus
+giant: A study on spatial perception for a multi-scale mixed reality ﬂying telepresence interface.
+IEEE Transactions on Visualization and Computer Graphics, 24 (11), 2974–2982.
+Piumsomboon, T., Lee, G. A., Hart, J. D., Ens, B., Lindeman, R. W., Thomas, B. H., & Billinghurst,
+M. (2018b, April). Mini-me: An adaptive avatar for mixed reality remote collaboration. In
+Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems (pp. 1–13).
+Piumsomboon, T., Lee, G. A., & Billinghurst, M. (2018c, April). Snow Dome: A multi-scale inter-
+action in mixed reality remote collaboration. In Extended Abstracts of the 2018 CHI Conference
+on Human Factors in Computing Systems (pp. 1–4).
+Rhee, T., Petikam, L., Allen, B., & Chalmers, A. (2017). Mr360: Mixed reality rendering for 360
+panoramic videos. IEEE Transactions on Visualization and Computer Graphics, 23 (4), 1379–
+1388.
+Schroeder, G., Steinmetz, C., Pereira, C. E., Muller, I., Garcia, N., Espindola, D., & Rodrigues, R.
+(2016, July). Visualising the digital twin using web services and augmented reality. In2016 IEEE
+14th International Conference on Industrial Informatics (INDIN) (pp. 522–527). IEEE.
+Ssin, S. Y ., Zucco, J. E., Walsh, J. A., Smith, R. T., & Thomas, B. H. (2017, November). SONA:
+improving situational awareness of geotagged information using tangible interfaces. In 2017
+International Symposium on Big Data Visual Analytics (BDVA) (pp. 1–8). IEEE.
+Ssin, S. Y ., Walsh, J. A., Smith, R. T., Cunninqham, A., & Thomas, B. H. (2019, March). Geogate:
+Correlating geo-temporal datasets using an augmented reality space-time cube and tangible inter-
+actions. In 2019 IEEE Conference on Virtual Reality and 3D User Interfaces (VR)(pp. 210–219).
+IEEE.
+White, G., Cabrera, C., Palade, A., & Clarke, S. (2019). Augmented Reality in IoT, Cham.
+Zhang, L., Chen, S., Dong, H., & El Saddik, A. (2018). Visualizing Toronto city data with Hololens:
+Using augmented reality for a city model. IEEE Consumer Electronics Magazine, 7 (3), 73–80.

@@ -1,0 +1,604 @@
+
+=== PAGE 1 ===
+TARBoard: Tangible Augmented Reality System for 
+Table-top Game Environment∗ 
+Wonwoo Lee, Woontack Woo 
+GIST U-VR Lab. 
+1 Oryong-dong, Buk-gu 
+Gwangju 500-712, S. Korea 
++82-62-970-3157 
+{wlee, wwoo}@gist.ac.kr 
+ 
+Jongweon Lee 
+Department of Digital Contents, Sejong University 
+98 Gunja-dong, Gwangjin-gu 
+Seoul, 143-747, S.Korea 
++82-2-3408-3798 
+jwlee@sejong.ac.kr 
+ 
+ 
+ABSTRACT 
+In this paper, we propose TARBoard which is a tangible 
+augmented reality system designed for table-top game 
+environment. The objective of TA RBoard system is to let users 
+fashion the board or card game in a more interactive and intuitive 
+way. To achieve this goal, TARBoard adopt two features, 
+augmented reality and tangible user  interface. Augmented reality 
+makes the game more realistic and interactive and tangible user 
+interface enables users to interact with virtual objects in the game 
+intuitively. TARBoard consists of  a glass table, two cameras and 
+a mirror. Markers are attached to the bottom of objects or cards 
+used in a game. A camera is for tracking markers and the other 
+camera is for augmenting virtua l objects. The proposed system 
+separates the tracking camera from the augmenting camera. The 
+tracking camera tracks the image of markers reflected in the 
+mirror below the glass table. The augmenting camera provides 
+images where the virtual objects are augmented. As a result, 
+TARBoard avoids occlusion problem in table-top augmented 
+reality environment. In addition, TARBoard allows various types 
+of objects to be used as tangible user interface, instead of cubes or 
+flat panels which are frequently used in tangible augmented 
+reality.  
+Categories and Subject Descriptors 
+K.8.0 [Computing Milieux]: Personal Computing - General 
+General Terms 
+Design 
+Keywords 
+Augmented reality, Tangible user interface, Table-top game 
+environment. 
+1. INTRODUCTION 
+When augmented reality is combined with computer or video 
+games, virtual world is brought  out of a computer screen. 
+Augmented reality can provide immersive feeling to users by 
+augmenting virtual objects in real space. With increasing interest 
+in augmented reality, there have been many researches about 
+merging augmented reality with computer entertainment.  
+In Magicbook, users can interact with virtual objects augmented 
+on markers by using tangible user interface [1]. ARGroove 
+enables users to play music simp ly by picking and manipulating 
+physical cards on a table without traditional music device [2]. 
+ARQuake is a representative example of augmented reality 
+application which applied augmented reality to the existing game. 
+Users play the game Quake in real environment with a gun and 
+HMD [3]. In AquaGuantlet, a   mixed reality game for 
+multiplayers, the players fight with invaders augmented in a room 
+[4]. In Touch-Space, a user can interact with computers, physical 
+objects, and other players in Touch-Space system [5]. AR 
+bowling system combines augmented reality to sport game [6]. A 
+user, wearing see-through HMDs, can interact with virtual objects 
+by hand gestures.  
+However, previous systems use markers to augment virtual 
+objects on the markers that exist somewhere in real environment. 
+The virtual objects are augmented only when the markers are 
+visible from users’ viewpoint. Users can occlude markers by their 
+bodies during interaction. Even when one player does not occlude 
+markers in his or her view, he or she may occlude the others’ 
+views. In this case, users cannot see and interact with the virtual 
+objects. Therefore, it is not desirable to attach markers for 
+augmenting virtual objects in a board or card game, since users 
+handle the objects or cards frequently during the game. In 
+addition, the cards or board contai n information, such as rules of 
+the game, or figures used in the game. If we attach markers to 
+augment virtual objects in the game environment, the markers 
+hide necessary information. Thus, the markers disrupt the flow of 
+games and users may feel inconvenience. For the more, the 
+weakness of the conventional board or card games is that users 
+need to visualize the situation in their mind during the game. 
+Users read the instructions and characteristics of cards written on 
+a card and play games with other users according to the rules. 
+Thus, there is no additional feedback that makes the game more 
+interesting and fascinating. Figure 1 shows the conventional card 
+game environment.  
+                                                                 
+  ∗The research reported herein was su pported in part by ICU Digital 
+Media Lab. and in part by RBRC in GIST 
+ 
+Permission to make digital or hard copi es of all or part of this work for 
+personal or classroom use is granted without fee provided that copies are 
+not made or distributed for profit or commercial advantage and that 
+copies bear this notice and the full citation on the first page. To copy 
+otherwise, or republish, to post on servers or to redistribute to lists, 
+requires prior specific permission and/or a fee. 
+PerGames’05, May 11, 2005, Munich, Germany. 
+Copyright 2005 ACM 1-58113-000-0/00/0004…$5.00. 
+ 
+
+=== PAGE 2 ===
+ 
+Figure 1. Conventional card game environment 
+In this paper, we proposed TARBoard which is a tangible 
+augmented reality system designed for table-top game 
+environment. The objective of TARBoard is to let users enjoy 
+games in a more interactive and intuitive way and to make games 
+more realistic and immersive. To achieve these goals, TARBoard 
+adopts two features and merges th em with conventional card or 
+board game environment. The first feature is augmented reality 
+which pulls out digital contents  to real world. Augmenting 
+multimedia contents in an environment makes users feel that they 
+are in the game. Thus, augmented reality supplements the lack of 
+feedback in conventional card or board game environment. The 
+other feature is tangible user interface. Tangible user interface 
+allows users to interact with virtual objects and to play games 
+without a keyboard and a mouse. The cards or objects of a game 
+are used as tangible user interface in TARBoard.  
+TARBoard consists of a table made of glass, two cameras and a 
+mirror. One camera is for tracking markers and the other is for 
+virtual object augmentation. Markers are attached to bottom of 
+objects or cards used in a game. The camera installed below the 
+table tracks the markers of the objects on the table through glass. 
+To enlarge the area viewed by tracking camera, we use a mirror. 
+Thus, tracking camera sees the scene reflected in the mirror. The 
+other camera provides images fo r virtual object augmentation. 
+Users see the virtual objects augmented on the video stream from 
+the camera. By calibrating both cameras, we augment virtual 
+objects on the board or cards in table-top game environment. In 
+TARBoard, users do not need to worry about occluding markers, 
+since markers are hidden from users’ views. Another advantage of 
+our approach is that various types of tangible objects can be used 
+as tangible user interface besides cubes or flat panels which are 
+used frequently in tangible augm ented reality applications. The 
+concept of TARBoard system is shown in Figure 2.  
+Virtual Objects
+Virtual Objects
+ 
+Figure 2. TARBoard system 
+This paper is organized as follows. In chapter 2, we explain the 
+TARBoard system. We show our prototype implementation and 
+experimental results in chapte r 3 and provide conclusions in 
+chapter 4. 
+2. TARBoard SYSTEM 
+2.1 Working Principle 
+TARBoard system has two processes, off-line and on-line process. 
+In off-line process, the relative transformation between the 
+tracking and augmenting camera is calculated. In on-line process, 
+the tracking camera tracks the image of markers reflected in the 
+mirror below the glass table. Th e position and orientation of the 
+markers, seen from the tracking camera, are obtained. Then, the 
+relative transformation which is pre-calculated in off-line process 
+is applied to the position and orientation of the markers on the 
+table. As a result, we obtain th e position and orientation of the 
+markers seen from the augmenting camera. By using this 
+transformation, we augment virt ual object on the video stream 
+captured from the augmenting camera.  
+Search for 
+marker
+Calculate marker 
+position and orientation 
+from tracking the camera 
+Calculate marker  position 
+and orientation from the 
+augmenting camera 
+Virtual object 
+augmentation
+Output video 
+Video 
+stream
+Camera calibration
+Relative transformation
+Augmenting 
+camera
+Augmenting 
+camera
+Tracking 
+camera 
+Tracking 
+camera 
+Video 
+stream
+Off-line
+On-line
+ 
+Figure 3. Work flow of TARBoard 
+2.2 Tracking Markers on Glass Table 
+In TARBoard, the camera tracking markers and the camera 
+providing images on which virtual objects are augmented are 
+separated. The tracking camera is installed below the glass table 
+and tracks the markers on the table seen through the glass table. 
+Markers are attached to the back side of cards and the bottom of 
+objects used in a game. When objects or cards are placed on a 
+table, the markers are hidden from users’ views.  
+The region, covered by tracking camera, depends on the field of 
+view of the tracking camera and the distance between the tracking 
+camera and the glass table. If the tracking camera sees the table 
+directly, the region is not large enough to play a game. If the field 
+of view of the tracking camera is fixed, increasing the height of 
+the table is one possible solution to enlarge the playable space. 
+However, too high a table is not su itable for playing games and it 
+makes users feel inconvenience. If the tracking camera has too 
+wide field of view, the images obtained from it are distorted and 
+markers are not tracked well. To cover the entire area of the table 
+and to keep the height of the glass table reasonable, we place a 
+mirror below the table to enlarge the game’s playable space. 
+
+=== PAGE 3 ===
+Tracking camera captures the image of the scene reflected in the 
+mirror. Figure 4 shows the camera configuration of TARBoard.  
+Mirror
+Glass table
+Tracking camera
+Augmenting camera
+Marker
+ 
+Figure 4. Tracking camera configuration  
+Figure 5 shows the geometrical analysis of the board game 
+configuration. We put the origin  of world coordinate system O 
+below the mirror. In this configuration, the width of the area 
+tracking camera can cover is calculated as follows. 
+( )cc yxC ,
+O
+1P
+2P
+1l
+2l
+1l′
+2l′
+1P′2P′
+f
+f
+x
+y
+ty
+my
+3l
+),0(3 myP
+θ
+w
+( )cc yxC ,
+O
+1P
+2P
+1l
+2l
+1l′
+2l′
+1P′2P′
+f
+f
+x
+y
+ty
+my
+3l
+),0(3 myP
+θ
+w
+ 
+Figure 5. Geometrical analysis of tracking camera 
+configuration 
+Let the camera center and the fiel d of view of the tracking camera 
+be C(xc,yc) and 2f, respectively. The mirror is tilted by angle θ 
+with respect to x axis. We calculate the equations of the lines, l1, 
+l2, and l3, as shown in equation (1) 
+m
+cc
+cc
+yxyl
+yfxxyl
+yfxxyl
++−=
++−−=
++−=
+)tan(:
+)tan()(:
+tan)(:
+3
+2
+1
+θπ
+π  (1)
+Then, P1(x1,y1) and P2(x2,y2) are obtained by calculating 
+intersections of l1, l2 and l3 in equation (2) and (3).  
+m
+ccm
+ccm
+yf fxyyy
+f
+fxyyx
++++−=
++
++−=
+θθ
+θ
+tantantan tan
+tantan
+tan
+1
+1  
+(2)
+m
+ccm
+ccm
+yf fxyyy
+f
+fxyyx
++−−−=
+−
+−−=
+θθ
+θ
+tantantan tan
+tantan
+tan
+2
+2  
+(3)
+l′1 and l′2 are calculated using P1and P2. From l′1, l′2 and y=yt, we 
+obtain the coordinates of P ′1(x′1,y′1) and P′2(x′2,y′2). By calculating 
+the intersections of y=yt, l′1 and l′2. Equation (4) and (5) shows the 
+line equations and obtained intersections.  
+222
+111
+)2tan()(:
+)2tan()(:
+yfxxyl
+yfxxyl
+++−−=′
++−−−=′
+θπ
+θπ  (4)
+()
+()
+t
+t
+t
+yyy
+xyyfx
+xyyfx
+=′=′
++−+−=′
++−−−=′
+21
+222
+111
+)2tan(
+1
+)2tan(
+1
+θπ
+θπ
+ (5)
+The width of the area tracking camera can cover is expressed as 
+the distance between P′1 and P′2, as shown in equation (6) 
+21 PPw ′−′=  (6)
+2.3 Virtual Object Augmentation  
+Augmenting camera provides the video stream where the virtual 
+objects are augmented. Since the markers are tracked by the 
+tracking camera below the table, we need to know the relative 
+pose between two cameras to augment virtual objects on the 
+augmenting camera’s view. Figure 6 depicts camera calibration 
+process. First, we measure the relative transformation between 
+two cameras in an off-line. Then, we use the measured relative 
+transformation matrix to calculate transformation matrix of the 
+augmenting camera in run-time. 
+Put a marker on the table 
+visible to both camera
+Average T1 and T2 for 
+N frames
+Calculate T′12 from estimated 
+T′1 and T′2
+Off-line
+Calculate T2 from 
+T1 and T′12
+from camera1
+Run-time
+Put a marker on the table 
+visible to both camera
+Average T1 and T2 for 
+N frames
+Calculate T′12 from estimated 
+T′1 and T′2
+Put a marker on the table 
+visible to both camera
+Average T1 and T2 for 
+N frames
+Calculate T′12 from estimated 
+T′1 and T′2
+Off-line
+Calculate T2 from 
+T1 and T′12
+1Obtain T1
+from tracking camera
+Run-time
+Tracking 
+camera
+Augmenting 
+camera
+Marker
+Glass table
+1T
+2T
+Put a marker on the table 
+visible to both camera
+Average T1 and T2 for 
+N frames
+Calculate T′12 from estimated 
+T′1 and T′2
+Put a marker on the table 
+visible to both camera
+Average T1 and T2 for 
+N frames
+Calculate T′12 from estimated 
+T′1 and T′2
+Off-line
+Calculate T2 from 
+T1 and T′12
+from camera1
+Run-time
+Put a marker on the table 
+visible to both camera
+Average T1 and T2 for 
+N frames
+Calculate T′12 from estimated 
+T′1 and T′2
+Put a marker on the table 
+visible to both camera
+Average T1 and T2 for 
+N frames
+Calculate T′12 from estimated 
+T′1 and T′2
+Off-line
+Calculate T2 from 
+T1 and T′12
+1Obtain T11Obtain T1
+from tracking camera
+Run-time
+Tracking 
+camera
+Augmenting 
+camera
+Marker
+Glass table
+Tracking 
+camera
+Augmenting 
+camera
+Marker
+Glass table
+1T
+2T
+ 
+Figure 6. Camera calibration process 
+In the off-line process, we put a marker such that it is visible to 
+both tracking and augmenting cameras. Then, we measure the 
+transformations, T1 and T2, from world coordinates to the camera 
+coordinates over N frames. Then, we obtain average of each 
+transformation, T′1 and T′2 using the equation (7). 
+
+=== PAGE 4 ===
+∑
+=
+=′
+N
+i
+iTNT 1 11
+1           ∑
+=
+=′
+N
+i
+iTNT 1 22
+1  (7)
+where, T 1i and T 2i are transformations of the tracking and 
+augmenting camera, respectively, in ith frame.  
+As shown in equation (8), T2 can be decomposed into the 
+combination of T1 and T12.  
+1122 TTT =  (8)
+The relative transformation between the two cameras is calculated 
+by using the equation (9).  
+1
+1212
+−′′=′ TTT  (9)
+In run-time, we obtain T 1 from the tracking camera and calculate 
+T2 is calculated from equation (10). 
+1122 TTT ′=  (10)
+Using T2 calculated in equation (10), we augment virtual objects 
+on the scene viewed by augmenting camera. 
+3. EXPERIMENTAL RESULT 
+3.1 Implementation 
+We implemented the prototype of TARBoard with following 
+hardware and software. TARBoa rd is running on Xeon 3.0GHz 
+CPU equipped with 2GB RAM and Quadro FX 3400 video 
+adapter. We use two cameras which have IEEE1394 interface for 
+tracking and augmentation. Both cameras captures images in 30 
+frames/sec and the size of an image is 320 ×240. The glass table 
+has dimensions of 140cm ×65cm×94cm (width ×length×height). 
+The distance between the tracking camera and the mirror is 
+120cm and the angle the mirror is tilted by is 55 °. The mirror 
+reflects entire area of the table. As software, we use OpenGL to 
+render virtual objects, OpenCV [8 ] to process images from two 
+cameras, and ARToolkit [7] to track markers and to obtain 
+transformation matrix. Figur e 7 shows the prototype 
+implementation of TARBoard. 
+ 
+Figure 7. Prototype implementation of TARBoard 
+3.2 Game Play 
+We implemented a card battle ga me in current prototype of 
+TARBoard. We assume that there are two players with their own 
+cards. Each card represents a creature such as a dragon, a wolf, or 
+a goblin. A creature has its own ch aracteristics, such as health, 
+power, and special skills etc. When two creatures fight, they 
+attack each other in turn. Only one chance is given in a turn. The 
+creature which runs out of health loses and is eliminated. The card 
+of the lost creature is removed from the deck.  
+There is a figure of a creature on a card and a marker on the back 
+side. The marker is tracked by the tracking camera and 3D model 
+of a creature is augmented when the card is flipped.  There are 
+two types of areas on the glass table. One is called deck where 
+users put their all cards upside down. A player cannot see the card 
+processed by the other player. The other area is battle zone where 
+the creatures fight. Figure 8 depicts the two areas.  
+Player 1
+Player 2
+Deck
+Battle zone
+Player 1
+Player 2
+Deck
+Battle zone
+ 
+Figure 8. Game play environment 
+At first, an attacker turns over one  of his cards and places it near 
+the battle zone. The creature of the card is augmented on the 
+battle zone. Then, the defender turns over one of his cards and 
+places it near the battle zone to defeat the attacker’s creature. 
+Each user can attack only one time in a turn. The player loses the 
+game if no more cards remain on his deck. Figure 9 shows the 
+augmented creatures on the battle zone.  
+ 
+Figure 9. Creatures augmented on the battle zone 
+4. CONCLUSION AND FUTURE WORKS 
+In this paper, we propose TARBoard which is a tangible 
+augmented reality system designed for table-top game 
+environment. In TARBoard, virtual objects are augmented on the 
+table and make the game more realistic and interactive. 
+TARBoard adopt tangible user interface to enable users to interact 
+with virtual objects in the game. For the convenience of game 
+
+
+=== PAGE 5 ===
+players, the proposed system hides markers from users’ views by 
+separating the tracking camera and the augmenting camera. The 
+markers are attached to the bottom of the objects or cards and 
+tracked by the tracking camera installed below the table. Thus, we 
+avoid occlusion problem in table-top augmented reality 
+environment. It also allows various types of objects to be used as 
+tangible user interface besides cubes or flat panels. There still 
+remains several works to improve the current system. Firstly, 
+there is no audio feedback in our current implementation. Since 
+audio feedback can enhance realism of the game effectively, the 
+3D audio feedback will be implemented in a later version. 
+Secondly, current system provides only one augmented view 
+because the augmenting camera is fixed. To enable users to see 
+virtual objects augmented in the environment anywhere, we are 
+going to combine a tracker with the augmenting camera.  
+5. REFERENCES 
+[1] Billinghurst, M., Kato, H. and Poupyrev, I., “The 
+MagicBook - Moving Seamlessly between Reality and 
+Virtuality”, Computer Graphics and Applications, 21(3), 2-4, 
+2001. 
+[2] I. Poupyrev, “Augmented Groove : Collaborative Jamming 
+in Augmented Reality”, ACM SIGGRAPH 2000 Conference 
+Abstracts and Applications, p. 77, 2000 
+[3] Thomas, B., Close, B., Donoghue, J., Squires, J., De Bondi, 
+P., Morris, M., and Piekarski, W., “ARQuake: An 
+Outdoor/Indoor Augmented Reality First Person 
+Application”, 4th International Symposium on Wearable 
+Computers, pp 139-146, 2000. 
+[4] H. Tamura, H. Yamamoto and A. Katayama, “Mixed reality: 
+Future dreams seen at the border between real and virtual 
+worlds", Computer Graphics a nd Applications, vol.21, no.6, 
+pp.64-70. 2001. 
+[5] A. D. Cheok, X. Ya ng, Z. Ying, M. Billinghurst, H. Kato, 
+“Touch-Space: Mixed Reality Game Space Based on 
+Ubiquitous, Tangible, and Soci al Computing”, Journal of 
+Personal and Ubiquitous Computing, Volume 6, pp 430-442, 
+2002. 
+[6] Carsten Matysczok, Rafael Radkowski and Jan 
+Berssenbruegge, “AR-Bowling: Immersive and Realistic 
+Game Play in Real Environments Using Augmented Reality”, 
+ACM SIGCHI International Conference on Advances in 
+Computer Entertainment Technology, Singapore, 2004. 
+[7] ARToolkit. http://www.hitl.washington.edu/artoolkit/ 
+[8] Open Computer Vision Library. 
+http://www.intel.com/research/mrl/research/opencv/ 
+ 

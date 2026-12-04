@@ -1,0 +1,498 @@
+
+=== PAGE 1 ===
+A Formal Model for Context-Aware Semantic
+Augmented Reality Systems
+Tamás Matuszka 1,2(&), Attila Kiss 1,3, and Woontack Woo 2
+1 Eötvös Lor ánd University, Budapest, Hungary
+{tomintt,kiss}@inf.elte.hu
+2 KAIST, Daejeon, South Korea
+{tamas.matuszka,wwoo}@kaist.ac.kr
+3 J. Selye University, Kom árno, Slovakia
+kissa@ujs.sk
+Abstract. The Augmented Reality applications have received great attention in
+the recent years. However, there is still a lack of formal description of such
+systems currently. In this paper, we propose a new formal model for
+context-aware semantic Augmented Reality systems. The model can be divided
+into two parts: a set-theory function based method allows the formalization of an
+Augmented Reality system while an integrated time-space-motion logic pro-
+vides the description of the behavior of the system. The suggested model
+enables the characterization of an Augmented Reality system with mathematical
+precision. In addition, logical inferences can be performed by means of the logic
+part of the formal description. The practical applicability of the proposed model
+is shown through use cases.
+Keywords: Augmented reality /C1 Semantic web /C1 Context-aware computing /C1
+Formal model
+1 Introduction
+Augmented Reality (AR) [ 1] systems have become the accepted part of our everyday
+life due to the proliferation of smartphones. The physical environment of a user can be
+extended by virtual elements using such a system. An Augmented Reality system is
+regarded as a representative of context-aware computing [ 2], where the continuously
+changing context and the environment are taken into account by the system. As a result,
+the user is able to obtain and visualize context-dependent information.
+The behavior of the state-of-the-art Augmented Reality systems can only be
+described as architectural diagrams nowadays. This fact raises the following question:
+how can we formally model a context-aware semantic augmented reality system? A
+formal description is needed that is able to model the context-aware AR systems with
+mathematical precision. In addition, the features of a context-aware Augmented Reality
+system can be described using the formalism.
+In this paper, a new formal model for context-aware semantic Augmented Reality
+systems is presented. The model consists of two parts. The components of the AR
+system are formalized by the ﬁrst part of the model using set theory functions.
+© Springer International Publishing Switzerland 2016
+N. Streitz and P. Markopoulos (Eds.): DAPI 2016, LNCS 9749, pp. 91 –102, 2016.
+DOI: 10.1007/978-3-319-39862-4_9
+
+=== PAGE 2 ===
+The second part can be used for describing the behavior of the system with integrated
+space-time-motion logic. Therefore, the system enables to execute logical inferences.
+Our model contributes to the development of theoretical foundations of Augmented
+Reality systems. For validation purposes, two context-aware mobile Augmented
+Reality browsers have been implemented based on our abstract formal model.
+The structure of the paper is as follows. After the introductionary Sect. 1, related
+work is presented in Sect. 2. The proposed formal model is described in Sect. 3. Then,
+use cases where the formal model was applied are introduced in Sect. 4. Finally, the
+conclusion and future work are shown in Sect. 4.
+2 Related Work
+In the last decades, several de ﬁnitions of Augmented Reality have been developed. One
+of the most popular de ﬁnitions is given by Azuma [ 1], who described Augmented
+Reality in an informal way using three characteristics. Milgram and Kishino [ 3]d eﬁned
+a taxonomy of mixed reality and introduced the concept of virtuality continuum which
+positioning Augmented Reality between the real environment and the virtual envi-
+ronment. Despite the popularity of these de ﬁnitions, those are still informal explana-
+tions and a formal description is needed in order to ensure the mathematical precision.
+Reicher introduced a framework for AR systems in his doctoral thesis [ 4]. A ref-
+erence architecture and design patterns for Augmented Reality have also been
+described in that work. The proposed method provides a detailed description of a
+wearable Augmented Reality system architecture and can be used as a guideline for AR
+system design. However, the solution does not contain any formal model or
+description.
+Galton developed a temporal logic in [ 5] which is able to describe time-dependent
+and spatial phenomena. The work is based on the spatial logic introduced by Randell,
+et al. [ 6]. Owing to the capability of the description of continuous movement, this
+framework can be used for modeling the behavior of an Augmented Reality system. In
+addition, reasoning about the motion of a user of the AR system is also become
+available by means of the logic. The details can be seen in Sect. 3.
+3 CAESAR Model
+The formal description of the proposed system is introduced in this section. The model
+has been called as CAESAR (Context-Awareness Enriched Semantic Augmented
+Reality) and consists of a set theory functions-based part that formalizes the compo-
+nents of an AR system while an integrated time-space-motion logic is used to describe
+the behavior of the system.
+92 T. Matuszka et al.
+
+=== PAGE 3 ===
+3.1 Formal Description with Set Theory Functions
+The formal description of each component of CAESAR model is described in the
+following section using set theory functions. Furthermore, the formalization of the
+features provided by CAESAR model can also be seen in this subsection. The model
+includes the following four components:
+ data: provides the user-generated and the integrated POI data from different data
+sources that are displayed by the AR browser,
+ browser: is responsible for the visualization of data (provided by data component),
+ semantic: is responsible for the connection to semantic web,
+ context: adaptive segment that recommends content based on the context.
+Formally, a quartet CAESAR :¼ Data; ARB; SWB; Chi is called as a context-aware
+semantic Augmented Reality system, where Data, ARB, SWB; and C are the compo-
+nents of data, browser, semantic and context, respectively.
+Data Component. The ﬁrst building block of the model is the data component which is
+responsible for the displayable data provision. The data can be derived from different
+sources that use different storage schemas. Therefore, heterogeneous data integration is
+needed which includes the global schema matching and entity resolution.
+Deﬁnition 1. The triple G; S; M is called as data integration system, where G is the
+global scheme, S is the set of source elements, and M is the mapping among the
+global schema and the schemas of the heterogeneous data.
+A requested query q will be queried against the integrated data source using the
+global schema G. During this method, M is responsible for mapping q to S [7].
+Schema matching can be used for determining global schema G based on S. The
+core element of schema matching is operator matchSM . The de ﬁnition of MSM which is
+the mapping between two schemas is needed before introducing matchSM .
+Deﬁnition 2. The mapping MSM is the set of mapping elements between schema S 1
+and S2. The mapping elements represent that certain elements of S 1 have been mapped
+into certain elements of S 2.
+Deﬁnition 3. The operator match SM is a function f : S/C2S!M SM which creates the
+mapping MSM from the given two schemas. The resulted overcome is called as match
+result [ 8].
+The identi ﬁcation of duplicated elements is crucial during the data integration
+process and entity resolution can be used for this purpose. Function matchER (which is
+different from the above-mentioned matchSM Þ can be used in order to identify the same
+elements (in our case, the POIs which represent the same real-world entity).
+Deﬁnition 4. Let E be the set of entities. Then, match ER is a Boolean function f :
+E /C2 E !f true; falseg which determines whether two entities are matching (i.e. rep-
+resent the same real -world entity) or not (denoted by e 1 /C25 e2, if match e 1; e2ðÞ ¼ true,
+where e 1; e2 2 EÞ.
+A partial order on the entities can be de ﬁned using the entity-related useful
+information. If entity e2 holds more information than e1, then e2 dominates e1 (denoted
+by e 14e2Þ.
+A Formal Model for Context-Aware Semantic Augmented Reality Systems 93
+
+=== PAGE 4 ===
+Deﬁnition 5. The function l : E /C2 E ! E (called as merge) merges two matching
+e1 /C25 e2 entities into one entity. During the merging method, the function keeps only the
+dominant entity e 2, and extends it with the missing attributes deriving from e 1.
+Deﬁnition 6. An instance I ¼ e1; /C1/C1/C1 ; enfg is a ﬁnite set of entities from E .
+The merge closure ﬁnds all matching entities within instance I and merges them
+using the match and merge functions.
+Deﬁnition 7. Let I be an instance, then merge closure of I (denoted by /C22IÞ the smallest
+set of S such that I /C18S. In addition, 8e1; e2 2 S, if e 1 /C25 e2, then merge ðe1 /C25 e2Þ2 S.
+The domination of entities can naturally be extended to the instances as well.
+Deﬁnition 8. Let I 1; I2 be two instances. Then, I 1 is dominated by I 2 (denoted by
+I14I2), if 8e1 2 I1; 9e2 2 I2, such that e 14e2.
+The de ﬁnition of entity resolution can be de ﬁned using the above auxiliary
+formulas.
+Deﬁnition 9. Let I be an instance, /C22I be the merge closure of I. An entity resolution of I
+is the I
+0
+set of entities such that I 0/C18/C22I and /C22I4I0. In addition, there is not any proper
+subset of I 0 which satis ﬁes the ﬁrst two conditions [9].
+In conclusion, component Data is a G; S; M data integration system which creates
+global schema G from source schemas S using operator matchSM . Furthermore, the
+execution of entity resolution during the data integration phase is also the responsibility
+of component Data.
+Browser Component. The second component of CAESAR model is the browser
+component, which is responsible for the displaying of the data provided by the before
+mentioned data component. The visualization uses Augmented Reality, which can be
+formally de ﬁned in the following way.
+Deﬁnition 10. A quintet M; VE ; T ; u; n is called as Augmented Reality system, where
+M is the set of the markers, VE is the set of the virtual elements, T is the set of
+transformations, u is the mapping function, and n is the transformation function.
+Let IB; PB (image-based markers and position-based markers) be two disjoint sets.
+Then, M can be written as follows:
+M¼ IB [ PB: ð1Þ
+Let I; V; S and K (images, videos, sounds, knowledge base, respectively) be pair-
+wise disjoint sets. Then the set of virtual elements VE can be written in the next form:
+VE ¼ I [ V [ S [ K: ð2Þ
+The set T contains geometric transformations, namely translation ( s), rotation ( q)
+and scale ( r). In addition, let L be the set of 3D vectors. Every virtual element v 2V E
+has an l 2 L vector. The vector l stores the position of virtual element v.
+94 T. Matuszka et al.
+
+=== PAGE 5 ===
+Function u : M!V E/C2 L maps a virtual element and its relative initial position to
+a marker. The range of function u contains the empty set (i.e. there is not any virtual
+element assigned to a given marker).
+The last part of the quintet is the transformation function n. Function n :
+M/C2V E/C2 L /C2T !V E/C2 L transforms a virtual element corresponding to the given
+marker with a given transformation in real-time.
+The current Augmented Reality systems can be modeled by the above-mentioned
+deﬁnitions. The browser component of CAESAR model is an AR system
+hMjPB; VjKB; T ; u; ni where set M is restricted to the position-based markers and set
+VE is restricted to knowledge base.
+Semantic Component. The third component of the model is based on semantic web
+technologies and is responsible for the interconnection of data component provided
+information with publicly available semantic data sources. Since semantic data sources
+are interlinked using IRIs ( Internationalized Resource Identi ﬁer), therefore, the
+semantic data source can be explored starting from a concept derived from the data
+component.
+Let B; I; and L be the pairwise disjoint sets of blank nodes, literals and IRIs,
+respectively. In addition, let BIL, BI, and IL be the abbreviations of B [ I [ L; B [ I,
+and I [ L, respectively. The abbreviation BIL can be referred as RDF term.
+Deﬁnition 11. A triplet ðs; p; oÞ2 BI /C2 I /C2 BIL is called as RDF triple, where pred-
+icate p connects subject s with object o. Let the ﬁnite set of RDF triple be denoted by
+RDF3.
+Deﬁnition 12. Let the in ﬁnitive set of RDF triples be denoted by RDF DB and be called
+as RDF database (or RDF document).
+The data storage model of semantic web can be described by De ﬁnition 11 and 12.
+However, a query language is needed in order to access and manipulate the data stored
+in such a way. One of the semantic technologies, SPARQL query language was
+designed for this purpose. Since the RDF triples can be considered as directed edges,
+the RDF database can be seen as a directed graph. Due to this solution, the SPARQL
+language reduces the RDF database searching to graph pattern matching [ 10].
+Ontology is one of the key components of semantic web, which describe the
+relations, rules and restrictions among the concepts.
+Deﬁnition 13. An ontology is a structure O :¼ðC; /C20 C; P; rÞ, where C and P are the
+disjoint sets of classes and properties, respectively. A partial order /C20 C on C is called
+as class hierarchy while the function r : P ! C /C2 C describes the signature of
+properties. Let c 1; c2 2 C be two classes. If c 1 /C20 C c2, then c 1 is the subclass of c 2 while
+c2 is the superclass of c 1 [11].
+The following de ﬁnitions will be used in the description of the semantic component
+of CAESAR model.
+Deﬁnition 14. Let link : RDF3 /C2 RDF3 !f true; falseg be a Boolean function, which
+decides whether two RDF triples are directly accessible from each other or not. Let  
+denote this function.
+A Formal Model for Context-Aware Semantic Augmented Reality Systems 95
+
+=== PAGE 6 ===
+The behavior of function link can formally be described in the following way:
+s1; p1; o1ðÞ  s2; p2; o2ðÞ ¼
+true; if s 1 6¼ s2 ^ o1 ¼ s2 _ o2 ¼ s1 _ o1 ¼ o2 ^ o1 62 LðÞðÞ
+false; otherwise
+/C26
+; ð3Þ
+where s1; p1; o1ðÞ ; s2; p2; o2ðÞ 2 RDF3.
+The directly accessible (one step relation) RDF triples can be obtained using
+function link. The indirectly accessible RDF triples can be determined using a method
+which is similar to the derivation method of formal languages theory.
+Deﬁnition 15. Let link indirect/C3 : RDF3 /C2 ... /C2 RDF3 !f true; falseg be a Boolean
+function which determines whether two RDF triples are indirectly accessible from each
+other or not. Let  /C3 denote this function.
+A b 2 RDF3 is indirectly accessible or derivable from a 2 RDF3 triple, if the
+following condition holds:
+9n 2 N; r1; /C1/C1/C1 ; rn 2 RDF3 : a ¼ r1 ^ b ¼ rn ^8 i 2 1 /C1/C1/C1 n /C0 1½/C138 : ri ri þ 1ðÞ : ð4Þ
+The component SWB is a semantic database which satis ﬁes the following criteria:
+9d 2 Data; 8r 2 RDFDB : d /C3r: ð5Þ
+In details, at least one element from the information provided by data component
+can be used to explore the full semantically represented dataset.
+Context Component. The last component of the model, which is responsible for the
+contextual data tailoring. Since the data provision has to take into account various
+parameters (location, time, etc.), this component can be seen as a context-aware rec-
+ommender system that is based on [ 12]. The ﬁrst step of the recommendation process is
+the speci ﬁcation of the set of initialization of recommendations which can be done by
+explicit (given by the users) or implicit (by means of inferences) way. After the initial
+data source has been created, the component tries to estimate the following recom-
+mendation function R:
+R : User /C2 POI /C2 Context ! Rating; ð6Þ
+where User is the set of users, POI the data coming from component Data, Context is
+the set of contextual information while Rating is the range of the ratings.
+When function R has performed the estimation over User /C2 POI /C2 Context space,
+the context component returns the POI which has the highest Rating value. Intuitively,
+the component tries to estimate a value for unknown POIs. Function R can be de ﬁned
+in the following way.
+Deﬁnition 16. Let R : User /C2 POI /C2 Location /C2 Time /C2 Category ! Rating be a
+recommender function which determines that the u 2 User how would rate the p 2
+POI (deriving from data component) which is located in l 2 Location and has a
+c 2 Category in t 2 Time, namely R u ; p; l; c; tðÞ 2 Rating.
+96 T. Matuszka et al.
+
+=== PAGE 7 ===
+Formal Description of the System Functionality. After the introduction of the
+components of the model, the abstract description of the features provided by CAESAR
+model can be read in this subsection. The de ﬁnition of multivalued functions [ 13]i s
+needed for the formal description of the features.
+Deﬁnition 17. Let multivalued function f : A ! B/C3 a function which assigns one or
+more value from range to the elements of the domain, namely 8x9n 2 N;
+y1; /C1/C1/C1 ; yn; 8i 2 1; n½/C138 : x; yiðÞ 2 f :
+The signatures of the features of CAESAR model can be de ﬁned by means of set
+theory functions and De ﬁnition 17. The core function of the model is function
+browse : Data /C2 String /C2 R !V E /C3, which collects the virtual elements that represents
+the relevant hits from the POI data derived from component Data, from search keyword
+and from the search radius (the current position of user is considered as the central point
+of search area). The resulted overcome (e.g. a POI) can be visualized by component
+ARB. In addition, detailed information can be displayed from a given POI using function
+details : VE ! I /C2 Stringn, where I is the set of images while the second component of
+the range is an n-dimensional word vector which represents the attributes of virtual
+element. A new virtual element can also be created by component ARB using function
+new : R /C2 R /C2 I /C2 Stringn !V E . The inputs of this feature are the latitude and lon-
+gitude coordinates, an image, and a word vector which contains the properties of a POI.
+Furthermore, navigation is also provided by component ARB by means of function
+navigate : VE /C2 R /C2 R /C2 R /C2 R !ð R /C2 RÞ/C3. The function navigate gets a virtual
+element (POI) and its latitude/longitude coordinates, and the current latitude/longitude
+coordinates of a user and returns with the latitude/longitude coordinate pairs which
+represents the path to the given POI from the current position. Function toRDF :
+VE /C2 Rn ! RDF/C33 creates the RDF representation of a virtual element. In this way, a
+POI can be used for exploring a semantic dataset using De ﬁnition 15 and Eq. 5.
+3.2 Integrated Time-Space-Motion Logic
+The logical description of our CAESAR system is based on Galton ’s work [ 5] which
+introduces a special logic that enables to combine temporal and spatial logics. In this
+way, the changes in context can be described and logical inferences can be executed.
+Galton’s logic is based on the work of Randell et al. [ 6] who developed a spatial
+reasoning system (hereinafter referred to as RCC). RCC determines the set of relations
+between spatial regions and the concept of connection is considered as a primitive.
+The concept of connection can be extended to spatial points beside the regions. In
+case of points, connection can take two values: two points either are the same points or
+different points. The relation between a point and a region can be the followings:
+ p is inside r,
+ p bounds r,
+ p is outside r.
+Inside can be considered as a primitive, then, Bounds and Outside can be de ﬁned in
+the following way:
+A Formal Model for Context-Aware Semantic Augmented Reality Systems 97
+
+=== PAGE 8 ===
+Bounds p ; rðÞ /C17 8 r0 Inside p ; r0ðÞ ! PO r ; r0ðÞðÞ ð 7Þ
+Outside p ; rðÞ /C17 : Inside p ; rðÞ ^ : Bounds p ; rðÞ ; ð8Þ
+where PO means partially overlapping. The ful ﬁllment of certain conditions can be
+indicated by three predicates, namely Holds /C0 on, Holds /C0 in, and Holds-at. The ﬁrst
+two predicates deal with the state of intervals while the last can be used for relating
+states to instants. In addition, let inf ðiÞ and supðiÞ denote the boundaries of an interval i
+while let Divðt; iÞ denote that instant t falls within interval i.
+Events can be de ﬁned using the changes of states. Similarly to the before mentioned
+predicate Holds, three Occurs predicates can be introduced, namely Occurs /C0 on,
+Occurs /C0 in, and Occurs /C0 at. If an event e occurs during interval i, then predicate
+Occurs /C0 inðe; iÞ can be used. If event e takes the whole interval i, Occurs /C0 onðe; iÞ
+should be used. If event e is instantaneous and occurs at the instant t, then Occurs /C0
+atðe; tÞ can be written [ 5].
+Logical Formalization of the System. The ﬁrst step of the logical description is to
+deﬁne the following predicates and function symbol:
+ RegionðxÞ – x is a variable with type region,
+ VirtualRegionðxÞ – x is a variable with type virtual region,
+ PointðxÞ – x is a variable with type point,
+ VirtualPointðxÞ – x is a variable with type virtual point,
+ ARDeviceðxÞ – x is a variable with type AR device,
+ POIðxÞ – x is a variable with type POI,
+ Belongsðdev; vrÞ – indicates that virtual region vr belongs to AR device dev,
+ DisplayðdevÞ – indicates, whether AR displaying is possible on AR device dev,
+ TypeðxÞ – function symbol, returns the category of variable x with type POI (e.g.
+university or restaurant).
+The device which enables the AR displaying can be indicated by predicate
+ARDeviceðxÞ. Predicate VirtualRegionðxÞ represents a virtual region that belongs to
+variable y with type Region while VirtualPointðxÞ represents a virtual element.
+Hereinafter, the terms of virtual world and virtual region are used interchangeably.
+A variable with type virtual point can correspond to a POI variable; therefore, a virtual
+element can be assigned to a real world object. The following formalism can be used
+for creating a hierarchy among the types which is necessary for the further description:
+8x VirtualPoint xðÞ ! Point xðÞðÞ ð 9Þ
+8x POI xðÞ ! Point xðÞ _ Region xðÞðÞ ð 10Þ
+8x ARDevice xðÞ ! Point xðÞ _ Body xðÞðÞ ð 11Þ
+8x VirtualRegion xðÞ ! Region xðÞðÞ ð12Þ
+98 T. Matuszka et al.
+
+=== PAGE 9 ===
+In possession of the above predicates and statements, the logical description of a
+CAESAR system can be speci ﬁed in more detail. The ﬁrst building component is the
+assignment of physical region with the corresponding virtual region. For this purpose, a
+formula is needed which decides whether a point belongs to a region, formally:
+Contains r ; pðÞ /C17 Region rðÞ ^ Point pðÞ
+^ Bounds pos pðÞ ; rðÞ _ Inside pos pðÞ ; rðÞðÞ
+where posðpÞ is the position of point p. The correspondence among the real and virtual
+points can be written using the above formula in the following way:
+Superimpose r ; vrðÞ
+/C178 poiðPOI poiðÞ ^ Containsðr; poiÞ
+!9 vpoiðVirtualPoint vpoiðÞ ^ Contains vr ; vpoiðÞ ^ pos poiðÞ
+¼ pos vpoið ÞÞÞ
+Therefore, every physical POI belonging to region r can be assigned to a virtual
+object belonging to virtual region vr (which is corresponding to region r). The next step
+is the correspondence between the real and virtual world such that the virtual world
+corresponds to the given AR device. In this way, the physical region can correspond to
+the virtual region which can be seen on the display of the AR device:
+ARMode dev ; r; vrðÞ
+/C17ð ARDevice devðÞ ^ Region rðÞ ^ VirtualRegion vrðÞ
+^ Belongs dev ; vrðÞ ^ pos vrðÞ ¼ pos rðÞ ^ Superimpose r ; vrðÞ Þ
+! Display devðÞ :
+The formula checks whether virtual region vr belonging to AR device dev can
+correspond to the given region r. In addition, it examines the correspondence of
+physical POIs with virtual elements. If both conditions hold, then AR device dev is able
+to superimpose AR content into region r, i.e. the browser component ARB of CAESAR
+model can be used in the region r.
+Certain questions related to the behavior of an AR system can be answered using
+logical inferences on data derived from the semantic SWB and the context C compo-
+nents of CAESAR model.
+Such a behavior related question is that whether virtual content is available passing
+through a region. The answering logical formula is the following:
+Occurs/C0on transitAR p ; r; dev; vrðÞ ; iðÞ
+/C17 Holds /C0 on pos pðÞ ¼ pos devðÞ ; iðÞ ^ Holds
+/C0 at Bounds pos pðÞ ; rðÞ ; inf iðÞðÞ ^ Holds
+/C0 at Bounds pos pðÞ ; rðÞ ; sup iðÞðÞ ^ Holds
+/C0 on Inside pos pðÞ ; rðÞ ^ ARMode dev ; r; vrðÞ ; iðÞ ;
+A Formal Model for Context-Aware Semantic Augmented Reality Systems 99
+
+=== PAGE 10 ===
+where transitAR p ; r; dev; vrðÞ describes the event which represents the motion of a user
+during the AR system usage. The position of AR device dev and the moving point p
+which represents the user is the same during the whole interval of passing through.
+Point p bounds one of the boundaries of region r in the ﬁrst instant of passage, it
+crosses the opposite boundary in the last instant while it is located inside of region r in
+the meantime. Predicate ARMode contained by the last Holds /C0 on predicate deter-
+mines whether the displayable virtual content is available.
+The above question is related to the virtual elements within a region; however, it is
+independent of time. The need to respond to issues where the time is essential was also
+raised. The introduced logical description can be used to answer time-related questions
+as well. Let us consider the following two questions:
+ Does the user miss a meeting at a given time and location?
+ Is the user allowed to enter a place at a given time?
+The ﬁrst question can be answered using the following logical formula:
+Occurs/C0at contact b 1; b2; ploc; tðÞ ; tcurðÞ /C17 tcur
+/C20 t ^ Holds
+/C0 at EC pos b 1ðÞ ; pos b 2ðÞðÞ ^ pos b 1ðÞ ¼ pos p locðÞðÞ ; tcurðÞ
+^9 t0 Holds /C0 on DC pos b 1ðÞ ; pos b 2ðÞðÞ ; t0; tcurðÞðÞðÞ :
+The meeting of users b1 and b2 is represented by event contactðb1; b2; ploc; tcur Þ.
+The meeting time and place have been agreed in location ploc at time t. The truth value
+of the formula is true if the current time less than or equal to time t; b1 and b2 are
+externally connected in location ploc at time t (i.e. the meeting has happened), and there
+is a time t0 when b1 and b2 are disconnected. The truth value of the following formula
+answers the second question:
+Occurs/C0in enter b ; rðÞ ; iðÞ
+/C17 POIðrÞ^9 t0 t0 /C21 inf iðÞ^ Holds /C0 at EC pos bðÞ ; rðÞ ; t0ðÞðÞ
+^9 t00 Div t 00; iðÞ ^ t00 [ t0 ^ Holds /C0 at EC pos bðÞ ; rðÞ ; t00ðÞðÞ
+^9 t Div t ; t0; t00ðÞðÞ ^ Holds /C0 on PO pos bðÞ ; rðÞ ; t0; t00ðÞðÞðÞ :
+A user b is permitted to pass through a region r if the entering time falls within the
+allowed time interval i and the exit time falls also within this interval. Since the type of
+region r is POI (see Eq. 10), the related opening/allowed time interval can be obtained
+from data component Data or semantic component SWB of CAESAR model.
+The last example is the formalization of navigation. The navigation regarded as a
+success if the user gets to point B from point A passing through the path made up of
+regions. The formalization requires de ﬁning the passage of point p through region r:
+100 T. Matuszka et al.
+
+=== PAGE 11 ===
+Occurs /C0 on transit p ; rðÞ ; iðÞ
+/C17 Holds /C0 at Bounds pos pðÞ ; rðÞ ; inf iðÞðÞ ^ Holds
+/C0 at Bounds pos pðÞ ; rðÞ ; sup iðÞðÞ ^ Holds
+/C0 on Inside pos pðÞ ; rðÞ ; iðÞðÞ :
+The logical statement of navigation can be given using the above formula:
+Occurs /C0 on navigate p user ; r1; /C1/C1/C1 ; rn; a; bðÞ ; iðÞ /C17 r1 ¼ a ^ rn ¼ b ^8 rwp
+2 r1; /C1/C1/C1 ; rn½/C138 : ðPOIðrwpÞ^ Occurs /C0 inðtransitðpuser ; rwpÞ; iÞ
+^9 vpoiðVirtualPointðvpoiÞ^ InsideðposðvpoiÞ; rwpÞÞÞ:
+A point puser which represents the user passes through each region rwp (i.e. every
+waypoint of the navigation path). Since the type of the waypoints of navigation path is
+POI, virtual elements can be assigned to the waypoints and these points can be dis-
+played by Augmented Reality, helping the user during the navigation. If time
+constraints are also available for each waypoint, then predicate Occurs/C0
+in enter p user ; rwp
+/C0/C1
+; i
+/C0/C1
+can be used. In this way, the handling of time, space, and motion
+changes provided by the logic is fully utilized during the logical inference.
+4 Use Cases
+Two context-aware Android-based mobile AR browsers have been implemented which
+are based on our formal model. The architecture of the developed applications has been
+mapped to the proposed formal model, and the described modules have been also
+included. The ﬁrst one is a tourist application, it allows the users to collect and display
+POIs in the surrounding environment [ 13]. The second is used in the ﬁeld of cultural
+heritage; it provides movable story maps based on time and space [ 14]. Both appli-
+cations use integrated data sources coming from component Data and this information
+was visualized by component ARB. In the case of the ﬁrst application, publicly
+available semantic data sources can be explored starting from a given POI using
+component SWB while the second application provides POI-related semantic metadata
+browsing by means of component SWB. The component C was restricted to location,
+time and POI ’s category. These applications can be seen as a proof of the practical
+applicability of our formal model. The detailed description of the browsers can be
+found in the cited papers.
+5 Conclusion
+In this paper, we present a new formal model for CAESAR systems. In addition, the
+behavior of the system was also introduced using set theory functions as well as
+integrated time-space-motion logic. The current Augmented Reality systems can be
+modeled with mathematical precision by means of the proposed model. The developed
+A Formal Model for Context-Aware Semantic Augmented Reality Systems 101
+
+=== PAGE 12 ===
+method contributes to the development of theoretical foundations of Augmented
+Reality systems. For a demonstration of the practical applicability of CAESAR model,
+two context-aware mobile Augmented Reality applications were brie ﬂy presented
+which are based on our formal model. In the future, a more in-depth investigation into
+the implementation of logical part of the model is needed.
+Acknowledgments. This research is supported by Ministry of Culture, Sports and Tourism
+(MCST) and Korea Creative contents Agency (KOCCA) in the Culture Technology
+(CT) Research & Development Program 2014.
+References
+1. Azuma, R.T.: A survey of augmented reality. Presence 6(4), 355 –385 (1997)
+2. Schilit, B., Adams, N., Want, R.: Context-aware computing applications. In: Mobile
+Computing Systems and Applications, pp. 85 –90 (1994)
+3. Milgram, P., Kishino, F.: A taxonomy of mixed reality visual displays. IEICE Trans. Inf.
+Syst. 77(12), 1321 –1329 (1994)
+4. Reicher, T.: A framework for dynamically adaptable augmented reality systems. PhD
+dissertation, Technical University Munich (2004)
+5. Galton, A.: Towards an integrated logic of space, time, and motion. IJCAI 93, 1550 –1555
+(1993)
+6. Randell, D.A., Cui, Z., Cohn, A.G.: A spatial logic based on regions and connection. KR 92,
+165–176 (1992)
+7. Lenzerini, M.: Data integration: a theoretical perspective. In: Proceedings of the
+Twenty-First ACM SIGMOD-SIGACT-SIGART Symposium on Principles of Database
+Systems, pp. 233 –246. ACM (2002)
+8. Bernstein, P.A., Rahm, E.: A survey of approaches to automatic schema matching.
+VLDB J. 10(4), 334 –350 (2001)
+9. Benjelloun, O., Garcia-Molina, H., Menestrina, D., Su, Q., Whang, S.E., Widom, J.:
+Swoosh: a generic approach to entity resolution. VLDB J. 18(1), 255 –276 (2009)
+10. P érez, J., Arenas, M., Gutierrez, C.: Semantics and complexity of SPARQL. ACM Trans.
+Database Syst. 34(3), 16 (2009)
+11. Volz, R., Kleb, J., Mueller, W.: Towards ontology-based disambiguation of geographical
+identiﬁers. In: I3 (2007)
+12. Ricci, F., Rokach, L., Shapira, B., Kantor, P.B.: Recommender Systems Handbook.
+Springer, Heidelberg (2011)
+13. Matuszka, T., K ámán, S., Kiss, A.: A semantically enriched augmented reality browser. In:
+Shumaker, R., Lackey, S. (eds.) VAMR 2014, Part I. LNCS, vol. 8525, pp. 375 –384.
+Springer, Heidelberg (2014)
+14. Kim, E., Kim, S., Kim, J., Matuszka, T., Park, N., Park, H., Jo, J., Kim, K., Hong, S., Kim,
+J., Woo, W.: AR reference model in k-culture time machine. In: Proceedings of HCI
+International 2016. Springer International Publishing, Heidelberg (2016)
+102 T. Matuszka et al.

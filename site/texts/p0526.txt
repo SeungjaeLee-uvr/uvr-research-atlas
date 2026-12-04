@@ -1,0 +1,551 @@
+
+=== PAGE 1 ===
+Efﬁcient Inter5camera Management for Multiple Objects Tracking
+in Mobile AR Environments ∗†
+Woonhyuk Baek‡ Woontack Woo§
+GIST UgVR Labh
+Gwangju ojjgrklf Sh Korea
+ABSTRACT
+This paper presents a realvtime multiple objects tracking based
+on intervcamera approach for mobile devicesw The key idea of
+our approach is to accommodate the pose of each cameras by
+sharing the results of tracking on heterogeneous intervcameraw
+’ur approach accomplishes the timevconsuming multiple objects
+tracking on a server while the mobile device tracks only a single
+object and then shares the result of the tracking with the mobile
+devicew The proposed approach enables mobile devices to track
+multiple and complex objects with limited network bandwidthw
+;s experimental resultsu the proposed intervcamera approach has
+shown that it is possible to track occluded objectsw The proposed
+approach can be effectively used for mobile augmented reality
+applications that need to consider multiple and complex objects
+like desktop ;R applications8 then it is easy to extend the desktop
+approach to mobile ;R applicationsw
+Index Terms: [w2wz []nformation ]nterface and Presentation]7
+‡ultimedia ]nformation Systems—;rtiﬁcialu augmentedu and
+virtual realities8 ]w1wz []mage Processing and -omputer Vision]7
+Scene ;nalysis—’bject recognitionu and tracking
+1I NTRODUCTION
+;s mobile phone use has spread throughout the world and as the
+phones are increasingly equipped with cameras and wireless cav
+pabilityu augmented reality q;Rr has also become increasingly atv
+tractivew ‡obile ;R applications have generally used sensorvbased
+trackingu but this method lacks the ability to combine the real and
+the virtual world in ﬂ–w )enerallyu the purpose of object tracking
+in ;R is to compute a relative camera poseu represented in a rotav
+tion and a translation to ﬂ–w ’bject tracking using natural features
+has a high accuracy in ﬂ– and it has now been well explored by
+;R applications [z2]w [oweveru mobile phones have limited comv
+putational performance and a small memory sizew ]t is not enough
+simultaneously to track multiple objects and to render the contents
+in ﬂ–w
+‡obile ;R has applied the servervclient approach to solving the
+limitations of mobile phonesw The ;RvP–; [2] and other mobile
+;R projects[zﬁ] have used a servervclient approachw They send the
+video stream by mobile radio communication to the ;Rvserverw The
+server recognizes the object by analyzing the imageu which is added
+to the video stream qlike ﬂ– contentr and then sent back to the
+∗This research is supported by ‡-ST and §’--;u under the -T Ro–
+Program ﬁyzyw
+†This research was supported by the )lobal (rontier project of ‡—ST in
+Sw§oreaw
+‡evmail7wbaek,gistwacwkr
+§evmail7wwoo,gistwacwkr
+clientw [oweveru the mobile radio communication network bandv
+width is not enough to transfer the client camera image to the server
+in realvtimew ‡oreoveru the lack of network bandwidth causes a dev
+lay in trackingw ]n particularu even if there is enough network bandv
+widthu the quality of mobile phone cameras is not good enough to
+recognize multiple objectsw
+]n this paperu we separate the server and mobile phone devicesw
+The server tracks multiple objects while the mobile phones tracks
+only a single objectw The server detects and tracks multiple objects
+using camerasu and shares only the pose of the objects with mobile
+devicesw Thenu the mobile devices restore the pose of objects by
+tracking only one of themw ’ur approach is able to efﬁciently deal
+with several objects using computational power of the server and
+saving network bandwidthw The proposed intervcamera approach
+supports realvtime multiple objects trackingu including hard track
+objectsu such as an occluded objectw
+]n the remainder of the paperu we discuss related work on mobile
+tracking for mobile ;R applications in -hapter ﬁw -hapters ﬂ and
+1 describe our method and present our experimental resultsw We
+conclude this paper with suggestions for future work in -hapter 2w
+2R ELATED WORKS
+‡obile ;R applications are generally used in )lobal Positioning
+Systems q)PSr and electronic compassesu and inertial sensors are
+widely used in outdoor tracking and ;R systems [zﬂu 4]w -omv
+pared to modelvbased vision tracking [5] and featurevbased vision
+tracking[z5]u these tracking technologies are often more robust and
+accuratew
+]ndoor mobile ;R systems often use ﬁducial markers [ﬁy] rather
+than sensor data to simplify feature detection and matchingw [owv
+everu many markers become difﬁcult to recognize if they are offv
+screen or occludedw Thereforeu natural feature tracking algorithms
+are better than markervbased approachesw They use interest point
+detectors and matching schemes to associate ﬁ– locations in the imv
+ages with prevdeﬁned ﬂ– locations in the reference modelw S†;‡v
+based methods have been used in unknown environments to realize
+mobile ;R [3]w
+‡obile ;R applications require multiple objects trackingu usv
+ing natural featuresu in order to realize indoor mobile ;R systemsw
+The natural featurevbased multiple objects tracking algorithm[zz]
+is closed to our multiple objects tracking approachu which detects
+multiple targets over multiple framesu but without considering mov
+bile devicesw –w Wagner’s algorithm [z6] used multiple objects
+tracking by means of natural features on a mobile phonew ]t was
+able to track multiple objects on a mobile phoneu but it was not
+able to realize mobile ;R applications due to the heavy computav
+tion costs of calculating multiple objects tracking on only a mobile
+devicew The ;RvP–; project [2] used the computational power of
+a server to solve the limitations of the mobile devicew This project
+sends image streaming to a serverw /ut it is unreasonable to expect
+a realvtime response that isu the results of multiple objects tracking
+because of lack of network bandwidthw
+’ur method overcomes the limitations in the performance of
+mobile devices by using an intervcamera approachw The proposed
+20th International Conference on Artiﬁ cial Reality and Telexistence
+(ICAT2010), 1-3 December 2010, Adelaide, Australia
+ISBN: 978-4-904490-03-7 C3450 ©2010 VRSJ
+89
+
+=== PAGE 2 ===
+Client sideServer side
+AR Application
+Keypointtracking
+Descriptor creation
+Descriptor matching
+#1
+ #2
+ #n…
+Compute
+camera pose #1
+ #2
+ #n…
+Keypointtracking
+Descriptor creation
+Descriptor matching
+#1
+Compute camera pose 
+#1
+#2
+#n …
+Restore
+Compute relation of camera pose
+Outlier removal
+Outlier removal
+Compute camera pose 
+#1
+image image
+Feature Extraction
+ Feature Extraction
+Figure ku Overall ﬂowchart of the proposed intergcamera approach
+method differs from [2][zﬁ] in which we added cameras to a server
+to reduce information transferw
+3I NTER 5CAMERA APPROACH
+‡ultiple objects tracking using natural features in mobile devicesu
+such as smart phonesu is an essential part of realizing mobile ;R apv
+plicationsw /ut the mobile devices have limited performance comv
+pared to desktop P-su low throughputu limited storageu and slow
+memoryw ‡obile devices lack the processing performance to track
+multiple objectsw Speciﬁcallyu an arbitrary shape object tracking alv
+gorithm needs a highvperformance processoru such as a multivcore
+-PU and )PUw Thereforeu we add a server to make up for the lack
+of processing performance in mobile devicesw
+;s shown in (igw zu the proposed intervcamera approach divides
+server and clientw The server tracking is focused on multiple
+objects8 it tracks using natural features and calculates relations
+between multiple objects using the results of tracking asu camera
+posew -lient tracking is single object tracking onlyu using natural
+features and restoring the camera pose of the other objectsu using
+received data that is relational data from the serverw
+3.1 Object detection
+‡ultiple objects tracking using natural features is a must for realv
+izing server trackingw ]t has to guarantee processing speed in realv
+timew This part is important for server tracking and client trackingw
+/ut client object detection considers a single object that reduces
+part of multiple objectsw
+The natural feature tracking is composed of four steps qsee
+(igw ﬁr7 feature extractionu feature descriptionu feature matchingu
+and pose estimationw The feature points are enough interesting
+points of an image captured by a cameraw ]t is robust enough to
+recognize a point that is the same point in different imagesw (irstu
+we do not estimate the feature points scale using the (;ST corner
+detector [z1]w To reduce the time consumption for scale estimationu
+we acquire the database containing descriptors from the multivscale
+Original Method
+ Proposed Method
+•Scale­less FAST Keypoints
+• using Rosten’sFAST corner
+•Maxima&minimaof DoG
+(scale space)
+•Circular sampling points
+• using Taylor’s method
+•Histogram based patch
+•Underlying intensity structure
+without gaussianweight
+• using SURF Descriptor
+•Image gradients
+with gaussianweight
+•Pre­calculate
+multi­scale  descriptors
+•Scale estimation
+Figure lu Comparison of object detection using natural features
+between the original methodbSIFT[t]f Wagner’s work[ks]f Scaleg
+estimation[kr]cf and the proposed methodbFAST[kn]f corner and
+SURF[k]ch
+90
+
+=== PAGE 3 ===
+Compute
+camera pose #1
+ #2
+ #n…
+Descriptor matching
+#1
+ #2
+ #n…
+Adaptive Threshold
+Keypointtracking
+Descriptor creation
+image
+Feature Extraction
+Time division
+Image based 
+tracking
+Figure mu Multiple objects using natural features with guaranteed process time
+Server­side camera
+Client­side camera
+Object 1
+sK
+1,1,|ss tR
+1,1,|cc tR
+cK
+Object 2
+2,2,|cc tR
+2,2,|ss tR
+ 12''| tR
+Figure nu Relation between objects independent server and client cameras
+feature points in advancew Secondu we estimate the orientation of
+each feature point based on the image patch that is the area around
+the feature point [z3]w Thenu by exploiting the calculated orientav
+tionu it makes each feature invariant to the rotationw The patch is
+rotated to compensate for the rotationw /ased on the rotated patchu
+a descriptor is createdw That is the SUR([z]vlike descriptorw
+The descriptors for all feature points in the input image have
+been createdw They are matched with the descriptors in the
+databasew The database is prevcomputed for every feature point
+and descriptor from the registered imagew The descriptor database
+constructs a tree structureu using §–tree [ﬁ]u to ﬁnd nearest
+descriptor quicklyw (inallyu we estimate a camera pose from the
+correspondence points between feature points in the input image
+and feature points in the databasew ‡oreoveru to support the robust
+and fast feature trackingu we use imagevtovimage feature tracking
+method to reduce the processing time for physical object trackingw
+3.2 Multiple objects tracking
+’ur proposed detection algorithmu using the natural features in secv
+tion ﬂwzu is enough to track several objectsw [oweveru we should
+guarantee process time in realvtime for multiple objects trackingw
+Sou we add several techniques to increase the speedu less effect on
+the number of tracked objects qsee (igw ﬂrw
+We apply an adaptive threshold to keep the number of features
+at the feature extraction step for every frame and the time division
+approach to guarantee the processing time because the process
+time for the feature extraction step and the description step are
+dependent on the number of featuresw The feature matching step is
+also highly dependent on the number of objectsw We apply the time
+division approachu but this approach has a problemw The problem
+is the term of divided timesw To connect this termu we keep the
+feature pointsu using the imagevtovimage tracking methodu which
+is independent of the number of objects since the imagevtovimage
+tracking method depends on the image resolutionw Thereforeu this
+method is less inﬂuenced by the entire processing time for object
+trackingw
+3.3 Pose restoration
+The server tracks multiple objects and calculates the relations of
+the camera pose to restore the camera pose for each object in the
+91
+
+=== PAGE 4 ===
+clientw /ut the server and client cameras may have different lenses
+and hence different intrinsic parametersw
+Ks ⁄= Kc. qzr
+Thereforeu we divide the camera pose P into intrinsic matrix K and
+extrinsic matrix (R|t) to remove the effect of the intrinsic paramev
+ters on each side
+P = K(R|t). qﬁr
+(igw 1 shows the camera pose of multiple objects (Rs,z...n|ts,z...n)
+in the serverw We can calculate the relation between objects
+δ
+(
+R
+′
+|t
+′
+)
+that is independent not only of the intrinsic parameters
+but also of the pose of the camera in the server using —qw ﬂ8
+δ
+(
+R
+′
+t
+′
+yz
+)
+=
+(
+Rs,z ts,z
+yz
+)−z ( Rs,ﬁ ts,ﬁ
+yz
+)
+qﬂr
+The relation between objects δ (R
+′
+|t
+′
+) is independent of the server
+camerau not only of the poseu but also of the intrinsic parametersw
+Sou the client can restore the camera pose of object - using the
+extrinsic matrix of object ,u and the relation between the objects
+may be expressed as
+(
+Rc,ﬁ tc,ﬁ
+yz
+)
+=
+(
+Rc,z tc,z
+yz
+)
+× δ
+(
+R
+′
+t
+′
+yz
+)
+q1r
+Thenu it is possible to restore the camera pose of object - using
+—qw 1u as shown in —qw 27
+Pc,ﬁ = Kc(Rc,ﬁ|tc,ﬁ). q2r
+4I MPLEMENTATION AND RESULTS
+]n this sectionu we explain the practical implementation issues of
+the proposed approach and show experimental resultsw We used a
+general P- with a ﬁw6ﬂ )[z -PU for a server and a T’S[]/;
+T)yz equipped with Windows ‡obile 3w2 ’S and snapdragon
+as the ;R‡vbased z )[z -PU for the clientw The camera in
+server resolution was 31yx15y pixelsu and it supported up to ﬂy
+frames per second for trackingw The camera in the smart phone
+was ﬂﬁyxﬁ1y pixels and produced up to z2 frames per second for
+tracking and rendering the image onto a screenw We implemented
+an intervcamera system using ’pen-V[1] library and oscpack[ﬂ]
+as the U–P networking libraryw We implemented different code
+paths for the P-s and mobile phones based on the ﬂowchart qSee
+(igw zrw ]n the serveru we concentrate on the accuracy of the camera
+pose resultsw ]n the client that is a smart phoneu we focus on the
+speed of the natural feature trackingw
+4.1 Server tracking
+The server tracking system qsee (igw 2r that supports multiple tarv
+get tracking needs to run both the multivtarget detection as well as
+the tracking task that each targets simultaneously7 the tracker must
+estimate the poses of all previously detected targets while another
+tracker detects other targetsw
+The server tracking system will guarantee processing time less
+effect on the number of tracking objectsw (igw 5 shows the perforv
+mance of the multiple objects trackingw The results of the perforv
+mance are less effect on the number of tracking objects and trained
+objectsw
+1/1 1/2 1/3 1/4 1/5
+0
+5
+10
+15
+20
+25
+30
+number of tracked objects / number of trained objects
+processing time (ms)
+ 
+ 
+FAST corner Extraction
+Descriptor Generation
+Feature Matching
+Opticalflow
+Pose Estimation
+qar
+1/5 2/5 3/5 4/5 5/5
+0
+5
+10
+15
+20
+25
+30
+number of tracked objects / number of trained objects
+processing time (ms)
+ 
+ 
+FAST corner Extraction
+Descriptor Generation
+Feature Matching
+Opticalflow
+Pose Estimation
+qbr
+Figure su Results of the multiple objects tracking performance bbac
+performance difference of the number of trained objectsv bbc perforg
+mance difference of the number of tracking objectsc
+(igw 5qar shows that the change in processing time is dependent
+on the number of trained objectsw ]f the number of trained objects is
+larger than ﬁu this graph shows that the processing time is less effect
+on the number of trained objectsu and a point of difference appears
+on the number of trained objects between z and ﬁ because multiple
+objects tracking is needed to switch the search tree and manage the
+feature pointsw
+]n case of a change in the number of tracked objectsu (igw 5qbr
+has increased the processing time a little by changing the number
+of tracked objects because the server tracking is detecting multiple
+objects over framesw Thatu we can keep the entire processing time
+in realvtimew
+4.2 Mobile tracking
+The mobile tracking system qsee (igw 3r that supports sufﬁciently
+speedy tracking of the single target in realvtime needs to run
+both the detection and the tracking tasks simultaneously while the
+tracker estimates the pose of all previously detected targets in a few
+framesw -ode optimization is one of the important parts of a mobile
+tracking system [zy]w This work aims at accelerating single object
+tracking using source codevlevel optimization based on the multiple
+objects tracking methodw
+We measured the processing time to recognize a planar object
+92
+
+=== PAGE 5 ===
+Figure ou Results of the multiple objects tracking in server
+Figure pu Results of the object tracking in mobile phone
+qar
+ qbr
+Figure ru Result of calculation of relation and restoration bbacu multiple objects tracking in serverf bbcu restoration in clientc
+T able ku Performance results of the single object tracking on mobile phone bmsc
+;lgorithms (eature (eature —xtraction (eature Pose Sum
+Tracking –escribing ‡atching —stimation
+Process Time ﬂ2w4ﬂ zywﬁ1 ﬂ3w4z z2w5ﬂ 65w2z
+T able lu Average difference between result of restoration from server and result of tracking in client bunits u mmc
+xvaxis yvaxis zvaxis
+;verage of error ﬂw3ﬂﬁ zﬁw22ﬂ z5wz26
+Standard deviation of error ﬁw462 1wyﬂy 2w2y3
+93
+
+=== PAGE 6 ===
+400 410 420 430 440 450 460 470 480 490 500
+−600
+−400
+−200
+0
+200
+400
+600
+Frames
+position(mm)
+ 
+ 
+x−axis detection in client
+x−axis restoration
+y−axis detection in client
+y−axis restoration
+z−axis detection in client
+z−axis restoration
+Figure tu Difference between result of restoration from server and result of tracking in client each axis in sampled range
+Figure kju Difference between result of restoration from server and result of tracking in client zgaxis
+and to track the natural features qsee Table zrw The average
+processing time per frame is around zyyms on a smart phoneu
+resulting in a potential frame rate of zy frames per secondw So we
+can possibly track the planar target in realvtime to restore the poses
+of multiple objects and to realize an ;R applicationw
+4.3 Relation u restoration
+We mentioned an intervcamera approach in using the relation bev
+tween objectsw (igw 4qar shows the server tracking that represents
+the multiple objects tracking and calculation of the relationshipsw
+(igw 4qbr shows client tracking that consists of restoration using the
+relations from the serverw ]n particularu the yellow rectangle and
+inside ﬂ– axis represent the pose of a hardvtovtrack objectw
+We measured the accuracy of the restoration using relation data
+from the server in sampling data that is well detected by both the
+server and client tracking algorithm qSee (igw 6 and Table ﬁrw —ach
+group of lines is a restoration of the camera position from the
+server and the detected camera position on the client sidew The
+result of difference camera poses between server and client is quite
+accurate qwithin ﬁ centimetersr and isu moreoveru stablew (igw zy at
+point of circle and after 43y frames shows points of cannot tracked
+the object in the clientu but the server tracker is able to track that
+objectw Thusu the client can restore the pose of that object from the
+relation data obtained from the serverw
+5C ONCLUSIONS
+We have proposed an intervcamera approach that supports realvtime
+multiple objects recognition and tracking in mobile devicesw We
+showed that the proposed intervcamera tracking is useful for
+tracking in mobile devicesw /y using the proposed intervcamera apv
+proachu we have made it possible to realize mobile ;R applicationw
+]n the futureu we will consider multiple cameras in the server and
+multivuser’ cameras to support more robust trackingw —speciallyu
+in the case of multivusersu it is possible to use the results of object
+tracking in another client’s mobile devicesu and it is also possible
+to realize interactive mobile ;R applicationsw
+94
+
+=== PAGE 7 ===
+REFERENCES
+[z] [w /ayu Tw Tuytelaarsu and †w V w )oolw Surf7 Speeded up robust feav
+turesw ]n ECCV -..6u ﬁyy3w
+[ﬁ] &w /eis and –w )w †owew Shape indexing using approximate nearestv
+neighbour search in highdimensional spacesw ]n CVPR ,997u z664w
+[ﬂ] Rw /encinaw oscpackw http7xxwwwwaudiomulchwcomx rossbxcodexoscpackxw
+[1] )w /radskiw The opencv libraryw http7xxopencvwwillowgaragewcomxu
+ﬁyyyw
+[2] &w )ausemeieru &w (ruendu -w ‡atysczoku /w /ruederlinu and –w /eierw
+–evelopment of a real time image based object recognition method for
+mobile arvdevicesw ]n Inetrnational Conference on Computer Graph8
+ics7 Virtual Reality7 Visualisation and Interaction u pages zﬂﬂ–zﬂ6u
+ﬁyyﬂw
+[3] §w )eorg and ‡w –avidw Parallel tracking and mapping on a camera
+phonew ]n ISMAR -..9u ﬁyy6w
+[4] /w &iangu Uw @eumannu and Sw Y ouw ; robust hybrid tracking system
+for outdoor augmented realityw ]n VR -..)u pages ﬂ–zyu ﬁyy1w
+[5] )w §lein and Tw Ww –rummondw Robust visual tracking for noninstruv
+mented augmented realityw ]n ISMAR -..(u pages zzﬂ–zﬁﬁu ﬁyyﬂw
+[6] –w †owew –istinctive image features from scalevinvariant keypointsw ]n
+International Journal of Computer Vision u volume 3yu pages 6z–zzyu
+ﬁyy1w
+[zy] @w ‡callisterw Rethinking code optimization for mobile and multiv
+corew http7xxwwwwinfoworldwcomxdxdevelopervworldxrethinkingvcodev
+optimizationvmobilevandvmulticorev2y2u ﬁyy6w
+[zz] Y w Parku V w †epetitu and Ww Woow ‡ultiple ﬂd object tracking for augv
+mented realityw ]n ISMAR -..8u ﬁyy5w
+[zﬁ] Ww Pasman and -w Woodwardw ]mplementation of an augmented realv
+ity system on a pdaw ]n in Proc9 The Second IEEE and ACM Interna8
+tional Symposium on Mixed and Augmented Reality 2ISMAR.( u pages
+ﬁ43–ﬁ44u ﬁyyﬂw
+[zﬂ] Ww Piekarskiu /w )untheru and /w Thomasw ]ntegrating virtual and
+augmented realities in a outdoor applicationw ]n IWAR 99u pages 12–
+21u z666w
+[z1] —w Rosten and Tw –rummondw ‡achine learning for highvspeed corner
+detectionw ]n ECCV-..6u pages 1ﬂy–11ﬂu ﬁyy3w
+[z2] &w P w Suyau &w Parku Sw Y ouu and Uw @eumannw @atural feature tracking
+for extendible robust augmented realitiesw ]n International Workshop
+on Augmented Reality 2IWAR3’98u z665w
+[z3] Sw Tayloru —w Rostenu and Tw Ww –rummondw Robust feature matching
+in ﬁwﬂ microsecondsw ]n IEEE Workshop on Feature Detectors and
+Descriptorsu ﬁyy6w
+[z4] Tw Tuytelaars and §w ‡ikolajczykw §w7 †ocal invariant feature detecv
+tors7 ; surveyw pages z44–ﬁ5yu ﬁyy5w
+[z5] –w Wagneru )w Reitmayru ;w ‡ulloniu Tw –rummondu and –w Schmalv
+stiegw Pose tracking from natural features on mobile phonesw ]n ISMAR
+-..8u pages zﬁ2–zﬂ1u ﬁyy5w
+[z6] –w Wagner and /w Schmalstiegu –wand [orstw ‡ultiple target detection
+and tracking with guaranteed framerates on mobile phonesw ]n ISMAR
+-..9u ﬁyy6w
+[ﬁy] –w Wagner and –w Schmalstiegw ;rtoolkitplus for pose tracking on
+mobile devicesw ]n Computer Vision Winter Workshop u pages zﬂ6–
+z13u ﬁyy4w
+95

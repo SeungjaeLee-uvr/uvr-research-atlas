@@ -1,0 +1,25 @@
+
+=== PAGE 1 ===
+RealityCrafter: User-guided Editable 3D Scene Generation 
+from a Single Image in Mixed Reality 
+RealityCrafter is a mixed-reality (MR) 3D authoring tool that enables users to interact with and edit a 3D scene 
+reconstructed from a single real-world image.
+Problem: 
+Existing MR 3D authoring tools focus on purely virtual scenes or synthetic data, so they can’t seamlessly blend and edit 
+virtual objects within a user’s real environment, breaking immersion.
+Background
+System Implementation
+Conclusion
+Proposed System:
+We propose RealityCrafter, which allows users to experience and author spaces using only a single image of their actual 
+environment, memories, or desired destinations.
+The overall system consists of two main stages: 
+(1) offline; 3D scene reconstruction from a single image, and (2) online; user-guided 3D object editing and authoring.
+We propose intuitive and immersive 3D authoring tool that enables users to edit and interacting with reconstructed 3D 
+scene in mixed reality by immediately reflecting user intent through voice and pointer-based interactions.
+In future work, we plan to evaluate the system through user studies and validate it across real-world application 
+scenarios, with the goal of extending it into a collaborative authoring tool for multi-user MR environments. 
+We expect our system can revive spaces of memories, change present room interiors, letting users author 3D scenes.  
+Seokyoung Kim     Dooyoung Kim     Taejun Son     Woontack Woo
+UVR Lab, KAIST
+seokyoung@kaist.ac.kr dooyoung.kim@kaist.ac.kr signal725@kaist.ac.kr wwoo@kaist.ac.kr

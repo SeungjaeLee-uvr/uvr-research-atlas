@@ -1,0 +1,474 @@
+
+=== PAGE 1 ===
+A Conceptual Framework for Augmented
+Smart Coach Based on Quantiﬁed Holistic Self
+Hyoseok Yoon1, Young Yim Doh2, Mun Yong Yi3, and Woontack Woo1
+1 KAIST UVR Lab., Daejeon, Korea
+{hyoseok.yoon,wwoo}@kaist.ac.kr
+2 Graduate School of Culture Technology, KAIST, Daejeon, Korea
+yydoh@kaist.ac.kr
+3 Department of Knowledge Service Engineering, KAIST, Daejeon, Korea
+munyi@kaist.ac.kr
+Abstract. Augmented human (AH) refers to a research direction of en-
+hancing or augmenting human abilities by human-computer-integration.
+At its core, AH attempts to monitor and interpret domains of knowledge
+about human nature to actuate appropriate augmentation. We envision
+AH as a human-centered approach and a major milestone to be accom-
+plished for ubiquitous virtual reality (i.e., combining the real human with
+assets of virtual environments). As a concrete example of augmenting
+human with intellectual abilities, we present a conceptual framework for
+augmented smart coach. In the proposed framework, multi-dimensional
+life experiences of human, are systematically captured, assessed, reﬁned,
+encoded, and quantiﬁed into basis patterns of digital holistic self (D-
+Personality). By doing so, quantiﬁed holistic self serves a purpose of
+a dynamic user proﬁle, which is exploited and explored by anthropo-
+morphic and adaptive augmented interfaces for coaching the needs of
+individual. We highlight and identify foreseeable technical challenges for
+future research direction revolving around the presented framework.
+1 Introduction
+Ubiquitous virtualreality(UVR) [1] andseveralresearchprojectsenrichedvisual
+and intellectual capability of users by combining real and virtual environments
+over the last decade. In the early stages of UVR, visionary interaction technol-
+ogy was developed and simulated using built-in displays, devices, and sensors
+of smart spaces with smart phones. Now we are entering the next stages of
+UVR as smart wearable devices and sensors (e.g., smart watch, smart glass,
+and smart accessories) incrementally encroach on the saturating smart phone
+market to take supremacy in the coming era of wearable augmented reality.
+The compulsory adjustments to the next stages of UVR include dealing with
+increased computation power of smart wearables and personal cloud, and com-
+putational sensemaking of increased volume and velocity of personal big data
+generated in variety of forms. An explosion of personal big data through smart
+wearables, attracts end-users to keep track of personal activities for self-tracking
+N. Streitz and P. Markopoulos (Eds.): DAPI 2014, LNCS 8530, pp. 498–508, 2014.
+c© Springer International Publishing Switzerland 2014
+
+=== PAGE 2 ===
+A Conceptual Framework for Augmented Smart Coach 499
+and self-awarenessby numbers [2] known as quantiﬁed-self movement1 and paves
+the road to research and development of practical personalization through per-
+sonal analytics2 and personal informatics [3,4].We believe that the next level of
+interactions for ubiquitous virtual reality requires interdisciplinary and concen-
+trated research on augmented human [5] by promptly monitoring user activity,
+quantifying unique user patterns and delivering eﬀective enhancements. In this
+paper we present a concrete example of augmenting human in intellectual abili-
+ties through a conceptual framework for augmented smart coach. The presented
+framework is consisted of components that systematically encode a disparate
+sources of heterogeneous personal big data into quantiﬁed holistic self and in-
+terpret quantiﬁed holistic self to be exploited and explored by augmented smart
+coach in wearable augmented reality. We review related works, present details of
+the frameworkand scenarios,anddiscuss technical challengesand issues followed
+by concluding remarks.
+2 Related Work
+In this section we brieﬂy review relevant previous works on structural support
+for augmented agents and frameworks in the context of personal big data and
+quantiﬁed self.
+Nagao and Rekimoto proposed agent augmented reality [6] where a special
+kind of software agent called a real world agent, augments the real world with
+information worlds via functions of situation awareness, user personalization,
+situated conversation, learning, adaptation, and collaboration. Nagao and Kat-
+suno further expanded the concept to agent augmented community [7] which
+integrates cyberspace, the real world, and personal contexts for augmented com-
+munication via situation-aware and personalized agents. Rekimoto introduced
+research direction of augmented human [5] and his research group is active in
+augmented human research and applications [8,9].
+Framework-level support for augmented agent is simulated mostly through
+mobile devices. AR puppet is a hierarchical animation framework for context-
+aware animated agents where the real world attributes can be used as input
+modalities and aﬀect animated agents in appearance and behavior patterns [10].
+Ubiquitous AR agent[11] overcamelimitations of AR puppet by addingsupports
+for migration of agents, ambient intelligence, multi-user interface adaptation,
+proactive behavior, and belief-desire-intention (BDI) model for self-contained
+reasoning engine. ARGarden is an augmented edutainment system where the
+user sees augmented scenes to learn thegardening while interacting with an
+augmented learning companion in a form of a bird [12]. The augmented bird
+perceives information according to BDImodel and carries out causal interpreta-
+tion based on its domain knowledge [13]. Ubiquitous Mobile Augmented Reality
+(UMAR) is a conceptual framework aiming to connect the digital and the real
+1 www.quantifiedself.com
+2 www.technologyreview.com/news/514356/
+stephen-wolfram-on-personal-analytics/
+
+=== PAGE 3 ===
+500 H. Yoon et al.
+domains with context-aware information [14]. UMAR retrieves and personal-
+izes information from the Internet based on spatial relationship with GPS and
+cell ID of the real world. Lee et al. proposed a framework for context-aware
+visualization and interaction service with context-aware andadaptable service
+layer, interface layer and AR-based visualization and interaction layer [15]. This
+framework supports personalization using user preferences, device proﬁles, and
+security. AR-REHAB is an AR framework for patients in rehabilitation process
+to track and measure uses of tangible objects by patients [16]. In AR-REHAB
+framework, patient signs on to the patient subsystem and performs exercises
+where his hand movements are recorded. Afterwards patient’s exercise records
+are reviewed and evaluated in therapistsubsystem. Context-Aware Mobile Aug-
+mented Reality (CAMAR) integrated context-awareness and mobile augmented
+reality for personalized information augmentation, selective sharing and inter-
+action of contents in smart spaces [17,18]. CAMAR 2.0 [19] and its uniﬁed ap-
+plication framework [20] further enriched the concept by including principles of
+ubiquitous augmentation, high-level of context-awareness and sustaining partic-
+ipatory ecosystem. Augmented Reality 2.0 (AR 2.0) is a hybrid of AR and Web
+2.0 technologies for allowing AR applications to be deployed and used on a large
+scale [21]. AR 2.0 includes characteristics such as large-scale of users and work-
+ing volume, no visual separation between local data and remote data, modular
+application modules, and user-generated AR content and mashups.
+There are number of self-tracking tools and commercial devices for quantiﬁed-
+self including wearable arm band, activity trackers, ﬁtness trackers and health
+trackers. Choe et al. studied extreme Quantiﬁed-Selfers’ practices through video
+recordings of Quantiﬁed Self Meet Up talks and found that Quantiﬁed-Selfers
+(Q-Selfers) mainly self-track for the motivations of improving health, improving
+other aspects of life, and ﬁnding new life experiences [22]. Also the study found
+that Q-Selfers faced diﬃculties when tracking too many things, not tracking
+triggers and context, and current Q-Selfers’ practices lack scientiﬁc rigor [22].
+In comparison to related works, we attempt to polish current quantiﬁed-
+self practices to unobtrusive personal big data collection and analysis where an
+augmented smart coach with anthropomorphic appearance, better sympathizes,
+responses, and understands its user by forming, exploiting, and exploring an
+integrated multi-dimensions of self for interactive conversational coaching
+process.
+3 Conceptual Framework for Augmented Smart Coach
+Ourgoalis tobuildanaugmentedsmartagentresidinginUVRenvironmentthat
+invokes itself out on a need-to-know basis to guide, coach, and recommend its
+user by examining the individual’s previous knowledge and experiences against
+the sensed context. The concept of augmented smart coach is depicted in Fig. 1.
+with three characteristics of personal big data as input, quantiﬁed holistic self
+as a dynamic user proﬁle and augmented smart coach as an eﬀective actuator.
+
+=== PAGE 4 ===
+A Conceptual Framework for Augmented Smart Coach 501
+2GTUQPCN$KI&CVC
+8VHU,QSXW8VDJH%HKDYLRU
++HWHURJHQHRXV6HQVRUV
+%QPVGPV7UCIG7UGT$GJCXKQT
+616606&DOOV(PDLO:HE
+$SSV0XVLF1HZV*DPH
+6KRSSLQJ7 UDYHO(GXFDWLRQ
+/RFDWLRQ3RVWXUH0RWLRQ
+#WIOGPVGF5OCTV%QCEJ
+1HHGWRNQRZ%DVLV,QYRFDWLRQ
+'HFLVLRQ0DNLQJ6XSSRUW
+3WCPVKHKGF*QNKUVKE5GNH
+3K\VLFDO&RJQLWLYH(PRWLRQDO
+6RFLDO%HKDYLRUDO0RGHOLQJ
+4CY5GPUQT&CVC
+$FFHOHURPHWHU*36&RPSDVV
+'HFLEHO/HYHO*\URVFRSH
+#WIOGPVGF5OCTV%QCEJ
+Fig. 1. Concept of augmented smart coach
+3.1 Unobtrusive Life-T racking of Personal Big Data
+One of key elements to the framework is use of personal big data. Initiated
+from the mobile computing [23] and further accelerated by always-on wearable
+devices, an explosive volume of data is generated and consumed. By exploiting
+theincreasedvolumeofpersonalinformationknownaspersonalbig data,various
+episodicactivitiesaswellascontinuousac tivitiesaretracked .Personalbigdatais
+generatedfromwearablesensorsanddevicessuchassmartglassandsmartwatch
+which include rawsensordata aswell as applicationand content usagesincluding
+user interaction. Speciﬁcally, personal big data contains various user-initiated
+and user-generateddata from disparate and heterogeneous sources over the time
+for the user or by the user. Personal big data help predicting an individual’s
+needs and store what one experiences computationally. There are many types
+of personal big data including photo, video, audio, calls, SMS, online/oﬄine
+records, and activity records. These personal big data is used for numerous
+personalized applications and activity/trend prediction.
+Various wearable sensors can track life activities where raw data are col-
+lected from wearable sensor communicator and application usages are tracked
+by recording logs inapplication log aggregator. Personal big data from disparate
+sources are integrated in a signal-levelthrough seeking, ﬁltering, reading, and
+extracting information inpersonal big data integrator . The result is stored in a
+schematic compact context which is stored on the internal storage of wearable
+
+=== PAGE 5 ===
+502 H. Yoon et al.
+devices. Since storage capacity is limitedin wearable devices, the essence of per-
+sonal big data is kept on the device and the rest of raw data are anonymized in
+personal big data anonymizer a n ds t o r e do napersonal cloud which can be later
+retrieved when needed. Even though much of the data may found be useless and
+easily discarded, raw data can be stored on a cloud for characterization, investi-
+gation, and validation in modeling processes. In the lower level of the framework,
+raw information is turned into intermediate representations and then prepared
+to be turned into reportable results in the upper level of framework.
+WearableSensor
+Communicator
+ApplicationLog
+Aggregator
+PreliminaryContext
+PersonalBigData
+Integrator
+InͲdevicePersonal
+Storage
+PersonalCloud
+IntegratedCompactContext
+PersonalBigData
+AnonymizerRawData
+AnonymizedRawData
+Sensing
+Interaction
+Fig. 2. Tracking of personal big data
+3.2 Sensemaking of Quantiﬁed Holistic Self
+Quantiﬁed self is known as using self-tracking tools and sensors to measure one’s
+various activities of life for self-awareness [2]. Quantiﬁed self help the user to
+track activities with the technology and alter behavior to self-improve. A multi-
+tude of personal big data requires multiple perspectives to make sense. Therefore
+we propose quantiﬁed holistic self as a user model and sensemaking logic. We
+include multiple measurable paradigms related to time, frequency, activities,
+phenomenons and other variables that can be measured and uniquely character-
+ized as personal yet salient patterns called Digital-Personality (D-Personality).
+Extending this concept further we deﬁne quantiﬁed holistic self as“a digital form
+of self that systematically integrates the reciprocal relationships across physical
+condition, cognitive emotionalstate, socialrelationship,and value-basedDigital-
+consumer (D-consumer) behavior in a continuous time domain.” Figure 3. and
+Figure 4. depicts how personal big data is ﬁrst encoded into D-Personality, then
+combined to quantiﬁed holistic self.
+QHS integrator and proﬁler ﬁnd meanings in personal big data by analyzing
+compact context against various inter-related dimensions inphysical condition
+mapper to quantify one’s body, cognitive emotional state mapper to measure
+one’s mind, social relationship mapper to track one’s interacting targets, and
+value-based consumer behavior mapper to produceD-Personalityand gaugeone’s
+culture in reference with speciﬁc domain knowledge base in Knowledge Base.
+
+=== PAGE 6 ===
+A Conceptual Framework for Augmented Smart Coach 503
+Fig. 3. Quantiﬁed holistic self generation concept
+Cognitive
+Emotional State 
+Mapper
+Social Relationship 
+Mapper
+Physical Condition 
+Mapper
+Value-based 
+Consumer 
+Behavior Mapper
+QHS Integrator 
+and Profiler
+Knowledge 
+Base
+QHS Knowledge 
+Coordinator
+QHS Bank
+-Device Usage
+-User Behavior
+-Raw Sensor Data
+D-Personality
+Quantified Holistic Self
+Fig. 4. Quantiﬁed holistic self generation procedures
+
+=== PAGE 7 ===
+504 H. Yoon et al.
+The mapping result as quantiﬁed holistic self is stored inQHS bank with respect
+totime whichis coordinatedby QHS know ledge coordinatorforcontinuouslearn-
+ings and updates.
+3.3 Invocation of Augmented Smart Coach
+Augmented smart coach is transparent and natural user interface. More speciﬁ-
+cally, augmented smart coach is personalized and user-friendly agent residing in
+a wearable augmented reality environment which is enacted and invoked on a
+need-to-know basis by the sensed context. It is smart since it knows and under-
+stands the user from quantiﬁed holistic self. As a user-friendly augmented smart
+coach, it guides, helps, supports and motivates the user in achieving goals. Aug-
+mented smart coachis augmented on a user’s wearable display such as glass-type
+display or head mounted display (HMD) to guide, coach, and recommend users
+in making decisions to achieve immediate tasks as well as long time goals.Figure
+5. depicts augmented smart coaching process.
+QHS Monitor and Predictor
+Coaching Processor
+Augmented Agent 
+Response 
+Generator
+Augmented Agent 
+Visualizer
+Action Plan Developer 
+and Modifier
+Progress Checker
+Evaluator
+Feedback Generator
+Quantified 
+Holistic Self
+Interaction with 
+Augmented Smart Coach 
+and Organic UI
+Fig. 5. Augmented smart coaching process
+When a user sets goals via augmented user interface, the user’s quantiﬁed
+holistic self at the moment is compared against the goals inQHS monitor and
+predictor by calculating the distance between the user and his goals. Incoach-
+ing processor, it follows procedures of coaching such as recommendation, giv-
+ing instructions and guidelines, decision-making support, progress checking and
+feedback. Especially, feedback is presented to user via the augmented agent by
+selecting appropriate responses exploiting and exploring the quantiﬁed holistic
+self in augmented agent response generator and the augmented agent is visual-
+ized for gestural, behavioral, emotional responses inaugmented agent visualizer.
+The coaching process repeats until the goal is achieved.
+
+=== PAGE 8 ===
+A Conceptual Framework for Augmented Smart Coach 505
+3.4 Overall Procedures
+Figure 6. shows the overall conceptual framework for augmented smart coach
+based on quantiﬁed holistic self.
+Augmented Smart Coach Framework
+Quantified Holistic Self 
+(User Model / Interpretation Logic)
+QHS Integrator and Profiler
+Physical Condition 
+Mapper
+Cognitive Emotional 
+State Mapper
+Value-based Consumer 
+Behavior Mapper
+QHS 
+KB
+Social Relationship 
+MapperQHS 
+Bank
+QHS Knowledge Coordinator 
+Personal Big Data (Input)  Compact 
+Context
+Personal 
+Cloud
+Wearable Sensor 
+Communicator
+Application Log 
+Aggregator
+Personal Big Data Integrator
+-Device Usage
+-User Behavior
+-Raw Sensor Data
+Personal Big Data Anonymizer
+Goal / Role Model 
+Setting from UI
+Augmented Smart Coach (Actuator)
+QHS Monitor and Predictor
+Coaching Processor
+Augmented Agent Response Generator
+Augmented Agent Visualizer
+Fig. 6. Conceptual framework for augmented smart coach
+3.5 T echnical Challenges
+Encoding Personal Big Data into Components of D-Personality: Het-
+erogeneous wearable sensor data and wearable device usage (email, SMS, SNS,
+news, music, shopping, travel, game, education, etc.) are collected in real time.
+Personal big data is then represented with 5W1H (Who, When, Where, What,
+Why, How) according to many-to-many relations and encoded into correspond-
+ing D-Personality components. Modeling and analysis of personal big data are
+either processed in real-time on-device, oﬄine batch processing, computation
+
+=== PAGE 9 ===
+506 H. Yoon et al.
+oﬄoading to the cloud, or mixed/hybrid approach depending on the character-
+istics of personal big data (volume and frequency of data) and heuristics and
+rules determined by experiments.
+F ormation of Quantiﬁed Holistic Self from D-Personalities: By examin-
+ing existing theories and models about components of self, such as physical con-
+ditions, cognitive emotional state, social relationship, value-based D-consumer
+behavior, we identify, model and test measurable characteristics and features as
+D-Personality. If two models or theories conﬂict with each other, further experi-
+mentsareconductedtoverifyandupdate themodel forpracticality.Ontheother
+hand, multi-dimensional characteristics of self can be holistically considered to
+classify and make patterns out of D-Personalities.
+Interpretation of Quantiﬁed Holistic Self: Basic action plan is prepared
+by referencing domain-speciﬁc knowledge base that covers topics of the goal or
+role-model. Then quantiﬁed holistic self is personally interpreted by referencing
+user’s previous history relating to the goal or role-model and modiﬁes the ac-
+tion plan. Then the action plan is transferred to augmented smart coach where
+it translates action plan to natural persuasive responses (speech, gesture, emo-
+tion) and adaptively changes organic user interface according to the required
+action. Augmented smart coach checks progress of the user and gives feedback.
+Also if the user’s progress is technically or computationally diﬃcult to check
+or indecisive, then unobtrusive intervention by augmented smart coach which
+incorporates digitized survey and experience sampling method questioning and
+answering, can come to play.
+4 Application Scenarios
+Augmented smart coach is applicable in various applications that needs person-
+alized guidance and assistance. The coach presents viable solutions for many
+societal problems.
+Addiction Prevention. Augmented smart coach keeps track of user’s personal
+big data and warns the user if addiction-related behaviors are expected. The
+coach then recommends other activities to user or help the user to be aware of
+his current situation.
+Role Model F ollower/Virtual Life Coaching. Augmented smart coach
+helps the user to follow his role model or achieve certain goals. Quantiﬁed holis-
+tic self of user and role model is ﬁrst compared to ﬁnd diﬀerence between the
+two. Then the coach gives instructions to become like the model or necessary
+steps to achieve the goal.
+Happiness Pursuer. Augmented smart coach measures user’s activities and
+values to see when the user is happy and unhappy. With these characteristics
+captured in quantiﬁed holistic self, the coachcanmotivate users towardactivities
+that yield to happiness.
+
+=== PAGE 10 ===
+A Conceptual Framework for Augmented Smart Coach 507
+5 Conclusions
+In this paper, we presented a conceptualframework for smart augmented coach
+based on quantiﬁed holistic self. To assess a user as a whole, we used various
+sources for personal big data and deﬁned D-Personality and quantiﬁed holistic
+self in terms of physical condition, cognitive emotional state, social relationship,
+value-based consumer behavior over the time domain. We presented detailed
+proceduresinthe conceptualframeworkandthreerevolvingkeyideasofpersonal
+bigdata,quantiﬁedholistic self,andaugmentedsmartcoachalongwithtechnical
+challenges and possible applications.
+References
+1. Kim, S., Lee, Y., Woo, W.: How to realize ubiquitous vr? In: Pervasive: TSI
+Workshop, pp. 493–504 (2006)
+2. Swan, M.: The quantiﬁed self: Fundamental disruption in big data science and
+biological discovery. Big Data 1(2), 85–99 (2013)
+3. Li, I., Dey, A., Forlizzi, J.: A stage-based model of personal informatics systems. In:
+Proceedings of the SIGCHI Conference on Human Factors in Computing Systems,
+CHI 2010, pp. 557–566. ACM, New York (2010)
+4. Li, I., Dey, A.K., Forlizzi, J.: Understanding my data, myself: Supporting self-
+reﬂection with ubicomp technologies. In: Proceedings of the 13th International
+Conference on Ubiquitous Computing, UbiComp 2011, pp. 405–414. ACM, New
+York (2011)
+5. Rekimoto, J.: From augmented reality to augmented human. In: 2013 IEEE Inter-
+national Symposium on Mixed and Augmented Reality (ISMAR), p. 1 (2013)
+6. Nagao, K., Rekimoto, J.: Agent augmented reality: A software agent meets the
+real world. In: Proceedings of the Second International Conference on Multiagent
+Systems, pp. 228–235 (1996)
+7. Nagao, K., Katsuno, Y.: Agent augmented community: Human-to-human and
+human-to-environment interactions enhanced by situation-aware personalized mo-
+bile agents. In: Ishida, T. (ed.) Community Computing and Support Systems.
+LNCS, vol. 1519, pp. 342–358. Springer, Heidelberg (1998)
+8. Tsujita, H., Rekimoto, J.: Smile-encouraging digital appliances. IEEE Pervasive
+Computing 12, 5–7 (2013)
+9. Higuchi, K., Fujii, K., Rekimoto, J.: Flying head: A head-synchronization mech-
+anism for ﬂying telepresence. In: 2013 23rd International Conference on Artiﬁcial
+Reality and Telexistence (ICAT), pp. 28–34 (December 2013)
+10. Barakonyi, I., Psik, T., Schmalstieg, D.: Agents that talk and hit back: animated
+agents in augmented reality. In: Third IEEE and ACM International Symposium
+on Mixed and Augmented Reality, ISMAR 2004, pp. 141–150 (2004)
+11. Barakonyi, I., Schmalstieg, D.: Ubiquitous animated agents for augmented real-
+ity. In: IEEE/ACM International Symposium on Mixed and Augmented Reality,
+ISMAR 2006, pp. 145–154 (2006)
+12. Oh, S., Woo, W.: Argarden: Augmented edutainment system with a learning com-
+panion. In: Pan, Z., Cheok, D.A.D., M¨ uller, W., El Rhalibi, A. (eds.) Transactions
+on Edutainment I. LNCS, vol. 5080, pp. 40–50. Springer, Heidelberg (2008)
+
+=== PAGE 11 ===
+508 H. Yoon et al.
+13. Oh, S., Choi, A., Woo, W.: Sketch on lifelong ar agents in u-vr environments. In:
+International Symposium on Ubiquitous Virtual Reality, ISUVR 2009, pp. 47–50
+(2009)
+14. Henrysson, A., Ollila, M.: Umar: Ubiquitous mobile augmented reality. In: Proceed-
+ings of the 3rd International Conference on Mobile and Ubiquitous Multimedia,
+MUM 2004, pp. 41–45. ACM, New York (2004)
+15. Lee, J.Y., Seo, D.W., Rhee, G.: Visualization and interaction of pervasive services
+using context-aware augmented reality. Expert Systems with Applications 35(4),
+1873–1882 (2008)
+16. Alamri, A., Cha, J., El-Saddik, A.: Ar-rehab: An augmented reality framework
+for poststroke-patient rehabilitation. IEEE Transactions on Instrumentation and
+Measurement 59, 2554–2563 (2010)
+17. Suh, Y., Park, Y., Yoon, H., Woo, W.: Context-aware mobile ar system for per-
+sonalization, selective sharing, and interaction of contents in ubiquitous computing
+environments. In: Pavlidis, I. (ed.) Human Computer Interaction. InTech (2008)
+18. Oh, S., Woo, W.: Camar: Context-aware mobile augmented reality in smart space.
+In: International Workshop on Ubiquitous Virtual Reality 2009, pp. 48–51 (2009)
+19. Shin, C., Lee, W., Suh, Y., Yoon, H., Lee, Y., Woo, W.: Camar 2.0: Future direc-
+tion of context-aware mobile augmented reality. In: International Symposium on
+Ubiquitous Virtual Reality, ISUVR 2009, pp. 21–24 (2009)
+20. Shin, C., Kim, H., Kang, C., Jang, Y., Choi, A., Woo, W.: Uniﬁed context-aware
+augmented reality application framework for user-driven tour guides. In: 2010 In-
+ternational Symposium on Ubiquitous Virtual Reality (ISUVR), pp. 52–55 (2010)
+21. Schmalstieg, D., Langlotz, T., Billinghurst, M.: Augmented reality 2.0. In: Brun-
+nett, G., Coquillart, S., Welch, G. (eds.) Virtual Realities, pp. 13–37. Springer,
+Vienna (2011)
+22. Choe, E.K., Lee, N.B., Lee, B., Pratt, W., Kientz, J.A.: Understanding quantiﬁed-
+selfers’ practices in collecting and exploring personal data. In: Proceedings of
+the SIGCHI Conference on Human Factors in Computing Systems, CHI 2014
+(to appear, 2014)
+23. Lane, N., Miluzzo, E., Lu, H., Peebles, D., Choudhury, T., Campbell, A.: A survey
+of mobile phone sensing. IEEE Communications Magazine 48, 140–150 (2010)

@@ -1,0 +1,1114 @@
+
+=== PAGE 1 ===
+ORIGINAL RESEARCH PAPER
+Fast and accurate extraction of moving object silhouette
+for personalized Virtual Reality Studio @ Home
+Chinta Rambabu Æ Kiyoung Kim Æ Woontack Woo
+Received: 26 May 2008 / Accepted: 6 May 2009 / Published online: 3 June 2009
+/C211 Springer-Verlag 2009
+Abstract Accurate segmentation of moving object sil-
+houette in a real-time video is very important for object sil-
+houette extraction in the vision-based interactive systems.
+However, the inherent problem of moving object segmenta-
+tion based on the background subtraction criteria is to dis-
+tinguish the changes occurring from background disturbing
+effects such as noise, shadows and illumination changes. The
+present paper proposes a hybrid method based on the back-
+ground subtraction criteria that preserves the boundary of
+moving object and also robust against the noise and illumi-
+nation changes. In the proposed method, the object regions
+are well identiﬁed by fusing the results from the background
+difference and motion-based change detection criterion. The
+shadows and highlights are well detected by utilizing the
+normalized luminance and background difference in Hue and
+Saturation component. The paper also introduces a novel
+connected component analysis procedure for detecting the
+object blob from the noise blobs, and a robust pixel-based
+background update scheme for updating the dynamic changes
+in the background. Moreover, the computational complexity
+of the proposed algorithm is analyzed. The proposed method
+has been implemented and evaluated regarding the segmen-
+tation quality and the frame rate. Further, the method has been
+shown to successfully extract the moving object silhouette
+and robust against the disturbing effects. Moreover, the pro-
+posed method has been tested in the VR@Home platform.
+Keywords Object silhouette /C1 Background subtraction /C1
+Interactive systems /C1 Connected component analysis /C1
+Change detection /C1 Shadow elimination
+1 Introduction
+Fast and accurate segmentation of moving object silhouette
+from a real-time video is an important preliminary step in
+most computer vision and video analysis applications like
+perceptual human computer interfaces [ 1, 2], trafﬁc moni-
+toring, video surveillance systems [ 3], human gait recogni-
+tion [4], and 3D object modeling [ 5]. The aim of moving
+object segmentation is to extract the shape information of
+moving objects from the video sequence. Accurate moving
+object extraction from real-time video will greatly improve
+the performance of object tracking, recognition, classiﬁca-
+tion and activity analysis, but it becomes a challenging
+research problem due to Camera noise and disturbing effects
+like illumination changes, small motion in the background
+regions, shadows and highlights, and occlusions. Several
+algorithms have been proposed for its solution. The con-
+ventional moving object segmentation algorithms can be
+roughly classiﬁed into two categories based on their primary
+segmentation criterion such as spatial homogeneity (region-
+based criterion) and change detection. The region-based
+approaches [6] tend to track the object boundary more pre-
+cisely but the computational complexity is very high due to
+the fact that both the spatial segmentation and motion esti-
+mation steps are computationally intensive operations. On
+the other hand, the change detection approaches [1, 3, 7–10]
+C. Rambabu ( &)
+Imaging Informatics Group, Bioinformatics Institute,
+30 Biopolis Street, Matrix, Singapore 138671, Singapore
+e-mail: chinta@bii.a-star.edu.sg
+K. Kim /C1 W. Woo
+U-VR Lab, GIST, Kwangju 500 712, South Korea
+K. Kim
+e-mail: kkim@gist.ac.kr
+W. Woo
+e-mail: wwoo@gist.ac.kr
+123
+J Real-Time Image Proc (2009) 4:317–328
+DOI 10.1007/s11554-009-0122-4
+
+=== PAGE 2 ===
+usually do not use the spatial features but rely only on the
+frame difference. The change detection techniques can be
+further classiﬁed as motion-based change detection and
+background subtraction algorithms. In motion-based change
+detection [7], the consecutive frame difference is utilized to
+distinguish the foreground from the background. However,
+the value of frame difference depends on the speed of object,
+so that the quality of segmentation cannot be maintained if
+the speed of object changes signiﬁcantly in the sequence. On
+the contrary, the background subtraction methods utilize the
+background model as a reference, in order to distinguish the
+moving objects from the background scene. The basic idea of
+background subtraction is to subtract the current frame from
+the predetermined background model, acquired before the
+objects come in. The regions where there is a signiﬁcant
+difference between the current frame and the estimated
+background indicate the position of the objects of interest.
+However, background subtraction which is based on a static
+background scene and hypothesis analysis, is often not
+suitable for real time environment. Various change detection
+techniques have been developed based on the background
+subtraction [1, 3, 8, 9, 11]. Most of the techniques focus on
+background initialization, including the background update
+and hypothesis test for detecting the object of interest. Sev-
+eral techniques exist in the literature; they have been pro-
+posed under the restricted environment conditions and as
+motivated by speciﬁc application. However, they lack
+robustness in the presence of disturbing effects like shadows,
+ghosts, highlights, reﬂections, illumination changes, dark
+environment and in situations where the foreground objects
+are very similar to the background. In order to get the
+accurate moving object silhouette, a hybrid technique can be
+developed by combining the multiple complementary fea-
+tures. In this paper, we aim at formulating a hybrid method
+based on background subtraction and motion information,
+that preserves the boundary of moving object and is robust
+against the disturbing effects. In the proposed method, a
+linear recursive method is introduced that models the back-
+ground from a certain number of static background frames,
+where the background pixels are modeled as Gaussian dis-
+tribution, characterized by their mean and variance but it
+utilizes less number of static background frames to get the
+noise-less background model. In order to obtain the accurate
+object boundary and track small motion in the background
+regions, we combine the results from motion-based change
+detection and background subtraction. The foreground pix-
+els are clearly distinguished from the background by intro-
+ducing conﬁdent level thresholding, obtained from the
+background noise. Moreover, the background regions with
+small motion are well identiﬁed by comparing the frame
+difference with the mean of the difference image by using the
+statistical parameters of the difference image. In general,
+change detection cannot detect the inherent unwanted
+shadows and highlights in the foreground regions. The pro-
+posed method introduced a detection method that uses the
+normalized luminance ( V), and background difference in
+Hue and Saturation components, to distinguish the moving
+shadows and highlights very effectively. The proposed
+method also derives a novel order-queue based method to
+ﬁnd the object from the background noise. This procedure
+uses only three raster scans for detecting connected regions
+in a binary image. Nevertheless, the proposed method
+introduces a robust update method that updates the dynamic
+background changes in the incoming images. Finally, we
+evaluate the results with the conventional methods regarding
+the segmentation quality and the frame rate. The present
+paper also discusses about the VR@Home platform.
+The remaining sections of the paper are organized as
+follows. Section 2 reviews some of the background sub-
+traction techniques. The next section presents a detailed
+discussion of the proposed hybrid background method.
+Section 4 gives some of the results, including the evalua-
+tion and comparison analysis, of the proposed method.
+Finally, the paper is concluded in Sect. 5.
+2 Background subtraction techniques
+C. Wren et al. [1] have developed a system so calledPﬁnder
+that segments the human body from the static background
+and then tracks it in real-time. The Pﬁnder uses a simple
+method where the background pixel is modeled as a uni-
+modal Gaussian distribution and is updated by linear update,
+and the foreground pixels are modeled with mean and
+covariance, are updated recursively. However, it requires an
+empty scene during background training. In the W4 system
+[3], the background is modeled by maximum and minimum
+intensity values, and the largest inter-frame absolute differ-
+ence is observed in the background scene. These parameters
+are estimated from the ﬁrst few frames of video without any
+foreground objects and are updated by those parts of the
+scene not containing foreground objects. First, the difference
+images are calculated with the current frame and the both
+maximum and minimum frames. The difference images are
+used to classify the foreground based on the inter-frame
+absolute difference image. Then, a simple sequential mor-
+phological ﬁlter has been used to eliminate the noise regions.
+Fancois [ 12] has proposed a system that uses HSV color
+space instead of RGB color space. In this system, the back-
+ground is modeled as Gaussian distribution which is gener-
+ated by considering the mean and standard deviation of each
+pixel. In foreground detection, the current frame is sub-
+tracted from the mean model and then the resultant differ-
+ence pixels are compared with the standard deviation model.
+Finally, the background model is updated recursively. Hor-
+prasert [13] has introduced a new color model that separates
+318 J Real-Time Image Proc (2009) 4:317–328
+123
+
+=== PAGE 3 ===
+the luminance component from the chrominance. The
+expected chromaticity is obtained by the arithmetic mean of
+each pixel’s RGB values, calculated over a number of static
+background frames. Based on the luminance and chroma-
+ticity distortions, several thresholds are determined to clas-
+sify the pixel to be foreground, background, shadow or
+highlighted background. In [4], the background is estimated
+by using the temporal median ofN static background frames,
+the typical values of N ranging from 50 to 200. The differ-
+ence image is determined with current frame and background
+estimate. A pixel is marked as foreground if the resultant
+difference is greater than the pre-determined threshold which
+is an estimate of noise standard deviation generated off-line.
+It also uses template matching to select the candidate mat-
+ches. Moreover, D. Hong [ 8] has developed a vision-based
+interface system based on background subtraction that
+models the background with well-known RGB and normal-
+ized rgb color models. The mean and variance of N static
+background frames are calculated over each color compo-
+nent. Each color space has its own classiﬁcation part in which
+the current frame is converted in each color space. Within the
+each color space, the pixels are classiﬁed into four different
+categories, namely background, foreground with shadows,
+background with shadow and foreground. These methods
+work well for the static background scene, but they may fail
+if the background pixels are multi-modally distributed.
+Several techniques have been developed to deal with multi-
+model background distribution. Toyamma et al. [ 14] has
+introduced an auto regressive background modeling method
+based on linear Wiener ﬁltering to learn and predict back-
+ground changes. The ﬁlter co-ofﬁciates are updated for each
+frame time from the sample co-variances of the observed
+background values. However, the pixel-level mixture of
+Gaussian (MOG) [ 15, 16] background model is used to
+model the multiple-modal distributed backgrounds. More-
+over, Elgammal et al. [ 17] has developed a non-parametric
+background model for dynamic background modeling,
+where each background pixel is compared with a recent
+sample of intensity values for this pixel by using Gaussian
+kernel function. Background subtraction is computed from
+the intersection of a short and long term model results. This
+method does not cope with the false detections produced by
+camera noise. Several methods have been proposed based on
+the background subtraction criteria. The next sections give a
+detailed discussion about the proposed background sub-
+traction method and its simulation results.
+3 Hybrid background subtraction method
+In this section, we present a hybrid background subtraction
+method that preserves the accurate boundary of moving
+object (MO) in the consideration of HSV color model. In
+general, the RGB color space is not well behaved with
+respect to color perception, as a distance computed between
+two colors in RGB space does not reﬂect their perceptional
+similarity. The HSV color space corresponds closely to the
+human perception of color and can deal better with noise in
+the scene region. The geometry of HSV color space is more
+suitable for developing the algorithms that rely on intensity
+measurements and color information. Hence, the proposed
+method exploits the well-known HSV color space. The
+HSV model, however, separates the intensity ( V) from the
+chromatic components ( H, S). In this work, each color
+channel is processed independently in order to improve the
+accuracy of segmentation results. When an object enters the
+scene, we assume that the color (R, G, B) for given a pixel is
+changed to ( R ? d,G ? d,B ? d) due to change in illumi-
+nation, where d is the change in illumination. In the RGB to
+HSV transform, the luminance component V is proportional
+to the maximum of R, G and B, i.e. V = max(R,G,B), V
+changes with the degree of d, and the H component is
+proportional to X/C0Ymax/C0min; where X and Y are two of R, G, and
+B. Therefore, H component does not change with the
+change in illumination. Whereas S component equal to
+max/C0min
+max ; changes with the degree of max/C0minmaxðmaxþdÞ /C1 d which is
+far smaller than d. Hence, the HSV components are pro-
+cessed separately so that the proposed method can adapt to
+different environmental illumination condition.
+Figure 1 shows the overall structure of the proposed
+algorithm. The proposed method consists of ﬁve sequential
+stages. First, we determine the background model from a
+certain number of static background frames, before the
+objects move in. In the modiﬁed background modeling step,
+the background pixels are modeled as uni-model Gaussian
+N(l,r2), characterized by their mean and variance, are
+updated recursively during the background training. Then,
+we perform the core object detection step, where the moving
+objects are distinguished from the static background scene.
+In order to get the accurate boundary and track small motion
+in the background regions, we fuse the results from motion-
+based change detection and background subtraction stages.
+1+iB
+1−iI
+iD
+Motion-based
+Change 
+Detection
+Background
+Model 
+Background
+Subtraction
+Shadows
+&
+Highlights 
+Detection
+Object 
+Blob
+Detection
+Background
+Update
+Moving Object
+Silhouette
+iB
+iI
+B
+iO
+iMO
+F
+iO
+iO
+SH
+iO
+Object Detection
+Fig. 1 Proposed hybrid background subtraction scheme
+J Real-Time Image Proc (2009) 4:317–328 319
+123
+
+=== PAGE 4 ===
+In the background subtraction step, ﬁrst, the incoming
+frame is compared with the background model by using the
+predetermined threshold image which is obtained from the
+background noise (standard deviation of the background
+pixels). Then, the binary conﬁdence map is generated for
+each channel. Higher the magnitude at a pixel, the more one
+is conﬁdent that the pixel belongs to the foreground. Sim-
+ilarly, we perform motion-based change detection where the
+difference between the current and previous frame, is
+compared with the mean of the difference image by using
+the normalized standard deviation of the frame deference.
+This step preserves well the boundary of the moving object
+and also detects the ghosts where the regions having small
+motion. Finally, we perform the logical OR between the
+results from both the stages. Next we perform the step of
+detecting the shadows and highlights where the shadow and
+highlight pixels are detected from the foreground mask by
+using the normalized luminance ( V), and background sub-
+traction of Hue and Saturation component. The proposed
+method utilizes the background parameters to distinguish
+the shadows and highlights very efﬁciently. In the sub-
+sequent step, we introduced a novel object blob detection
+procedure for detecting the object blob from noise blobs in
+the binary mask which is acquired from the previous stage.
+The proposed object detection procedure uses a 3 9 3
+median ﬁlter and ordered queue-based connected compo-
+nent analysis for detecting the blobs but it utilizes only three
+raster scans for detecting the blobs in the binary image.
+Finally, we update the background model with the incoming
+images. The modiﬁed update procedure is different for the
+pixel positions which are detected as belonging to the
+foreground, as ghosts and part of the background. The entire
+procedure will be repeated for every incoming frame.
+3.1 Background model
+The goal of the background modeling is to train the
+background from a certain number of static background
+frames (with no video objects), which has less noise and
+random illumination changes. The conventional back-
+ground modeling approaches can be broadly grouped as
+Uni-modeling, MOG modeling and Non-parametric mod-
+eling. In the Uni-modeling approach [ 1, 13], the intensity
+values of a background pixel can be modeled by a Gaussian
+modal N(l,r2). The MOG [15] has been proposed to model
+the complex and non-static multiple backgrounds. A few
+Gaussian cannot accurately model the background having
+fast illumination changes. In Non-parametric modeling, the
+probability density at each pixel is estimated from many
+samples by using kernel density estimation technique. It is
+able to adapt very quickly to changes in the background
+and detect the targets with high sensitivity. However, it
+utilizes large memory for long time period modeling.
+In the proposed approach, each background pixel is
+modeled as Gaussian model, characterized by its mean l
+and its standard deviation r. During the background
+training, the statistical parameters are updated by using
+recursive linear update technique. Let Ii denote the input
+background frame at time ‘ i’. The pixel distributions in the
+ﬁrst frame are unknown, so we initialize the mean l0 with
+the values of ﬁrst frame and set the variances to zero, then
+the distributions are updated from the next consecutive
+background frames. The mean li for background frame at
+time ‘i’ can be deﬁned as
+l0 ¼ I0; i ¼ 0
+li ¼ð 1 /C0 aÞli/C01 þ aIi i /C21 1 ð1Þ
+Similarly, the variance r2i for background frame at time ‘i’
+can be deﬁned as
+r20 ¼ð I1 /C0 l0Þ2; i ¼ 1
+r2i ¼ð 1 /C0 aÞr2i/C01 þ aðIi /C0 liÞ2 i /C21 2 ð2Þ
+where a is the learning rate of linear model. The mean of
+the pixels at ( x, y) in the N continuous frames can be
+formulated as
+Bðx; yÞ¼ liji ¼ N½/C138 ð 3Þ
+Similarly, the N frame standard deviation at ( x, y) can be
+obtained by
+rN ðx; yÞ¼
+ﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ
+r2i ðx; yÞ
+q
+ji ¼ N
+/C20/C21
+ð4Þ
+where the background model B ¼ BH ; BS; BV/C10/C11 and rN ¼
+rHN ; rSN ; rVN/C10/C11 : This method utilizes less number of static
+background frames and less memory space to model the
+background while compared to the conventional N frame
+averaging method.
+3.2 Moving object detection
+In this section, we present an object detection procedure
+where the moving objects are distinguished from the static
+background scene. In order to get the accurate object
+boundary and track small motion in the background
+regions, we fuse the results from motion-based change
+detection and background subtraction stages. In the back-
+ground subtraction step, ﬁrst, current video frame is com-
+pared with the reference background model. Background
+subtraction is an efﬁcient way to discriminate the moving
+objects from the still background. Then, we generate a
+normalized conﬁdence map for each channel by using the
+pre-determined thresholds and decide the pixel character-
+istic based on the conﬁdence map.
+The more is the magnitude of conﬁdence at a pixel, the
+more one is conﬁdent of the fact that the pixel belongs to
+320 J Real-Time Image Proc (2009) 4:317–328
+123
+
+=== PAGE 5 ===
+the foreground. It is intuitive that the change caused by a
+moving object can be large while the change caused by
+noise varies only around the mean value of the corre-
+sponding pixel in the background frames. However, a
+generic background point will have a small variance,
+while a point in moving object will have a higher variance
+value. Hence, the background variance can be used as a
+threshold to decide whether the pixel belongs to the
+background or occluding region. The background sub-
+traction is performed for every pixel Ii(x, y), as follows: at
+each pixel of a given current frame, the pixel level change
+detection is performed by computing the Mahalanobis
+Distance d(x, y) from the pre-determined background
+model.
+dðx; yÞ¼ Iiðx; yÞ/C0 Bðx; yÞjj ð5Þ
+where the Mahalanobis Distance image d ¼ dH ; dS; dV/C10/C11
+and the current frame I ¼ IH ; IS; IV/C10/C11 : This operation is
+applied for each HSV color channel, resulting in three
+difference images. Next, we perform a conﬁdent
+thresholding step for every channel by using pre-
+determined threshold brN, derived from the background
+model. A pixel can be considered as a foreground if the
+following condition is met:
+OBi ðx; yÞ¼ 1I f
+dH ðx; yÞ [ brHN ðx; yÞ/C0/C1 _
+dSðx; yÞ [ brSN ðx; yÞ/C0/C1 _
+dV ðx; yÞ [ brVN ðx; yÞ/C0/C1
+0
+B@
+1
+CA
+0 Otherwise
+8
+>><
+>>: ð6Þ
+Here b is the conﬁdence level, which controls the number
+of segmented regions. The b selection is purely based on
+the environmental condition, like outdoor or indoor. If the
+b value is less than one, then more are the false positives,
+on the contrary, higher the b value leads to under seg-
+mentation. In the present work, the choice of conﬁdence
+level is done based on the receiver operating curve (ROC).
+3.2.1 Motion-based change detection
+We compute change detection between two consecutive
+frames to track motion in the background objects for
+updating the background model. In general a simple frame
+difference can produce very high noise. In order to reduce
+the noise level, we normalize standard deviation of frame
+difference at each pixel and then classiﬁed them as low or
+high motion regions based on the empirical threshold. The
+motion-based change detection mask can be obtained by
+thresholding on the normalized statistics of the frame dif-
+ference between the current frame Ii and previous frame
+Ii-1 that is, Di(x,y) = 1 if,
+ðIiðx; yÞ/C0 Ii/C01ðx; yÞÞ /C0 ldjj [ rdTd
+and zero otherwise. Note that ld and rd are mean and
+standard deviation of the frame difference Ii-Ii-1, and Td is
+empirical threshold that controls low motion regions in the
+background region. If the threshold value Td less than one,
+then higher the low motion regions are included, so we
+choose the value of Td empirically. Finally we perform the
+logical OR between the results from both the stages, in
+order to get the accurate boundary and track small motion
+in the background regions. The binary mask that represents
+the moving object regions can be generated as Oi = Di
+_ OBi. This step preserves well the boundary of the moving
+object and also detects the ghosts, small motion in the
+background regions.
+3.3 Shadows and highlight detection
+This section describes an improved shadow elimination
+method based on the conventional HSV-based shadow
+detection algorithm [ 18]. We present a shadow and high-
+light detection criteria that identify the moving shadows
+and highlights in the scene by utilizing the normalized
+luminance value between the current and background
+frame, and the background difference in Hue and Satura-
+tion components. By analyzing the color properties of the
+shadows and highlights, they have similar chromaticity
+with the background but lower brightness for shadows and
+higher brightness for highlights, than those of the pixels in
+the background model. A foreground pixel can be consid-
+ered as shadowed or highlighted, if the following condi-
+tions hold:
+OSðx; yÞ¼ 1I f
+c /C20 IVi ðx;yÞBV ðx;yÞ /C20 //C16/C17 ^
+ISi /C0 BSðx; yÞ/C0/C1 \brSN ðx; yÞ/C0/C1 ^
+IHi /C0 BH ðx; yÞ/C12/C12 /C12/C12\brHN ðx; yÞ/C0/C1
+0
+B@
+1
+CA ðShadowÞ
+OH ðx; yÞ¼ 1 Else if
+1
+/ /C20 IVi ðx;yÞBV ðx;yÞ /C20 1c/C16/C17 ^
+ISi /C0 BSðx; yÞ/C0/C1 \brSN ðx; yÞ/C0/C1 ^
+IHi /C0 BH ðx; yÞ/C12/C12 /C12/C12\brHN ðx; yÞ/C0/C1
+0
+B@
+1
+CA ðHighlightÞ
+Oðx; yÞ OtherwiseðObjectÞ
+8
+>>>>>>>>>><
+>>>>>>>>>>: ð7Þ
+J Real-Time Image Proc (2009) 4:317–328 321
+123
+
+=== PAGE 6 ===
+where Ii(x, y) and B(x, y) are the pixel values at co-ordinate
+(x, y) in the current frame and the background, respec-
+tively. The parameter / allows one to avoid identiﬁcation
+as shadow of the points where the background was slightly
+changed by noise. Whereas c takes into account how strong
+the light source is with respect to the reﬂectance and irra-
+diance of the objects, the conﬁdence level allows one to
+avoid classiﬁcation of foreground points as shadows or
+highlight. Thus stronger and higher the sun (in the outdoor
+scene), the lower a should be chosen. The aforementioned
+parameters are set based on the environment condition. The
+proposed method utilizes the background statistical
+parameters to distinguish the shadows and highlights very
+efﬁciently.
+3.4 Post-processing
+In this section, we introduce an order-queue based con-
+nected component analysis procedure for detecting the
+moving object blob in a given binary image. The conﬁ-
+dence thresholding and consecutive shadow elimination
+steps usually produce noise blobs on the object as well as
+over-segmentation in the background blob. A series of
+simple median ﬁlters with variable window size can be
+used to elevate the salt and pepper noise, and ﬁlls the holes
+in the high-conﬁdence regions (desired object) and
+removes the low-conﬁdence isolated regions. However, the
+size of the ﬁlter’s window depends on the size of the noise
+regions in an image. The large sized noise regions can be
+eliminated by sequential median ﬁltering with variable
+window size. However, the sequential median ﬁltering
+procedure leads to alter the shape of object boundary and
+also increases the false detection rate. On the contrary, we
+introduce a novel noise blob procedure for detecting the
+object of interests from the background blob. This proce-
+dure requires only three raster scans for entire computation.
+Figure 2 illustrates the object blob detection procedure.
+The proposed post-processing step consists of three
+sequential stages. First we detect the regions by performing
+the blob detection process, and then classify the back-
+ground and object blob from noise blobs based on maxi-
+mum area criteria. Finally, we extract the moving object
+blob by noise blob ﬁltering.
+3.4.1 Queue-based blob detection
+In the Blob detection procedure, a single scan has been
+employed, and a FIFO queue Q has been utilized. At this
+stage, the plateau of pixels with the gray value 0 or 255 are
+detected and labeled by a raster scan of the input binary
+image. For each pixel p which is not yet visited, its 4 or 8-
+connected neighborhood q [ NG(p), where NG(p) is 8 or 4-
+connected neighbors of p, is inspected. Initialize the queue
+Q with p which has the gray value 0 or 255 and not yet
+visited. Pixel p is De-queued from the queue Q one at a
+time and its label is assigned to the non-labeled neigh-
+boring pixel q (q [ NG(p)) with same gray value. Then,
+labeled pixel q becomes a candidate, and it is inserted in
+the queue. Each pixel in the same plateau gets current
+label, when the queue of candidates is emptied. Thus, each
+plateau is scanned in a breadth-ﬁrst order, and the visited
+pixels are labeled with the current label. This procedure
+requires only two raster scans for detection and labeling of
+the blobs. The detailed algorithmic description of the blobs
+detection step is given in Algorithm 1.
+Complexity of blob detection algorithm: Let us denote
+by n the number of image pixels in the image O whose
+domain is denoted as DO /C26 Z2; and G is a subset of Z2 /C2
+Z2: NG(p) stands for the neighbors of a pixel p on the grid
+G: Let B1, B2,…, BP be P blobs, each Bi having ni pixels.
+Total number of comparisons for blobs detection and
+Fig. 2 Procedure for object
+blob detection
+322 J Real-Time Image Proc (2009) 4:317–328
+123
+
+=== PAGE 7 ===
+labeling (on an average) is n þ NG /C3 PPi¼1 ni/C0/C1 ; where NG
+stands for neighborhood pixels on the grid G. Thus the
+computational complexity of the proposed blobs detection
+and labeling (approximately) is O(n).
+3.4.2 Blob ﬁltering
+In this procedure, a two-level classiﬁcation criterion has
+been utilized to classify the moving object and background
+from the noise blobs. First, we separate the connected
+component regions which are labeled in the blob detection
+procedure, into background and object blobs based on their
+intensity value, zero for background and one for object
+regions. Then, the background blobs are further classiﬁed as
+a background blob and the object noise blobs, similarly, the
+object blobs are separated as an object blob and the back-
+ground noise blobs based on maximum area criteria. Let
+Bblobs ¼f B1; B2; ... ; BLg and Oblobs ¼f O1; O2; ... ; OM g be
+set of background and object blobs, respectively, for a given
+set of connected component regions, R = {R1, R2,…,RN}i n
+an binary image. The background blobs Bblobs can be clas-
+siﬁed as a background blob, B = maxarea {B1, B2,…,BL}
+and object noise blobs, Onblobs = {B1, B2,...,BL} - {B}.
+Similarly, we classify the object blobs Oblobs as an object
+blob, MO = maxarea {O1, O2,…,OM} and background noise
+blobs, Bnblobs = {O1, O2,…,OM}-{MO}.
+The Background noise blob ﬁlter, ﬁrst detects the noise
+blobs Onblobs in the background B and then, merges the
+detected noise blobs with the background B. Similarly, the
+object noise blob ﬁlter ﬁrst detects the noise blobs Bnblobs in
+the object MO and then re-labels the detected noise blobs
+as moving object MO. The ﬁnal object MO i can be
+obtained by performing the logical OR operation between
+the ﬁltered outputs.
+3.5 Background update
+This section describes the modiﬁed background update
+method that update the background model with the
+incoming images. An adaptive scheme makes possible a
+constant updating of previous background and the present
+frame. The modiﬁed update scheme is different for pixel
+positions which are detected as belongs to foreground, as
+ghosts and part of the background:
+Biþ1ðx; yÞ
+¼
+Biðx; yÞ Ifðx; yÞ2 MOi _ OSHi/C0/C1
+ðObject _ shadow _ highlightÞ
+Iiðx; yÞ Else ifðx; yÞ2 Oi /C0 MOi _ OSHi/C0/C1/C0/C1
+ðSmall motion in the background Þ
+aBiðx; yÞþð 1 /C0 aÞIiðx; yÞ Otherwise
+8
+>>>>>><
+>>>>>>:
+where Bi?1 is the updated background and a [ (0,1) is a
+time constant that deﬁnes background adaptation speed and
+determines the sensitivity of the background update to the
+variations. The co-efﬁcient a serves as parameter that
+controls the rate of the adaptation of the background to the
+current frame. For each incoming frame, we update the
+background model B ¼ BH ; BS; BV/C10/C11 dynamically based on
+the pixel position ( x, y) in the classiﬁed regions, namely
+moving object MO i, shadows and highlight ( OSH), ghost
+regions ðOi /C0 MOi_OSHi/C0/C1 where the background regions
+have small motion and background noise due to change in
+illumination. The ghost regions are replaced in the back-
+ground model with their corresponding intensity values of
+incoming frame, and the noise regions due to change
+illumination are updated linearly. However, the back-
+ground model remains the same for pixels belonging to
+moving object and shadow regions. Hence, the background
+update method tends to track the dynamic changes in the
+background and also robust against the noise and illumi-
+nation changes.
+3.6 Complexity analysis
+Let us deﬁne n to be the number of pixels in the gray
+scale image F whose domain is denoted as DF /C26 Z2:
+The number of operations to perform the core object
+detection is 17* n, which involves 6* n differences and
+11*n logical operations. The present shadows and high-
+light detection step requires only 2 n operations, and post-
+processing requires only three raster scans for entire
+computation. Moreover, the background update requires
+‘n’, the number of operations. Thus the total number of
+operations for the entire computation per frame (in the
+worst case) is 17* n ? 2*n ? 3*n ? n. The computa-
+tional complexity(per frame) of the proposed method is
+then O(n).
+4 Experimental results
+The proposed hybrid background technique has been coded
+with OpenCV Library and implemented in Pentium
+1.7 GHz, and then tested in real-time with the Sony CCD
+camera, 320 9 240, 30 fps. Figures 3 and 4 illustrate the
+simulation results from the proposed method for own cap-
+tured video sequences ‘‘ROOM’’ and ‘‘WALL’’ respec-
+tively. The ‘‘ROOM’’ sequence contains shadow effects of
+moving object can be seen on the ﬂoor. The goal here to
+detect the moving object without detecting the various
+illumination inﬂuences such as shadows, reﬂections, etc.
+Moreover, the ‘‘WALL’’ sequence contains wall as back-
+ground in which a moving object gestures in the scene that
+changes illumination in the background. The segmented
+moving object is evaluated with the ground truth based on
+the pixel based measuring scheme [ 19].
+J Real-Time Image Proc (2009) 4:317–328 323
+123
+
+=== PAGE 8 ===
+4.1 Performance evaluation
+The proposed and conventional background subtraction
+methods were evaluated by manually creating the ground-
+truth foreground image. The ground-truth was developed
+by an automatic segmentation of the video sequence fol-
+lowed by a manually correction using a graphical interface.
+The methods were then evaluated based on the foreground
+detection accuracy (segmentation quality) and the detection
+error rates, namely miss detection rate and false alarm rate.
+Given three images, including the input image, the back-
+ground image and the ground-truth foreground image, the
+foreground detection accuracy is equal to the ratio of the
+number of the ground-truth pixels detected as foreground
+to the total number of ground-truth pixels. Moreover, the
+foreground detection error rate, which is the ratio of the
+number of false foreground pixels to the total number of
+detected foreground pixels to the total number of detected
+foreground pixels. The performance of proposed scheme
+depends on a set of parameters, namely, the conﬁdent level
+b and the background learning rate a. The ground-truth and
+the foreground images from running the proposed method
+for different conﬁdent levels, are depicted in the
+Fig. 5. From Fig. 5, it is observed that all of the lost
+foreground pixels and the error pixels are near the fore-
+ground silhouettes.
+Figure 6 shows the evaluation of the proposed method
+based on the segmentation quality and error rates for dif-
+ferent conﬁdent levels. In this experiment, we kept the
+background learning rate a as constant and then varied the
+conﬁdent level in the attempt to obtaining the best seg-
+mentation quality.
+As sown in Fig. 6, a larger conﬁdent level lead to a
+larger threshold ( br), which intern gives less miss
+Fig. 3 a The current frame
+from ‘ ‘ROOM’’ video sequence,
+b mean of the background learnt
+from 300 frames, c segmented
+object, d shadows and
+illumination changes, e
+highlight detection, and f ﬁnal
+object silhouette
+Fig. 4 a The current frame
+from ‘‘WALL’’ video sequence,
+b mean of the background learnt
+from 300 frames, c segmented
+object, d shadows and
+illumination changes, e
+highlight detection, and f ﬁnal
+object silhouette
+324 J Real-Time Image Proc (2009) 4:317–328
+123
+
+=== PAGE 9 ===
+detection rate but more false alarm rate. Hence, the area
+under the ROC from the proposed scheme is very less and
+close to origin. For values of conﬁdent level ( b) between
+4.5 and 6, the proposed algorithm has high segmentation
+quality and low error rates in the different environments.
+As a trade-off between the segmentation quality and the
+error rates, the conﬁdent level can be set to 5. In this
+experiment, we set the conﬁdent level based on the ROC
+and the environment conditions.
+4.2 Comparison and analysis
+The moving object detection results and efﬁciencies of the
+proposed method were compared with the conventional
+Normalized RGB-based background subtraction method
+[8] as shown in Fig. 7. Table 1 lists the overall segmen-
+tation quality and error rates, and an average execution
+time of each frame with the two algorithms.
+As shown in Table 1, the proposed method, by com-
+parison, achieved good segmentation quality (is around
+92%) while compared to the conventional method. More-
+over, the proposed approach has been executed in real-
+time. The average execution time was less than 50 ms,
+much less than the execution time of the conventional
+Normalized RGB method. Moreover, we perform simula-
+tions with different conventional background techniques
+[8, 12, 13]. Table 2 summarizes the experiments by
+showing the precision, recall and segmentation quality
+calculated for each method. The best performance(seg-
+mentation quality) shown by proposed and Horprasert’s
+method [ 13]. The precision can be used to analyze the
+tendency of an algorithm to oversegment. The higher the
+precision, the less likely is over-segmentation. The algo-
+rithms with lowest over-segmenation are proposed, Hor-
+prasert’s [13] and Hong’s [8] method with 95–80%. On the
+other hand, the recall can be used to estimate the tendency
+of under-segmentation. The higher the recall the less likely
+is under-segmentation. The proposed, Horprasert’s [ 13]
+and Francois’s [ 12] method shows lowest under-segmen-
+tation with 90–85% recall. By comparing the objective
+quality of methods it was noticed that the proposed method
+outperformed with the best precision and recall. Apart from
+the segmentation quality, the computational complexity of
+an algorithm is another important criteria for real-time
+Fig. 5 Shows the ground-truth
+image and the foreground
+images for different conﬁdent
+levels
+0
+4
+8
+12
+16
+20
+24
+0.1 0.3 0.5 0.7 0.9 1.1 1.3
+False Alarm Rate %
+Miss Detection Rate %
+β = 2.0
+β = 2.5 4.5 <  β < 6
+20=β
+(a)
+40
+50
+60
+70
+80
+90
+100
+02468 1 0 1 2 1 4 1 6 1 8 2 0 2 2
+Confident Level β  
+Segmentation Quality %
+better
+(b)
+Fig. 6 a Shows ROC for
+different values of b and b
+shows the performance of the
+proposed scheme.
+J Real-Time Image Proc (2009) 4:317–328 325
+123
+
+=== PAGE 10 ===
+applications. Computational complexity can be split into
+two parts, namely time and memory consumption. It is true
+for real-time applications where a given frame rate must be
+achieved. Table 3 lists mean time per frame of proposed
+and conventional algorithms for video sequences
+‘‘ROOM’’ and ‘‘WALL’’, and also summarizes the memory
+consumption of background models. From the simulation
+results, the fastest methods are proposed and Francois’s
+method [12] with average time per frame is less than 50 ms
+which is much less than the other conventional methods [ 8,
+13]. We considered memory consumption in terms of the
+amount of memory used for one background model. As for
+implementation, we ﬁnd that the proposed method and
+Horprasert’s method [ 13] uses less memory in the range
+between 1.2–2.5 MB which is less than the amount of
+memory used by Francois’s [ 12] method with 3.2MB and
+Hong’s [ 8] method with 4.8 MB. Hence, the proposed
+method is accurate and fast enough to be implemented in
+the Interactive Interface Systems.
+4.3 VR@Home [ 20, 21]
+The proposed scheme has been tested with the VR@Home
+platform [20, 21]. VR@Home is a personal virtual reality
+(VR) studio for personal broadcasting at home. Recently,
+many people have tried to create their own contents and to
+share them with others through internet. The broadcasting
+has been being generalized. However, there have been not
+many easy tools which can help users to produce creative
+programs. The proposed VR@Home is a new software
+platform which enables end-users at home to install a
+personal virtual studio capable of creating realistic 3D
+contents. This platform helps to create the realistic 3D
+scene by merging the real world and the virtual contents,
+and also enables the users to interact with virtual contents
+through the intuitive user interface. The latest version
+described in [20, 21] roughly consists of six components as
+shown in the Fig. 8.
+The platform supports two processes, the off-line and
+the online process. In the off-line process, users are able to
+generate realistic 3D models or 3D backgrounds with off-
+the-shelf cameras. The ﬂexible camera calibration and
+voxel-based modeling techniques are included in the plat-
+form. In the online process (during broadcasting), users are
+able to interact with virtual objects obtained in the off-line
+process by adopting recent augmented reality (AR) tech-
+nologies. Especially, tangible AR interfaces are included in
+the platform. In addition, it provides the shadow generation
+module based on the light source estimation method.
+Shadows of the augmented virtual objects improve the
+immersiveness visually. With the help of the background
+subtraction method proposed in this paper, users can also
+substitute their background in real time.
+Table 1 Overall segmentation quality and error rates of the proposed
+and conventional method [ 8]
+Performance
+Algorithm False
+positive (%)
+False
+negative (%)
+Segmentation
+quality (%)
+NRGB [8] 2–3.5 1.5–5 75–80
+Proposed 0.5–1.5 0.3–1.0 90–94
+Time per frame
+NRGB [8] 0.3 s
+Proposed 0.05 s
+Table 2 Objective measures and mean time consumption for dif-
+ferent background subtraction methods
+Algorithm Objective measures Mean time
+per frame (s)Precision
+(%)
+Recall
+(%)
+Segmentation
+quality (%)
+Francois [12] 70 90 78 0.045
+Horprasert [13] 83 85 84 0.25
+NRGB [8] 83 77 79 0.3
+Proposed 95 90 93 0.05
+0
+10
+20
+30
+40
+50
+60
+70
+80
+90
+100
+0 5 10 15 20
+Confident Level β
+Segmentation Quality (%)
+Proposed BS
+Normalized RGB BS
+Fig. 7 Performance of the both background subtraction methods
+Table 3 Mean time per frame (s) of proposed and conventional
+algorithms, and memory consumption (MB) of background models
+Algorithm Mean time per frame (s) Memory consumption of
+background model‘ ‘ROOM’’ ‘‘WALL’’
+Francois [12] 0.045 0.042 2.4
+Horprasert [13] 0.25 0.22 3.2
+NRGB [8] 0.3 0.28 4.8
+Proposed 0.05 0.43 1.2
+326 J Real-Time Image Proc (2009) 4:317–328
+123
+
+=== PAGE 11 ===
+5 Conclusions
+A hybrid background subtraction method using HSV color
+model has been presented to adapt background noisy and
+various illumination conditions. The proposed method try to
+free of several disadvantages encountered by conventional
+techniques based on the background subtraction criterion. A
+statistical background model was ﬁrstly set up by obtaining
+the mean and variance of each pixel’s color components
+from the ﬁrst N static background frames without any
+moving objects. The moving object regions are well iden-
+tiﬁed by fusing the results from background difference and
+motion-based change detection criterion. The foreground
+pixels are well distinguished from the background by
+introducing the conﬁdent level thresholding and the back-
+ground regions with small motion are well identiﬁed by
+comparing the consecutive frame difference with the mean
+of the difference image. The paper introduced a methodol-
+ogy for detecting the shadows and highlights, and also
+proposed a novel connected component analysis method for
+isolating the moving object blob from the background noise.
+Nevertheless, the proposed method also introduced a robust
+background update procedure for tracking the dynamic
+changes in the incoming images. The computational com-
+plexity of the proposed method has been analyzed.
+The proposed scheme has been implemented and exe-
+cuted in real-time, and evaluated regarding the segmenta-
+tion quality and frame rate. The results of running the
+proposed and the conventional methods on the test
+sequence clearly establish the superiority of the proposed
+method. From the experimental results, we conclude that
+the proposed method successfully extract object silhouette
+more accurately against the noise and illumination chan-
+ges, while compared to the conventional methods. The
+proposed scheme has been tested in the VR@Home
+platform.
+References
+1. Wren, C.R., Azarbayejani, A., Darrell, T., Pentland, A.P.:
+Pﬁnder: real-time tracking of the human body. IEEE Trans.
+Pattern Anal. Mach. Intell. 19(7), 780–785 (1997)
+2. Hu, S., Mortensen, J., Buxton, B.F.: A real-time tracking system
+developed for an interactive stage performance. Trans. Eng.
+Comput. Technol. 5, 102–105 (2005)
+3. Haritaoglu, I., Harwood, D., Davis, L.S.: W4: real-time surveil-
+lance of people and their activities. IEEE Trans. Pattern Anal.
+Mach. Intell. 25(8), 809–830 (2000)
+4. Zhang, R., C., V., Metaxas, D.: Human gait recognition. In: IEEE
+Workshop on Articulated and Nonrigid Motion (in conjunction
+with CVPR). Rutgers University, Piscataway, pp. 18–18 (2004)
+5. Mlayim, Y., U.Y., Atalay, V.: Silhouette-based 3D model
+reconstruction from multiple images. IEEE Trans. Syst. Man
+Cybern. B33(4), 582–591 (2003)
+6. Wang, D.: Unsupervised video segmentation based on watersheds
+and temporal tracking. IEEE Trans. Circuits Syst. Video Technol.
+8(5), 539–546 (1998)
+7. Emrullah, D., Touradj, E.: Change detection and background
+extraction by linear algebra. Proc. IEEE. 89(10), 1368–1381
+(2001)
+8. Hong, D., Woo, W.: A background subtraction for a vision-based
+user interface. In: Proceedings of ICICS-PCM. Singapore
+1B3.3.1–5 (2003)
+9. Spagnolo, P., Leo, M., Attolico, G., Distante, A.: A supervised
+approach in background modelling for visual surveillance. In:
+Audio- and Video-Based Biometric Person Authentication.
+LNCS, vol. 2688. Springer, Berlin, pp. 592–599 (2004)
+10. Chien, S.Y., Ma, S.Y., Chen, L.G.: Efﬁcient moving object
+segmentation algorithm using background registration technique.
+IEEE Trans. Circuits Syst. Video Technol 12(7), 577–586 (2002)
+11. Zhao, J.M., Chen, C.: Robust background subtraction in HSV
+color space. In: Proceedings of SPIE: Multimedia Systems and
+Applications, vol. 4861, pp. 325–332 (2002)
+Fig. 8 Flow diagram of
+VR@Home: a personal virtual
+reality(VR) studio for personal
+broadcasting at home
+J Real-Time Image Proc (2009) 4:317–328 327
+123
+
+=== PAGE 12 ===
+12. Francois, A., Medioni, G.G.: Adaptive color background mod-
+eling for real time segmentation of video streams. In: Proceedings
+of International Conference on Imaging Science, Systems, and
+Technology. Vegas, NA (1999)
+13. Horprasert, T., D.H., Davis, L.: A statistical approach for real
+time robust background subtraction and shadow detection. In:
+IEEE Frame Rate Workshop (1999)
+14. Toyama, K., Krumm, J., Brumitt, B., Meyers, B.: Wallﬂower:
+Principles and practice of background maintenance. In: Interna-
+tional Conference on Computer Vision, pp. 780–785 (1999)
+15. Harville, M.: A framework for high-level feedback to adaptive
+per-pixel mixture of gaussian models. In: Proceedings of Euro-
+pean Conference on Computer Vision, vol. III. Springer, London,
+pp. 543–560 (2002)
+16. Stauffer, C., Grimson, W.: Adaptive background mixture models
+for real-time tracking. In: IEEE Computer Society Conference on
+Computer Vision and Pattern Recognition, vol. 2, Fort Collins,
+CO, USA, pp. 248–252 (1999)
+17. Elgammal, A., Harwood, D., Davis, L.S.: Non-parametric model
+for background subtraction. In: Proceedings of the 6th European
+Conference on Computer Vision, vol. III. Springer, London, pp.
+751–767 (2000)
+18. Prati, A., Mikic, I., Trivedi, M.M., Cucchiara, R.: Detecting
+moving shadows: algorithms and evaluation. IEEE Trans. Pattern
+Anal. Mach. Intell. 25(7), 918–923 (2003)
+19. Chalidabhongse, T.H., Kim, K., Harwood, D., Davis, L.: A per-
+turbation method for evaluating background subtraction algo-
+rithms. In: Joint IEEE International Workshop on Visual
+Surveillance and Performance Evaluation of Tracking and Sur-
+veillance (VS-PETS 2003) (2003)
+20. Lee, W., Kim, K., Rambabu, C., Yu, J., Lee, J., Lee, K., Woo,
+W.: VR@Home: A personal VR studio platform. In: Proceeding
+of Fourth International Symposium on Ubiquitous VR, vol. 191,
+GIST, U-VR Lab, S. Korea, pp. 53–56 (2006)
+21. Wonwoo, Lee, Rambabu, C., Woontack Woo, J.L.: VR@Home:
+an immersive contents creation system for 3D user-generated
+contents. In: Technologies for E-Learning and Digital Enter-
+tainment. LNCS, vol. 4469. Springer, Berlin, pp. 81–91 (2007)
+Author Biographies
+Chinta Rambabu received his
+B.E degree in Electronics and
+Communication Engineering
+from AU, India in 1995,
+M. Tech in Automation and
+Computer Vision from E&ECE,
+IIT Kharagpur, India in 1998
+and Ph.D. from IIT Guwahati,
+India in 2005. From 2005 to
+2006, he worked as a Research
+Fellow in UVR Lab, GIST,
+South Korea. He is currently
+employed as a Research Fellow
+at Bioinformatics Institute (BII),
+Imaging Group, Singapore. His areas of interest are computer vision,
+image/video processing, Multi-dimensional Microscopic image
+analysis and VLSI Signal processing. He has published several papers
+in international journals and conferences in these areas.
+Kiyoung Kim received his B.S.
+in Department of Computer Sci-
+ence from Chung-ang University,
+Seoul, Korea in 2003 and M.S.
+in the Department of Informa-
+tion and Communication from
+Gwangju Institute of Science and
+Technology (GIST), Gwangju,
+Korea, in 2004. He is a Ph.D.
+student in DIC, GIST since 2004.
+His research interests include
+3D computer vision, computer
+graphics, and marker-less track-
+ing for augmented reality, etc.
+Woontack Woo received his
+B.S. in Electronics Engineering
+from Kyungpook National Uni-
+versity in 1989 and his M.S. in
+Electronics and Electrical
+Engineering from POSTECH in
+1991. In 1998, he received his
+Ph.D. in Electrical Engineering
+Systems from University of
+Southern California (USC). In
+1999, as an invited researcher,
+he joined Advanced Telecom-
+munications Research (ATR),
+Kyoto, Japan. Since February
+2001, he has been with the Gwangju Institute of Science and Tech-
+nology (GIST), where he is an Associate Professor in the Department
+of Information and Communications (DIC) and Director of Culture
+Technology Institute (CTI). His research interests include 3D com-
+puter vision and its applications including attentive AR and mediated
+reality, HCI, affective sensing and context-aware for ubiquitous
+computing, etc.
+328 J Real-Time Image Proc (2009) 4:317–328
+123

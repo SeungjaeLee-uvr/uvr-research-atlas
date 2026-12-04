@@ -1,0 +1,868 @@
+
+=== PAGE 1 ===
+https://doi.org/10.1007/s11042-020-09332-4
+RealityBrush:anARauthoringsystemthatcaptures
+andutilizeskineticpropertiesofeverydayobjects
+HyunjuKim1 ·SanghwaHong1 ·JunkiKim1 ·TaesooJang1 ·
+WoontackWoo 1 ·SeongkookHeo2 ·ByungjooLee1
+Received:8February2020/Revised:11May2020/Accepted:9July2020/
+© Springer Science+Business Media, LLC, part of Springer Nature 2020, corrected publication 2023
+Abstract
+This study introduces RealityBrush, a novel augmented reality (AR) authoring system that
+allows designers to quickly and easily create realistic virtual objects by capturing and uti-
+lizing the kinetic properties of everyday physical objects in the early stages of design. The
+RealityBrush system consists of a handheld device, a data analysis module and an AR feed-
+back module. The handheld device, which is made in the shape of a rod, is equipped with a
+depth camera and a force sensor at the tip. When a user holds the device and pokes a physical
+object, the local force applied to the object and the resulting deformations of the object are
+measured simultaneously. By analyzing the relationship between measured force and defor-
+mations, the RealityBrush system can identify two kinetic properties of the poked object:
+stiffness and motion resistance. The user can then use the handheld device as a 3D brush to
+create a virtual object in the air and assign the measured kinetic properties to the created vir-
+tual object. Finally, the system’s physics engine allows the user to interact with the created
+object by using the device to poke or push the object. The technical evaluation showed that
+the system can successfully extract the stiffness and motion resistance of everyday objects.
+We also report initial user feedback on AR authoring using the RealityBrush system.
+Keywords Augmented reality · Kinetic property · AR authoring
+1 Introduction
+Today’s AR systems help users effectively create virtual drawings and models in 3D space.
+Particularly, in such an AR authoring process, users can benefit by observing virtual models
+created by themselves and existing physical objects simultaneously in the same space. Pre-
+vious studies have shown that in-situ AR authoring facilitates users’ spatial thinking [ 13]
+and allows novice users to perform complex modeling tasks effectively from such improved
+spatial awareness [35].
+/envelopeback Byungjoo Lee
+byungjoo.lee@kaist.ac.kr
+1 KAIST, Daejeon, Republic of Korea
+2 Department of Computer Science, University of Virginia, Charlottesville, V A, USA
+Published online: 26 August 2020
+Multimedia Tools and Applications (2021) 80:31135–31158
+
+=== PAGE 2 ===
+In a situation where the virtual world and the physical world coexist, allowing the com-
+puter to access the information of the physical world can give users new possibilities of
+authoring. For example, previous studies suggested tools to capture visual information such
+as color or texture from physical objects and use it for digital drawing have encouraged peo-
+ple to explore the surroundings [10, 27], increase people’s interest in materials used in art
+works [28], and associate their personal stories with drawings [ 27, 29].
+However, simply reproducing visual characteristics is not enough to support the rich
+interactivity that is afforded by the physical simulations on today’s AR environments [ 14].
+Objects in the virtual environment are not just visual representations; they are assigned
+kinetic properties and physics engines make them interact and collide with each other to
+deform. Here, the kinetic properties mean those object-specific values that determine the
+degree of deformation or motion of an object (e.g., stiffness, friction coefficient, and etc.)
+when a force is applied. Although physics simulation has made the 3D object manipulation
+and interaction in AR richer and more natural, authoring content with kinetic properties
+requires additional effort [14]. The process of assigning kinetic properties can especially be
+tedious due to the latent and non-visual nature of the kinetic properties, which often leads
+to repetitive assigning and testing of the values.
+This study has been inspired by the fact that there have been many attempts to capture
+visual features of physical objects for AR authoring, but there have been few attempts to
+do so for kinetic properties of objects. To this end, a novel AR authoring system called
+RealityBrush was proposed in this study. The RealityBrush system consists of a handheld
+device, a data analysis module and an AR feedback module. The handheld device is in rod
+form with a load cell and depth sensing camera attached (see Fig. 1). When a user pokes
+a physical object with the tip of the device (Capture Mode), our algorithm calculates the
+stiffness and motion resistance of the poked object based on the changes in the measured
+force from the tip and the resulting deformations of the object. The user can then use the
+device as a kind of 3D brush to draw a virtual object in the air and assign the measured
+kinetic properties to the virtual object (Draw Mode). This allows users to efficiently and
+intuitively create virtual objects with desired kinetic properties. Finally, the system’s physics
+engine allows the user to interact with the created object by using the device to poke or push
+the object (Interact Mode).
+Fig.1 RealityBrush is a novel AR authoring system that allows designers to quickly and easily create realistic
+virtual objects in the early stages of design by capturing and utilizing the kinetic properties of everyday
+physical objects
+31136 Multimedia Tools and Applications (2021) 80:31135–31158
+
+=== PAGE 3 ===
+The technical evaluation showed that RealityBrush can effectively measure the stiff-
+ness and motion resistance of everyday objects with a Y oung’s modulus of less than
+0.38 GPa (approximately from rubbers to woods) and a weight of less than 33.1 kg.
+Stiffness and motion resistance could be measured with precision of 0.627 kgf/cm and
+0.041 kgf/cm, respectively. We implemented the RealityBrush system on Microsoft
+Hololens and verified the effectiveness of the RealityBrush in AR authoring through a
+one-hour preliminary user experiment. The experiment compared the RealityBrush with the
+conventional method (slider) in determining the kinetic properties of the virtual object, and
+the participants showed a positive response to the RealityBrush.
+In summary, the contributions of this research are as follows: (1) the development of the
+RealityBrush, a novel AR authoring system that can capture and utilize the kinetic properties
+of surrounding physical objects, (2) a close examination of the technical performance of
+RealityBrush, and (3) a preliminary evaluation of RealityBrush’s usability in the task of
+creating and interacting with 3D virtual objects.
+2 Relatedwork
+In this section, we first review previous works on in-situ authoring in an immersive envi-
+ronment, then review the interaction techniques that help users create digital content by
+capturing the physical information of surrounding objects.
+2.1 In-situauthoringinimmersiveenvironment
+What Y ou See Is What Y ou Get(WYSIWYG) editors, such as Microsoft Word, enabled a
+more intuitive way of creating content by allowing users to view and edit documents and
+designs in a similar form to the end result. Similarly, researchers sought ways to enable
+authoring of 3D contents in immersive environment and studied effects of doing so. Lee,
+Kim, and Billinghurst highlighted the importance of verifying immersive content while cre-
+ating it within the same immersive environment [21] and provided a summary of early work
+in the area of in-situ content authoring in AR. It is reported that enabling manipulation in
+an immersive environment can provide the experience a user may actually experience that
+desktop environment cannot provide [ 11], spatial awareness and two-handed interaction
+offered by AR systems can enable novice users to effectively perform complex modeling
+tasks [ 35], it offers natural way of creating 3D content [ 17], and helps facilitating spatial
+thinking and providing 1-to-1 scale representation [ 13]. Because of these advantages, many
+tools have adopted in-situ authoring method for 3D modeling [30], game design [32], anima-
+tion [2, 20], and editing spherical video [25]. However, manipulation of physical properties,
+such as the weight or softness of the virtual object, is still done through control panels with
+GUI controls such as sliders and buttons. This can be the bottleneck for an in-situ author-
+ing of physics-enabled virtual contents since human performance of manipulating standard
+parameter controls may be worse when using an in-air controller than using a controller that
+the user can rest their hands on a physical surface [ 16].
+2.2 Capturingandusingvisualpropertiesofphysicalworld
+I/O Brush is one of the earliest research projects that enables capturing visual features from
+physical objects for creating digital paintings [ 27]. The I/O Brush device is in a shape of
+a brush with a camera installed inside the brush hair and captures images real-time while
+31137Multimedia Tools and Applications (2021) 80:31135–31158
+
+=== PAGE 4 ===
+the brush is in contact with a surface. Using I/O Brush, a user can paint with the captured
+colors and patterns that animates over time. FingerDraw uses a finger-worn device that has
+a camera and a button to allow users to capture colors and textures from real world objects
+and use them for digital drawing [ 10]. MimeoPad uses a camera-equipped tablet stylus to
+allow users to transfer the shape of an image on a physical paper to a digital canvas by
+rubbing the stylus on the paper like making a frottage art [ 18]. Pinch-n-Paste [31]i sa nA R
+interface that allows users to select a texture of a physical object using a pinching gesture
+and to map the texture for a virtual object.
+Pictionaire is a tabletop system that help people at remote locations discuss over physical
+and digital artifacts [9]. Pictionaire consists of a projector and a camera to capture a physical
+object for remote user to see and annotate on it and to project the annotation on the physical
+object.
+Different from other research that only captures colors and textures, kidCad captures the
+2.5D shape of an object pushed on a malleable surface [8]. It allows users to create 3D
+designs by stamping physical objects or sculpting using physical tools on the device.
+These methods offer easy and convenient ways of capturing static and visual properties
+of physical world, however, they do not capture kinetic properties of an object, such as
+stiffness.
+2.3 Capturingandusingkineticpropertiesofphysicalworld
+Digital artifacts are often dynamic and interactive, like physical artifacts. They react dif-
+ferently to the interaction by the kinetic properties: such as stiffness and elasticity of it.
+Researchers developed several methods to enable easier editing of kinetic properties of
+virtual objects.
+Researchers have proposed various devices and techniques for measuring and utilizing
+kinetic properties of physical objects. FDSense [12] uses force and touch area changes mea-
+sured from a touchpad to estimate stiffness and elasticity of the object in contact with the
+touch surface. The technique allows for more intuitive and realistic feedback in creative
+applications such as digital painting or digital instruments. The inForce device [ 24] consists
+of an array of pillars that can mechanically move and sense force, and when an object is
+placed on it, it can detect the shape and stiffness of the object. The device also acts as a hap-
+tic device, actuating pillars to reproduce the shape and stiffness information of previously
+measured objects. Jeon and Choi investigated the use of force feedback to modulate stiff-
+ness of a real object [ 15]. They used a desktop force feedback device (PHANToM premium
+[1]) equipped with a force sensor attached at the tool tip to measure the reaction force from
+the contact and estimate the stiffness based on the relationship between the force and the
+tool tip displacement.
+Bickel et al. [ 3, 4] proposed a technique to measure the kinetic properties of a physical
+object with a camera-force sensor combination then to create a virtual object with the same
+motion characteristics as those measured. Their technique is most similar to the approach
+proposed in this current paper, but with some fundamental differences. Firstly, their tech-
+nique is a data-driven approach that can only be applied when the physical object being
+measured and the virtual object the user wants to create are the same shape. However, Real-
+ityBrush can be applied even if the shape of the measured object and the virtual object are
+different. Secondly, their technique is not suitable for real-time authoring in AR, unlike
+RealityBrush. This is because their technique requires the measurement of multiple force-
+deformation relationships at multiple points on an object to simulate the deformation of
+the corresponding virtual object (48 to 200 measurements according to those papers). The
+31138 Multimedia Tools and Applications (2021) 80:31135–31158
+
+=== PAGE 5 ===
+process is based on an iterative quasi-static FEM, so it is slow to simulate deformation
+of a virtual object (10 fps for simple models). Thirdly, while RealityBrush is applicable
+to objects made of mixed materials, the technique can only be applied to objects made of
+isotropic materials.
+Some methods use computer vision based inference methods to capture and edit physi-
+cal properties. For example, Inpher [ 14] records the movement of a virtual object that the
+user directly moves, and infers the physical properties of the object intended by the user.
+Using Inpher, users can assign friction, bounciness, and relative mass to a virtual object
+by simulating the movement with conventional 6 DOF VR/AR controllers. This method
+has limitations that it requires good sense of timing and skills of producing accurate simu-
+lated movements. Galileo uses deep-learning algorithm to estimate the physical properties
+of moving objects from a video, including the mass of the object and the prediction of the
+object’s movement [36] at an accuracy that is comparable to that of human’s perception.
+However, it showed prediction errors resulted from relying on visual information, similarly
+to what was shown in human prediction results, and it only predicts relative masses and
+friction, not parametric measures that can be applied to virtual objects.
+While these methods enable sensing of kinetic properties from real world objects, to our
+knowledge, there is no AR system that can measure the kinetic properties of surrounding
+objects through a handheld device and at the same time use the measured values for real-
+time AR authoring.
+2.4 Summary
+It has been demonstrated that there are many benefits of in-situ virtual content authoring
+methods, especially in an immersive environment; however, little has been studied for in-
+situ kinetic property authoring for an immersive environment. This work aims to provide a
+new approach to enable in-situ authoring of kinetic-rich objects by presenting RealityProbe
+system that uses a rod-shaped controller that can capture the kinetic properties of a real-
+world object by simply poking the object.
+3 RealityBrushsystemoverview
+The basic principle of the RealityBrush is to allow the computer system to simultaneously
+observe the forces and deformations that the user applies to surrounding physical objects.
+From this force-deformation curve (i.e., FD curve), the system can measure the kinetic
+properties of the deformed object, such as stiffness and motion resistance. Once the kinetic
+properties are estimated, the user can create a virtual object with the same physical proper-
+ties as the estimates and also interact with the virtual object based on physics simulation.
+This section provides an overview of (1) system components and (2) the basic princi-
+ple that the RealityBrush estimates the kinetic properties of an object from the observed
+force-deformation relations.
+3.1 Systemcomponents
+The RealityBrush system consists of a handheld end effector, a data analysis module, and
+an AR feedback module (see Fig. 2). Below is an overview of the role of each part.
+31139Multimedia Tools and Applications (2021) 80:31135–31158
+
+=== PAGE 6 ===
+Fig. 2 Block diagram of RealityBrush system, the system consists of a handheld device, a data analysis
+module and an AR feedback module
+3.1.1 Handheldendeﬀector
+End effector is a term commonly used in robotics, which refers to a device that is mounted
+at the end of a robot arm and interacts directly with the environment. In this study, the end
+effector refers to a device that a user uses to to apply force to nearby objects to measure
+kinetic properties, to draw 3D virtual objects using measured properties, or to interact with
+created virtual objects. It borrows the physical brush metaphor, which allows both the prop-
+erty selection process and the authoring process to be performed with a single tool. This
+makes the authoring process easier and more intuitive [27].
+V arious shape end effectors can be used, but this study implemented a rod-shaped end
+effector that users hold in their hands and poke an object with its tip (see Fig. 1). From this,
+the system can get enough distance for the depth camera to capture the surface of the object,
+and the user can create and interact with a sufficiently large object despite the narrow field
+of view of today’s commercial AR headsets.
+3.1.2 Dataanalysismodule
+The data analysis module of the RealityBrush system starts to work when the user pokes
+nearby physical objects with the end effector. The data analysis module has three main roles:
+(1) measuring the deformation of the poked object, (2) measuring the force exerted on the
+object by the user, and (3) analyzing the measured deformation and force to estimate the
+kinetic properties of the object.
+3.1.3 ARfeedbackmodule
+Based on the kinetic properties of the surrounding objects captured from the data analysis
+module, the AR feedback module allows the user to create and interact with virtual objects
+with those properties. To do this, the 3D positions of the user and the user’s end effector
+endpoint must be tracked simultaneously. In addition, a 3D modeling engine that allows
+virtual objects to be created from tracked positions of end effectors, and a physics engine
+that simulates deformation of virtual objects when the virtual objects collide with the end
+31140 Multimedia Tools and Applications (2021) 80:31135–31158
+
+=== PAGE 7 ===
+effector, are also implemented. Visual feedback given to the user is available through a
+commercial AR headset.
+3.2 Estimationofkineticpropertiesindataanalysismodule
+3.2.1 Scope
+Kinetics is a branch of mechanical engineering that simultaneously considers the force
+exerted on an object and its consequence [12]. Kinetic variables include important proper-
+ties of an object such as inertia, stiffness, elasticity, and friction coefficient. Among them,
+the RealityBrush focuses on measuring the most basic properties of an object: stiffness and
+motion resistance.
+In measuring kinetic properties, this study only considers object deformation in the elas-
+tic deformation range. The elastic deformation is restored to its original state when the force
+disappears. The plastic deformation, on the other hand, is not restored even if the force
+disappears (like clay).
+3.2.2 Preprocessing
+To start the main process for estimating the kinetic properties of an object in contact, the
+system must first perform two functions: (1) determining if the end effector has contacted
+an object and (2) distinguishing the object that is in contact with the end effector from the
+background that is not affected by it. First, when the contact force measured from the force
+sensing module exceeds a certain threshold, the system may determine that the end effector
+is in contact with the object. Second, the segmentation between the contacted object and
+the background [7, 22] should be performed. The RealityBrush system implemented in this
+study finds the boundary of the object pressed by the end effector through depth-gradient
+thresholding. After segmenting the object in contact from the background, the system starts
+the main process of measuring how much the object actually deforms due to contact with
+the end effector.
+3.2.3 Measuringdeformations
+To estimate the kinetic properties, the RealityBrush system measures two types of deforma-
+tions for the object in contact: DO and DB . DO is the degree of deformation of the object
+measured from the local reference frame fixed on the object, and DB is the degree of defor-
+mation of the object measured from the reference frame fixed on the stationary background
+(see Fig. 3). DO can be estimated by measuring how far the peripheral edge of the object
+has risen relative to the end effector since the end effector has contacted the object. Sim-
+ilarly, DB can be estimated by measuring how closely the background has moved relative
+to the end effector after the end effector has contacted the object. As a result, (D B − DO )
+represents the translational displacement of the object towards the background.
+3.2.4 Estimationofstiﬀness
+Stiffness (k ) is the value obtained by dividing the magnitude of the force applied on the
+object by the amount of local deformation of the object in the direction of the force. For the
+same force F , the amount of local deformation of the object ( DO ) is measured smaller as
+31141Multimedia Tools and Applications (2021) 80:31135–31158
+
+=== PAGE 8 ===
+Fig. 3 The process by which RealityBrush estimates the kinetic properties of a pressed object. From the
+measured deformation values ( DB and DO ) and the pressing force, the stiffness ( k) and motion resistance
+(R) of the object can be estimated
+the object is stiffer and therefore k can be calculated as:
+k = F/DO [unit: kgf/cm] (1)
+3.2.5 Estimationofmotionresistance
+In this study, motion resistance (R) is defined as the magnitude of the force F applied to an
+object divided by the distance the object moved relative to the world-fixed reference frame.
+Motion resistance increases when the mass of an object is large, when friction with the floor
+is large, or when the object is fixed. For the same force F , (DB − DO) is measured smaller
+when the object is having high motion resistance and therefore the motion resistance of the
+object can be estimated as follows:
+R = F/(DB − DO) [unit: kgf/cm] (2)
+In physics, motion resistance is introduced as a concept called inertia, which is different
+from the motion resistance R defined in this study. In physics, inertia is the force divided
+by the acceleration of the object (i.e., inertial mass). The motion resistance in this study
+is the force divided by the displacement of the object against the background. Because the
+measurement of displacement is more robust than the measurement of acceleration, our
+definition of motion resistance simplifies the implementation of the RealityBrush system.
+3.2.6 Spectrumofeverydayobjects
+From the measurements of k and R, the RealityBrush can find the kinetic properties of
+objects within a wide range. In particular, target objects can be divided into four categories
+(fixed-soft, fixed-rigid, movable-soft, movable-rigid) depending on the range of k value and
+R v a l u e( s e eF i g .4, left). Objects such as bean bags have a low stiffness value because they
+are softer, but they will have a high motion resistance value because they are often fixed on
+the floor. On the other hand, wheeled chairs will be measured to have high stiffness values
+and low motion resistance values because they are relatively stiff but easy to move.
+31142 Multimedia Tools and Applications (2021) 80:31135–31158
+
+=== PAGE 9 ===
+Fig.4 RealityBrush can measure the stiffness and motion resistance of everyday objects by simultaneously
+measuring force and deformation
+Although one object can be represented by one stiffness value, most objects have dif-
+ferent stiffness values depending on the pressed position on the surface (see Fig. 4, right).
+For example, the bed frame is hard but the bed mattress is soft. RealityBrush allows users
+to measure the stiffness of each part of an object and reflect them in the AR authoring. In
+addition, when an object having a desired attribute is not accessible to the user, the user
+may obtain desired properties by adding, subtracting, or averaging the properties of other
+accessible objects.
+4 RealityBrushimplementation
+This section details the actual implementation of the three components of RealityBrush sys-
+tem described earlier (handheld end effector, data analysis module, and AR feedback
+module).
+4.1 Handheldendeffector
+The end effector is implemented in the shape of a rod (see Fig. 5). At the tip of the rod, a
+load cell YZC-131 can measure the normal force applied by the user to the surrounding
+objects. The load cell was able to measure from 0 to 20 kg and has a precision of 50 grams.
+The load cell was connected to Arduino Uno a n dd r i v e nb yt h eHX711 module (80Hz
+polling rate). At the same time, a 6-axis IMU ( MPU-6050) was connected to the board to
+measure the tilt angle of the rod with respect to the gravity direction. Two buttons to control
+the functionality of the RealityBrush were also connected to the board and attached near the
+handle.
+To measure the deformation of the surface in contact, Intel Realsense SR300
+depth camera, which has a 640×480 resolution with less than 1 mm of depth precision [ 6],
+was mounted near the handle of the rod. As Intel Realsense SR300 has a field of
+view of 71.5 ◦ × 55◦, it can measure surface deformations with up to 750 cm 2 of surface
+area. A desktop computer ( Intel i7-7700 CPU, 32GB Ram) running Windows 10 pro-
+cessed the depth camera image and force, acceleration, and two button states transferred
+through the Arduino Uno.
+31143Multimedia Tools and Applications (2021) 80:31135–31158
+
+=== PAGE 10 ===
+4.2 Dataanalysismodule
+This section explains how the data analysis module of the RealityBrush system was actually
+implemented. The force sensing part was implemented in C language in Arduino,a n dt h e
+remaining parts were implemented in C# language through Unity (version 2017.4.17f1).
+The resulting frame rate of the final application was maintained at 60 Hz.
+4.2.1 Forcesensing
+The force pushing the object was measured from the load cell mounted at the tip of the
+end effector. The calibration of the load cell can be performed by loading a known weight
+and reading the voltage at that time. This calibration was performed only once in hardware
+production and has not changed in subsequent experiments. Then, when a force above a
+certain value is measured (50 grams), the force sensing part determines that the tip of the
+end effector has contacted an object and transmits the measured force value to the PC. This
+is to prevent false detection that can occur by the inertial force measured when the user
+moves the end effector in the air.
+However, if the tilt angle of the end effector with respect to the gravity direction is
+changed, there is an error in the force measured due to the weight of the loadcell itself.
+The force sensing module measures the tilt angle of the end effector from the 6-axis
+accelerometer and corrects the error as follows:
+F = Fraw − w · sin θ (3)
+where Fraw is the force measured by the loadcell, θ is the tilt angle of the end effector
+measured from the accelerometer with respect to the gravity direction, and w is the weight
+of the loadcell part itself (33 grams in our implementation). θ is 0 when the end effector is
+perpendicular to the direction of gravity, and θ is 90 degrees when the tip of the end effector
+is vertically up. The value of w can be obtained by averaging the two Fraw values measured
+when the end effector is up and down vertically.
+4.2.2 Deformationsensing
+When the force sensing part starts transmitting the measured force value to the PC, the
+deformation sensing part starts to operate. The amount of deformation of the object pressed
+by the user was measured from the depth camera mounted on the end effector. In the depth
+image, the system first segments the object pressed by the end effector from the background
+by detecting the outline of the object. Assuming that there is no sudden discontinuity of
+depth on the surface of the object, it samples the depth change from the end of the end
+effector in 100 uniformly divided radial directions. If a change in depth value above a certain
+threshold (2.5 cm) is detected in a particular direction, the point is considered to be located
+on the outline of the object. The threshold was obtained from the experiment described in
+Section 5.2. If such a point is detected in all of the 100 directions, then the line connecting.
+Since the end effector casts the shadow on the lower right part of the depth image, we did
+the search except those area (see Fig. 5). When an outline is detected, DO is measured as
+the displacement of the camera relative to the outline of the object, and DB is measured as
+the displacement of the camera relative to the area outside the object outline. DO and DB
+begin to be measured immediately after the object has been pressed.
+31144 Multimedia Tools and Applications (2021) 80:31135–31158
+
+=== PAGE 11 ===
+4.2.3 Kineticpropertyestimation
+When the DO and DB are measured, the kinematic property estimation module can obtain
+k and R values from (1)a n d( 2). However, the module only measures k and R while the
+end effector is pressing the object. This is because when the end effector is being detached
+from the object, the recovery speed of the object surface can be slower than the detaching
+speed of the end effector. In such a case, it is difficult to regard the force measured by the
+load cell as the force actually applied to the object. The kinetic property estimation module
+is free from this problem by measuring the k and R values only while the force measured in
+the load cell is being increased.
+The stiffness and motion resistance values of an object can change when the pressing
+force changes. For example, for a typical object, the greater the pressing force, the stiffness
+increases (more difficult to press). For a single push trial, the system implemented in this
+study uses the values of k and R calculated at the moment when the measured force is at its
+maximum (see Algorithm 1).
+4.3 ARfeedbackmodule
+The AR feedback module provides an AR authoring environment that allows the user
+to actually capture the kinetic properties of the surrounding objects, then create a three-
+dimensional object with it (capture & draw mode) and interact with the created object by
+poking or hitting it with the end effector ( interact mode).
+The AR feedback module was implemented in Microsoft Hololens (1st gen,
+579 g). The desktop PC and Microsoft Hololens exchanged data via TCP/IP com-
+munication. An image marker (7 cm×12 cm, Vuforia Digital Eyewear Sample)
+31145Multimedia Tools and Applications (2021) 80:31135–31158
+
+=== PAGE 12 ===
+Fig.5 The RealityBrush system (left), the outline of the object measured from the depth camera mounted on
+the end effector (right )
+was attached to the tip of the end effector so that Microsoft Hololens could track
+the position and orientation of the tip. A plastic plate covering the IR light emitter (i.e., IR
+shutter) was attached to the top of the Microsoft Hololens. While the deformation
+sensing part is operating, the module closes the IR shutter (see Fig. 5) to prevent interfer-
+ence between the camera mounted on Hololens and the depth camera mounted on the end
+effector. The plate was attached to a servo motor( MG996R) and controlled by Arduino
+Uno to open or close. Changing the mode or triggering an input event in a particular mode
+was done with two buttons (Button A and Button B) located on the handle of rod.
+We used Holotoolkit(version 2017.4.3.0) to communicate with Microsoft
+Hololens through Unity.T h e Vuforia(Unity Samples version 7.5.26) engine was
+used to track the position of the image marker attached to the end effector.
+4.3.1 Capture&drawmode
+The AR authoring starts in capture & draw mode. In the mode, users can determine the
+stiffness and motion resistance of a virtual object to be created and then actually create it by
+combining the voxels generated from the tip of the RealityBrush end effector. When a user
+presses a nearby object with the RealityBrush, the k and R values are measured and applied
+to the virtual objects to be created. If the user does not create any virtual object but presses
+the surrounding object several times, the value obtained by averaging the measured k values
+and R values is applied to the next virtual object to be generated. This function allows the
+user to measure the desired kinetic property by averaging measurements from other objects
+when there is no surrounding object having the exact property desired by the user. With a
+specific k value and R value ready, when the user presses Button A once, virtual voxels
+start to be generated continuously at the end of the end effector. Each voxel is a sphere of
+5 cm radius. When the user presses Button A again, the creation of the voxels is stopped,
+and the system waits for the user to press a new object and obtain a new k and R.A tt h i s
+time, users can attach other voxels with different k and R values to voxels already created
+(i.e., making the properties of each part of a single object different).
+Pressing and holding Button A for 3 seconds deletes all the voxels that have been
+created. When the user has determined that the voxel generation is completed presses the
+Button B, the mode is changed to the interact mode.
+31146 Multimedia Tools and Applications (2021) 80:31135–31158
+
+=== PAGE 13 ===
+4.3.2 Interactmode
+In interact mode, the user can interact with the created virtual object by poking or hitting it
+with the tip of the RealityBrush. As soon as the mode changes to the interact mode, the vox-
+els generated in capture & draw mode are merged into a single mesh through the marching
+cubes [ 23] technique. Marching cubes are the most basic, efficient and widely used algo-
+rithms for creating isosurfaces from voxel data. And when the tip of the RealityBrush end
+effector touches the generated mesh, our physics engine simulates the deformation and
+movement of the object.
+Through the OnCollisionEnter callback function provided by Unity, the physics
+engine can find the contact point, normal vector of the surface at the contact point, and
+relative velocity when the generated mesh collides with the user’s end effector. Then, the
+physics engine finds the k value and the R value of the nearest voxel at the collision loca-
+tion. Depending on the values of k and R, the physics engine simulates the translational
+movement of the entire mesh and the local deformation of the mesh at the contact point. It
+is important to note that our physics engine only considers collision and deformation in the
+direction of the surface normal vector at the contact point. Therefore, the vectors in the fol-
+lowing description all represent vector components in the direction normal to the surface at
+the contact point.
+There is no way to measure the force exerted by the user in collision with a virtual object
+(it does not physically collide). Therefore, we approximate the collision force (F) as follows:
+||F|| ∝ ||v− vcontact || (4)
+Here, v is the relative velocity between the reference frame of the object and the reference
+frame of the end effector, as returned by the OnCollisionEnter function, and vcontact
+is the local deformation velocity of the mesh of the object at the point of contact. The force
+was set to zero while the object and the end effector were moving away from each other.
+By the force defined above, the translational movement of the object can be simulated by
+the AddForce function in the default physics engine provided by Unity. In this case, the
+variable that determines the acceleration of the object is the weight of the object (m), and our
+application assumes that the weight of the object is proportional to the motion resistance:
+m ∝ R (5)
+The degree of local deformation of the object is proportional to the magnitude of F and
+inversely proportional to k. This relationship can be formulated as:
+||vvertex || ∝ ||F||/k ·N
+[
+||pcontact − pvertex ||
+]
+(6)
+vvertex and pvertex are the velocity and position of the deforming vertex, respectively, which
+form the mesh, and pcontact is the location of collision. N is a Gaussian kernel with μ of
+zero and σ proportional to k, so that the deformation of the mesh away from the contact
+point is gradually reduced (Fig. 6).
+4.3.3 Physicsparametertuning
+In the previous equations (from (4)t o( 6)), the proportional constants that determine the pro-
+portional relationship should be appropriately tuned, so that the k and R values measured
+31147Multimedia Tools and Applications (2021) 80:31135–31158
+
+=== PAGE 14 ===
+Fig.6 Visual description of force calculation( left) and deformation calculation( right) in Interact mode
+from the RealityBrush enable realistic physics simulations. In addition to the constants C1,
+C2,a n d C3 that determine the proportional relationship of each equation, a total of four
+constants must be determined, including C4, which determines the proportional relationship
+between the standard deviation (σ ) of the Gaussian kernel and k. We determined the appro-
+priate constant values through a pilot experiment as follows: C1 = 6.0, C2 = 0.7, C3 = 5.0,
+C4 = 0.00001.
+4.3.4 Bonusfunction:kineticpalette
+Except for the most basic modes of RealityBrush, the application developed in this study
+supports users with an additional feature called kinetic palette see Fig. 7. Like the palette
+used in normal painting, the kinetic palette allows users to save captured properties in cap-
+ture mode and then recall them for later use. The palette is an arrangement of balls of size
+10 cm and each ball has user-captured properties. Users can poke each ball to the end of
+their end effector, preview how the property moves and transform the ball, and draw a virtual
+object by selecting the ball of the desired property.
+5E v a l u a t i o n
+We performed a technical evaluation of the force, deformation, stiffness, and motion
+resistance values measured from the RealityBrush. We then received initial feedback on
+RealityBrush from potential users.
+5.1 Forcemeasurement
+The force measured from the force sensing module is corrected according to the tilt angle
+of the end effector (see ( 3)). The force values measured when the author freely rotates the
+end effector for one minute are depicted in Fig. 8. It is observed that the disturbance is
+sufficiently corrected in the force measurement. The mean value of force measurements
+before correction was 2.84 g (σ = 26.59 g) and the mean value of force measurements after
+correction was 1.80 g ( σ =2.59 g). The decrease in variance of the measurements shows
+that more reliable force measurements are possible.
+31148 Multimedia Tools and Applications (2021) 80:31135–31158
+
+=== PAGE 15 ===
+a
+b
+c
+Fig.7 AR feedback module of RealityBrush system allows users to create 3D virtual objects in space with
+the handheld end effector. In capture&draw mode, the user can poke a physical object to measure kinetic
+properties and create voxels with the properties. In interact mode, users can physically interact with objects
+they have created. The kinetic palette allows the user to store measured properties and easily reuse them later
+5.2 Deformationmeasurement
+5.2.1 Method
+An experiment was conducted to verify how accurate and precise the two deformation
+values (DB and DO ) measured by the RealityBrush are. DB and DO were measured by
+pressing the fixed elastic membrane of various areas with RealityBrush (see Fig. 9). Another
+depth camera ( Microsoft Kinect v2) was placed behind the membrane to measure
+the ground truth value of the deformation. The membranes were cut into a rectangular shape
+and fixed to an aluminum frame. The frame was fixed on the floor so that it does not slip in
+the process of being pressed.
+31149Multimedia Tools and Applications (2021) 80:31135–31158
+
+=== PAGE 16 ===
+Fig.8 The disturbance caused by the loadcell’s own weight was corrected by reading the tilt angle of the end
+effector with respect to the gravity direction
+Five locations (top, left, right, center , bottom) were tested for each of the five membranes
+in different areas (Size 4 2,295 cm2, Size 3 750 cm2, Size 2 575 cm2, Size 1 363 cm2, Size 0
+256 cm2). The depth camera on the back opened and closed the shutter so that the infrared
+rays of the two depth cameras did not interfere with each other. When the maximum force
+is observed from the loadcell, the RealityBrush first determined the amount of deformation,
+and then the depth camera at the back measured the ground truth. Theoretically, since the
+aluminum frame of the membrane does not move, DB and DO would be measured equal to
+the indentation value measured by the other depth camera.
+5.2.2 Results
+Figure 10 shows the values measured by pressing the membrane six times per position, vary-
+ing the force. As a result of linear fitting, DB and DO measured from RealityBrush showed
+high correlation with ground truth value (R 2 =0.80 and 0.79, respectively). Note that this
+is an R2 value that also includes the influence of measurement noise of Microsoft
+Kinect v2 (approximately 3 mm standard deviation [ 33]) used to measure the ground
+truth value of deformation. Furthermore, DB and DO have been measured since the force
+has exceeded the threshold of 50 grams, while the ground truth has been measured based on
+the value before deformation has occurred, so the y-intercept in the linear fitting may not be
+zero.
+R2 values were observed to be particularly low in the condition of pressing bottom part of
+the membrane (R 2 = 0.60) and membrane of the largest size (R 2 = 0.72) for DO measure-
+ment. This is because the boundary of the membrane cannot be captured within the depth
+camera image frame under those conditions. If we ignore the case of the largest membrane,
+the correlation between the ground truth and DO and DB measurements is higher (R 2 =
+0.88 and 0.85, respectively). The root mean square error (RMSE) between the ground truth
+and the measured value was 0.55 cm for DB and 0.40 cm for DO .
+Fig.9 Experimental settings for technical evaluation of RealityBrush
+31150 Multimedia Tools and Applications (2021) 80:31135–31158
+
+=== PAGE 17 ===
+Fig.10 The deformation values (DB , DO ) measured from the RealityBrush in the technical evaluation
+Comparing the measured values of DB and DO shows that DB tends to be measured
+higher than DO (DO = 0.75 · DB + 0.27, see fifth graph in Fig. 10). This is due to the
+bending of the aluminum frame with the membrane being pressed. If the aluminum frame
+is bent, DO is measured as less deformed. In the experiment, it was observed that the alu-
+minum frame was bended and translated by up to 2.5 cm when the RealityBrush pressed
+the membrane. This explains why the difference between DB and DO is about 2 cm when
+pressed strongly.
+5.3 Motionresistancemeasurement
+The aluminum frames used for the technical evaluation of the deformation measurements
+were used again to verify the performance of the RealityBrush for motion resistance mea-
+surement (R). At the bottom of the aluminum frame, four wheels were attached, and when
+the upper membrane was pressed, it could move freely in the corresponding direction (see
+Fig. 9). We added different weight to the aluminum frame (1.9, 12.3, 22.7, and 33.1 kg) and
+pressed the membrane to confirm that the motion resistance measured by RealityBrush had
+correlation with the weight of the frame. The experimenter pressed the membrane freely
+five times under each weight condition.
+In the process of pressing and releasing once, the maximum value of the measured force
+F is divided by the maximum value of (D B -DO ) to obtain R according to ( 2). The result
+is shown in Fig. 11. The RealityBrush succeeded in measuring the higher R value as the
+weight was heavier. The average precision of the measurements was 0.041 kgf/cm.
+5.4 Stiffnessmeasurement
+To evaluate the stiffness measurement performance of RealityBrush, five different objects
+were prepared: plush doll, sponge, neck pillow, silicone box, and PVC plastic box (in the
+31151Multimedia Tools and Applications (2021) 80:31135–31158
+
+=== PAGE 18 ===
+Fig.11 Motion resistance and stiffness measured by RealityBrush
+order of increasing perceived stiffness). After attaching the objects to the wall with V elcro
+tape, each object was pressed five times through the RealityBrush (see Fig. 9).
+The stiffness was calculated from ( 1) using the maximum force and the maximum DO
+value measured from a single press. The measured stiffness value for each object is plot-
+ted in Fig. 11. It can be seen that the RealityBrush can successfully measure the relative
+difference in stiffness between objects. The average precision of the measurements was
+0.627 kgf/cm. Generally, the harder an object is pressed, the greater the stiffness is measured
+[12]. Since the experimenter cannot always press the object to the same depth, the preci-
+sion of the RealityBrush measured from this experiment should be considered to include the
+noise generated by the experimenter.
+5.5 Preliminaryuserevaluation
+We conducted a preliminary evaluation to gain initial feedback about the RealityBrush with
+10 participants (7 males, 3 females, mean age of 25.9 yrs). To gain a deeper insight into
+AR authoring, participants were recruited as graduate students who majored in computer
+science or industrial design at the local university. Five participants had used AR devices
+and six had used CAD or 3D modeling applications.
+The study was conducted in the lab, and we placed five objects that are commonly found
+in office spaces for participants to capture kinetic properties from (knee blanket on the desk
+k = 0.85 R = 0.3, stool chair on the floor k = 2&R> 3, humidifier on the desk k = 10.5
+& R = 0.06, flowerpot on the desk k = 7.25 & R> 3, wall k> 4& R> 3, all units in
+kgf/cm).
+Participants were asked to (1) clone an object that is physically around them, (2) cre-
+ate an object that is not around, (3) create an object with multiple kinetic properties, and
+(4) create an object using kinetic palette feature. To gain insights on the RealityBrush com-
+pared to the conventional method, we asked participants to also try slider interface for
+the first two tasks. We implemented the slider interface to be similar to the one used in
+Unity game engine, except that it has been enlarged for easier use with end effector. The
+ranges of those sliders were determined from 0 to the largest values of the measurement
+according to the technical evaluation in Sections 5.3 and 5.4 (k: 0–6000 kgf/cm, R:0 −
+600 kgf/cm).
+Participants were encouraged to comment on the technique or speak out their thoughts
+during the use, and asked to write aloud when filling out the questionnaire form. The
+evaluation was conducted for about one hour per person.
+31152 Multimedia Tools and Applications (2021) 80:31135–31158
+
+=== PAGE 19 ===
+Cloninganaccessibleobject In this task, participants were asked to select a specific object
+in the experimental space and create a virtual object with the same shape and kinetic proper-
+ties. None of the surrounding objects were particularly favored by participants. Participants
+generally felt the weight of RealityBrush device was rather heavy and needed some prac-
+tice time to get used to 3D drawing. One participant interacted with a virtual object that he
+created and explained how its kinetic properties are similar to other objects (“The feeling of
+pushing this virtual object is like touching an object made of snow.”). Participants explained
+that RealityBrush is useful for quickly and intuitively determining the initial properties in
+the early stages of design, and it is better to use sliders to fine-tune the work afterwards.
+Creating an inaccessible objectIn this task, participants were asked to create a virtual
+object that could not be found in the experimental space. Four options for the target object
+(balloon, bouncy ball, tire, brick) and their pictures were provided to the participants.
+Using the RealityBrush, the participants were required to capture and average the physical
+properties of the nearby objects to obtain properties close to the target object.
+Overall, the participants had difficulty with the concept of averaging kinetic properties
+of surrounding objects using RealityBrush. Regarding this issue, one participant made an
+interesting comment that if an object is pressed, the stiffness changes according to the force
+pressing it, so there is no need to press multiple objects. The participant said that even
+a single object could capture a wide range of kinetic properties by controlling the user’s
+pressing force.
+Another participant suggested that when creating a virtual object with a single physical
+property, it would be better to just refer to the engineering look-up table of the material
+properties, and RealityBrush would be useful when creating an unknown object or doing
+more creative work.
+Cloninganobjectwithmultiplekineticproperties In this task participants were required
+to create a virtual object that is composed of various kinetic properties. Participants were
+asked to create any object of their choice. However, most participants chose to create an
+object that imitates the stool chair in the lab that has a low k value and the lower part is
+made of relatively hard plastic (the orange chair in the Fig. 12). One participant evaluated
+the RealityBrush as a very unique AR authoring technique that can utilize the fact that even
+a single object actually exhibits spectra of various kinetic properties, depending on where it
+is actually pressed. Other participants commented that RealityBrush can be usefully applied
+to design processes where it is important to express the properties of materials in detail,
+such as sculpture.
+Authoringwithkineticpalette In this task, the participants freely created virtual objects
+using the kinetic palette. Before creating the virtual objects, they were free to construct their
+own palettes. Participants commented that the kinetic palette can be used to quickly change
+physical properties and to compare the response of various properties at a glance. One sug-
+gested that the palette would be made in the form of the original object that the property
+came from and each part of the shape could store different physical properties. Such a
+holistic identification of the kinetic properties of an object, according to one participant’s
+opinion, could be shared with others in a similar place to Unity Asset Store.
+Overall reactions Overall, participants were fascinated by the possibilities of the system
+(commenting “It was the first time I’ve used AR applications that interact so intensely with
+31153Multimedia Tools and Applications (2021) 80:31135–31158
+
+=== PAGE 20 ===
+a b
+c d
+Fig. 12 We asked 10 participants to perform four tasks in the implemented application and collected their
+initial responses. Conventional slider interface is used as a baseline
+real world”). Participants also commented that the technique could be applied to educational
+applications such as physics education and tactile play for children.
+6 Limitationsandfutureworks
+From the evaluation, it was found that RealityBrush can measure the motion resistance and
+stiffness of surrounding objects with 0.041 kgf/cm and 0.627 kgf/cm precision, respectively,
+but the current version of RealityBrush has many limitations and needs for improvement.
+First, RealityBrush implemented in this study uses a relatively simple algorithm to seg-
+ment the pressed object from the background, and more sophisticated computer vision
+techniques can be used in future implementations. For example, in the current implemen-
+tation, if there is a moving object in the background or the direction of the rod changes
+during the pressing process, it is difficult to accurately segment the pressing object, and
+the error may increase in the value of the kinetic property measured by RealityBrush. Also,
+31154 Multimedia Tools and Applications (2021) 80:31135–31158
+
+=== PAGE 21 ===
+if the object is very large, the boundary may not be captured in the camera frame. In this
+case, the outermost part of the camera frame is assumed to be the boundary of the object,
+which causes the deformation amount of the object ( DO ) to be underestimated. This can
+result in the effect that the stiffness value k or the motion resistance value R for the object
+is measured to be larger than the actual value.
+Second, from the maximum force the user can make and the performance of the loadcell
+and depth camera, there is a limit to the k and R value that RealityBrush can estimate.
+The maximum force normally produced by a person is about 2000 to 3000 N [ 34, 37],
+and the maximum load force ( Fmax ) of the loadcell used in this study is 196 N. Therefore,
+the force measurement performance of the RealityBrush is bounded by the loadcell. The
+depth resolution (/Delta1D )o ft h eRealsense depth camera is 1 mm. Then, the maximum
+value of the k value estimated by RealityBrush is as follows:
+kmax = Fmax//Delta1D = 196/0.001 = 196, 000N/m (7)
+If we observe a deformation of about 1 mm in an object about 10 cm in size (strain =
+0.001/0.1 = 0.01), since the tip radius of the end effector implemented in this study is 7.5
+mm, we can obtain 0.35 GPa by roughly converting the maximum stiffness value to the
+Y oung’s modulus (=196/5.625e-5/0.01 = 0.348). This means that the RealityBrush is partly
+operable for materials such as wood (0.08 to 25 GPa) and polymer materials (up to 10 GPa),
+and rubber (up to 0.1 GPa)[ 26]. However, for the stiffness measurement of objects such as
+metal, glass, and ceramic, the resolution of the depth sensor should be further improved (see
+Fig. 13). On the other hand, if an object made of such materials is structurally fragile (e.g.,
+in the form of a thin plate) it is also possible to observe deformation with a small force, and
+then RealityBrush can be applied.
+Similarly, the R value depends on the weight of the object and the friction with the floor.
+If the static friction coefficient between the object and the floor is roughly 0.8 [ 5], it can be
+Fig.13 Measurable range of stiffness using RealityBrush device implemented in this study (redrawn from
+the website1).
+31155Multimedia Tools and Applications (2021) 80:31135–31158
+
+=== PAGE 22 ===
+seen that the R value of the object of 25 kg ( = 196/0.8/9.8) or more cannot be measured in
+order to observe a movement of 1 mm or more when the force is 196 N.
+Finally, in the current implementation of RealityBrush system, the AR feedback module
+has a lot of room for improvement. In the module, we have implemented the simplest form
+of 3D modeling engine and physical engine for AR authoring, but in the future, commercial
+engines for mesh generation and simulation may be incorporated into RealityBrush system.
+At that time, further research will be needed to explore various possibilities of how the
+motion resistance and stiffness values measured from RealityBrush will be used for mesh
+simulation. Furthermore, for a more natural contact interaction with a virtual object [ 19],
+hardware capable of providing haptic feedback to the user may be added to the RealityBrush
+rod.
+7 Conclusion
+This paper introduced RealityBrush, a novel tool that enables quick and easy capture of
+kinetic properties from physical objects and create a virtual object that imitates the captured
+properties in AR. Technical evaluation validated the performance of stiffness and motion
+resistance and our preliminary evaluation revealed that RealityBrush could have the poten-
+tial to allow the user to quickly and intuitively determine the appropriate kinetic properties
+prior to fine tuning and also captures kinetic properties that vary from part to part in a single
+object, which is not found on existing engineering look-up tables.
+While this work focused on a kinetic-enriched authoring application, our work also
+aimed to share the idea of connecting physical and virtual world, which can now coexist with
+the AR technology, in a more physical way. Interesting future directions may include the
+exploration of the use of kinetic properties for other purposes such as repurposing physical
+objects with different kinetic properties as interfaces.
+Supplementary Information The online version contains supplementary material available at
+https://doi.org/10.1007/s11042-020-09332-4.
+31156 Multimedia Tools and Applications (2021) 80:31135–31158
+Acknowledgements This research was funded by the National Research Foundation of Korea
+(2020R1A2C4002146), the Korea Creative Content Agency (R2019020010), and partly by Ministry of Trade,
+Industry and Energy (10077849).
+References
+1. 3D Systems Phantom Premium. Available at https://www.3dsystems.com/haptics-devices/3d-systems-
+phantom-premium (2020/04/12)
+2. Adobe Aero. Retrieved from https://www.adobe.com/products/aero.html (2020/04/24)
+3. Bickel B, B ¨acher M, Otaduy MA, Matusik W, Pfister H, Gross M (2009) Capture and modeling of
+non-linear heterogeneous soft tissue. In: ACM transactions on graphics (TOG), vol 28. ACM, p 89
+4. Bickel B, B ¨acher M, Otaduy MA, Lee HR, Pfister H, Gross M, Matusik W (2010) Design and fabrication
+of materials with desired deformation behavior. ACM Trans Graph (TOG) 29(4):63
+5. Bowden FP, Bowden FP, Tabor D (2001) The friction and lubrication of solids, vol 1. Oxford University
+Press, Oxford
+6. Carfagni M, Furferi R, Governi L, Servi M, Uccheddu F, V olpe Y (2017) On the performance of the intel
+sr300 depth camera: metrological and critical characterization. IEEE Sensors J 17(14):4508–4519
+7. Fernandez-Sanchez E, Diaz J, Ros E (2013) Background subtraction based on color and depth using
+active sensors. Sensors 13(7):8895–8915
+8. Follmer S, Ishii H (2012) Kidcad: digitally remixing toys through tangible tools. In: Proceedings of the
+SIGCHI conference on human factors in computing systems, CHI ’12. ACM, New Y ork, NY , USA,
+pp 2401–2410
+
+=== PAGE 23 ===
+9.
+Hartmann B, Morris MR, Benko H, Wilson AD (2010) Pictionaire: supporting collaborative design work
+by integrating physical and digital artifacts. In: Proceedings of the 2010 ACM conference on computer
+supported cooperative work, CSCW ’10. ACM, New Y ork, NY , USA, pp 421–424
+10. Hettiarachchi A, Nanayakkara S, Y eo KP, Shilkrot R, Maes P (2013) Fingerdraw: more than a digital
+paintbrush. In: Proceedings of the 4th augmented human international conference, AH ’13. ACM, New
+Y ork, NY , USA, pp 1–4
+11. Holm R, Stauder E, Wagner R, Priglinger M, V olkert J (2002) A combined immersive and desktop
+authoring tool for virtual environments. In: Proceedings IEEE Virtual Reality 2002, pp 93–100
+12. Hong S, Jeong E, Heo S, Lee B (2018) Fdsense: estimating young’s modulus and stiffness of end
+effectors to facilitate kinetic interaction on touch surfaces. In: Proceedings of the 31th annual ACM
+symposium on user interface software and technology, UIST ’18. ACM, New Y ork, NY , USA
+13. Israel JH, Wiese E, Mateescu M, Z ¨ollner C, Stark R (2009) Investigating three-dimensional sketching for
+early conceptual design—results from expert discussions and user studies. Comput Graph 33(4):462–473
+14. Jensen SQ, Fender A, M¨ uller J (2018) Inpher: inferring physical properties of virtual objects from mid-
+air interaction. In: Proceedings of the 2018 CHI conference on human factors in computing systems,
+CHI ’18. ACM, New Y ork, NY , USA, pp 530:1–530:5
+15. Jeon S, Choi S (2009) Haptic augmented reality: taxonomy and an example of stiffness modulation.
+Presence: Teleoperators and Virtual Environments 18(5):387–408
+16. Kattinakere RS, Grossman T, S Subramanian (2007) Modeling steering within above-the-surface inter-
+action layers. In: Proceedings of the SIGCHI conference on human factors in computing systems, CHI
+’07. Association for Computing Machinery, New Y ork, NY , USA, pp 317–326
+17. Keefe DF, Feliz DA, Moscovich T, Laidlaw DH, LaViola JrJJ (2001) Cavepainting: a fully immersive
+3d artistic medium and interactive experience. In: Proceedings of the 2001 symposium on Interactive 3D
+graphics. Citeseer, pp 85–93
+18. Kim H, Kim S, Lee B, Pak J, Sohn M, Lee G, Lee W (2008) Digital rubbing: playful and intuitive
+interaction technique for transferring a graphic image onto paper with pen-based computing. In: CHI ’08
+extended abstracts on human factors in computing systems, CHI EA ’08. ACM, New Y ork, NY , USA,
+pp 2337–2342
+19. Kuchenbecker KJ, Fiene J, Niemeyer G (2006) Improving contact realism through event-based haptic
+feedback. IEEE Trans Vis Comput Graph 12(2):219–230
+20. Lee GA, Kim GJ, Park C-M (2002) Modeling virtual object behavior within virtual environment. In:
+Proceedings of the ACM symposium on virtual reality software and technology, VRST ’02. ACM, New
+Y ork, NY , USA, pp 41–48
+21. Lee GA, Kim GJ, Billinghurst M (2005) Immersive authoring: what you experience is what you get
+(wyxiwyg). Commun ACM 48(7):76–81
+22. Liu H, Philipose M, Sun M-T (2014) Automatic objects segmentation with rgb-d cameras. J Vis Commun
+Image Represent 25(4):709–718
+23. Lorensen WE, Cline HE (1987) Marching cubes: a high resolution 3d surface construction algorithm.
+In: ACM siggraph computer graphics, vol 21. ACM, pp 163–169
+24. Ma ZZJ (2018) Current-based force input/output control for novel haptic interaction using the inFORCE
+shape display. PhD thesis, Massachusetts Institute of Technology
+25. Nguyen C, DiV erdi S, Hertzmann A, Liu F (2017) Vremiere: in-headset virtual reality video editing.
+Association for Computing Machinery, New Y ork, NY , USA, pp 5428–5438
+26. Property information, young’s modulus and specific stiffness. Retrieved from http://www-materials.eng.
+cam.ac.uk/mpsite/properties/non-IE/stiffness.html (2020/04/27)
+27. Ryokai K, Marti S, Ishii H (2004) I/o brush: drawing with everyday objects as ink. In: Proceedings of
+the SIGCHI conference on human factors in computing systems, CHI ’04. ACM, New Y ork, NY , USA,
+pp 303–310
+28. Ryokai K, Marti S, Ishii H (2005) Designing the world as your palette. In: CHI ’05 extended abstracts
+on human factors in computing systems, CHI EA ’05. ACM, New Y ork, NY , USA, pp 1037–1049
+29. Ryokai K, Marti S, Ishii H (2007) I/o brush: beyond static collages. In: CHI ’07 extended abstracts on
+human factors in computing systems, CHI EA ’07. ACM, New Y ork, NY , USA, pp 1995–2000
+30. Tilt Brush by Google. Retrieved from https://www.tiltbrush.com/ (2020/04/24)
+31. Umakatsu A, Kiyokawa K, Mashita T, Takemura H (2014) Implementation and evaluation of pinch-n-
+paste : direct texture transfer interaction in augmented reality. Transactions of the Virtual Reality Society
+of Japan 19(2):141–151
+32. Unreal Engine VR Mode. Retrieved from https://docs.unrealengine.com/en-US/Engine/Editor/VR/
+index.html (2020/04/24)
+33. Wasenm¨uller O, Stricker D (2016) Comparison of kinect v1 and v2 depth images in terms of accuracy
+and precision. In: Asian conference on computer vision. Springer, pp 34–45
+31157Multimedia Tools and Applications (2021) 80:31135–31158
+
+=== PAGE 24 ===
+34. Wickiewicz TL, Roy RR, Powell PL, Perrine JJ, Edgerton VR (1984) Muscle architecture and force-
+velocity relationships in humans. J Appl Physiol 57(2):435–443
+35. Wozniewski M, Warne P (2011) Towards in situ authoring of augmented reality content. In: Proceedings
+ISMAR
+36. Wu J, Yildirim I, Lim JJ, Freeman B, Tenenbaum J, Garnett R (2015) Galileo: perceiving physical object
+properties by integrating a physics engine with deep learning. In: Cortes C, Lawrence ND, Lee DD,
+Sugiyama M (eds) Advances in neural information processing systems, vol 28. Curran Associates, Inc.,
+pp 127–135
+37. Y amauchi J, Mishima C, Nakayama S, Ishii N (2010) Aging-related differences in maximum force,
+unloaded velocity and power of human leg multi-joint movement. Gerontology 56(2):167–174
+Publisher’s note Springer Nature remains neutral with regard to jurisdictional claims in published maps
+and institutional affiliations.
+31158 Multimedia Tools and Applications (2021) 80:31135–31158

@@ -1,0 +1,287 @@
+
+=== PAGE 1 ===
+ 
+N. Streitz and C. Stephanidis (Eds.): DAPI/HCII 2013, LNCS 8028, pp. 388–395, 2013. 
+© Springer-Verlag Berlin Heidelberg 2013 
+Context-of-Interest Driven Trans-Space Convergence  
+for Spatial Co-presence 
+Hyeongmook Lee, Taejin Ha, Seungtak Noh, and Woontack Woo 
+UVR Lab., Graduate School of Culture Technology, KAIST, S.Korea 
+{hmooklee,taejinha,stnoh,wwoo}@kaist.ac.kr  
+Abstract. In this paper, we propose a Trans-Space convergence system that ex-
+ploits realistic 3D remote collaboration with spatial co-presence by using aug-
+mented reality technology. To experience it, we define two major enabling 
+technologies: 1) Context-of-Interest (CoI) based Trans-Sp ace registration and 
+selective augmentation and 2) augmented object interaction for realistic colla-
+boration. Through these technologies, a user wearing augmented reality (AR) 
+glasses can naturally experience remote collaboration with spatial co-presence 
+while moving in space. We implemented a prototype of the Trans-Space for a 
+preliminary test experiencing spatial co-presence in an indoor environment. 
+With an assumption that a common physical CoI is in each space, a distant mir-
+ror space can be conveniently linked with real user’s mirror space and they are 
+merged together as a Trans-Space. Through the proposed convergence system, 
+a human’s co-presence experience can be enlarged by selectively context shar-
+ing and effectively spatial interaction between remote mirror spaces. We expect 
+this is applicable to AR-based time/space transcended smart applications, such 
+as the next generation of experimental education, training, medical surgery, and 
+entertainment. 
+Keywords: Context-of-Interest, Trans-Space,  augmented reality, spatial  
+co-presence. 
+1 Introduction 
+With the development of communications technology, a variety of systems is coming 
+to experience real-time co-presence among people in remote places. The co-presence, 
+which is a similar concept to sense of co-lo cation, is defined as “feeling being togeth-
+er with other people” or “extent of being at  the same place with others” in interaction 
+through medium [1]. It can feel in a s ituation of real-time communication through 
+human sensible elements. As for technically supporting this, the voice telephone is the 
+representative real-time co-presence supporting system focusing communication of 
+auditory sense. The video telephone and tele-conference system provide better im-
+mersiveness by delivering both auditory and visual sense on 2D display. 
+Using Virtual Reality (VR) and Augmented Reality (AR) techniques offers the 
+great possibility of going through more rea listic co-presence. It easily supports the 
+enabling of 3D visualization and interaction, compared with the system that only 
+
+=== PAGE 2 ===
+ Context-of-Interest Driven Trans-Space Convergence for Spatial Co-presence 389 
+ 
+enables sitting or staring in front of a 2D display. It means that the spatial characteris-
+tic in co-presence is strengthened in remote communications. As state of the art, Te-
+leHuman [2] is a VR system that provides non-verbal communication with a distant 
+user using cylindrical display. It captures multi-view images of the user by using mul-
+tiple RGB-D cameras for realistic viewing and visualizes a life-size 3D human model 
+on the cylindrical display. Therefore, a user around the display is able to see the figure 
+of the distant user at all viewpoints except up and down. In addition, MirageTable [3] 
+is a projection based AR tabletop system using RGB-D cameras that allows one-to-
+one remote interaction. In real-time, it brings a small area that is covered by the same 
+tabletop installation, including a remote user, and objects it on the table. For better 
+user visual experience, the system provides rough user-head tracking using the user’s 
+glasses in-depth image and correcting 3D perspective views. 
+However, there are some limitations in existing co-presence supported systems us-
+ing VR and AR technologies. Specifically, one is that cost and space demands for 
+system construction are considerable, rela tive to the co-presence experience in im-
+plemented tele-communication systems. Furthermore, it is hard to provide realistic 
+collaborative interaction maintaining spatial co-presence. These restrictions were 
+found in the above-mentioned two recent systems. TeleHuman requires five PCs and 
+ten RGB-D cameras for one-to-one video conferencing with 640 x 480-pixel quality 
+on cylindrical display. IN addition, direct interaction between a real user around the 
+display and a distant user on the display is impossible, whereas life-size rendering 
+looks user-friendly. In the case of MirageTable, it enables the construction of the 
+environment for experiencing co-presence with relatively less effort with a few devic-
+es, but it takes account of one-to-one user situations sharing objects on a small table. 
+Therefore, it is necessary to cover the sp atial co-presence considering the wider space 
+and user movement for more realistic remote collaboration with multiple user support. 
+In this paper, we suggest Context-of-Interest (CoI) driven Trans-Space convergence that 
+coexist a real user and a remote user in each physical indoor space to physical identical 
+space. Here, CoI is defined as an interested context about any information that characte-
+rizes a user situation. The situation is tightly coupled with relationships for the interac-
+tion between user, application, object, location, and so on [4]. The CoI driven Trans-
+Space convergence technology provides user-appropriated virtual information selective-
+ly to physical 3D space and supports realistic collaboration interaction experiencing 
+spatial co-presence. To achieve this, we first suggest CoI based Trans-Space registration 
+and selective augmentation for reducing the burden in implementation on tele-
+communication systems and filtering the less relevant information. Furthermore, based 
+on spatial AR technology, we put on augmented object interaction methods for better 
+remote collaboration. 
+This paper includes the following content: the Trans-Space convergence and 
+phased approach are introduced in Section 2.  In Section 3, the technical details of 
+enabling technologies are explained. Section 4 introduces the initial implementation 
+results of the Trans-Space convergence system. Finally, we conclude this paper in 
+Section 5. 
+
+=== PAGE 3 ===
+390 H. Lee et al. 
+ 
+2 Trans-Space Convergence 
+The goal of Trans-Space convergence system is to support remote collaboration with 
+co-presence, including social presence that  allows users to overcome time/space re-
+strictions and share information, knowledge, and mood. Conceptually, the Trans-
+Space, to transcend space, means a newly linked space across the remote spaces. It 
+technically indicates an extended dual -space, which each corresponding mirrored 
+space of each remote user is merged into a single space. Here, the dual-space is a set 
+of real spaces where the user is and mirror space information included corresponding 
+to the real space [5]. In dual-space, based on the referenced CoI (e.g. origin of space), 
+it is necessary to coordinate localization between the CoIs in real space for tracking 
+and the CoIs in mirror space for rendering. 
+ 
+ 
+Fig. 1. Phased approach toward Trans-Space convergence 
+To achieve our Trans-space concept effectively, we planned a phase approach con-
+sidering the scale of the registration space and manageable target CoI, as shown in 
+Fig. 1. The objective of stage 1 is CoI-based, real-time, dual-space registration to 
+robust under environmental changes. In this step, the main research is to enable robust 
+real-time registration constructing a single  space into a dual-space [6][ 7]. Based on 
+this, the user is able to interact directly  or indirectly with trackable and augmented 
+CoIs in the space and visualizes virtual information stably on the space [8][9][10]. 
+At stage 2, the goal is real-time, one-to-multi, semantic space convergence support-
+ing spatial co-presence focused on this paper. From stage 1, we considered how to 
+make a dual-space with a real space and the corresponding mirror space, so we know 
+the agreement of different coordinates and the scale of two spaces. By using the key 
+Stage  3  Stage  1  
+St ag e 2 
+
+=== PAGE 4 ===
+ Context-of-Interest Driven Trans-Space Convergence for Spatial Co-presence 391 
+ 
+technology, we focused on realizing the trans-space convergence, in which multiple 
+mirror spaces from remote distances come into single extended dual-space. Through 
+the trans-space, a user in any position of registered real space is able to call remote 
+people naturally and do collaborative interaction with them realistically. Beyond stage 
+2, CoI-based self-evolutionary Trans-Space convergence supported realistic collabo-
+ration among multiple users for stage 3. In this stage, we enlarge the manageable CoI 
+to social factors, including user’s sensitivity and emotion. This is the forward key to 
+overcome time/space restriction and make co-presence more sociable. 
+3 Enabling Technologies 
+There are two key technologies to achieve CoI-driven Trans-Space convergence for 
+spatial co-presence, as shown in Fig. 2. First is CoI-based Trans-Space registration 
+and selective augmentation that allows users to overcome the restriction between 
+heterogeneous spaces. Second, under the registered Trans-Space environment, aug-
+mented object interaction is meaningful and feasible for realistic collaboration. 
+ 
+ 
+Fig. 2. An overall procedure for Trans-Space convergence (stage 2) 
+3.1 CoI Based Trans-Space Registration and Selective Augmentation 
+For real-time and robust Trans-Space registration, we need to figure out a novel spa-
+tial feature map that describes strong scene features by systematically exploiting color 
+and depth information. Therefore, it overcomes troublesome vision issues, such as 
+textureless, poor lighting conditions, multiple deformable moving objects, and hete-
+rogeneous image devices, in usage of color information only. By capturing and learn-
+ing various contexts from space, the range of recognition, detection, and tracking is 
+expanded to space domains from object domains. This helps reduce the redundancy 
+for real-time processing so the system might cover wider areas containing lots of CoIs 
+than existing stationary interaction areas (e .g. screen, table, etc.) and elevates users’ 
+
+
+=== PAGE 5 ===
+392 H. Lee et al. 
+ 
+movement. In addition, this semantic approach enables selective augmentation, focus-
+ing user-interested CoIs on all accessible CoIs. 
+Fig. 3 illustrates an overview of the registration and selective augmentation process 
+for two real spaces with concept drawings. At first, there is a real space ‘A’ for nor-
+mal users. The mirror space ‘A’ can be created by using dual-space registration befo-
+rehand and updated on real-time (we called this ‘Mirroring’). Then every user who 
+carries a camera and display in space ‘A’ might interact with tracked physical CoIs 
+and annotated virtual CoIs. Equally, there is a real space ‘B’ for expert users to distant 
+space. Different from space ‘A’, the user ‘b’ and trackable CoIs of the real space ‘B’ 
+are monitored by the environmental camera system. 
+In this context, if there is a common physical CoI in both spaces ‘A’ and ‘B’, a user 
+‘a’ in space ‘A’ is ready to call the expert ‘b’ in distant space ‘B’ and the expert helps 
+him on the spatial co-presence. According to collaborative situations, like teaching, 
+training, or maintaining, Trans-Space is selectively converged with virtual CoIs by con-
+textual requests and filter techniques. Because all of the CoIs do not need to account for 
+visualization at a time, selective sharing of CoIs is required, reflecting user, environ-
+ment, and event for maintaining real-time performance and effective collaboration. 
+ 
+ 
+Fig. 3. CoI based Trans-Space registration with relation among real and mirror spaces 
+3.2 Augmented Object Interaction for Realistic Collaboration 
+Using Registered Trans-Space, the users between real and remote users enable 3D col-
+laborative interaction. In case of the real users, they experience a seamless interaction 
+with trackable physical CoIs or shared virtual CoIs. For this, we need real-time inte-
+grated coordinates management that localizes two independent coordinate systems, 
+physical CoIs and virtual CoIs, to a Trans-Space coordinate system that has the same 
+origin. With similar approaches, it is possible for real-time remote collaboration with 
+
+
+=== PAGE 6 ===
+ Context-of-Interest Driven Trans-Space Convergence for Spatial Co-presence 393 
+ 
+distant space. Based on a common physical CoI, we are able to localize and augment 
+distant CoIs, including remote users into real space. Therefore, stably shared CoIs on 
+real-time 3D detection and tracking are easy to manipulate directly and indirectly with 
+the modeled user’s hand or sensor-rich mobile devices for realistic collaboration. 
+4 Implementation 
+We implemented a prototype of the Trans-Space convergence as a preliminary test in 
+an indoor environment. With the assumption that a common physical CoI is in each 
+space, its mirror world can be convenientl y combined together. Specifically, our sys-
+tem captures an environment’s images, including CoIs, with an HMD camera and 
+computes image feature-maps for the CoIs in real time [11]. Then, local reference 
+coordinates allocated on the CoI register the corresponding mirrored world and the 
+other mirrored worlds from distant space for the Trans-Space convergence.  
+ 
+ 
+Fig. 4.  Implementation of the trans-Space convergence: (a) our test-bed where two 
+users are apart from each other; (b) virtual CoIs in the mirrored-space are registered in 
+the Trans-Space. 
+     ____ 
+(a) 
+ 
+(b) 
+7UGT‘C’KUYGCTKPI*/&G
+7UGT‘D’ isOQPKVQTGFD[C4)$
+&GRVJECOGTCKPVJGTGOQVGURCEGG
+8KTVWCN%Q+UKP 
+%QODKPGF/KTTQTGF5RCEG G
+ 6TCPU5RCEGXKUWCNK\CVKQPG
+4)$&GRVJ ECOGTC
+%Q+
+*/&
+
+=== PAGE 7 ===
+394 H. Lee et al. 
+ 
+Afterward, mirrored worlds are registered, and some of the virtual content can be 
+shared and shown in an HMD view. In addition, humans in remote environments can 
+be augmented by detecting and segmenting humans with a RGB-D depth camera, and 
+then transmit texture data of the human to the mirrored world [12]. 
+Considering the apparatus, a binocular video see-through HMD was used with 800 × 
+600 pixel resolution. A camera attached on the HMD captured 30 image frames per 
+second with 640 × 480 pixel resolution. A RGB-Depth camera on the stand was used to 
+detect and segment a remote user. A portable computer in the user’s backpack executed 
+CoIs based on mirror world registration, camera pose tracking, and visualization. 
+As a result, Fig. 4 (a) shows the test-bed. User ‘a’, who is wearing HMD in space 
+‘A’ can see the user ‘b’ captured from other space ‘B’. Fig. 4 (b) shows the shared 
+virtual CoIs, including live 3D models of user ‘b’ registered in the mirrored world and 
+the HMD view of user ‘a’. 
+5 Conclusion 
+We introduced a Trans-Space convergence that allows a real user and a remote user in 
+each indoor space to coexist so they feel they  are together in the same place. To ena-
+ble this, a CoI-based Trans-Space registration and selective augmentation was used 
+for reducing the burden in constructing and processing a tele-collaboration system. 
+Toward a semantic AR, a novel feature map is addressed for real-time registration and 
+management in complex environmental changes and massive spatial data. In addition, 
+based on the spatial AR using feature map technology, an augmented object interac-
+tion method is introduced for realistic remote collaboration. The enabling technolo-
+gies can be applicable to many AR colla borative applications. We expect the Trans-
+Space technology will enhance the spatial co -presence in most remote scenarios so 
+positively substitute the existing solution in remote conference, experimental educa-
+tion, simulation, medical surgery, and entertainment. 
+ 
+Acknowledgments. This work was supported by the Global Frontier R&D Program 
+on funded by the National Research Founda tion of Korea grant funded by the Korean 
+Government(MSIP) (NRF-2010-0029751). 
+References 
+1. Mason, R.: Using Communications Media in Open and Flexible Learning. Kogan page, 
+London (1994) 
+2. Benko, H., Jota, R., Wilson, A.: MirageTable: Freehand Interaction on a Projected Aug-
+mented Reality Tabletop. In: SIGCHI Conference on Human Factors in Computing Sys-
+tems, pp. 199–208 (2012) 
+3. Kim, K., Bolton, J., Girouard, A., Cooperstock, J., Vertegaal, R.: TeleHuman: Effects of 
+3D perspective on gaze and pose estimation with a life-size cylindrical telepresence pod. 
+In: SIGCHI Conference on Human Factors in Computing Systems, pp. 2531–2540 (2012) 
+
+=== PAGE 8 ===
+ Context-of-Interest Driven Trans-Space Convergence for Spatial Co-presence 395 
+ 
+4. Oh, Y., Woo, W.: Linking Functionality for Ubiquitous Virtual Reality. In: 7th ISUVR, 
+pp. 50–52 (2012) 
+5. Ha, T., Lee, H., Woo, W.: DigiLog Space: Real-time Dual Space Registration and Dynam-
+ic Information Visualization for 4D+ Augmented Reality. In: 7th ISUVR, pp. 22–25 
+(2012) 
+6. Ha, T., Woo, W.: ARWand for an Augmented World Builder. In: The IEEE Symposium 
+on 3D User Interfaces (in press, 2013) 
+7. Kim, H., Reitmayr, G., Woo, W.: IMAF: In-situ Indoor Modeling and Annotation Frame-
+work on Mobile Phones. In: PUC (2012) (online published) 
+8. Kim, K., Lepetit, V., Woo, W.: Keyframe-based modeling and tracking of multiple 3D ob-
+jects. In: ISMAR, pp. 193–198 (2010) 
+9. Park, Y., Lepetit, V., Woo, W.: Texture-Less Object Tracking with Online Training using 
+An RGB-D Camera. In: ISMAR, pp. 121–126 (2011) 
+10. Kang, C., Woo, W.: ARMate: An Interactive AR Character Responding to Real Objects. 
+Edutainment, 12–19 (2011) 
+11. Gil, K., Ha, T., Woo, W.: DigiLog Space Generator for Tele-collaboration in an Aug-
+mented Reality Environment. In: Schumaker, R. (ed.) VAMR/HCII 2013, Part I. LNCS, 
+vol. 8021, pp. 343–350. Springer, Heidelberg (2013) 
+12. Kim, J., Ha, T., Woo, W., Shi, C.: Enhancing Social Presence in Augmented Reality-Based 
+Telecommunication System. In: Schumaker, R. (ed.) VAMR/HCII 2013, Part I. LNCS, 
+vol. 8021, pp. 359–367. Springer, Heidelberg (2013) 
+ 

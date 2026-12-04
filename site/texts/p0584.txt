@@ -1,0 +1,407 @@
+
+=== PAGE 1 ===
+Ubiquitous Virtual Reality and Its Key Dimension ∗
+Youngho Lee, Sejin Oh, Choonsung Shin, Woontack Woo
+GIST U-VR Lab.
+Gwangju 500-712
+{ylee, sejinoh, cshin, wwoo}@gist.ac.kr
+Abstract
+Computing technology is radically changing the manner
+in which we work and communicate with computers. Ubiq-
+uitous Virtual Reality (U-VR) has been researched in order
+to apply the concept of virtual reality and its technology
+into ubiquitous computing. In this paper, we present key di-
+mension of Ubiquitous Virtual Reality (U-VR). The key di-
+menson are Reality-Virtuality, Static-Dynamic Context, and
+Personal-Social Activity continuum. Various paradiums in-
+cluding (U-VR) are classiﬁed into this 3D space. Future
+research direction for U-VR is also discussed at the end of
+this paper. We expect the key dimension will guide the future
+research direction for U-VR.
+1 Introduction
+With the advant of new computing technologies, ubiq-
+uitous virtual reality has appeared for seamless connection
+between real and virtual world. Ubiquitous virtual reality
+produce intelligent space that is converence of real and vir-
+tual worlds to increase human quality of life. By fusing real
+and virtual worlds with technologies, the advantage of vir-
+tual worlds moves to real world and the advantage of real
+world moves to virtual worlds. In this infrastructure, the
+manner in which we interact with computers in our living
+space will change. Community space is expected to change
+as intelligent space from smart space. Human’s personal
+space will increase the freedom by wearing wearable com-
+puters. Thus, people will be provided with personalized ser-
+vices which also support social relationship.
+In 1991, Mark Weiser discussed ubiquitous computing
+that computing resources that are embedded into our daily
+life [17]. In 1990s, wearable computing had been re-
+searched actively with mobile augmented reality at MIT
+and CMU [13, 5]. In 1997, Azuma published a survey
+on augmented reality (AR) [2]. Steve Mann described his
+∗This research was supported by the CTI development project of
+KOCCA, MCST in S.Korea.
+What’s What’s UU--VRVR Space?Space?
+Social Space
+p
+Personal Space
+(3rd skin)
+Community Space
+Figure 1. Spaces in the future computing en-
+vironments
+wearComp (Wearable Computer) invention as a tool for
+“Mediated Reality” [9]. With the historical background, re-
+searchers think that how these computing paradigms will
+be changed in future. In 2005, Jang wrote that “U-VR is
+a new paradigm combining virtual reality with ubiquitous
+computing. This can provide user with various applications
+according to the context of users or environments”. In this
+description, ‘context’ is a key factor to combine virtual real-
+ity and ubiquitous computing. However, it was conceptual
+without concrete characteristics.
+In this paper, we present key dimension of Ubiquitous
+Virtual Reality (U-VR). The key dimenson are Reality, Con-
+text, and Activity. Various paradiums including (U-VR) are
+classiﬁed into this space. Future research direction for U-
+VR is also discussed at the end of this paper. We expect the
+key dimension will guide the future research direction for
+U-VR.
+2 Background U-VR
+Recently, Metaverse roadmap was presented, and
+Groups of MPEG-V (MPEG for Virtual World) and RoSE
+(Representation of Sensory Effects) for standarzation are
+working actively. The Metaverse roadmap deals with sce-
+5
+Bruce Thomas et al. (Eds.): IWUVR 2009, pp. 5-8, 2009.
+ISBN 978-0-9806098-0-6
+
+=== PAGE 2 ===
+narios about virtual world combined with real world: vir-
+tual world, mirror world, augmented reality, and lifelog-
+ging [14]. MPEG-V and RoSE are inﬂuenced by Metaverse
+roadmap. Accordingly, to combine virtual and real worlds
+with sensors and network is major issue the future comput-
+ing paradigm.
+U-VR has been researched in order to apply the concept
+of virtual reality and its technology into ubiquitous comput-
+ing environments [7, 8]. The idea comes that the limitations
+of virtual reality could be improved through the new com-
+puting paradigm, on the other hands, the problems when we
+realize ubiquitous computing (ubiComp) could be solved
+by conventional virtual reality technology. Kim et al. dis-
+cussed how VR and ubiComp help each other to overcome
+the limitations [7]. VR is still far from users in Real world
+and it has no killer applications in our daily lives. UbiComp
+is novel paradigm and many technical problems are raised
+currently such as user interfaces, context-awareness with
+artiﬁcial intelligence, collaborative networking, resource
+sharing, and others. Those problems has been researched
+and discussed in VR research ﬁeld.
+By supplementing the weakness of VR, we look for
+ways to evolve VR in ubiquitous computing infrastructure.
+The ideal of virtual reality (VR) is a technology which al-
+lows a user to interact with a computer-simulated environ-
+ment (virtual environment) by stimulating all ﬁve senses.
+The ideal of ubiquitous computing was described by Mark
+Weiser as that of unobtrusive, “ disappearing” technology.
+As Weiser pointed out, ubiquitous computing and virtual
+reality have opposite characteristic, and yet have the same
+purpose [15]. Virtual reality extends human abilities in
+a virtual space which is constructed by computers, while
+ubiquitous computing extends human abilities in real space
+by developing networked infrastructure, smart objects, etc.
+3 U-VR Key Dimension
+Reality, context, and activity are important to understand
+U-VR. U-VR was deﬁned as “A concept of creating ubiq-
+uitous VR environments which make VR pervasive into our
+daily lives and ubiquitous by allowing VR to meet a new
+infrastructure, i.e. ubiquitous computing” [7]. Question is
+how much real and virtual world have to be combined. In
+order to answer this question and to understand U-VR, we
+need to distinguish characteristics between real and virtual
+world. In human life, both context and activity are impor-
+tant, and many research activities have reported to under-
+stand these.
+Reality-virtuality continuum was introduced by Mil-
+gram [10]. According to Milgram’s idea, real world is
+“any environment consisting solely of real objects, and in-
+cludes whatever might be observed when viewing a real-
+world scene either directly in person”. Virtual world is a
+computer-generated world to enable a user to feel realism
+through interaction that stimulates ﬁve senses of a human.
+Between real and virtual worlds, there are augmented real-
+ity and augmented virtuality which are called mixed reality.
+His paper only discussed reality-virtuality continuum in the
+aspect of visual display. However, we could expand his idea
+not only visual display but also other human senses such as
+audio, haptic, smell, and taste.
+Context is deﬁned as ‘any information that can be used
+to characterize the situation of an entity, where an entity can
+be a person, place, or physical or computational object’ [1].
+Context in real world is changing as time goes on. Con-
+text could have different representation according to time
+granularity. For example, if we observe static image, we
+can describe the content in the moment image taken. If we
+watch the next scene during few minutes, we can explain
+what happened. Thus as much as we observe situation, we
+can understand the context deeply. In this aspect, we call
+static context if it describes information such as user pro-
+ﬁle. On the other hand, if it describes wisdom obtained by
+intelligent analysis, it is called dynamic context. Figure 2
+shows static-dynamic context continuum.
+StaticStatic--Dynamic Context ContinuumDynamic Context Continuum
+Context is defined as
+any information that can be used to characterize the y
+situation of an entity, where an entity can be a person, 
+place, or physical or computational object
+Context could have different representation 
+according to level of smartness
+Static context: information such as user profile
+Dynamic context: wisdom obtained by intelligent analysisyy g y
+G. D. Abowd, A. K. Dey, P . J. Brown, N. Davies, M. Smith, and P. Steggles. Towards a better understanding of context and context-
+awareness. the 1st international symposium on Handheld and Ubiquitous Computing, pages 304–307, London, UK, 1999.
+Figure 2. Static-Dynamic context continuum
+Human activities could be classiﬁed into personal, com-
+munity, and social activity. In their activities, social rela-
+tionship and cultural context are very important. Social re-
+lationship is relationship between members and u-contents
+while interacting each others directly or indirectly. Cultural
+context is a context, which distinguish one community with
+others, generated by various persons who have different na-
+tionality, culture, education. Personal-social continuum is
+shown in ﬁgure 3
+PersonalPersonal--Social Activity ContinuumSocial Activity Continuum
+Activity can be defined by
+Size of group, Social relationship between members and gp , p
+Cultural background of community
+Human Activity Granularity yy
+Personal activity: activity of one person
+community activity: activity of a groupcommunity activity: activity of a group
+Social activity : activity of multiple communities
+Personal SocialCommunity
+Personal
+Activity
+Social 
+Activity
+Community
+Activity
+Figure 3. Static-Dynamic context continuum
+• Real-Virtual (Reality): Real-virtual continuum was
+presented by Milgram [10].
+• Static-dynamic (Context): Context in real world is
+changing according to time and space. Context can
+be presented static-dynamic continuum. If context is
+6
+
+=== PAGE 3 ===
+Reality Context Activity
+Virtual
+World virtual information personal
+Mirror
+world virtual knowledge social
+Collaborative
+AR mixed information social
+Mashup AR
+[3] mixed knowledge community
+Ubiquitous
+AR mixed knowledge personal
+Context-
+aware AR mixed intelligence personal
+U-VR mixed wisdom social
+Life logging real information personal
+UbiComp real intelligence community
+Table 1. comparison between various com-
+puting paradigms.
+based on static information as user proﬁle, it is static
+context. If context is based on long-term history with
+intelligent analysis, it is called dynamic.
+• Personal-social (Activity):Activity represents an activ-
+ity from a single user to large community. The activity
+describes a social group (community) and initiates so-
+cial responses of actors in a virtual world to the users
+associated with the group.
+With this three axis, various computing paradigms are clas-
+siﬁed as shown in table 1. Virtual world has low reality ac-
+cording to Milgram’s continuum. Its context is static since
+it is disconnected from real world. Social activity is rather
+low. Mirror world has low reality, but it has dynamic con-
+text and there is social activity. According to Metaverse
+loadmap, second life is an example of mirror world. Mir-
+ror world is static, but it reﬂects knowledge about users and
+social activities of real world [14]. Real world has high real-
+ity, but its context and activity are not awared. Life logging
+records a person’s daily activity for smart services. ubi-
+Comp supports context-awareness and social activity. U-
+VR is located between ubiComp and mirror world. U-VR
+has middle-resolution reality comparing to real world and
+mirror world. And it is supposed to have rich context and
+activity. Thus it is the middle of real world and mirror
+world. Figure 4 shows the results of classiﬁcation.
+Thus, U-VR could be represented as ‘socially wise me-
+diated reality’. The ‘socially’ means that U-VR supports
+social activity by sharing u-contents [11, 6] as well as re-
+sources selectively to carry out common tasks. The term
+What’s What’s UU--VRVR Space?Space?
+Key Dimensions of U-VR Space
+Reality
+Life-
+logging
+UbiComp
+AR
+ Collaborative 
+AR
+UbiComp
+Real        
+Context-
+aware AR
+AR
+Ubiquitous
+AR
+UU--VRVR
+Mashup
+AR
+       Virtu
+Personal       Social
+Activity
+Mirror 
+World
+Virtual 
+Worldual
+Context
+World
+Figure 4. Key dimension of U-VR space
+‘wise’ means that it provides a user with intelligent ser-
+vices (u-contents) just-in-time using wisdom according to
+user’s explict request or implicit intention. ’meadiated real-
+ity’ means that it differs from virtual reality (or augmented
+reality) in the sense that it allows us to ﬁlter out things we
+do not wish to have thrust upon us against our will.
+Networked VR or collaborative VR have been developed
+to support multi-user collaboration. This technology would
+be applied into real world based on ubiComp infrastructure.
+At the immersive VR, users can enjoy virtual world over the
+limitations of time and space. However users, in real world,
+wear lots of obstructive devices in a limited space. ubiComp
+enables us to overcome these limitations when fused with
+VR. Even though VR imitates real world to generate virtual
+worlds, it does not produce ‘real’ virtual world. With ubi-
+Comp enabled technology, context can be acquired and it
+could be reﬂect into virtual worlds.
+Several examples which are close to U-VR are shown
+here. CAMAR (Context-aware Mobile Augmented Real-
+ity) applications let user interact with smart objects through
+personalized control interfaces on their mobile AR devices.
+It supports enabling contents to be not only personalized but
+also shared selectively interactively among user communi-
+ties [16]. Suh et al. presented two applications which are
+personalized smart object control and context-based con-
+tents augmentation and sharing with mobile AR devices.
+With mobile AR devices in ubiComp environment, a small
+group of users share content or services which are based on
+their dynamic context with Mobile AR display.
+Garden Alive is an emotionally intelligen interactive gar-
+den [4]. It is composed of real garden as a tangible user
+7
+
+=== PAGE 4 ===
+interface, an evolution and an emotion module, and vir-
+tual garden which displays growth and the reaction of vir-
+tual plants. This system had monitor based display which
+showed virtual plant in virtual world and did not care
+about social community. But it awared user’s gestures by
+analysing images captured from camera.
+ARGarden is an augmented edutainment system with a
+learning companion [12]. It shows a possible approach how
+an agent(in virtual world) integrate into U-VR. A learning
+companion is an AR agent which shows the simulation re-
+sults from virtual world in a augmented environment. More-
+over, user’s context is acquired while users interacting with
+an AR agent and it becomes knowledge to select the agent
+behavior.
+4 Future Research Direction: Next U-VR
+There are several technical challenges to realize
+U-VR space. First one is information manage-
+ment/authoring/sharing through total management of ubi-
+Comp and virtual worlds by fusing context and augmented
+reality technology. UbiComp and virtual worlds should be
+combined so that information and user interaction inﬂuence
+mutually. User experience would be enlarged when user ex-
+perience in ubiComp and interaction with a virtual world are
+integrated. And similar to web 2.0 paradigm, open frame-
+work should be developed so that users can join the worlds
+and share their content when they want. Users could design
+U-VR environments, share the environment and collaborate
+with others. Moreover, social networking is an essential
+part to form a user community according to users’ context
+dynamically. Users are able to do their task which are very
+difﬁcult to perform by oneself since they could share each
+one’s information, experience and content with others.
+In future, we should take account of user’s participation
+and contribution in U-VR. We expect that users will be u-
+contents producers as well as consumers in U-VR, which
+means u-content are sustainably created and evolved by col-
+laborating and sharing contexts and content each others. So-
+cial interaction is also important in the next U-VR. To allow
+users to create U-VR space, information and users need to
+be associated with other entities (u-contents) and improved
+the quality of knowledge and space.
+References
+[1] G. D. Abowd, A. K. Dey, P. J. Brown, N. Davies, M. Smith,
+and P. Steggles. Towards a better understanding of context
+and context-awareness. In HUC ’99: Proceedings of the
+1st international symposium on Handheld and Ubiquitous
+Computing, pages 304–307, London, UK, 1999. Springer-
+Verlag.
+[2] R. Azuma. A survey of augmented reality. Presence,
+6(4):355–385, 1997.
+[3] J. Gliet, A. Kr ¨uger, O. Klemm, and J. Sch¨oning. Image geo-
+mashups: the example of an augmented reality weather cam-
+era. In AVI ’08: Proceedings of the working conference on
+Advanced visual interfaces, pages 287–294, New York, NY ,
+USA, 2008. ACM.
+[4] T. Ha and W. Woo. Garden Alive: an emotionally intelli-
+gent interactive garden. In International Journal of Virtual
+Reality, volume vol.5, pages 21–30, 2006.
+[5] T. H. Hollerer. User interfaces for mobile augmented reality
+systems. PhD thesis, New York, NY , USA, 2004. Adviser-
+Steven K. Feiner.
+[6] K. Kim, Y . Lee, D. Hong, and W. Woo. Realization of u-
+contents: u-realism, u-mobility and u-intelligence. In In-
+ternational Symposium on Ubiquitous Virtual Reality, pages
+3–4, 2007.
+[7] S. Kim, Y . Lee, and W. Woo. How to realize ubiquitous vr?
+In Pervasive:TSI Workshop, pages 493–504, 2006.
+[8] Y . Lee, S. Oh, C. Shin, and W. Woo. Recent trends in ubiq-
+uitous virtual reality. In International Symposium on Ubiq-
+uitous Virtual Reality, pages 33–36, 2008.
+[9] S. Mann. Wearable computing: A ﬁrst step toward personal
+imaging. Computer, 30(2):25–32, 1997.
+[10] P. Milgram, H. Takemura, A. Utsumi, and F. Kishino. Aug-
+mented reality: A class of displays on the reality-virtuality
+continuum. In Proceedings of the SPIE Conference on Tele-
+manipulator and Telepresence Technologies , volume 2351
+of Proceedings of SPIE , pages 282–292, Boston, Mas-
+sachusetts, USA, November 1995.
+[11] S. Oh, W. Lee, Y . Park, and W. Woo. u-contents : New
+kinds of realistic contents in ubiquitous smart space. In In-
+ternational Symposium on Ubiquitous Virtual Reality, pages
+13–16, 2006.
+[12] S. Oh and W. Woo. Argarden: Augmented edutainment sys-
+tem with a learning companion. InTransactions on Edutain-
+ment I, LNCS 5080, pages 40–50, 2008.
+[13] G. Reitmayr and D. Schmalstieg. Mobile collaborative aug-
+mented reality. In ISAR, pages 114–123, 2001.
+[14] J. Smart, J. Cascio, and J. Paffendorf. Metaverse roadmap
+overview, 2007.
+[15] Y . Suh, K. Kim, J. Han, and W. Woo. Virtual reality in ubiq-
+uitous computing environment. In International Symposium
+on Ubiquitous VR, pages 1–2, 2007.
+[16] Y . Suh, Y . Park, H. Yoon, Y . Chang, and W. Woo. Context-
+aware mobile ar system for personalization, selective shar-
+ing, and interaction of contents in ubiquitous computing en-
+vironments. In J. A. Jacko, editor, Human-Computer In-
+teraction, volume 4551 of LNCS, pages 966–974. Springer,
+2007.
+[17] M. Weiser. The computer for the twenty-ﬁrst century. Sci-
+entiﬁc American, 265(3):94–104, 1991.
+8

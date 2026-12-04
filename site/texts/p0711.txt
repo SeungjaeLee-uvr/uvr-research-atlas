@@ -1,0 +1,212 @@
+
+=== PAGE 1 ===
+International Symposium on Ubiquitous VR 2007 1
+  
+I. INTRODUCTION 
+n future computing environment such as ubiquitous 
+computing, pervasive computing and Ubiquitous VR [1] 
+environment, users interact with a multitude of devices, 
+services and users. A large number of different interfaces 
+become burdens for users in such future computing 
+environment, since different user  interfaces exist for different 
+purposes along with an associated learning time. The limitation 
+arises due to the fact that pr evious systems targeted for only 
+limited scenario which lack generality and universality.  
+In this paper, we identify three common requirements and 
+functions in ubiquitous computing from reviewing 25 
+representative personal mobile systems. These systems are 
+selected from journals, conferences and commercial products 
+related to ubiquitous computi ng domain to cover both recent 
+and relevant systems. We de scribe each requirement and 
+discuss with the respect to personal mobile systems (PMS). 
+II. THREE REQUIREMENTS 
+In our review of 25 systems, we observed common steps or 
+phases involved in the systems. In ubiquitous computing 
+environment, these mobile systems first discover or encounter 
+many and various entities in the environment. Next phase is 
+that a user selects  one or several entities (a subset) of a user’s 
+interest from those discovered entities, either explicitly or 
+implicitly. Then a user enters an interaction phase where 
+various interactions occur.  
+A. Service Discovery 
+Service discovery is an essential process that makes pervasive 
+services into visible and tangible services which are otherwise 
+invisible and logical. There are three popular methods used, 
+such as scanning, tag-based and pointing.  
+ 
+1) Scanning 
+This method uses network protocols to check availability of 
+ 
+This research was supported by the UCN Project, the MIC 21st Century 
+Frontier R&D Program in Korea.  
+Hyoseok Yoon is with the Gwangju In stitute of Science and Technology, 
+Gwangju 500-712, S. Korea (corresponding author to provide phone: 
++82-62-970-2226; fax: +92-62-970-2279; e-mail: hyoon@gist.ac.kr). 
+Sang-Goog Lee is with the Catholic University of Korea, Bucheon-si, 
+Gyeonggi-do 420-743, S. Korea (e-mail: sg.lee@catholic.ac.kr). 
+Woontack Woo is with the Gwangju Institute of Science and Technology, 
+Gwangju 500-712, S. Korea (e-mail: wwoo@gist.ac.kr). 
+services. Projects that use service discovery protocols fall into 
+this category [3]-[5],[8],[14]-[17],[19][20][25]. We highly 
+recommend this method to be included in PMS. 
+ 
+2) Tag-based 
+Tag-based method refers to any computer vision, RFID, 
+bar-code and marker-based methods where contacting mobile 
+device with a tag identifies and discovers services. Such 
+systems include [1][5][10][12][13][21][23][24]. For an 
+AR-enabled applications and scenarios, this method should be 
+included.  
+ 
+3) Others (Pointing) 
+Pointing method is used to discover services by pointing or 
+directing mobile device toward the direction of services, such 
+as IR-based remote controllers in FReCon [6].   
+ 
+B. Service Selection 
+Service selection is a process of explicitly or implicitly 
+focusing into services in ubiquitous computing environment. 
+We identify service selection into 3 types by where the 
+selection is actually made and the level of user intervention.  
+ 
+1) Automated Selection 
+This type is characterized by system-centered approach 
+where the systems make an actual selection. Also very low or 
+no user intervention is allowed. This pattern is rather 
+uncommon and discouraged from using it.  
+ 
+2) Semi Automated Selection  
+In semi-automated selection, a selection is initiated by the 
+system and confirmed by users. Several systems 
+[4][7][18][20][22] adapt this approach in the form of 
+recommendation or context-awareness. For intelligence 
+systems, this is a recommended selection method.  
+ 
+3) Manual Selection 
+Manual selection gives all control power to users. This type 
+of selection is human-centered and users are highly involved in 
+the selection process. Even though this selection type allows 
+users to take most responsibility in making selection, the roles 
+of system are minimized and the system appears to be ad-hoc. 
+Many recent systems [1],[3]-[9], [12]-[25] support this type of 
+selection. By default, all systems have different degrees of 
+manual selection. 
+Discovery, Selection and Interaction as 
+Requirements for Personal Mobile Systems 
+Hyoseok Yoon, Sang-Goog Lee and Woontack Woo 
+I 
+
+=== PAGE 2 ===
+International Symposium on Ubiquitous VR 2007 2
+C. Service Interaction 
+Service interaction describes any influential communication 
+channel between entities in ubiquitous computing environment.   
+ 
+1) User to Service Interaction  
+User and service interaction describes a scenario where a 
+user controls or accesses a servi ce. Here users interact with 
+services in forms of triggering, invoking, querying, controlling, 
+asking, etc. This type of interaction was found in 21 out of 25 
+reviewed systems. This inter action scenario is most common 
+and should be included by default. 
+ 
+2) User to User Interaction  
+In user and user interaction, a communication channel 
+between one user and another user is established. They interact 
+in the forms of sharing, asking, collaborating, joining, finding, 
+etc. This type was rather hard to find in our review, only 3 
+systems [10][17][25] supported user and user interaction. This 
+interaction method can be found in mediation and collaboration 
+scenarios for multiple users.  
+ 
+3) Others (Service to Service)  
+Service and service interaction is rather an intermediate steps 
+for user and service inter action where accessing a service 
+somehow triggers another related service. Even though these 
+patterns are observed in typical scenarios, this type of 
+interaction was rare to be found. This method is also important 
+for collaboration and community computing scenarios. 
+III. DISCUSSIONS 
+We have identified three common requirements and popular 
+ways to realize them. As an effort to build these requirements to 
+personal mobile system architecture, we are developing 
+personal companion architecture which is depicted in figure 1.  
+ 
+ 
+Fig. 1. Architecture of personal companion 
+ 
+However, there are many issues  to be resolved. A simple 
+solution is to mix-and-match and use a hybrid approach, but 
+choosing different methods that can mitigate each other’s short 
+comings requires thorough analysis. Another issue is that we 
+need an extensive user study to select a mechanism or a method 
+that users feel comfortable and find intuitive. Since users would 
+not accept a method (no matter how sound or technically 
+innovative is), unless they feel comfortable using it. Therefore, 
+our future work includes user study and evaluation of our 
+architecture. Also feedback from this study will be used to 
+improve the architecture for a next iteration of design phase. 
+REFERENCES 
+[1] M. Rohs, P. Zweifel, “A Conceptual Framework for Camera Phone-based 
+Interaction Techniques,” In Proc. Pervasive ‘05, pp. 171-189. 2005. 
+[2] T. Lashina et al, “The Context Aware Personal Remote Control: a Case 
+Study on Context Awareness,” In Proc. DCSW ‘03, pp. 322–327, 2003. 
+[3] M. Raento et al, “Contextphone: A Prototyping Platform for 
+Context-aware Mobile Applications,” IEEE Pervasive Computing, vol. 
+04(2), pp. 51–59, 2005. 
+[4] A. Savidis and C. Ste phanidis, “Distributed Interface Bits: Dynamic 
+Dialogue Composition from Ambient Computing Resources,” Personal 
+and Ubiquitous Computing, vol. 9(3), pp. 142–168, 2005. 
+[5] D. Lopez de Ipina et al, “Emi2lets: A Reflective Framework for Enabling 
+AmI, “ Journal of Universal Computer Science, vol. 12(3), pp. 297–314, 
+2006. 
+[6] A. Sanguinetti et al, “Frecon: a Fluid Remote Controller for a Freely 
+Connected World in a Ubiquitous Environment,” Personal and 
+Ubiquitous Computing, vol. 7(3), pp. 163–168, 2003. 
+[7] J. Nichols et al, “Huddle: Automatically Generating Interfaces for 
+Systems of Multiple Connected App liances,” In Proc. UIST’06, pp. 
+279–288, 2006. 
+[8] O. Riva and S. Toivonen, “A Hybrid Model of Context-aware Service 
+Provisioning Implemented on Smart Phones,” In Proc. ICPS’06, pp. 
+47–56, 2006. 
+[9] S. Ponnekanti et al, “Icrafter: A Service Framework for Ubiquitous 
+Computing Environments,” In Proc. UbiComp’01, pp. 56–75, 2001. 
+[10] T. R. Hansen et al, “Mixed Interaction Space - Expanding the Interaction 
+Space with Mobile Devices,” In Proc. British HCI’05, pp. 365-380, 2005. 
+[11] P. Coppola et al, ”Mobe: A Framework for Context-aware Mobile 
+Applications,” In Proc. CAPS’05, pp. 55–66, 2005. 
+[12] A. Haro et al, “Mobile Camera Based User Interaction,” In Proc. ICCV 
+Workshop on HCI’05, pp. 79–89, 2005. 
+[13] E. Eriksson et al, “Movement-based  Interaction in Camera Spaces: a 
+Conceptual Framework,” Personal and Ubiquitous Computing, DOI: 
+10.1007/s00779-006-0134-z, 2006. 
+[14] Nintendo wii. http://wii.nintendo.com/. 
+[15] Nokia n95. http://www.nseries.com/products/n95/index.html. 
+[16] A. A. N. Shirehjini, “A Generic UPnP Architecture for Ambient 
+Intelligence Meeting Rooms and a Control Point Allowing for Integrated 
+2D and 3D Interaction, “ In Proc. sOc-EUSAI’05, pp. 207–212, 2005. 
+[17] Y. Kim and D. Lee, “A Personal Context-aware Universal Remote 
+Controller for a Smart Home Environment,” In Proc. ICACT’06. vol.3, pp. 
+5, 2006. 
+[18] J. Nichols et al, “Personal Universal Controllers: Controlling Complex 
+Appliances with GUIs and Speech,” In  Proc. CHI’03 extended abstracts, 
+pp. 624–625, 2003. 
+[19] Y. Liu and K. Connelly, “SmartContacts: A large scale social context 
+service discovery system, “ In Proc. PERCOMW‘06, pp. 388. 2006. 
+[20] H. Yoon and W. Woo, “ubiController: Situation-aware mobile user 
+interface for ubiquitous computing e nvironment,” In Proc. UbiComp’06 
+Conference Supplement, 2006. 
+[21] K. Sakamura, “Challenges in the age of ubiquitous computing: a case 
+study of t-engine, an open development platform for embedded systems,” 
+In Proc. ICSE’06, pp. 713–720, 2006. 
+[22] J. Nichols, B. A. Myers, and B.  Rothrock, “Unifo rm: automatically 
+generating consistent remote control user interfaces, “ In Proc. CHI’06, pp. 
+611–620, 2006. 
+[23] G. Suzuki et al, “u-photo: Interacting with pervasive services using digital 
+still images,” In Proc. Pervasive’05, pp. 190–207, 2005. 
+[24] E. Tokunaga et al, “Virtual tangible widgets: seamless universal 
+interaction with personal sensing devices,” In Proc. ICMI’05, pp. 
+325–332, 2005. 
+[25] J. Nawyn et al, “Embedding behavior  modification strategies into a 
+consumer electronic device: A case study, “ In Proc. UbiComp’06, pp. 
+297–314, 2006. 

@@ -1,0 +1,321 @@
+
+=== PAGE 1 ===
+ 
+M. Ioannides et al. (Eds.): EuroMed 2014, LNCS 8740, pp. 732–739, 2014. 
+© Springer International Publishing Switzerland 2014 
+Design Considerations  
+for Implementing an Interactive DigiLog Book 
+Taejin Ha1 and Woontack Woo2  
+1 KAIST CTRI, 2 KAIST UVR Lab., 
+305-701, S. Korea 
+{taejinha,wwoo}@kaist.ac.kr 
+Abstract. Through case studies, we discuss design considerations for 
+implementing an interactive DigiLog Book which provides the aesthetic feeling 
+of analog books and the digitalized multisensory feedbacks by exploiting 
+augmented reality (AR) technology. Specifically, we explain the following 
+design considerations in planning and implementing DigiLog Books on 
+storytelling, education, and cultural heritage: 1) conceptual design to effectively 
+convey historical, cultural and artistic, or educational values to the reader, 2) 
+AR contents and book design to highlight the unique characteristics of DigiLog 
+Books, and 3) interaction design to naturally conduct input and output functions 
+of DigiLog Books as a tangible AR interface. Through these design 
+considerations, the reader will better understand contents of DigiLog Books and 
+derive more interesting experiences from their use. Finally, we discuss the value 
+of DigiLog Books as an aesthetical digital communication media and its future 
+directions. Our considerations and discussion could be useful for guiding the 
+design and implementation of new print media.  
+Keywords: Augmented Reality, DigiLog Book, Case Studies, Design Concept, 
+Interaction and Interactivity, Digital Media Studies. 
+1 Introduction 
+With the development of augmented reality (AR) based on computer graphics, 
+computer vision, there have been several attempts to incorporate paper book and 
+digital contents. A novel concept of book media was introduced named DigiLog Book 
+(convergence of Digital content and anaLog book) which combines conventional 
+paper books providing analog emotional feeling and digitalized multimedia contents 
+that virtually stimulate the visual, audio, and haptic senses by using AR [1]. DigiLog 
+Books enable readers to interact with immersive virtual contents that conventional 
+books cannot provide. These trials began with The MagicBook [2], which 
+demonstrates the potential and usability of DigiLog books. Since it was published, 
+other DigiLog books have been created for educational purposes, storytelling, games, 
+and art.  
+In this paper, we discuss design considerations for implementing an interactive 
+DigiLog Book and reinterpret meaning and potentials of interactive DigiLog Books as 
+
+=== PAGE 2 ===
+ Design Considerations for Implementing an Interactive DigiLog Book 733 
+ 
+a next generation print media. We explain the design considerations in planning and 
+implementing DigiLog Books: Conceptual design to convey historical, cultural and 
+artistic, or educational values to the reader. AR contents and book design to highlight 
+the unique characteristics of DigiLog Books. Interaction design to conduct input and 
+output functions naturally of DigiLog Books as a tangible AR interface in case studies 
+of storytelling, education, and cultural heritage. 
+The contents of this paper are as follows. Design considerations are reviewed in 
+section 2. The case studies are explained in section 3. Finally, our discussion and 
+conclusion are explained in section 4 and section 5 respectively. 
+2 Design Considerations 
+2.1 Conceptual Design 
+As AR technology has only recently come to the fore, the number of case studies 
+about AR-based digital media using books has increased. AR technology provides 
+additional information for observing printed pages with a variety of sensory contents 
+such as computer graphics or sound. DigiLog Books has been applied in various 
+domains: education [3-7], storytelling [8], game, a work of art [9], where readers can 
+acquire interesting feedback through interaction with AR contents not just reading 
+conventional books.  
+However many previous works focused on technical issues that integrates digital 
+media and physical books: real-time and robu st multiple pages detection and tracking 
+[10-11]. This could limit thinking on the characteristics and functions of DigiLog 
+Books content, although the meanings and values of DigiLog Book contents are 
+important. Therefore we need to consider how to reinterpret and reproduce the value 
+of DigiLog Book contents on historical, cultural, or artistic meanings in conceptual 
+design. We therefore studied culture and artistic interpretation, multidisciplinary 
+analysis, historical research, and related literature to highlight the meaning of DigiLog 
+Book contents and made a scenario or stor y board. We also considered how to make 
+reading of DigiLog Book contents both enjoyable and educational. 
+2.2 AR Contents and Book Design 
+After the scenario or story board works have  been completed in the conceptual design 
+step, 3D model, texture, sound effect, video, book (image) are developed. In this step, 
+we considered the reusability of contents and exploited the results of cultural assets 
+reconstruction project.  
+In the conventional implementation of AR scene, programmer mainly codes to 
+compose AR contents. However, it could take a long time to implement a highly 
+qualified AR scene and modifying the codes in the future could be difficult. 
+Therefore, we considered a novel AR scene authoring method using a 3rd party 3D 
+contents composition tool. This enables GUI-based convenient visual programming: 
+easy modification of the translation, scale, and rotation, and animation of 3D models, 
+and relatively easier importing and composition of multimedia contents. This 
+approach is also appropriate for collaboration between AR contents 
+developers/designers and technical developers. 
+
+=== PAGE 3 ===
+734 T. Ha and W. Woo 
+ 
+We explain the steps in the AR scene production (Fig. 1). First, a 3D model is 
+produced using a modeling tool (e.g., MAX). Then it is imported to the 3D 
+composition tool and AR scene is made by arranging 3D models, sound, and other 
+multimedia contents. Finally, building blocks  such as camera tracking, interaction, 
+and special effect are integrated. The building blocks of marker tracking, natural 
+feature tracking [11], and interaction are implemented as a plug-in module, dynamic 
+linking library, loaded to the 3D composition tool.  
+ 
+ 
+Fig. 1. AR contents production 
+2.3 Interaction Design 
+For natural and intuitive interaction, we  considered organic user interface (OUI) 
+concept [12]. The first characteristic is “inp ut equals output”: input devices are not 
+distinct and separable from output devices. From this perspective, DigiLog Books 
+should simultaneously provide direct interaction methods and multi-senses feedback 
+as interaction with real object. The next consideration is “function equals form”: 
+shape should be predicated on its intended function and vice versa. In DigiLog Books, 
+most interaction between readers and AR contents consisted of turning a page and 
+experiencing AR contents with visual/audio feedback. Therefore DigiLog Books offer 
+an intuitive and tangible interface when read ers turn a page to change the AR scene. 
+In addition, virtual 3D objects should naturally appear in figures or layouts of a 2D 
+page when readers try to interact with AR  contents. So we consider visual special 
+effects that a 3D model is emerged from a 2D page with corresponding position and 
+scale, translation and rotation interpolation, and bending animation in order to provide 
+more natural augmentations. 
+3 Case Studies 
+3.1 Storytelling: The Tale of Hong Gildong 
+The ‘Tale of Hong Gildong 1 is the first novel written during Korea’s Joseon Dynasty 
+(late 16th or early 17th century). Hong Gildong is a fictitious character similar to 
+Robin Hood. In this case study, we would like to teach young readers that good 
+defeats evil and we considered the kind of  activities that appeal to children.  
+                                                           
+1 Tale of Hong Gildong, http://en.wikipedia.org/wiki/HongGildong 
+
+
+=== PAGE 4 ===
+ Design Considerations for Implementing an Interactive DigiLog Book 735 
+ 
+For example, Hong Gildong suddenly appears and vanishes, defeat brigands and helps 
+the poor. We selected important scenes and made a story board. 
+Considering the reusability of contents, we used character models provided by 
+Jangseong County, Korea and developed other models. To animate the characters, we 
+used the rigging process which involves setting up an internal skeleton that affects 
+where characters’ joints are and how they move, then we controlled skeletons of 
+characters in time frames. Finally, all AR contents are composed (Fig. 2).  
+With preschool children in mind, we made bigger and more understandable text on 
+the left side of page and presented a large figure on the right. The layout of the Tale of 
+Hong Gildong was landscape, because of many image features are contained in 
+camera image in the landscape type. We also recoded narrations for children who 
+cannot read well. 
+Tale of Hong Gildong is automatically played whenever readers turn a page. 
+Readers can naturally see 3D character models emerge from 2D character images and 
+observe Hong Gildong and other characters from various viewpoints with sound 
+effects. In particular, for natural appearance of AR contents on planar page, we made 
+a visual effect that a corresponding 2D image on page is converted to a 3D model. For 
+this we arranged transparent 2D image figure on image position of page and 
+converted it to a 3D model through banding animation as shown in Fig. 2. 
+ 
+ 
+ 
+ 
+Fig. 2. Interactions on the Tale of Hong Gildong:  AR scene composition and page layout (top), 
+Natural appearance of AR contents (down) 
+3.2 Education: Science Inventions in the Joseon Dynasty 
+The working principles of structures or apparatus are very difficult to understand in 
+texts and figures. Therefore it is important to visualize the working animation so that 
+readers can understand the principles. Explanations of historical and cultural value are 
+also very important. In addition, we need to consider how to a ttract readers’ active 
+
+=== PAGE 5 ===
+736 T. Ha and W. Woo 
+ 
+participation and learning. Here, we choose science inventions in Joseon Dynasty, 
+such as Geojunggi (Korea crane, Chukwookee (Korea rain gauge), (Korea sundial), 
+Shingejeon (Korea Rocket), and Geobukseon (Korea turtle ship). For example, 
+through the Geojunggi, readers can use 3D animated virtual model and sound to 
+understand how heavy stones can be lifted to build castles. 
+We developed 3D models by referencing 2D images of the science technique book 
+of Joseon Dynasty published by the Korea Creative Content Agency. This targets 
+elementary students more than the Hong Gildong book. The text was on the left page 
+as in the previous book but added supplementary explanations for difficult words and 
+figures (Fig.3). A background figure on the right is required for AR experience. For 
+educational considerations, we added several questions. For example, there is a 
+question “How were buildings constructed during the Joseon Dynasty period?” that 
+readers can answer by observing the animated AR model.  
+We also annotated the interaction area with a printed image on the lower part of the 
+right page because readers do not know wher e they can trigger interaction events. If 
+readers put their finger on the area noted “Wow! I want to see 3D” in Fig. 3 then AR 
+contents are shown up. Similarly for the area of “How does this invention work?” 
+readers can operate the augmented invention. 
+ 
+ 
+ 
+ 
+ 
+    
+  
+ 
+Fig. 3. AR scene composition and page layout (top), interaction area (middle), interaction using 
+finger to trigger AR experience (down) 
+
+
+=== PAGE 6 ===
+ Design Considerations for Implementing an Interactive DigiLog Book 737 
+ 
+3.3 Cultural Heritage: The Temple Bell Experience 
+Our intention of conceptual design of this DigiLog Book is to explain the structural 
+features and functions of a temple bell in a simple and entertaining way: The temple 
+bell experience in the DigiLog Book is ex pected to encourage readers to explore 
+cultural heritages for education and entertainment purposes. Considering the 
+characteristic of bell content, we consider design interaction scenario as tolling a bell 
+and hearing the sound and feeling the vibration so that readers can have enhanced 
+multisensory and interactive experiences [1]. 
+3D models are supported by the documentation project for important movable 
+cultural assets and by the cultural heritage administration of Korea, but it is high 
+qualified model and has dense meshes so we conducted 3D model mesh reductions. 
+Fig. 4 shows a 3D bell model that is used in this Temple Bell Experience Book. 
+In page layout, the left side shows text, a small marker, and ﬁgures, while the right 
+side shows the temple bell ﬁgure and button images to denote the event triggering 
+area. We added a page that contains layout to make interaction prop. This prop can be 
+used to toll the virtual temple bell and indicate some parts of surfaces of bell to obtain 
+additional information.  
+In sequential start, interaction, and withdrawal of AR contents, we considered the 
+transitional interpolation of the 3D object and visual special effects for natural 
+augmentation. Readers can rotate and observe a virtual temple bell by covering virtual 
+buttons on the book with their fingers. Read ers can also get additional information by 
+indicating some parts of the bell and ring a bell using a prop, and then corresponding 
+visuals, sounds, and vibration feedback are initiated. 
+ 
+ 
+ 
+ 
+    
+   
+  
+Fig. 4. AR scene composition and page layout (top), making interaction prop (down) 
+
+
+=== PAGE 7 ===
+738 T. Ha and W. Woo 
+ 
+4 Discussion 
+The e-book has conventionally developed in PDF, XML formats and been used on 
+computer and mobile devices. DigiLog Books are a type of digital communication 
+media like the e-book because it has the characteristics of digital media. But with the 
+integration of paper book and digital media, DigiLog Books can change the concept 
+of e-book. This could create a comfortable digital media and smoother and aesthetical 
+interactions. DigiLog Book readers can enjoy digital storytelling and engage in 
+interactive communication at home or in school, meanwhile conventional experience 
+is only possible by visiting situations (e.g., exhibition, museum).  
+Intelligent AR Contents.  The most current contents ha ve predefined reactions to 
+users’ input. By providing more intelligent,  proactive, and realistic reaction, users’ 
+immersive experience will be enhanced. User context awareness, achieved through 
+reader-sensing technologies, could provide personalized interactive stories according 
+to the reader’s profile (age, gender, and other characteristics), gestures, gaze, 
+physiological data, and more. For example, if a reader’s emotions could be 
+recognized, then the book could unfold as a personalized interactive story.  
+Active User-Participation.  DigiLog Books have been interactive experiences, but if 
+readers can enjoy making and sharing their own stories. AR authoring software (tool), 
+help to attach multimedia elements on book, is being researched. In the near future, 
+anyone could make DigiLog book and such changes can bring big changes on ways of 
+publication and contents consumption. For example, readers themselves can register 
+and edit multi-sensory contents on the DigiLog Book by using AR authoring tool 
+[13]. In order to apply DigiLog Books in various domains, we should consider 
+DigiLog Book standard, file format and communications of multi-sensory contents, 
+distribution and sharing method for social communities, copyright protection.  
+Reality-Based Interaction. In this paper we design and implement interaction methods 
+using DigiLog Book as an intuitive tangible interface. However, technical difficulties 
+remained for more natural and realistic interaction. Readers can manipulate AR objects 
+as real objects and simultaneously receive real multi-dimensional feedback, including 
+olfactory sense and taste. We also need a more natural and realistic physical environment 
+interaction. For example, if a reader tilts a book, then AR objects have to slip and fall off 
+past the edge of page. In addition, the background figure in a book may recede to a 
+vanishing point; in such cases, AR objects should have a corresponding perspective so 
+that augmentation and interaction appear natural. 
+5 Conclusion 
+In this paper, we explain the DigiLog Book which is a new concept of print media 
+that provides analog emotion from existing paper books and digitalized sensory 
+content. We then discuss design considera tions on conceptual design, AR contents 
+and book design, interaction design with case studies. Especially for conceptual 
+design, we consider how to highlight meaning and value of DigiLog Books contents. 
+For AR content and book development we consider issues on AR contents production, 
+AR scene composition, building blocks connection, and page layout design. Finally, 
+
+=== PAGE 8 ===
+ Design Considerations for Implementing an Interactive DigiLog Book 739 
+ 
+we consider interaction design issues for natural and tangible interaction methods. On 
+conventional publication defined as text an d image, DigiLog Book enables readers to 
+receive immersive visual, audio, and haptical feedbacks and natural/active 
+participation. So we would expect read ers not to avoid reading and accepting a book 
+as a rigid media any longer and they could enjoy DigiLog Books. 
+Acknowledgement. This research was supported by both National Research 
+Foundation of Korea (NRF) grant funded by the Korea government (MEST) (No. 
+NRF-2014R1A2A2A01003005) and Ministry of Culture, Sports and Tourism 
+(MCST) and Korea Creative Content Agency (KOCCA) in the Culture Technology 
+(CT) Research & Development Program 2014.  
+We would like to thank Juhwa Lee, Sangchul Seo, and Kiyoung Kim for DigiLog 
+Book making, CG modeling, and programming. 
+References 
+1. Ha, T., Lee, Y., Woo, W.: Digilog book for temple bell tolling experience based on 
+interactive augmented reality. Virtual Reality 15(4), 295–309 (2011) 
+2. Billinghurst, M., Kato, H., Poupyrev, I.: The Magic Book: A Transitional AR Interface. 
+IEEE Computers and Graphics 25(5), 745–753 (2001) 
+3. Shelton, B., Hedley, N.: Using augmented rea lity for teaching Earth-Sun relationships to 
+undergraduate geography students. IEEE. Augmented Reality Toolkit Workshop, pp. 1-8 
+(2002)  
+4. Wagner, D., Barakonyi, I.: Augmented Reality Kanji Learning, pp. 335–336. IEEE/ACM 
+ISMAR (2003) 
+5. Shibata, F., Yoshida, Y., Furuno, K., Sakai, T., Kiguchi, K., Kimura, A., Tamura, H.: 
+Vivid Encyclopedia: MR Pictorial Book of Insects. The VR Society of Japan Annual 
+Conference, pp. 611-612 (2004) 
+6. Woods, E., Billinghurst, M., Looser, J., Aldridge, G., Brown, D., Garrie, B., Nelles, C.: 
+Augmenting the Science Centre and Museum Experience. Computer Graphics and 
+Interactive Techniques in Australasia and SouthEast Asia, pp. 230-236 (2004) 
+7. Grasset, R., Duenser, A., Billinghurst, M.: Edutainment with a Mixed Reality Book: A 
+visually augmented illustrative childrens’ book, pp. 292–295. ACE (2008) 
+8. Saso, T., Iguchi, K., Inakage, M.: Little Red: Storytelling in Mixed Reality. SIGGRAPH 
+Sketches & Applications, 1 (2003) 
+9. Scherrer, C., Pilet, J., Fua, P., Lepetit, V.: Haunted Book. ISMAR, pp.163-164 (2008) 
+10. Taketa, N., Hayash, K., Kato, H., Nishida, S.: Virtual pop-up book based on augmented 
+reality. In: HCI, pp. 475–484 (2007) 
+11. Kim, K., Lepetit, V., Woo, W.: Scalable real-time planar targets tracking for DigiLog 
+books. Visual Computer 26, 1145–1154 (2010) 
+12. Holman, D., Vertegaal, R.: Organic user interfaces: designing computers in any way, 
+shape, or form. ACM Communications 51(6), 26–30 (2008) 
+13. Ha, T., Lee, Y., Lee, J., Choi, H., Ryu, J., Lee, K., Woo, W.: ARtalet: Tangible User 
+Interface based Immersive Augmented Reality Authoring Tool for DigiLog book,  
+pp. 40–43. ISUVR (2010) 

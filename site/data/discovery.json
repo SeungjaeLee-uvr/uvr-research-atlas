@@ -1,0 +1,1573 @@
+{
+  "p0026": {
+    "url": "https://api.openalex.org/works?search=%EB%A7%A5%EB%9D%BD%20%EC%9D%B8%EC%8B%9D%ED%98%95%20%EA%B0%90%EC%84%B1%20%ED%96%85%ED%8B%B1%20%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%8B%A4%EC%8B%9C%EA%B0%84%20%EC%A0%80%EC%9E%91%20%EC%8B%9C%EC%8A%A4%ED%85%9C&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0009": {
+    "url": "https://api.openalex.org/works?search=XR%20%ED%98%91%EC%97%85%20%EC%A0%80%EC%9E%91%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EA%B0%9D%EC%B2%B4%20%EB%8B%A8%EA%B3%84%20%EB%B2%84%EC%A0%84%20%EA%B4%80%EB%A6%AC%20%EC%8B%9C%EC%8A%A4%ED%85%9C&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0024": {
+    "url": "https://api.openalex.org/works?search=%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EA%B8%B0%EB%B0%98%20%EB%B9%84%EB%8C%80%EC%B9%AD%20%ED%98%91%EC%97%85%EC%97%90%EC%84%9C%20%EB%B9%84HMD%20%EC%82%AC%EC%9A%A9%EC%9E%90%EB%A5%BC%20%EC%9C%84%ED%95%9C%20%EC%8B%9C%EC%A0%90%20%EA%B3%B5%EC%9C%A0%20%EB%B0%A9%EC%8B%9D&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0025": {
+    "url": "https://api.openalex.org/works?search=Avatar%20Comes%20to%20You%3A%20Realness%20Emergence%20and%20Spatial%20Alignment%20of%20AR%20Avatars%20in%20Real-World%20Environments&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0028": {
+    "url": "https://api.openalex.org/works?search=%EA%B0%80%EC%83%81%ED%98%84%EC%8B%A4%20%EB%A7%A8%EC%86%90%20%EC%83%81%ED%98%B8%EC%9E%91%EC%9A%A9%EC%97%90%EC%84%9C%20%EB%A7%88%EC%B0%B0%EB%A0%A5%20%EA%B8%B0%EB%B0%98%20%EC%95%85%EB%A0%A5%20%EB%A7%A4%ED%95%91%20%ED%95%A8%EC%88%98%EC%9D%98%20%ED%8F%89%EA%B0%80%20%EB%B0%8F%20%EB%AC%B4%EA%B2%8C%20%EC%A7%80%EA%B0%81%20%EB%B6%84%EC%84%9D&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0023": {
+    "url": "https://api.openalex.org/works?search=%EB%B0%A9%ED%96%A5%20%EA%B8%B0%EB%B0%98%20UI%20%EB%A7%A4%ED%95%91%EC%9D%84%20%ED%99%9C%EC%9A%A9%ED%95%9C%20%EB%B0%9C-IMU%20%EC%A0%9C%EC%8A%A4%EC%B2%98%20%EA%B8%B0%EB%B0%98%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EC%83%81%ED%98%B8%EC%9E%91%EC%9A%A9&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0033": {
+    "url": "https://api.openalex.org/works?search=%EC%8B%A4%EC%8B%9C%EA%B0%84%20%EC%B4%9D%EC%B2%B4%EC%A0%81%20%EC%9E%90%EA%B8%B0%EC%9D%B8%EC%8B%9D%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EB%A9%80%ED%8B%B0%EB%AA%A8%EB%8B%AC%20%EC%84%BC%EC%8B%B1%20%EA%B8%B0%EB%B0%98%20%EC%8A%A4%EB%A7%88%ED%8A%B8%20%EA%B8%80%EB%9D%BC%EC%8A%A4%20%ED%94%84%EB%A0%88%EC%9E%84%EC%9B%8C%ED%81%AC&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0051": {
+    "url": "https://api.openalex.org/works?search=Speech-to-3D%3A%20%EC%9D%8C%EC%84%B1%20%EC%9D%B8%EC%8B%9D%EC%9D%84%20%ED%86%B5%ED%95%9C%20%EC%82%AC%EC%9A%A9%EC%9E%90%20%EB%A7%9E%EC%B6%A4%ED%98%95%203D%20Scene%20%EB%A0%8C%EB%8D%94%EB%A7%81&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0036": {
+    "url": "https://api.openalex.org/works?search=RealityCrafter%3A%20User-guided%20Editable%203D%20Scene%20Generation%20from%20a%20Single%20Image%20in%20Mixed%20Reality&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0052": {
+    "url": "https://api.openalex.org/works?search=%EA%B0%9D%EC%B2%B4-%EC%86%90%20%EC%9D%B8%ED%84%B0%EB%9E%99%EC%85%98%20%EC%8B%9C%20%EA%B1%B0%EC%B9%A8%20%EC%9D%B8%EC%8B%9D%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%86%90%20%EC%9B%80%EC%A7%81%EC%9E%84%20%EA%B8%B0%EB%B0%98%20%EB%AA%B0%EC%9E%85%ED%98%95%20%EB%A9%80%ED%8B%B0%EB%AA%A8%EB%8B%AC%20%ED%94%BC%EB%93%9C%EB%B0%B1%20%EC%8B%9C%EC%8A%A4%ED%85%9C&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0055": {
+    "url": "https://api.openalex.org/works?search=%EC%A1%B0%EC%9E%91%EA%B0%80%EB%8A%A5%ED%95%9C%203D%20%EA%B0%80%EC%83%81%20%EC%9E%A5%EB%A9%B4%20%EC%83%9D%EC%84%B1%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%94%AC%EA%B7%B8%EB%9E%98%ED%94%84%20%EB%94%94%ED%93%A8%EC%A0%84%20%ED%8A%B8%EB%9E%9C%EC%8A%A4%ED%8F%AC%EB%A8%B8&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0053": {
+    "url": "https://api.openalex.org/works?search=%EA%B0%80%EC%83%81%20%ED%99%98%EA%B2%BD%EC%97%90%EC%84%9C%20%EC%9E%A1%EA%B8%B0%EC%9D%98%20%EC%8B%A4%EA%B0%90%20%EA%B0%95%ED%99%94%3A%20%EB%A7%88%EC%B0%B0%EB%A0%A5%20%EA%B8%B0%EB%B0%98%20%EC%9E%A1%EA%B8%B0%EC%97%90%20%EC%95%85%EB%A0%A5%20%EC%83%81%ED%95%9C%20%EC%A0%81%EC%9A%A9&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0054": {
+    "url": "https://api.openalex.org/works?search=%EA%B0%80%EC%83%81%20%EA%B0%9D%EC%B2%B4%20%EB%8C%80%EC%83%81%20%EB%8F%99%EC%A0%81%20%EC%86%90%EB%8F%99%EC%9E%91%20%EC%9D%B8%EC%8B%9D%20%EA%B8%B0%EB%B0%98%20%EC%A7%81%EA%B4%80%EC%A0%81%EC%9D%B8%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EC%83%81%ED%98%B8%EC%9E%91%EC%9A%A9&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0056": {
+    "url": "https://api.openalex.org/works?search=Instance-Aware%20%EA%B8%B0%EB%B0%98%20%EA%B0%9D%EC%B2%B4%20%EC%A4%91%EC%8B%AC%203D%20%EB%A7%B5%20%EC%83%9D%EC%84%B1%20%ED%94%84%EB%A0%88%EC%9E%84%EC%9B%8C%ED%81%AC&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0057": {
+    "url": "https://api.openalex.org/works?search=Interactive%20Digital%20Upcycling%20System%20UsingImage%20and%203D%20Mesh%20Generative%20AI%20model&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0072": {
+    "url": "https://api.openalex.org/works?search=RGB%20%EC%9D%B4%EB%AF%B8%EC%A7%80%EB%A1%9C%EB%B6%80%ED%84%B0%20%EC%94%AC%20%EA%B7%B8%EB%9E%98%ED%94%84%20%EA%B8%B0%EB%B0%98%20%EC%83%81%ED%98%B8%EC%9E%91%EC%9A%A9%EC%9D%84%20%EC%9C%84%ED%95%9C%203D%20%EA%B3%B5%EA%B0%84%20%EC%9E%AC%EA%B5%AC%EC%84%B1&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0065": {
+    "url": "https://api.openalex.org/works?search=%EB%B0%95%EB%AC%BC%EA%B4%80%20%EB%82%B4%20%EB%8C%80%ED%98%95%20%EC%9E%91%ED%92%88%20%ED%95%B4%EC%84%A4%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%9B%94%20%EB%94%94%EC%8A%A4%ED%94%8C%EB%A0%88%EC%9D%B4%EC%99%80%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%EC%9D%98%20%EA%B2%B0%ED%95%A9&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0074": {
+    "url": "https://api.openalex.org/works?search=%EC%86%90%20%EC%9E%90%EC%84%B8%EC%99%80%20%EA%B9%8A%EC%9D%B4%20%EC%B6%94%EC%A0%95%EC%9D%84%20%ED%86%B5%ED%95%9C%20%EC%86%90-%EA%B0%9D%EC%B2%B4%20%EC%83%81%ED%98%B8%EC%9E%91%EC%9A%A9%20%EC%98%81%EC%83%81%EC%9D%98%20%EB%B6%84%ED%95%A0&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0075": {
+    "url": "https://api.openalex.org/works?search=VR%20%ED%97%A4%EB%93%9C%EC%85%8B%20%EC%82%AC%EC%9A%A9%EC%9E%90%EC%9D%98%20%ED%91%9C%EC%A0%95%20%ED%8A%B8%EB%9E%98%ED%82%B9%20%EB%B0%8F%20%EB%A9%94%EC%89%AC%20%EB%AA%A8%EB%8D%B8%20%ED%91%9C%ED%98%84%EC%9D%84%20%ED%86%B5%ED%95%9C%20%EC%82%AC%EC%8B%A4%EC%A0%81%EC%9D%B8%20%EC%96%BC%EA%B5%B4%20%EC%95%84%EB%B0%94%ED%83%80%20%EC%83%9D%EC%84%B1&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0071": {
+    "url": "https://api.openalex.org/works?search=HMD-Based%20Trajectory%20Extraction%20for%20Seated%20Arm%20Stretching%20Based%20on%20Linear%20and%20Angular%20Trajectory%20Classification&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0080": {
+    "url": "https://api.openalex.org/works?search=%EA%B0%80%EC%83%81%20%EC%86%8C%EB%AA%A8%ED%92%88%EA%B3%BC%20%ED%98%84%EC%8B%A4%20%EB%8F%84%EA%B5%AC%EC%99%80%EC%9D%98%20%EC%9D%B8%ED%84%B0%EB%9E%99%EC%85%98%EC%9D%84%20%ED%99%9C%EC%9A%A9%ED%95%9C%20%EC%9B%90%EA%B2%A9%20%ED%99%95%EC%9E%A5%ED%98%84%EC%8B%A4%28XR%29%20%ED%8A%B8%EB%A0%88%EC%9D%B4%EB%8B%9D%20%EC%8B%9C%EC%8A%A4%ED%85%9C&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0073": {
+    "url": "https://api.openalex.org/works?search=Undo%20Slider%20for%20Multi-Step%20Editing%20in%20Collaborative%20AR%20Environments&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0086": {
+    "url": "https://api.openalex.org/works?search=Experience%20Graph%20using%20Spatio-Temporal%20Scene%20Data%20for%20Replaying%20Mixed%20Reality%20Interaction&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0087": {
+    "url": "https://api.openalex.org/works?search=Investigating%20Avatar%20Facial%20Expressions%20and%20Collaboration%20Dynamics%20for%20Social%20Presence%20in%20Avatar-Mediated%20XR%20Remote%20Communication&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0091": {
+    "url": "https://api.openalex.org/works?search=Reconstructing%20Placeness%20of%20Museum%20in%20Metaverse%20Using%20Real-Virtual%20User%20Interaction&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0088": {
+    "url": "https://api.openalex.org/works?search=Toward%20Realistic%203D%20Avatar%20Generation%20with%20Dynamic%203D%20Gaussian%20Splatting%20for%20AR/VR%20Communication&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0081": {
+    "url": "https://api.openalex.org/works?search=Collision%20Prevention%20in%20Diminished%20Reality%20through%20the%20Use%20of%20Peripheral%20Vision&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0099": {
+    "url": "https://api.openalex.org/works?search=%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EC%95%88%EA%B2%BD%EC%9D%84%20%EC%82%AC%EC%9A%A9%ED%95%9C%20%EB%A7%A8%EC%86%90%20%EC%9D%B8%ED%84%B0%EB%9E%99%EC%85%98%20%EA%B8%B0%EB%B0%98%EC%9D%98%20%EC%83%81%ED%98%B8%EC%9E%91%EC%9A%A9%203D%20%EB%B3%B5%EC%85%80%20%EB%93%9C%EB%A1%9C%EC%9E%89%20%EC%8B%9C%EC%8A%A4%ED%85%9C&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0137": {
+    "url": "https://api.openalex.org/works?search=%EC%8B%9C%EC%95%BC%20%EB%B0%94%EA%B9%A5%20%EA%B0%9D%EC%B2%B4%EC%99%80%EC%9D%98%20%ED%9A%A8%EA%B3%BC%EC%A0%81%EC%9D%B8%20%EC%83%81%ED%98%B8%EC%9E%91%EC%9A%A9%20%EC%9C%A0%EB%8F%84%EB%A5%BC%20%EC%9C%84%ED%95%9C%20%EC%9D%B4%EB%AA%A8%EC%A7%80%20%EA%B8%B0%EB%B0%98%20%EC%A6%9D%EA%B0%95%20%EC%95%88%EB%82%B4%20%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4%20%EB%94%94%EC%9E%90%EC%9D%B8&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0135": {
+    "url": "https://api.openalex.org/works?search=%EA%B0%80%EC%83%81%20%ED%98%84%EC%8B%A4%20%EC%86%8D%20%EC%82%AC%EC%8B%A4%EC%A0%81%EC%9D%B8%20%EA%B0%80%EA%B5%AC%20%ED%91%9C%ED%98%84%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%8B%9C%EA%B0%81%EC%A0%81%20%EA%B5%AC%ED%98%84%20%EC%9A%94%EC%86%8C&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0136": {
+    "url": "https://api.openalex.org/works?search=%EA%B0%99%EC%9D%80%20%EA%B3%B5%EA%B0%84%EC%97%90%20%EA%B3%B5%EC%A1%B4%ED%95%98%EB%8A%94%20%EC%A6%9D%EA%B0%95%20%EC%9E%91%EC%97%85%EA%B3%B5%EA%B0%84%20%EC%82%AC%EC%9D%B4%EC%9D%98%20AR%20HMD%20%EA%B8%B0%EB%B0%98%20%ED%98%91%EC%97%85%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EB%AA%A8%EB%B0%94%EC%9D%BC%20%EA%B8%B0%EA%B8%B0%EC%9D%98%20%EB%B3%B4%EC%A1%B0%EC%A0%81%20%ED%99%9C%EC%9A%A9&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0141": {
+    "url": "https://api.openalex.org/works?search=Cheersbot%3A%20%EC%99%B8%EB%A1%9C%EC%9B%80%20%EA%B0%9C%EC%84%A0%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EB%AC%BC%EB%A6%AC%EC%A0%81%20/%20%EC%B2%AD%EA%B0%81%EC%A0%81%20%EC%83%81%ED%98%B8%EC%9E%91%EC%9A%A9%EC%9D%84%20%EC%A0%9C%EA%B3%B5%ED%95%98%EB%8A%94%20%EC%88%A0%EC%B9%9C%EA%B5%AC%20%EC%86%8C%EC%85%9C%20%EB%A1%9C%EB%B4%87&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0142": {
+    "url": "https://api.openalex.org/works?search=FoRest%3A%20%EC%9E%90%EC%97%B0%20%EC%86%8D%20%EB%A7%88%EC%9D%B8%EB%93%9C%ED%92%80%EB%8B%88%EC%8A%A4%20%EB%AA%85%EC%83%81%20AR%20%EB%AA%A8%EB%B0%94%EC%9D%BC%20%EC%96%B4%ED%94%8C%EB%A6%AC%EC%BC%80%EC%9D%B4%EC%85%98%20%EA%B0%9C%EB%B0%9C&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0110": {
+    "url": "https://api.openalex.org/works?search=Light%20Deep%20Learning%20Model%20based%20Horizontal%20Eye%20Tracking%20for%20Real-Time%20Eye%20Reconstruction%20in%20Virtual%20Environment&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0144": {
+    "url": "https://api.openalex.org/works?search=%EA%B3%B5%EC%97%B0%20%EC%98%88%EC%88%A0%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%B0%A9%EC%9A%A9%ED%98%95%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EC%9E%90%EB%A7%89%20%EC%8B%9C%EC%8A%A4%ED%85%9C&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0143": {
+    "url": "https://api.openalex.org/works?search=%EB%94%94%EC%A7%80%ED%84%B8%20%ED%8A%B8%EC%9C%88%20%EB%AF%B8%EC%88%A0%EA%B4%80%20%EA%B8%B0%EB%B0%98%20%EC%A0%84%EC%8B%9C%20%EC%B0%BD%EC%9E%91%20%EC%A7%80%EC%9B%90%20%EC%8B%9C%EC%8A%A4%ED%85%9C%EA%B3%BC%20%EC%82%AC%EC%9A%A9%EC%9E%90%20%EC%97%B0%EA%B5%AC&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0168": {
+    "url": "https://api.openalex.org/works?search=%EA%B0%80%EC%83%81%20%EB%AF%B8%EC%88%A0%EA%B4%80%EC%9D%98%20%EB%8B%A4%EC%A4%91%20%ED%81%90%EB%A0%88%EC%9D%B4%EC%85%98%EC%9D%84%20%ED%86%B5%ED%95%9C%20%EC%82%AC%EC%9A%A9%EC%9E%90%20%EC%B0%B8%EC%97%AC%EC%9C%A0%EB%8F%84%20%EC%97%B0%EA%B5%AC&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0145": {
+    "url": "https://api.openalex.org/works?search=%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EC%8A%A4%EB%A7%88%ED%8A%B8%20%EC%95%88%EA%B2%BD%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%8B%9C%EC%84%A0%EA%B3%BC%20%EB%A8%B8%EB%A6%AC%20%EB%8F%99%EC%9E%91%EC%9D%84%20%EA%B2%B0%ED%95%A9%ED%95%9C%20%ED%95%B8%EC%A6%88%ED%94%84%EB%A6%AC%20%EC%9D%B8%ED%84%B0%EB%9E%99%EC%85%98&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0166": {
+    "url": "https://api.openalex.org/works?search=ViewPortal%3A%20%EC%8A%A4%EB%A7%88%ED%8A%B8%EA%B8%80%EB%9E%98%EC%8A%A4-%EC%8A%A4%EB%A7%88%ED%8A%B8%ED%8F%B0%20%ED%98%91%EB%A0%A5%20%EC%83%81%ED%98%B8%EC%9E%91%EC%9A%A9%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EA%B3%B5%EA%B0%84%20%EA%B3%B5%EC%9C%A0&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0165": {
+    "url": "https://api.openalex.org/works?search=%EA%B4%91%ED%99%94%EB%AC%B8%20%EA%B4%91%EC%9E%A5%EC%9D%84%20%EB%8C%80%EC%83%81%EC%9C%BC%EB%A1%9C%20%ED%95%98%EB%8A%94%20%EB%94%94%EC%A7%80%ED%84%B8%20%ED%8A%B8%EC%9C%88%20%EA%B8%B0%EB%B0%98%20%EA%B3%BC%ED%95%99%20%EA%B4%80%EA%B4%91%20%EC%84%9C%EB%B9%84%EC%8A%A4%EC%99%80%20%EB%B9%84%EC%A6%88%EB%8B%88%EC%8A%A4%20%EB%AA%A8%EB%8D%B8%20%EC%A0%9C%EC%95%88&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0167": {
+    "url": "https://api.openalex.org/works?search=%EA%B3%A0%EC%B0%A8%EC%9B%90%20%ED%8A%B9%EC%A7%95%20%EA%B5%AC%EC%84%B1%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC%20%EA%B8%B0%EB%B0%98%20%EB%AA%A8%EB%B0%94%EC%9D%BC%20%EC%8A%AC%EB%9E%A8%20%ED%94%84%EB%A0%88%EC%9E%84%EC%9B%8C%ED%81%AC&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0169": {
+    "url": "https://api.openalex.org/works?search=%EC%A3%BC%EB%B3%80%20%EC%8B%9C%EC%95%BC%EA%B0%81%20%EA%B8%B0%EB%B0%98%20%EC%A0%95%EB%B3%B4%EB%B0%B0%EC%B9%98%EB%A5%BC%20%ED%86%B5%ED%95%9C%20%EC%9D%B4%EC%A2%85%20%EB%94%94%EB%B0%94%EC%9D%B4%EC%8A%A4%EA%B0%84%20%ED%99%95%EC%9E%A5%20%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0207": {
+    "url": "https://api.openalex.org/works?search=%EA%B8%B0%ED%83%80%20%ED%95%99%EC%8A%B5%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%9A%B4%EC%A7%80%20%EC%A6%9D%EA%B0%95%20%EC%8B%9C%EC%8A%A4%ED%85%9C&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0226": {
+    "url": "https://api.openalex.org/works?search=%EB%AA%A8%EB%B0%94%EC%9D%BC%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%98%81%EC%83%81%20%EB%8D%B0%EC%9D%B4%ED%84%B0%EC%9D%98%20%ED%8A%B9%EC%9D%B4%EC%A0%90%20%EC%A0%95%EC%A0%9C%20%EA%B8%B0%EB%B2%95&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0170": {
+    "url": "https://api.openalex.org/works?search=%EB%8F%84%EC%8B%9C%20%EC%83%9D%ED%83%9C%EA%B3%84%EB%B3%B4%EC%A0%84%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EB%94%94%EC%A7%80%ED%84%B8%20%ED%8A%B8%EC%9C%88%20%EA%B8%B0%EB%B0%98%20%EA%B0%80%EC%83%81%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EC%8B%9C%EB%AF%BC%EC%B0%B8%EC%97%AC%20%ED%94%8C%EB%9E%AB%ED%8F%BC%20%EB%94%94%EC%9E%90%EC%9D%B8&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0190": {
+    "url": "https://api.openalex.org/works?search=%EA%B9%8A%EC%9D%B4%20%EC%A0%95%EB%B3%B4%20%EC%9E%AC%EA%B5%AC%EC%84%B1%20%EB%B0%8F%20%EB%AC%BC%EC%B2%B4%EC%9D%98%20%EC%82%AC%EC%A0%84%20%EC%A7%80%EC%8B%9D%EC%97%90%20%EA%B8%B0%EB%B0%98%ED%95%9C%20%EB%AC%BC%EC%B2%B4%EB%A5%BC%20%EC%A5%94%20%EC%86%90%EC%9D%98%20%EC%9E%90%EC%84%B8%20%EC%B6%94%EC%A0%81&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0208": {
+    "url": "https://api.openalex.org/works?search=%EA%B9%8A%EC%9D%B4%20%EC%A0%95%EB%B3%B4%20%EB%B3%B5%EC%9B%90%EC%9D%84%20%EC%9D%B4%EC%9A%A9%ED%95%9C%20%EC%9E%85%EC%9E%90%20%EA%B5%B0%EC%A7%91%20%EC%B5%9C%EC%A0%81%ED%99%94%20%EA%B8%B0%EB%B2%95%20%EA%B8%B0%EB%B0%98%EC%9D%98%20%EB%AC%BC%EC%B2%B4%EC%99%80%20%EC%83%81%ED%98%B8%EC%9E%91%EC%9A%A9%ED%95%98%EB%8A%94%20%EC%86%90%20%EC%9E%90%EC%84%B8%20%EC%B6%94%EC%A0%81&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0247": {
+    "url": "https://api.openalex.org/works?search=%EC%95%88%EA%B2%BD%ED%98%95%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EA%B8%B0%EB%B0%98%20%EC%9B%90%EA%B2%A9%20%ED%98%91%EC%97%85%20%EC%86%8C%EC%A1%B0%20%EC%8B%9C%EC%8A%A4%ED%85%9C&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0248": {
+    "url": "https://api.openalex.org/works?search=%EC%A6%9D%EA%B0%95%20%EA%B0%9D%EC%B2%B4%20%EC%A1%B0%EC%9E%91%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%96%91%EC%86%90%20%EC%9E%90%EC%84%B8%20%EC%B6%94%EC%A0%81%20%EB%B0%8F%20%EC%A0%9C%EC%8A%A4%EC%B2%98%20%EC%9D%B8%EC%8B%9D%20%EA%B8%B0%EC%88%A0&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0249": {
+    "url": "https://api.openalex.org/works?search=%ED%95%B8%EB%93%9C%EB%93%9C%EB%A6%BD%20%EB%B0%A9%EC%8B%9D%20%EC%BB%A4%ED%94%BC%20%EC%B6%94%EC%B6%9C%EC%9D%84%20%EB%8F%84%EC%99%80%EC%A3%BC%EB%8A%94%20%EC%8B%9C%EC%B2%AD%EA%B0%81%EC%A0%81%20%ED%94%BC%EB%93%9C%EB%B0%B1%20%EC%8B%9C%EC%8A%A4%ED%85%9C%20%EB%94%94%EC%9E%90%EC%9D%B8&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0250": {
+    "url": "https://api.openalex.org/works?search=%EA%B0%80%EC%83%81%20%EB%A9%94%EC%9D%B4%ED%81%AC%EC%97%85%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EB%AA%A8%EB%8D%B8%20%EB%8F%85%EB%A6%BD%ED%98%95%20%EC%96%BC%EA%B5%B4%20%EB%9E%9C%EB%93%9C%EB%A7%88%ED%81%AC%20%EA%B2%80%EC%B6%9C%20%EB%B0%A9%EB%B2%95&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0251": {
+    "url": "https://api.openalex.org/works?search=%EA%B0%80%EC%83%81%20%ED%99%94%EC%9E%A5%20%EC%9D%91%EC%9A%A9%EC%97%90%20%EC%A0%81%ED%95%A9%ED%95%9C%20%EC%96%BC%EA%B5%B4%20%EB%9E%9C%EB%93%9C%EB%A7%88%ED%81%AC%20%EC%B6%94%EC%A0%81%20%EA%B8%B0%EB%B2%95%20%EA%B0%9C%EB%B0%9C&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0252": {
+    "url": "https://api.openalex.org/works?search=%EA%B3%B5%EA%B0%84%ED%98%95%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EA%B2%8C%EC%9E%84%EC%97%90%EC%84%9C%20%EA%B0%95%EA%B1%B4%ED%95%9C%20%EC%96%BC%EA%B5%B4%20%EA%B2%80%EC%B6%9C%20%EB%B0%8F%20%EC%B6%94%EC%A0%81%EC%9D%84%20%EC%9C%84%ED%95%9C%20RGB-D%20%ED%8A%B9%EC%A7%95%20%EC%A0%95%EC%9D%98&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0253": {
+    "url": "https://api.openalex.org/works?search=HMD%20%ED%99%98%EA%B2%BD%EC%97%90%EC%84%9C%20%EB%A7%A8%EC%86%90%EA%B8%B0%EB%B0%98%20%EC%83%81%ED%98%B8%EC%9E%91%EC%9A%A9%EC%9D%84%20%EC%A7%80%EC%9B%90%ED%95%98%EB%8A%94%20%EC%82%AC%EC%8B%A4%EC%A0%81%EC%9D%B8%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EC%A0%80%EC%9E%91%20%EC%8B%9C%EC%8A%A4%ED%85%9C&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0262": {
+    "url": "https://api.openalex.org/works?search=CulturalHeritageAR%3A%20An%20Ontology-based%20Outdoor%20AR%20Application%20for%20Cultural%20Heritage%20Sites&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0254": {
+    "url": "https://api.openalex.org/works?search=Virtual%20Reality%2C%20Augmented%20Reality%20and%20Augmented%20Human&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0283": {
+    "url": "https://api.openalex.org/works?search=Quantified%20Lockscreen%3A%20%EA%B0%90%EC%A0%95%20%EB%A7%88%EC%9D%B4%EB%8B%9D%EA%B3%BC%20%EC%9E%90%EA%B8%B0%EC%A0%95%EB%9F%89%ED%99%94%EB%A5%BC%20%EC%9C%84%ED%95%9C%20%EA%B0%9C%EC%9D%B8%ED%99%94%EB%90%9C%20%ED%91%9C%EC%A0%95%EC%9D%B8%EC%8B%9D%20%EB%B0%8F%20%EB%AA%A8%EB%B0%94%EC%9D%BC%20%EC%9E%A0%EA%B8%88%ED%99%94%EB%A9%B4%20%ED%86%B5%ED%95%A9%EC%96%B4%ED%94%8C%EB%A6%AC%EC%BC%80%EC%9D%B4%EC%85%98&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0261": {
+    "url": "https://api.openalex.org/works?search=Quantifying%20User%20about%20Attention%20on%20Multi-device%20situation%20to%20provide%20Pervasive%20Attentive%20User%20Interface&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0267": {
+    "url": "https://api.openalex.org/works?search=Incorporating%20Geo-Tagged%20Mobile%20Videos%20into%20Context-Aware%20Augmented%20Reality%20Applications&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0284": {
+    "url": "https://api.openalex.org/works?search=%EC%9C%A0%EC%A0%81%EC%A7%80%20%ED%88%AC%EC%96%B4%20%EC%A7%80%EC%9B%90%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%A6%9D%EA%B0%95%20%ED%98%84%EC%8B%A4%EA%B8%B0%EB%B0%98%20%ED%94%84%EB%A0%88%EC%9E%84%EC%9B%8C%ED%81%AC&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0285": {
+    "url": "https://api.openalex.org/works?search=%EC%9D%8C%EC%95%85%20%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4%EB%A5%BC%20%EC%9C%84%ED%95%9C%20%EA%B9%8A%EC%9D%B4%20%EC%98%81%EC%83%81%20%EA%B8%B0%EB%B0%98%EC%9D%98%20%EC%86%8D%EB%8F%84%20%EA%B0%90%EC%9D%91%ED%98%95%20%ED%84%B0%EC%B9%98%20%EC%84%BC%EC%84%9C&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0315": {
+    "url": "https://api.openalex.org/works?search=SK%20Creative%20Challenge%3A%20%EC%9B%A8%EC%96%B4%EB%9F%AC%EB%B8%94%20UX&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0317": {
+    "url": "https://api.openalex.org/works?search=%EC%B0%A9%EC%9A%A9%ED%98%95%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%EC%9D%84%20%EC%9C%84%ED%95%9C%20Head-mounted%20Display%20%EC%83%81%EC%9D%98%20%ED%95%B8%EB%93%9C%ED%8F%AC%EC%9D%B8%ED%84%B0%20%ED%8F%89%EA%B0%80&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0316": {
+    "url": "https://api.openalex.org/works?search=AR%20PETITE%20THEATER%3A%20%EC%95%84%EB%8F%99%EC%9D%98%20%EA%B3%B5%EA%B0%90%20%ED%96%89%EB%8F%99%20%ED%91%9C%ED%98%84%EC%9D%84%20%EB%8F%84%EC%99%80%EC%A3%BC%EB%8A%94%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EB%8F%99%ED%99%94%EC%B1%85%20%EC%9D%B8%ED%84%B0%EB%9E%99%EC%85%98%20%EC%97%B0%EA%B5%AC&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0318": {
+    "url": "https://api.openalex.org/works?search=%EA%B0%80%EC%83%81%EA%B0%9D%EC%B2%B4%EC%99%80%20%EC%86%90%EC%9D%98%20%EC%83%81%ED%98%B8%EC%9E%91%EC%9A%A9%EC%9D%84%20%EA%B7%B9%EB%8C%80%ED%99%94%ED%95%9C%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EA%B8%B0%EB%B0%98%20%EA%B2%8C%EC%9E%84&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0320": {
+    "url": "https://api.openalex.org/works?search=%EC%95%BC%EC%99%B8%ED%99%98%EA%B2%BD%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%EC%9D%84%20%EC%9C%84%ED%95%9C%203%20%EC%B0%A8%EC%9B%90%20%EC%98%81%EC%83%81%ED%8A%B9%EC%A7%95%20%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EA%B4%80%EB%A6%AC%20%EB%AA%A8%EB%8D%B8&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0314": {
+    "url": "https://api.openalex.org/works?search=%EC%B0%A9%EC%9A%A9%ED%98%95%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EA%B8%B0%EB%B0%98%20%EC%83%81%ED%98%B8%EC%9E%91%EC%9A%A9%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EB%B9%84%EC%A0%91%EC%B4%89%EC%8B%9D%20%EC%86%90%20%EC%9E%90%EC%84%B8%20%EC%B6%94%EC%A0%95%20%EA%B8%B0%EC%88%A0%EC%9D%98%20%ED%98%84%ED%99%A9%EA%B3%BC%20%EC%A0%84%EB%A7%9D&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0321": {
+    "url": "https://api.openalex.org/works?search=%EA%B4%80%EC%8B%AC%20%EA%B0%9D%EC%B2%B4%EC%9D%98%20%EC%9C%84%EC%B9%98%20%EC%A0%95%EB%B3%B4%20%EA%B0%80%EC%8B%9C%ED%99%94%EB%A5%BC%20%EC%9C%84%ED%95%9C%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EB%B7%B0%EC%96%B4%20%EC%84%A4%EA%B3%84&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0319": {
+    "url": "https://api.openalex.org/works?search=RGB-D%20%EC%98%81%EC%83%81%20%EA%B8%B0%EB%B0%98%20%EB%A7%A8%EC%86%90-%ED%8F%89%EB%A9%B4%20%EC%A0%91%EC%B4%89%EC%A0%90%20%EA%B2%80%EC%B6%9C%20%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0322": {
+    "url": "https://api.openalex.org/works?search=%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EA%B8%B0%EB%B0%98%20%ED%94%BC%EC%95%84%EB%85%B8%20%EC%95%85%EB%B3%B4%20%EC%9C%84%EC%A0%AF%EA%B3%BC%20%EB%A7%A8%EC%86%90%20%EC%A1%B0%EC%9E%91%20%EA%B8%B0%EC%88%A0%20%EC%97%B0%EA%B5%AC&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0323": {
+    "url": "https://api.openalex.org/works?search=K-%EC%BB%AC%EC%B2%98%20%ED%83%80%EC%9E%84%EB%A8%B8%EC%8B%A0%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EC%A0%80%EC%9E%91%20%EB%B0%8F%20%EB%B7%B0%EC%96%B4%20%EC%8B%9C%EC%8A%A4%ED%85%9C&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0325": {
+    "url": "https://api.openalex.org/works?search=%EC%96%BC%EA%B5%B4%20%ED%91%9C%EC%A0%95%20%EC%9D%B8%EC%8B%9D%20%EA%B8%B0%EC%88%A0%EC%9D%84%20%ED%99%9C%EC%9A%A9%ED%95%9C%20%EC%8A%A4%EB%A7%88%ED%8A%B8%ED%8F%B0%20%EC%9B%83%EC%9D%8C%20%EC%9C%A0%EB%B0%9C%20%EC%96%B4%ED%94%8C%EB%A6%AC%EC%BC%80%EC%9D%B4%EC%85%98%EC%9D%98%20%ED%94%BC%EB%93%9C%EB%B0%B1%20UI%20%EC%84%A4%EA%B3%84&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0349": {
+    "url": "https://api.openalex.org/works?search=%EC%83%81%ED%98%B8%EC%9E%91%EC%9A%A9%ED%98%95%20%EB%94%94%EC%A7%80%EB%A1%9C%EA%B7%B8%EB%B6%81%20%EC%B2%B4%ED%97%98%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EA%B1%B0%EB%A6%AC%20%EA%B8%B0%EB%B0%98%20%EB%B7%B0%EC%9E%89%20%EA%B8%B0%EB%B2%95&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0350": {
+    "url": "https://api.openalex.org/works?search=RGB-D%20%EC%98%81%EC%83%81%20%EA%B8%B0%EB%B0%98%20%EB%8B%A4%EC%88%98%20%EA%B0%9D%EC%B2%B4%20%EA%B5%AC%EC%97%AD%ED%99%94%20%EB%B0%8F%20%EC%9D%B8%EC%8B%9D&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0324": {
+    "url": "https://api.openalex.org/works?search=%EC%9E%90%EA%B8%B0%20%EC%A0%95%EB%9F%89%ED%99%94%EC%99%80%20%EC%9E%90%EA%B8%B0%EC%84%B1%EC%B0%B0%EC%A0%81%20%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9D%84%20%EC%9C%84%ED%95%9C%20%ED%91%9C%EC%A0%95%ED%99%9C%EC%9A%A9%20%EC%96%BC%EA%B5%B4%EC%9D%B8%EC%8B%9D%20%EA%B8%B0%EB%B2%95%20%EB%B0%8F%20%EC%8B%9C%EC%8A%A4%ED%85%9C%20%EB%94%94%EC%9E%90%EC%9D%B8&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0348": {
+    "url": "https://api.openalex.org/works?search=HMD%20%EA%B8%B0%EB%B0%98%20%EC%B0%A9%EC%9A%A9%ED%98%95%20%EC%BB%B4%ED%93%A8%ED%8C%85%20%ED%99%98%EA%B2%BD%EC%97%90%EC%84%9C%20%EB%AA%A8%EB%B0%94%EC%9D%BC%20%EC%9E%85%EB%A0%A5%20%EC%9E%A5%EC%B9%98%EB%A5%BC%20%EC%9D%B4%EC%9A%A9%ED%95%9C%20%EB%94%94%EC%A7%80%EB%A1%9C%EA%B7%B8%20%EC%8A%A4%ED%8E%98%EC%9D%B4%EC%8A%A4%20%EC%A0%80%EC%9E%91&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0376": {
+    "url": "https://api.openalex.org/works?search=%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EA%B8%B0%EB%B0%98%20%ED%85%8C%EC%9D%B4%EB%B8%94%ED%83%91%20%EC%B2%B4%ED%97%98%20%EA%B8%B0%EC%88%A0%EC%9D%98%20%ED%98%84%ED%99%A9%EA%B3%BC%20%EC%A0%84%EB%A7%9D%3A%20%EB%94%94%EC%A7%80%EB%A1%9C%EA%B7%B8%20%EB%AF%B8%EB%8B%88%EC%96%B4%EC%B2%98%EB%A5%BC%20%EC%A4%91%EC%8B%AC%EC%9C%BC%EB%A1%9C&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0351": {
+    "url": "https://api.openalex.org/works?search=%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EA%B8%B0%EB%B0%98%20%EC%86%90%20%EA%B7%B8%EB%A6%BC%EC%9E%90%EB%86%80%EC%9D%B4%EB%A5%BC%20%EC%9D%B4%EC%9A%A9%ED%95%9C%20%EC%83%81%ED%98%B8%EC%9E%91%EC%9A%A9%ED%98%95%20%EC%A0%84%EC%9E%90%EC%B1%85&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0375": {
+    "url": "https://api.openalex.org/works?search=CAMAR%202.0%3A%20%EB%A7%A5%EB%9D%BD%EC%9D%B8%EC%A7%80%20%EB%AA%A8%EB%B0%94%EC%9D%BC%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%EA%B3%BC%20%EC%9D%91%EC%9A%A9&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0378": {
+    "url": "https://api.openalex.org/works?search=3%EC%B0%A8%EC%9B%90%20%EA%B0%9D%EC%B2%B4%EC%9D%B8%EC%8B%9D%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EB%B3%B4%EC%99%84%EC%A0%81%20%ED%8A%B9%EC%A7%95%EC%A0%90%20%EA%B8%B0%EB%B0%98%20%EA%B8%B0%EC%88%A0%EC%9E%90&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0377": {
+    "url": "https://api.openalex.org/works?search=%EC%BB%B4%ED%93%A8%ED%84%B0%20%EA%B7%B8%EB%9E%98%ED%94%BD%EC%8A%A4%20%EC%97%B0%EA%B5%AC%20%ED%98%84%ED%99%A9&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0381": {
+    "url": "https://api.openalex.org/works?search=3%EC%B0%A8%EC%9B%90%20%EA%B0%9D%EC%B2%B4%20%EC%9D%B8%EC%8B%9D%EC%9D%84%20%EC%9C%84%ED%95%9C%20RGB-D%20%EC%98%81%EC%83%81%20%ED%8A%B9%EC%A7%95%EC%A0%90%20%EC%B6%94%EC%B6%9C%20%EB%B0%8F%20%ED%8A%B9%EC%A7%95%20%EA%B8%B0%EC%88%A0%EC%9E%90%20%EC%83%9D%EC%84%B1%20%EB%B0%A9%EB%B2%95&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0379": {
+    "url": "https://api.openalex.org/works?search=%EC%83%81%ED%98%B8%EC%9E%91%EC%9A%A9%ED%98%95%20%EB%94%94%EC%A7%80%EB%A1%9C%EA%B7%B8%20%EB%B6%81%20%EA%B5%AC%ED%98%84%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EA%B3%A0%EB%A0%A4%EC%82%AC%ED%95%AD%3A%20%EC%A0%9C%EC%9E%91%EC%82%AC%EB%A1%80%EB%A5%BC%20%EC%A4%91%EC%8B%AC%EC%9C%BC%EB%A1%9C&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0382": {
+    "url": "https://api.openalex.org/works?search=%EC%9B%A8%EC%96%B4%EB%9F%AC%EB%B8%94%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%ED%99%98%EA%B2%BD%EC%97%90%EC%84%9C%20In-situ%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EC%A0%80%EC%9E%91%EC%9D%84%20%EC%9C%84%ED%95%9C%20ARWand%20%EA%B8%B0%EB%B0%98%20%EC%83%81%ED%98%B8%EC%9E%91%EC%9A%A9%20%EB%B0%A9%EB%B2%95&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0380": {
+    "url": "https://api.openalex.org/works?search=%EB%AA%A8%EB%B0%94%EC%9D%BC%20%EA%B8%B0%EA%B8%B0%EC%97%90%EC%84%9C%EC%9D%98%20%EA%B0%80%EC%86%8D%EB%8F%84%20%EC%84%BC%EC%84%9C%EB%A5%BC%20%EC%9D%B4%EC%9A%A9%ED%95%9C%20Rolling%20Shutter%20%EC%99%9C%EA%B3%A1%20%EC%95%88%EC%A0%95%ED%99%94%20%EB%B0%A9%EB%B2%95&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0384": {
+    "url": "https://api.openalex.org/works?search=%EC%BB%AC%EB%9F%AC%20%EC%A0%95%EB%B3%B4%EB%A5%BC%20%ED%8F%AC%ED%95%A8%ED%95%98%EB%8A%94%20%EB%B3%B4%EC%99%84%EC%A0%81%20%ED%8A%B9%EC%A7%95%EC%A0%90%20%EA%B8%B0%EB%B0%98%20%EA%B8%B0%EC%88%A0%EC%9E%90%EB%A5%BC%20%ED%99%9C%EC%9A%A9%ED%95%9C%20%EA%B0%9D%EC%B2%B4%EC%9D%B8%EC%8B%9D&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0383": {
+    "url": "https://api.openalex.org/works?search=%EC%8B%A4%EC%8B%9C%EA%B0%84%20COI%20%EB%93%B1%EB%A1%9D%EC%97%90%EC%84%9C%EC%9D%98%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EA%B8%B0%EB%B0%98%20%EC%9C%A0%EA%B8%B0%EC%A0%81%20%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0419": {
+    "url": "https://api.openalex.org/works?search=%EB%94%94%EC%A7%80%EB%A1%9C%EA%B7%B8%20%EB%B6%81%20%EC%A0%80%EC%9E%91%EC%9D%84%20%EC%9C%84%ED%95%9C%203D%20%EA%B0%9D%EC%B2%B4%EC%9D%98%20In-Situ%20%EA%B8%B0%EB%B0%98%EC%9D%98%20%EC%9D%B4%EB%8F%99%20%EA%B6%A4%EC%A0%81%20%ED%8E%B8%EC%A7%91%20%EA%B8%B0%EB%B2%95&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0418": {
+    "url": "https://api.openalex.org/works?search=%EB%8B%A4%EC%88%98%20%EB%B0%A9%EB%AC%B8%EC%9E%90%EB%A5%BC%20%EC%9C%84%ED%95%9C%20%ED%98%BC%ED%95%A9%ED%98%95%20%EA%B7%B8%EB%A3%B9%20%EB%B0%A9%EB%AC%B8%20%EA%B2%BD%EB%A1%9C%20%EC%83%9D%EC%84%B1%20%EC%8B%9C%EC%8A%A4%ED%85%9C&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0420": {
+    "url": "https://api.openalex.org/works?search=%EB%AA%A8%EB%B0%94%EC%9D%BC%20%EC%82%AC%EC%9A%A9%EC%9E%90%EB%A5%BC%20%EC%9C%84%ED%95%9C%20%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8%20%EA%B8%B0%EB%B0%98%20%EB%A7%88%EC%9D%B4%ED%81%AC%EB%A1%9C%20%EB%B8%94%EB%A1%9C%EA%B7%B8%20%ED%86%A0%ED%94%BD%20%EA%B2%80%EC%B6%9C%20%EA%B8%B0%EB%B2%95&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0421": {
+    "url": "https://api.openalex.org/works?search=%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%202.0%20%EA%B8%B0%EC%88%A0%EA%B3%BC%20%EC%BD%98%ED%85%90%EC%B8%A0%EC%9D%91%EC%9A%A9%EA%B8%B0%EC%88%A0%20%ED%98%84%ED%99%A9%20%EB%B0%8F%20%EC%A0%84%EB%A7%9D&per-page=5",
+    "result": "no_verified_title_match"
+  },
+  "p0424": {
+    "url": "https://api.openalex.org/works?search=%EA%B0%9C%EC%9D%B8%20%EC%A0%9C%EC%9E%91%20%EC%A6%9D%EA%B0%90%20%EB%B0%A9%EC%86%A1%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EC%A0%80%EC%9E%91%20%EA%B8%B0%EC%88%A0%EC%9D%98%20%EA%B8%B0%EB%8A%A5%EC%A0%81%20%EB%B6%84%EB%A5%98%20%EB%B0%8F%20%EC%97%B0%EA%B5%AC%20%EB%8F%99%ED%96%A5&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0423": {
+    "url": "https://api.openalex.org/works?search=%EC%9C%A0%EA%B8%B0%EC%A0%81%20%EC%83%81%ED%98%B8%EC%9E%91%EC%9A%A9%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EA%B8%B0%EB%B0%98%20%EC%82%AC%EC%9A%A9%EC%9E%90%20%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4%20%EA%B8%B0%EC%88%A0%20%EB%B0%8F%20%EC%A0%84%EB%A7%9D&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0425": {
+    "url": "https://api.openalex.org/works?search=%ED%83%9C%EA%B7%B8%20%EA%B8%B0%EB%B0%98%20%EC%86%8C%EC%85%9C%20%EB%AF%B8%EB%94%94%EC%96%B4%20%EB%94%94%EC%8A%A4%EC%BB%A4%EB%B2%84%EB%A6%AC%EB%A5%BC%20%EC%9C%84%ED%95%9C%20%EA%B3%84%EC%B8%B5%EC%A0%81%20%ED%83%9C%EA%B7%B8%20%ED%91%9C%ED%98%84%20%EA%B8%B0%EB%B2%95&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0426": {
+    "url": "https://api.openalex.org/works?search=%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%EC%99%80%20%EC%82%AC%EC%9A%A9%EC%9E%90%20%EA%B0%84%EC%9D%98%20%EC%82%AC%ED%9A%8C%EC%A0%81%EC%9D%B8%20%ED%8C%90%EB%8B%A8%20%EA%B2%8C%EC%9E%84%EC%97%90%EC%84%9C%20%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%EC%9D%98%20%EC%96%BC%EA%B5%B4%20%ED%91%9C%EC%A0%95%EC%97%90%20%EB%94%B0%EB%A5%B8%20%EA%B0%90%EC%84%B1%EC%A0%81%EC%9D%B8%20%EC%83%9D%EC%B2%B4%20%EC%8B%A0%ED%98%B8%20%EB%B6%84%EC%84%9D&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0422": {
+    "url": "https://api.openalex.org/works?search=%EC%9C%A0%EB%B9%84%EC%BF%BC%ED%84%B0%EC%8A%A4%20%EA%B0%80%EC%83%81%ED%98%84%EC%8B%A4%20%EA%B5%AC%ED%98%84%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EC%BD%98%ED%85%90%EC%B8%A0%20%EA%B8%B0%EC%88%A0%EA%B3%BC%20%EC%9D%91%EC%9A%A9&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0428": {
+    "url": "https://api.openalex.org/works?search=%EB%AA%A8%EB%B0%94%EC%9D%BC%20%EC%82%AC%EC%9A%A9%EC%9E%90%EB%A5%BC%20%EC%9C%84%ED%95%9C%20%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8%20%EA%B8%B0%EB%B0%98%20%EB%A7%88%EC%9D%B4%ED%81%AC%EB%A1%9C%20%EB%B8%94%EB%A1%9C%EA%B7%B8%20%ED%86%A0%ED%94%BD%20%EA%B2%80%EC%B6%9C%20%EA%B8%B0%EB%B2%95&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0429": {
+    "url": "https://api.openalex.org/works?search=%EB%AA%A8%EB%B0%94%EC%9D%BC%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EC%9D%91%EC%9A%A9%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EB%A7%A4%EC%89%AC%EC%97%85%20%EC%BD%98%ED%85%90%EC%B8%A0%20%EC%83%9D%EC%84%B1%20%EA%B8%B0%EB%B2%95&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0432": {
+    "url": "https://api.openalex.org/works?search=%EC%9B%8C%ED%81%AC%EC%83%B5-7%3A%20%EC%9C%A0%EB%B9%84%EC%BF%BC%ED%84%B0%EC%8A%A4%20%EA%B0%80%EC%83%81%ED%98%84%EC%8B%A4&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0443": {
+    "url": "https://api.openalex.org/works?search=Data%20Markup%20Representation%20for%20Mixed%20Reality%20Contents&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0427": {
+    "url": "https://api.openalex.org/works?search=%EC%8A%A4%ED%85%8C%EB%A0%88%EC%98%A4%20%EC%B9%B4%EB%A9%94%EB%9D%BC%EA%B8%B0%EB%B0%98%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%EC%97%90%EC%84%9C%EC%9D%98%20%EC%86%90%20%EC%83%81%ED%98%B8%EC%9E%91%EC%9A%A9&per-page=5",
+    "result": "matched",
+    "title_similarity": 1.0
+  },
+  "p0431": {
+    "url": "https://api.openalex.org/works?search=%ED%98%84%EC%8B%A4%EB%AC%BC%EC%B2%B4%EC%99%80%20%EA%B0%80%EC%83%81%EC%BA%90%EB%A6%AD%ED%84%B0%EA%B0%84%EC%9D%98%20%EC%83%81%ED%98%B8%EC%9E%91%EC%9A%A9%EC%9D%84%20%EC%A7%80%EC%9B%90%ED%95%98%EB%8A%94%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EC%8B%9C%EC%8A%A4%ED%85%9C&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0433": {
+    "url": "https://api.openalex.org/works?search=%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EA%B8%B0%EB%B0%98%20%EC%9C%84%EC%B9%98%EC%A0%95%EB%B3%B4%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%96%B4%ED%94%8C%EB%A6%AC%EC%BC%80%EC%9D%B4%EC%85%98%EC%9D%98%20%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4%EC%9D%98%20%EB%94%94%EC%9E%90%EC%9D%B8%20%EA%B0%80%EC%9D%B4%EB%93%9C%EB%9D%BC%EC%9D%B8&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0430": {
+    "url": "https://api.openalex.org/works?search=%EC%9B%A8%EC%96%B4%EB%9F%AC%EB%B8%94%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%ED%99%98%EA%B2%BD%EC%97%90%EC%84%9C%20HMD%20%EA%B8%B0%EB%B0%98%20%EC%84%BC%EC%84%9C%EB%82%B4%EC%9E%A5%20%EB%AA%A8%EB%B0%94%EC%9D%BC%EC%9E%A5%EC%B9%98%EB%A5%BC%20%EC%9D%B4%EC%9A%A9%ED%95%9C%203D%20%EA%B0%9D%EC%B2%B4%20%EC%84%A0%ED%83%9D%20%EB%B0%8F%20%EC%A1%B0%EC%9E%91%20%EB%B0%A9%EB%B2%95&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0475": {
+    "url": "https://api.openalex.org/works?search=%EC%A6%9D%EA%B0%95%20%ED%98%84%EC%8B%A4%20%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%EB%A5%BC%20%EC%9C%84%ED%95%9C%20%EC%A7%80%EA%B0%81%20%EC%A3%BC%EC%9D%98%20%EB%AA%A8%EB%8D%B8%EB%A7%81&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0444": {
+    "url": "https://api.openalex.org/works?search=QR%20Code%20Data%20Representation%20for%20Mobile%20Augmented%20Reality&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0451": {
+    "url": "https://api.openalex.org/works?search=A%20Stroke-based%20Semi-automatic%20ROI%20Detection%20Algorithm%20for%20In-Situ%20Painting%20Recognition&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0474": {
+    "url": "https://api.openalex.org/works?search=%EC%A7%80%EC%86%8D%20%EA%B0%80%EB%8A%A5%ED%95%9C%20%EC%BD%98%ED%85%90%EC%B8%A0%20%EC%83%9D%ED%83%9C%EA%B3%84%20%EC%A1%B0%EC%84%B1%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%9C%A0%EB%B9%84%EC%BF%BC%ED%84%B0%EC%8A%A4%20%EA%B0%80%EC%83%81%ED%98%84%EC%8B%A4%20%ED%94%84%EB%A0%88%EC%9E%84%EC%9B%8C%ED%81%AC%20%EB%B0%8F%20%EC%9D%91%EC%9A%A9&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0480": {
+    "url": "https://api.openalex.org/works?search=%EC%A0%84%EC%8B%9C%EC%9E%A5%EC%9D%84%20%EB%B0%A9%EB%AC%B8%ED%95%98%EB%8A%94%20%EA%B7%B8%EB%A3%B9%20%EC%82%AC%EC%9A%A9%EC%9E%90%EB%A5%BC%20%EC%9C%84%ED%95%9C%20%ED%85%8C%EC%9D%B4%EB%B8%94%ED%83%91%20%EA%B2%BD%EB%A1%9C%EC%83%9D%EC%84%B1%20%EC%8B%9C%EC%8A%A4%ED%85%9C&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0476": {
+    "url": "https://api.openalex.org/works?search=%EB%AA%A8%EB%B0%94%EC%9D%BC%20%ED%8F%B0%20%ED%84%B0%EC%B9%98%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%97%90%EC%84%9C%20%ED%97%88%ED%94%84%EB%B3%80%ED%99%98%20%EA%B8%B0%EB%B0%98%EC%9D%98%20%EB%B0%98%EC%9E%90%EB%8F%99%EC%8B%9D%20%EC%A0%95%EC%A0%90%20%EA%B2%80%EC%B6%9C%20%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0481": {
+    "url": "https://api.openalex.org/works?search=%EC%8B%A4%EC%8B%9C%EA%B0%84%20%EC%B9%B4%EB%A9%94%EB%9D%BC%20%EC%B6%94%EC%A0%81%EC%9D%84%20%EC%9C%84%ED%95%9C%203%EC%B0%A8%EC%9B%90%20%EA%B3%B5%EA%B0%84%EC%97%90%EC%84%9C%EC%9D%98%20Keypoint%20%EC%84%A0%ED%83%9D%20%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0477": {
+    "url": "https://api.openalex.org/works?search=%EB%AA%A8%EB%B0%94%EC%9D%BC%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EB%8F%99%ED%96%A5%EA%B3%BC%20%EC%A7%80%EC%86%8D%20%EA%B0%80%EB%8A%A5%ED%95%9C%20%EC%BD%98%ED%85%90%EC%B8%A0%20%EC%83%9D%ED%83%9C%EA%B3%84%20%EC%A0%84%EB%A7%9D&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0482": {
+    "url": "https://api.openalex.org/works?search=%ED%98%BC%ED%95%A9%ED%98%84%EC%8B%A4%20%EA%B3%B5%EA%B0%84%EC%9D%98%20%ED%83%9C%EA%B9%85%20%EC%A0%95%EB%B3%B4%EB%A5%BC%20%EB%AA%A8%EB%B0%94%EC%9D%BC%20%ED%8F%B0%EC%83%81%EC%97%90%20%EC%A6%9D%EA%B0%95%ED%95%98%EC%97%AC%20%EB%B3%B4%EA%B8%B0%20%EC%9C%84%ED%95%9C%20%EC%82%AC%EC%9A%A9%EC%9E%90%20%EC%A0%95%EC%9D%98%ED%98%95%20%EC%98%A4%EB%B8%8C%EC%A0%9D%ED%8A%B8%20%EB%AA%A8%EB%8D%B8%20%EA%B8%B0%EB%B0%98%20%ED%8A%B9%EC%A7%95%EC%A0%90%20%EA%B4%80%EB%A6%AC%20%EA%B8%B0%EB%B2%95&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0479": {
+    "url": "https://api.openalex.org/works?search=%EC%9C%A0%EB%B9%84%EC%BF%BC%ED%84%B0%EC%8A%A4%20%EA%B0%80%EC%83%81%ED%98%84%EC%8B%A4&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0478": {
+    "url": "https://api.openalex.org/works?search=%EA%B0%80%EC%83%81%20%EA%B0%9D%EC%B2%B4%20%EC%A1%B0%EC%9E%91%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%B0%A8%EC%84%B8%EB%8C%80%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4%20%EA%B8%B0%EC%88%A0%20%EB%B0%8F%20%EC%A0%84%EB%A7%9D&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0484": {
+    "url": "https://api.openalex.org/works?search=%EA%B3%84%EC%B8%B5%EC%A0%81%20%EC%82%BC%EC%B0%A8%EC%9B%90%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EB%A9%94%EB%89%B4%EB%A5%BC%20%EC%9C%84%ED%95%9C%20%ED%99%80%EC%84%BC%EC%84%9C%20%EA%B8%B0%EB%B0%98%20%EC%8A%A4%ED%95%80%20%ED%81%90%EB%B8%8C%20%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0488": {
+    "url": "https://api.openalex.org/works?search=%EB%AA%A8%EC%85%98%20%EB%B8%94%EB%9F%AC%EC%97%90%20%EA%B0%95%EA%B1%B4%ED%95%9C%20%ED%85%9C%ED%94%8C%EB%A6%BF%20%EA%B8%B0%EB%B0%98%20%EC%B6%94%EC%A0%81%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%B9%B4%EB%A9%94%EB%9D%BC%20%EB%85%B8%EC%B6%9C%EC%8B%9C%EA%B0%84%20%EC%B6%94%EC%A0%95%20%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0486": {
+    "url": "https://api.openalex.org/works?search=%EB%AA%A8%EB%B0%94%EC%9D%BC%20%ED%8F%B0%EC%97%90%EC%84%9C%20%EC%84%BC%EC%84%9C%20%ED%93%A8%EC%A0%84%EC%9D%84%20%ED%86%B5%ED%95%9C%20%EB%A7%A5%EB%9D%BD%20%EC%9D%B8%EC%8B%9D%20%EB%B0%8F%20%ED%86%B5%ED%95%A9%20%EC%8B%9C%EC%8A%A4%ED%85%9C&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0483": {
+    "url": "https://api.openalex.org/works?search=%EC%98%81%EC%83%81%20%EA%B8%B0%EB%B0%98%EC%9D%98%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%8B%A4%EC%8B%9C%EA%B0%84%20%EB%8B%A4%EC%88%98%20%EA%B0%9D%EC%B2%B4%20%EC%9D%B8%EC%8B%9D%20%EB%B0%8F%20%EC%B6%94%EC%A0%81%20%EB%B0%A9%EB%B2%95&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0485": {
+    "url": "https://api.openalex.org/works?search=%EB%AC%B8%ED%99%94%EC%9C%A0%EC%A0%81%EC%A7%80%20%EA%B7%B8%EB%A3%B9%20%ED%88%AC%EC%96%B4%EB%A5%BC%20%EC%9C%84%ED%95%9C%20%EB%AA%A8%EB%B0%94%EC%9D%BC%20%ED%8F%B0%20%EA%B0%80%EC%9D%B4%EB%93%9C%20%EC%8B%9C%EC%8A%A4%ED%85%9C%EC%97%90%EC%84%9C%EC%9D%98%20%EC%82%AC%ED%9A%8C%EC%A0%81%20%EA%B2%BD%ED%97%98%20%ED%96%A5%EC%83%81%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%BD%98%ED%85%90%EC%B8%A0%20%EA%B3%B5%EC%9C%A0%20%EA%B8%B0%EB%B2%95&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0487": {
+    "url": "https://api.openalex.org/works?search=%EB%94%94%EC%A7%80%EB%A1%9C%EA%B7%B8%20%EB%B6%81%20%EC%B6%94%EC%A0%81%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EB%A0%88%EC%9D%B4%EC%95%84%EC%9B%83%20%EA%B8%B0%EB%B0%98%20%ED%8E%98%EC%9D%B4%EC%A7%80%20%EC%9D%B8%EC%8B%9D%20%EA%B8%B0%EB%B2%95&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0489": {
+    "url": "https://api.openalex.org/works?search=%EC%8A%A4%EB%A7%88%ED%8A%B8%20%EA%B3%B5%EA%B0%84%20%EC%8B%9C%EB%AE%AC%EB%A0%88%EC%9D%B4%EC%85%98%EC%9D%84%20%EC%9C%84%ED%95%9C%20U-VR%20%EC%8B%9C%EB%AE%AC%EB%A0%88%EC%9D%B4%EC%85%98%20%ED%94%84%EB%A0%88%EC%9E%84%EC%9B%8C%ED%81%AC&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0490": {
+    "url": "https://api.openalex.org/works?search=%ED%95%B8%EB%93%9C%ED%8F%B0%20%EA%B8%B0%EB%B0%98%EC%9D%98%20%EB%AA%A8%EB%B0%94%EC%9D%BC%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%EC%9D%84%20%EC%9C%84%ED%95%9C%20%ED%86%B5%ED%95%A9%20%ED%83%9C%EA%B7%B8%20%EC%B6%94%EC%A0%81%20%EA%B8%B0%EB%B2%95&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0494": {
+    "url": "https://api.openalex.org/works?search=%EC%82%AC%ED%9A%8C%EC%A0%81%20%EA%B4%80%EA%B3%84%20%EA%B8%B0%EB%B0%98%20%EB%A7%A4%EC%89%AC%EC%97%85%20%EC%BD%98%ED%85%90%EC%B8%A0%20%EC%B6%94%EC%B2%9C%20%EA%B8%B0%EB%B2%95&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0519": {
+    "url": "https://api.openalex.org/works?search=Architectural%20Support%20for%20a%20Sustainable%20Service%20Environment%20in%20Smart%20Gallery&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0491": {
+    "url": "https://api.openalex.org/works?search=%EC%A6%9D%EA%B0%95%20%ED%98%84%EC%8B%A4%20%EA%B8%B0%EC%88%A0%20%EA%B8%B0%EB%B0%98%20%EC%97%90%EB%93%80%ED%85%8C%EC%9D%B8%EB%A8%BC%ED%8A%B8%20%EC%8B%9C%EC%8A%A4%ED%85%9C%EC%97%90%EC%84%9C%20%EC%82%AC%EC%9A%A9%EC%9E%90%EC%99%80%20%EC%82%AC%ED%9A%8C%EC%A0%81%20%EC%83%81%ED%98%B8%EC%9E%91%EC%9A%A9%EC%9D%B4%20%EA%B0%80%EB%8A%A5%ED%95%9C%20%EC%A6%9D%EA%B0%95%20%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%20%EA%B0%9C%EB%B0%9C&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0492": {
+    "url": "https://api.openalex.org/works?search=%EB%94%94%EC%A7%80%EB%A1%9C%EA%B7%B8%20%EB%B6%81%20%EC%A0%80%EC%9E%91%EC%9D%84%20%EC%9C%84%ED%95%9C%203D%20%EA%B0%9D%EC%B2%B4%EC%9D%98%20In-Situ%20%EA%B8%B0%EB%B0%98%EC%9D%98%20%EC%9D%B4%EB%8F%99%EA%B6%A4%EC%A0%81%20%ED%8E%B8%EC%A7%91%20%EA%B8%B0%EB%B2%95&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0493": {
+    "url": "https://api.openalex.org/works?search=%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%EC%9D%84%20%EC%9C%84%ED%95%9C%20QR%EC%BD%94%EB%93%9C%20%EC%98%81%EC%97%AD%20%EA%B2%80%EC%B6%9C%20%EB%B0%8F%20%EC%B6%94%EC%A0%81%20%EB%B0%A9%EB%B2%95&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0538": {
+    "url": "https://api.openalex.org/works?search=%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EC%A0%80%EC%9E%91%ED%99%98%EA%B2%BD%EC%97%90%EC%84%9C%203D%EA%B0%9D%EC%B2%B4%20%EC%A1%B0%EC%9E%91%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EA%B0%80%EC%83%81%20%EC%86%90%20%EA%B8%B0%EB%B2%95%EB%93%A4%EC%9D%98%20%EC%8B%A4%ED%97%98%EC%A0%81%EC%9D%B8%20%ED%8F%89%EA%B0%80&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0539": {
+    "url": "https://api.openalex.org/works?search=%E2%80%9C%EA%B0%80%EC%83%81%20%EB%B0%8F%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EA%B8%B0%EC%88%A0%E2%80%9D%20%ED%8A%B9%EC%A7%91%ED%98%B8%20%EB%B0%9C%EA%B0%84%EC%97%90%20%EC%A6%88%EC%9D%8C%ED%95%98%EC%97%AC&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0520": {
+    "url": "https://api.openalex.org/works?search=Context-based%20Local%20Hot%20Topic%20Detection%20for%20Mobile%20User&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0526": {
+    "url": "https://api.openalex.org/works?search=Efficient%20Inter-camera%20Management%20for%20Multiple%20Objects%20Tracking%20in%20Mobile%20AR%20Environments&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0540": {
+    "url": "https://api.openalex.org/works?search=%EC%83%81%ED%98%B8%EC%9E%91%EC%9A%A9%ED%98%95%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EA%B8%B0%EB%B0%98%20%EB%94%94%EC%A7%80%EB%A1%9C%EA%B7%B8%20%EB%B6%81%EC%9D%98%20%EC%97%B0%EA%B5%AC%20%EB%8F%99%ED%96%A5%20%EB%B0%8F%20%EC%A0%84%EB%A7%9D&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0541": {
+    "url": "https://api.openalex.org/works?search=%EC%8A%A4%EB%A7%88%ED%8A%B8%20%ED%99%98%EA%B2%BD%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%9C%A0%EB%B9%84%EC%BF%BC%ED%84%B0%EC%8A%A4%20%EA%B0%80%EC%83%81%ED%98%84%EC%8B%A4%20%EA%B5%AC%ED%98%84%EA%B8%B0%EC%88%A0%20%EB%B0%8F%20%EC%9D%91%EC%9A%A9&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0542": {
+    "url": "https://api.openalex.org/works?search=CAMAR%202.0%3A%20%EC%82%AC%EC%9A%A9%EC%9E%90%20%EC%B0%B8%EC%97%AC%ED%98%95%20%EB%A7%A5%EB%9D%BD%20%EC%9D%B8%EC%8B%9D%20%EB%AA%A8%EB%B0%94%EC%9D%BC%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0545": {
+    "url": "https://api.openalex.org/works?search=CAMAR%20%EC%BD%94%EC%96%B4%20%ED%94%8C%EB%9E%AB%ED%8F%BC%20%EB%B0%8F%20%EB%B7%B0%EC%96%B4&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0546": {
+    "url": "https://api.openalex.org/works?search=CAMAR%3A%20Context%20Copier&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0543": {
+    "url": "https://api.openalex.org/works?search=%EB%94%94%EC%A7%80%EB%A1%9C%EA%B7%B8%20%EB%B6%81%EA%B3%BC%20%EC%A0%80%EC%9E%91%EB%8F%84%EA%B5%AC%20%EC%95%84%ED%8B%80%EB%A0%9B&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0549": {
+    "url": "https://api.openalex.org/works?search=%EB%A7%A5%EB%9D%BD%EC%9D%B8%EC%8B%9D%20%EB%AA%A8%EB%B0%94%EC%9D%BC%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%28Context-aware%20Mobile%20Augmented%20Reality%29%20%EA%B8%B0%EC%88%A0%EA%B3%BC%20%EC%B9%B4%EB%A9%94%EB%9D%BC%20%EC%B6%94%EC%A0%81%20%EA%B8%B0%EC%88%A0&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0544": {
+    "url": "https://api.openalex.org/works?search=CAMAR%20Companion&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0552": {
+    "url": "https://api.openalex.org/works?search=%EC%82%AC%EC%8B%A4%EC%A0%81%20%ED%96%89%EB%8F%99%20%ED%99%9C%EC%84%B1%ED%99%94%EB%A5%BC%20%EC%9C%84%ED%95%9C%20%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8%20%EC%9D%B8%EC%8B%9D%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%EC%9D%98%20%ED%96%89%EB%8F%99%EC%83%9D%EC%84%B1%20%EC%8B%9C%EC%8A%A4%ED%85%9C&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0553": {
+    "url": "https://api.openalex.org/works?search=%EC%8B%AC%ED%94%8C%20%ED%94%84%EB%A0%88%EC%9E%84%20%EB%A7%88%EC%BB%A4%3A%20%EB%A7%88%EC%BB%A4%20%EB%82%B4%EB%B6%80%20%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EB%B0%8F%20%EB%AC%B8%EC%9E%90%20%ED%8C%A8%ED%84%B4%EC%9D%98%20%EC%9D%B8%EC%8B%9D%20%EB%B0%8F%20%EC%B6%94%EC%A0%81%20%EA%B8%B0%EB%B2%95%20%EA%B5%AC%ED%98%84&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0554": {
+    "url": "https://api.openalex.org/works?search=%EB%A7%A5%EB%9D%BD%20%EC%A0%95%EB%B3%B4%EC%99%80%20%EB%AC%BC%EB%A6%AC%EC%A0%81%20%EC%86%8D%EC%84%B1%20%EB%B6%80%EC%97%AC%EA%B0%80%20%EA%B0%80%EB%8A%A5%ED%95%9C%20%EB%AA%A8%EB%B0%94%EC%9D%BC%20%EC%A6%9D%EA%B0%95%20%ED%98%84%EC%8B%A4%20%EC%BD%98%ED%85%90%EC%B8%A0%20%EC%A1%B0%EC%9E%91%20%EB%B0%A9%EB%B2%95&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0548": {
+    "url": "https://api.openalex.org/works?search=CAMAR%3A%20%EC%A7%80%EB%8A%A5%ED%98%95%20%EC%A0%95%EB%B3%B4%EA%B3%B5%EA%B0%84%EC%97%90%EC%84%9C%20u-%EC%BD%98%ED%85%90%EC%B8%A0%EC%9D%98%20%EA%B0%9C%EC%9D%B8%ED%99%94%2C%20%EC%84%A0%ED%83%9D%EC%A0%81%20%EA%B3%B5%EC%9C%A0%20%EB%B0%8F%20%EC%83%81%ED%98%B8%EC%9E%91%EC%9A%A9%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8%20%EC%9D%B8%EC%8B%9D%20%EB%AA%A8%EB%B0%94%EC%9D%BC%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%EA%B8%B0%EC%88%A0%20%EA%B0%9C%EB%B0%9C&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0547": {
+    "url": "https://api.openalex.org/works?search=CAMAR%20Controller&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0550": {
+    "url": "https://api.openalex.org/works?search=%EC%83%88%EB%A1%9C%EC%9A%B4%20%EA%B0%9C%EB%85%90%EC%9D%98%20%EB%AF%B8%EB%94%94%EC%96%B4%20%EB%94%94%EC%A7%80%EB%A1%9C%EA%B7%B8%EB%B6%81&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0551": {
+    "url": "https://api.openalex.org/works?search=CAMAR%20Companion%3A%20%EC%8A%A4%EB%A7%88%ED%8A%B8%20%EA%B3%B5%EA%B0%84%EC%97%90%EC%84%9C%20%EC%A6%9D%EA%B0%95%20%EC%BD%98%ED%85%90%EC%B8%A0%EC%9D%98%20%EA%B0%9C%EC%9D%B8%ED%99%94%EB%A5%BC%20%EC%9C%84%ED%95%9C%20%EB%A7%A5%EB%9D%BD%20%EC%9D%B8%EC%8B%9D%EB%AA%A8%EB%B0%94%EC%9D%BC%20%EC%A6%9D%EA%B0%95%20%ED%98%84%EC%8B%A4%20%EC%8B%9C%EC%8A%A4%ED%85%9C&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0557": {
+    "url": "https://api.openalex.org/works?search=%EB%94%94%EC%A7%80%EB%A1%9C%EA%B7%B8%EB%B6%81%EC%97%90%EC%84%9C%EC%9D%98%20%EB%B9%84%EC%A0%84%20%EA%B8%B0%EB%B0%98%20%EC%8B%A4%EC%8B%9C%EA%B0%84%20%ED%8E%98%EC%9D%B4%EC%A7%80%20%EC%9D%B8%EC%8B%9D%20%EB%B0%8F%20%EB%A7%88%EC%BB%A4%EB%A6%AC%EC%8A%A4%20%EC%B6%94%EC%A0%81%20%EB%B0%A9%EB%B2%95&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0558": {
+    "url": "https://api.openalex.org/works?search=%EB%94%94%EC%A7%80%EB%A1%9C%EA%B7%B8%20%EB%B6%81%20%EC%A0%80%EC%9E%91%EC%9D%84%20%EC%9C%84%ED%95%9C%20%ED%8E%9C%ED%98%95%20%ED%96%85%ED%8B%B1%20%EC%82%AC%EC%9A%A9%EC%9E%90%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4%EC%9D%98%20%EA%B0%9C%EB%B0%9C&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0560": {
+    "url": "https://api.openalex.org/works?search=%ED%98%84%EC%8B%A4%ED%99%98%EA%B2%BD%EA%B3%BC%20%EA%B0%80%EC%83%81%20%ED%99%98%EA%B2%BD%EC%9D%84%20%EC%97%B0%EB%8F%99%ED%95%98%EB%8A%94%20%EB%A7%A5%EB%9D%BD%20%EC%9D%B8%EC%8B%9D%20%EA%B8%B0%EB%B0%98%20U-VR%20%EC%8B%9C%EB%AE%AC%EB%A0%88%EC%9D%B4%ED%84%B0&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0561": {
+    "url": "https://api.openalex.org/works?search=%EA%B0%9C%EC%9D%B8%ED%99%94%EB%90%9C%20%EC%8B%A0%ED%98%B8%20%ED%95%B4%EC%84%9D%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EB%A7%A5%EB%9D%BD%20%EA%B8%B0%EB%B0%98%20%EC%83%9D%EC%B2%B4%20%EC%8B%A0%ED%98%B8%EC%9D%98%20%EB%AA%A8%EB%8D%B8%EB%A7%81%20%EA%B8%B0%EB%B2%95&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0555": {
+    "url": "https://api.openalex.org/works?search=%EB%94%94%EC%A7%80%EB%A1%9C%EA%B7%B8%20%EB%B6%81%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EB%A0%88%EC%9D%B4%EC%95%84%EC%9B%83%20%EA%B8%B0%EB%B0%98%20%EB%8B%A4%EA%B0%90%EA%B0%81%20%EC%BD%98%ED%85%90%EC%B8%A0%20%EC%A0%80%EC%9E%91%20%EB%8F%84%EA%B5%AC&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0562": {
+    "url": "https://api.openalex.org/works?search=%EC%82%AC%EC%9A%A9%EC%9E%90%20%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4%EC%9D%98%20%EC%A7%81%EA%B4%80%EC%A0%81%EC%9D%B8%20%EC%9D%B8%EC%8B%9D%20%EB%B0%8F%20%EC%9D%BC%EA%B4%80%EC%84%B1%20%EB%B6%80%EC%97%AC%EB%A5%BC%20%EC%9C%84%ED%95%9C%20%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4%20%EB%A7%A4%ED%95%91%20%EB%B0%8F%20%EC%83%9D%EC%84%B1%20%EA%B8%B0%EB%B2%95&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0559": {
+    "url": "https://api.openalex.org/works?search=%EC%A6%9D%EA%B0%95%20%ED%98%84%EC%8B%A4%EC%97%90%EC%84%9C%EC%9D%98%20%EC%9E%A5%EB%82%9C%EA%B0%90%20%EB%B8%94%EB%A1%9D%20%EA%B2%B0%ED%95%A9%EC%9D%84%20%EC%9C%84%ED%95%9C%20%ED%81%90%EB%B8%8C%ED%98%95%20%EC%82%AC%EC%9A%A9%EC%9E%90%20%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0563": {
+    "url": "https://api.openalex.org/works?search=%EB%AC%B8%ED%99%94%EC%9C%A0%EC%A0%81%EC%A7%80%20%ED%88%AC%EC%96%B4%EB%A5%BC%20%EC%9C%84%ED%95%9C%20%EB%AA%A8%EB%B0%94%EC%9D%BC%20%ED%8F%B0%20%EA%B0%80%EC%9D%B4%EB%93%9C%20%EC%8B%9C%EC%8A%A4%ED%85%9C&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0564": {
+    "url": "https://api.openalex.org/works?search=%EB%A7%A5%EB%9D%BD%20%EC%A0%95%EB%B3%B4%EB%A5%BC%20%EC%9D%B4%EC%9A%A9%ED%95%9C%20%EC%9E%A5%EB%B0%A9%ED%98%95%20%EB%A7%88%EC%BB%A4%20%EC%9D%B8%EC%8B%9D%20%EB%B0%8F%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EC%9D%91%EC%9A%A9&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0565": {
+    "url": "https://api.openalex.org/works?search=%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EA%B8%B0%EB%B0%98%EC%9D%98%20%EA%B3%B5%EA%B0%84%20%EC%83%81%ED%98%B8%EC%9E%91%EC%9A%A9%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EA%B9%8A%EC%9D%B4%20%EC%B9%B4%EB%A9%94%EB%9D%BC%20%EC%A0%81%EC%9A%A9&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0569": {
+    "url": "https://api.openalex.org/works?search=%ED%84%B0%EC%B9%98%EC%8A%A4%ED%81%AC%EB%A6%B0%20%EB%AA%A8%EB%B0%94%EC%9D%BC%20%ED%8F%B0%EC%97%90%EC%84%9C%20%EA%B0%9D%EC%B2%B4%20%EB%AA%A8%EB%8D%B8%EB%A7%81%EC%9D%84%20%EC%9C%84%ED%95%9C%20%ED%97%88%ED%94%84%20%EB%B3%80%ED%99%98%20%EA%B8%B0%EB%B0%98%20%EB%B0%98%EC%9E%90%EB%8F%99%EC%8B%9D%20%EC%A0%95%EC%A0%90%20%EA%B2%80%EC%B6%9C%20%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0581": {
+    "url": "https://api.openalex.org/works?search=u-Contents%3A%20Describing%20Contents%20in%20an%20Emerging%20Ubiquitous%20Virtual%20Reality&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0566": {
+    "url": "https://api.openalex.org/works?search=%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8%20%EA%B8%B0%EB%B0%98%20%EC%82%AC%EC%9A%A9%EC%9E%90%20%EA%B0%84%20%EC%86%8C%EC%85%9C%20%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC%20%EA%B5%AC%EC%84%B1%20%EB%B0%A9%EB%B2%95&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0556": {
+    "url": "https://api.openalex.org/works?search=%EB%94%94%EC%A7%80%EB%A1%9C%EA%B7%B8%20%EB%B6%81%20%EC%A0%80%EC%9E%91%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EA%B0%90%EA%B0%81%ED%98%95%20%EC%A1%B0%EC%9E%91%20%EB%8F%84%EA%B5%AC%EB%A5%BC%20%EC%9D%B4%EC%9A%A9%ED%95%9C%20%EC%A7%81%EC%A1%B0%EC%9E%91%20%EA%B8%B0%EB%B0%98%EC%9D%98%203D%20%EA%B0%9D%EC%B2%B4%EC%9D%98%20%EC%9D%B4%EB%8F%99%EA%B6%A4%EC%A0%81%20%EC%82%BD%EC%9E%85%20%EB%B0%8F%20%ED%8E%B8%EC%A7%91%20%EA%B8%B0%EC%88%A0&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0582": {
+    "url": "https://api.openalex.org/works?search=U-VR%20Simulator%3A%20Linking%20Real%20and%20Virtual%20Environments%20based%20on%20Context-Awareness&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0617": {
+    "url": "https://api.openalex.org/works?search=%EB%AA%A8%EB%B0%94%EC%9D%BC%20%EC%A6%9D%EA%B0%95%20%ED%98%84%EC%8B%A4%20%EC%8B%9C%EC%8A%A4%ED%85%9C%EC%97%90%20%EB%8C%80%ED%95%9C%20%EC%97%B0%EA%B5%AC%20%EB%8F%99%ED%96%A5&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0567": {
+    "url": "https://api.openalex.org/works?search=%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EC%A0%80%EC%9E%91%ED%99%98%EA%B2%BD%EC%97%90%EC%84%9C%203D%EA%B0%9D%EC%B2%B4%20%EC%A1%B0%EC%9E%91%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EA%B0%80%EC%83%81%20%EC%86%90%20%EA%B8%B0%EB%B2%95%EB%93%A4%EC%9D%98%20%EC%8B%A4%ED%97%98%EC%A0%81%EC%9D%B8%20%ED%8F%89%EA%B0%80&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0568": {
+    "url": "https://api.openalex.org/works?search=%EC%8B%A4%EC%8B%9C%EA%B0%84%20%EB%AC%BC%EC%B2%B4%20%EC%9D%B8%EC%8B%9D%20%EB%B0%8F%20%EC%B6%94%EC%A0%81%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EB%8B%A4%EC%A4%91%20%EC%8A%A4%EC%BC%80%EC%9D%BC%20%ED%8A%B9%EC%A7%95%EC%A0%90%20%EB%A7%A4%EC%B9%AD&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0621": {
+    "url": "https://api.openalex.org/works?search=%EB%8F%8C%20%ED%98%95%ED%83%9C%EC%9D%98%20%ED%9C%B4%EB%8C%80%EC%9A%A9%20%EC%83%9D%EC%B2%B4%EC%8B%A0%ED%98%B8%20%EC%B8%A1%EC%A0%95%20%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4%EC%9D%98%20%EA%B2%BD%ED%97%98%EC%A0%81%EC%9D%B8%20%ED%8F%89%EA%B0%80%20%EB%B0%8F%20%EB%B6%84%EC%84%9D&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0623": {
+    "url": "https://api.openalex.org/works?search=%EC%83%81%ED%98%B8%EC%9E%91%EC%9A%A9%ED%98%95%20%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%EC%9D%98%20%EC%84%A4%EB%AA%85%20%EC%96%91%EC%8B%9D%EC%9D%84%20%EB%94%94%EC%9E%90%EC%9D%B8%ED%95%98%EA%B8%B0%20%EC%9C%84%ED%95%9C%20%ED%94%84%EB%A0%88%EC%9E%84%EC%9B%8C%ED%81%AC%20%EA%B0%9C%EB%B0%9C&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0624": {
+    "url": "https://api.openalex.org/works?search=%EC%9C%A0%EB%B9%84%EC%BF%BC%ED%84%B0%EC%8A%A4%20%EA%B0%80%EC%83%81%ED%98%84%EC%8B%A4%EC%97%90%EC%84%9C%20%EB%94%94%EC%A7%80%EB%A1%9C%EA%B7%B8%ED%98%95%20u-%EC%BD%98%ED%85%90%EC%B8%A0%20%EA%B8%B0%EC%88%A0%EB%8F%99%ED%96%A5%20%EB%B0%8F%20%EC%9D%91%EC%9A%A9&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0625": {
+    "url": "https://api.openalex.org/works?search=%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EC%BD%98%ED%85%90%EC%B8%A0%20%EC%A0%9C%EC%9E%91%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EA%B0%90%EA%B0%81%ED%98%95%20%EC%83%81%ED%98%B8%EC%9E%91%EC%9A%A9%20%EA%B8%B0%EB%B0%98%203D%20%EB%AA%A8%EB%8D%B8%20%EC%A1%B0%EB%A6%BD%20%EC%8B%9C%EC%8A%A4%ED%85%9C&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0619": {
+    "url": "https://api.openalex.org/works?search=%EA%B0%9C%EC%9D%B8%ED%99%94%20%EB%B0%8F%20%ED%98%91%EC%97%85%EC%9D%84%20%EC%9C%84%ED%95%9C%20%ED%85%8C%EC%9D%B4%EB%B8%94%ED%83%91-%EB%AA%A8%EB%B0%94%EC%9D%BC%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EC%8B%9C%EC%8A%A4%ED%85%9C&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0620": {
+    "url": "https://api.openalex.org/works?search=%EA%B0%9C%EC%9D%B8%ED%99%94%EB%90%9C%20%EC%83%81%ED%98%B8%EC%9E%91%EC%9A%A9%ED%98%95%20%EB%AC%B8%ED%99%94%EC%BD%98%ED%85%90%EC%B8%A0%20%EC%B2%B4%ED%97%98%20%EC%8B%9C%EC%8A%A4%ED%85%9C&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0585": {
+    "url": "https://api.openalex.org/works?search=Real-time%20Color%20Correction%20for%20Marker-based%20Augmented%20Reality%20Applications&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0628": {
+    "url": "https://api.openalex.org/works?search=3%EB%8B%A8%EA%B3%84%EC%9D%98%20%EC%82%AC%EA%B3%A0%20%EC%9E%91%EC%9A%A9%20%EB%AA%A8%EB%8D%B8%EC%9D%84%20%EC%9D%91%EC%9A%A9%ED%95%9C%20%EC%82%AC%ED%9A%8C%EC%A0%81%20%EA%B0%90%EC%84%B1%EC%A7%80%EB%8A%A5%20%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%20%ED%94%84%EB%A0%88%EC%9E%84%EC%9B%8C%ED%81%AC&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0629": {
+    "url": "https://api.openalex.org/works?search=%EB%94%94%EC%A7%80%EB%A1%9C%EA%B7%B8%20%EB%B6%81%3A%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EA%B8%B0%EB%B0%98%20%EB%B2%94%EC%A2%85%20%EC%B2%B4%ED%97%98&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0631": {
+    "url": "https://api.openalex.org/works?search=%EC%A7%80%EB%8A%A5%ED%98%95%20%ED%98%91%EC%97%85%20%ED%99%98%EA%B2%BD%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%82%AC%EC%9A%A9%EC%9E%90%20%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8%20%EA%B8%B0%EB%B0%98%20%EC%9D%B8%ED%84%B0%EB%9E%99%ED%8B%B0%EB%B8%8C%20%EB%94%94%EC%8A%A4%ED%94%8C%EB%A0%88%EC%9D%B4%20%EC%84%9C%EB%B9%84%EC%8A%A4&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0632": {
+    "url": "https://api.openalex.org/works?search=AR%20Gardening&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0626": {
+    "url": "https://api.openalex.org/works?search=%EB%8F%85%EC%9E%90%EC%9D%98%20%EC%83%81%ED%98%B8%EC%9E%91%EC%9A%A9%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EB%94%94%EC%A7%80%EB%A1%9C%EA%B7%B8%20%EB%B6%81%20%EC%9E%85%EB%A0%A5%20%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0634": {
+    "url": "https://api.openalex.org/works?search=BioPebble&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0635": {
+    "url": "https://api.openalex.org/works?search=%EB%94%94%EC%A7%80%EB%A1%9C%EA%B7%B8%20%EB%B6%81%28Digilog%20Book%29%EC%9D%84%20%EC%9C%84%ED%95%9C%20%ED%8E%98%EC%9D%B4%EC%A7%80%20%EB%A0%88%EC%9D%B4%EC%95%84%EC%9B%83%20%EC%83%9D%EC%84%B1%EA%B8%B0%EB%B2%95%20%EB%B0%8F%20%EC%9D%91%EC%9A%A9&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0636": {
+    "url": "https://api.openalex.org/works?search=%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8%20%EC%9D%B8%EC%8B%9D%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%EB%A5%BC%20%EC%9C%84%ED%95%9C%20%EB%B0%98%EC%9D%91%EC%A0%81%20%ED%96%89%EB%8F%99%20%EC%83%9D%EC%84%B1%20%EC%8B%9C%EC%8A%A4%ED%85%9C&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0630": {
+    "url": "https://api.openalex.org/works?search=%EB%94%94%EC%A7%80%EB%A1%9C%EA%B7%B8%20%EB%B6%81%20%EC%A0%80%EC%9E%91%EB%8F%84%EA%B5%AC%20ARtalet%20-%203%20%EC%B0%A8%EC%9B%90%20%EA%B0%9D%EC%B2%B4%20%EC%86%8D%EC%84%B1%20%EC%A0%80%EC%9E%91&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0627": {
+    "url": "https://api.openalex.org/works?search=%EC%B1%85%EC%9D%84%20%EA%B8%B0%EB%B0%98%EC%9C%BC%EB%A1%9C%20%ED%95%9C%20%EB%94%94%EC%A7%80%ED%84%B8%20%EC%8A%A4%ED%86%A0%EB%A6%AC%ED%85%94%EB%A7%81%20%EB%B0%8F%20%EC%83%81%ED%98%B8%EC%9E%91%EC%9A%A9%20%EC%B2%B4%ED%97%98&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0670": {
+    "url": "https://api.openalex.org/works?search=%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EA%B8%B0%EB%B0%98%20%EC%A0%9C%ED%92%88%20%EB%94%94%EC%9E%90%EC%9D%B8%EC%9D%98%20%EB%AA%B0%EC%9E%85%EA%B0%90%20%ED%96%A5%EC%83%81%20%EA%B8%B0%EB%B2%95&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0633": {
+    "url": "https://api.openalex.org/works?search=%EB%A7%A5%EB%9D%BD%EC%9D%B8%EC%8B%9D%20%EB%AA%A8%EB%B0%94%EC%9D%BC%20%EC%A6%9D%EA%B0%95%20%ED%98%84%EC%8B%A4%20%EC%8B%9C%EC%8A%A4%ED%85%9C%20%EA%B0%9C%EB%B0%9C%EC%9D%84%20%EC%9C%84%ED%95%9C%20%ED%94%84%EB%A0%88%EC%9E%84%EC%9B%8C%ED%81%AC&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0637": {
+    "url": "https://api.openalex.org/works?search=%ED%85%8C%EC%9D%B4%EB%B8%94%20%ED%83%91%20%EC%8B%9C%EC%8A%A4%ED%85%9C%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EA%B9%8A%EC%9D%B4%20%EC%B9%B4%EB%A9%94%EB%9D%BC%20%EB%B3%B4%EC%A0%95%20%EA%B8%B0%EB%B2%95&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0654": {
+    "url": "https://api.openalex.org/works?search=Toy%20Factory%3A%20Intuitive%20Modeling%20Tool%20for%20User-Generated%20AR%20Content&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0652": {
+    "url": "https://api.openalex.org/works?search=Partial%20ordering%20constraints%20for%20representations%20of%20context%20in%20ambient%20intelligence%20applications&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0674": {
+    "url": "https://api.openalex.org/works?search=%EC%9C%A0%EB%B9%84%EC%BF%BC%ED%84%B0%EC%8A%A4%20%EC%84%B8%EC%83%81%20%EC%95%9E%EB%8B%B9%EA%B8%B0%EB%8A%94%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20-%20%ED%98%84%EC%8B%A4%20%EC%84%B8%EC%83%81%EB%B3%B4%EB%8B%A4%20%EB%8D%94%20%ED%81%B0%20%EC%84%B8%EC%83%81%20%EA%B7%B8%EB%A6%B0%EB%8B%A4&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0671": {
+    "url": "https://api.openalex.org/works?search=%EC%9C%A0%EB%B9%84%EC%BF%BC%ED%84%B0%EC%8A%A4%20%ED%99%98%EA%B2%BD%EC%97%90%EC%84%9C%20%EA%B0%9C%EC%9D%B8%ED%99%94%EB%90%9C%20%EC%8A%A4%EB%A7%88%ED%8A%B8%20%EC%98%A4%EB%B8%8C%EC%A0%9D%ED%8A%B8%20%EC%A0%9C%EC%96%B4%20%EB%B0%8F%20%EB%AF%B8%EB%94%94%EC%96%B4%20%EC%BD%98%ED%85%90%EC%B8%A0%20%EC%A0%9C%EA%B3%B5%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EB%A7%A5%EB%9D%BD%20%EC%9D%B8%EC%8B%9D%20%EB%AA%A8%EB%B0%94%EC%9D%BC%20%EC%A6%9D%EA%B0%95%20%ED%98%84%EC%8B%A4%20%EC%8B%9C%EC%8A%A4%ED%85%9C&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0672": {
+    "url": "https://api.openalex.org/works?search=%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EA%B8%B0%EB%B0%98%20%EC%A0%9C%ED%92%88%20%EB%94%94%EC%9E%90%EC%9D%B8%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%A0%80%EC%9E%91%EB%8F%84%EA%B5%AC&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0676": {
+    "url": "https://api.openalex.org/works?search=Large-scale%20%EB%A7%A5%EB%9D%BD%20%EC%9D%B8%EC%8B%9D%20%EC%8B%9C%EC%8A%A4%ED%85%9C%EC%9D%98%20%ED%8F%89%EA%B0%80%20%EB%B0%A9%EB%B2%95%EC%97%90%20%EB%8C%80%ED%95%9C%20%EC%97%B0%EA%B5%AC&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0679": {
+    "url": "https://api.openalex.org/works?search=%EC%A7%80%EB%8A%A5%ED%98%95%20%EC%A0%95%EB%B3%B4%20%EA%B3%B5%EA%B0%84%EC%97%90%EC%84%9C%20u%E1%85%B3%EC%BD%98%ED%85%90%EC%B8%A0%EC%9D%98%20%EA%B0%9C%EC%9D%B8%ED%99%94%2C%20%EC%84%A0%ED%83%9D%EC%A0%81%20%EA%B3%B5%EC%9C%A0%20%EB%B0%8F%20%EC%83%81%ED%98%B8%EC%9E%91%EC%9A%A9%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EB%A7%A5%EB%9D%BD%20%EC%9D%B8%EC%8B%9D%20%EC%A6%9D%EA%B0%95%20%ED%98%84%EC%8B%A4%20%EC%8B%9C%EC%8A%A4%ED%85%9C&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0673": {
+    "url": "https://api.openalex.org/works?search=UCAM2.0%3A%20U-city%20%ED%99%98%EA%B2%BD%EA%B5%AC%EC%B6%95%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EB%A7%A5%EB%9D%BD%EC%9D%B8%EC%8B%9D%20%EC%9D%91%EC%9A%A9%20%EB%AA%A8%EB%8D%B8&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0675": {
+    "url": "https://api.openalex.org/works?search=%EB%A7%88%EC%BB%A4%20%EC%9D%80%EB%8B%89%EC%9D%84%20%EC%9C%84%ED%95%9C%20%ED%8C%A8%EC%B9%98%20%EA%B8%B0%EB%B0%98%20%ED%85%8D%EC%8A%A4%EC%B3%90%20%ED%95%A9%EC%84%B1&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0677": {
+    "url": "https://api.openalex.org/works?search=%EA%B0%90%EA%B0%81%ED%98%95%20%EA%B0%9D%EC%B2%B4%EB%A5%BC%20%EC%9D%B4%EC%9A%A9%ED%95%9C%20%EC%9D%B4%EC%9D%8C%EB%A7%A4%20%EC%97%86%EB%8A%94%202D/3D%20%EC%83%81%ED%98%B8%EC%9E%91%EC%9A%A9%20%EC%8B%9C%EC%8A%A4%ED%85%9C&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0678": {
+    "url": "https://api.openalex.org/works?search=%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EA%B8%B0%EB%B0%98%20%EC%A0%9C%ED%92%88%20%EB%94%94%EC%9E%90%EC%9D%B8%EC%97%90%EC%84%9C%EC%9D%98%20%EB%AA%B0%EC%9E%85%EA%B0%90%EC%97%90%20%EB%8C%80%ED%95%9C%20%EC%82%AC%EC%9A%A9%EC%84%B1%20%ED%8F%89%EA%B0%80&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0680": {
+    "url": "https://api.openalex.org/works?search=%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8%EC%97%90%20%EA%B8%B0%EB%B0%98%ED%95%9C%20%EC%82%AC%EC%9A%A9%EC%9E%90%20%EC%A0%81%EC%9D%91%EC%A0%81%20%EC%83%9D%EC%B2%B4%20%EC%8B%A0%ED%98%B8%20%ED%95%B4%EC%84%9D%20%EB%B0%A9%EB%B2%95&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0682": {
+    "url": "https://api.openalex.org/works?search=%EC%9C%A0%EB%B9%84%EC%BF%BC%ED%84%B0%EC%8A%A4%20%EC%8A%A4%EB%A7%88%ED%8A%B8%20%EA%B3%B5%EA%B0%84%EC%97%90%EC%84%9C%EC%9D%98%20%EC%84%A0%ED%83%9D%EC%A0%81%20%EA%B3%B5%EC%9C%A0%EB%A5%BC%20%EC%9C%84%ED%95%9C%20%EB%A7%A5%EB%9D%BD%20%EA%B8%B0%EB%B0%98%20%EC%BB%A4%EB%AE%A4%EB%8B%88%ED%8B%B0%20%EA%B5%AC%EC%84%B1%20%EA%B8%B0%EB%B2%95&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0683": {
+    "url": "https://api.openalex.org/works?search=%EB%AA%A8%EB%B0%94%EC%9D%BC%20%EC%A6%9D%EA%B0%95%20%ED%98%84%EC%8B%A4%EC%97%90%EC%84%9C%EC%9D%98%20%EC%8A%A4%EB%A7%88%ED%8A%B8%20%EC%98%A4%EB%B8%8C%EC%A0%9D%ED%8A%B8%20%EC%9D%B8%EC%8B%9D%20%EB%B0%8F%20%ED%8A%B8%EB%9E%98%ED%82%B9%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%9E%84%EB%B2%A0%EB%94%94%EB%93%9C%20%EB%A7%88%EC%BB%A4%20%EC%8B%9C%EC%8A%A4%ED%85%9C&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0717": {
+    "url": "https://api.openalex.org/works?search=%EB%A7%A5%EB%9D%BD%EC%9D%98%20%EC%A0%95%EC%9D%98%EC%99%80%20%EB%AA%A8%EB%8D%B8%EB%A7%81%EC%97%90%20%EA%B4%80%ED%95%9C%20%EC%97%B0%EA%B5%AC%20%EB%8F%99%ED%96%A5%20%EB%B0%8F%20%EC%A0%84%EB%A7%9D&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0681": {
+    "url": "https://api.openalex.org/works?search=U-%EC%84%9C%EB%B9%84%EC%8A%A4%EC%9D%98%20%EC%84%A0%ED%83%9D%20%EB%B0%8F%20%EC%83%81%ED%98%B8%EC%9E%91%EC%9A%A9%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EA%B0%9C%EC%9D%B8%ED%99%94%EB%90%9C%20%EC%82%AC%EC%9A%A9%EC%9E%90%20%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0684": {
+    "url": "https://api.openalex.org/works?search=%ED%8C%A8%EC%B9%98%20%EA%B8%B0%EB%B0%98%20%ED%85%8D%EC%8A%A4%EC%B3%90%20%ED%95%A9%EC%84%B1%EC%9D%84%20%ED%99%9C%EC%9A%A9%ED%95%9C%20%EC%8B%A4%EC%8B%9C%EA%B0%84%20%EB%A7%88%EC%BB%A4%20%EC%9D%80%EB%8B%89&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0721": {
+    "url": "https://api.openalex.org/works?search=%EA%B0%9C%EC%9D%B8%ED%98%95%20%EA%B0%80%EC%83%81%20%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4%20%ED%94%8C%EB%9E%AB%ED%8F%BC%20%EA%B5%AC%ED%98%84%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%9A%94%EC%86%8C%EA%B8%B0%EC%88%A0%20%EC%97%B0%EA%B5%AC%20%EB%8F%99%ED%96%A5&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0720": {
+    "url": "https://api.openalex.org/works?search=u-%EC%BD%98%ED%85%90%EC%B8%A0%3A%20u-%EC%A7%80%EB%8A%A5%EA%B3%B5%EA%B0%84%28USS%29%EC%97%90%EC%84%9C%EC%9D%98%20%EC%8B%A4%EA%B0%90%ED%98%95%20%EA%B0%90%EC%84%B1%20%EC%BD%98%ED%85%90%EC%B8%A0&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0685": {
+    "url": "https://api.openalex.org/works?search=%EB%94%94%EC%A7%80%EB%A1%9C%EA%B7%B8%20%EB%B6%81%20-%20%EC%95%84%EB%82%98%EB%A1%9C%EA%B7%B8%20%EC%B1%85%EA%B3%BC%20%EB%94%94%EC%A7%80%ED%84%B8%20%EC%BD%98%ED%85%8C%EC%B8%A0%EC%9D%98%20%EC%9C%B5%ED%95%A9&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0722": {
+    "url": "https://api.openalex.org/works?search=%EC%8B%A4%EA%B0%90%203D%20%EC%BD%98%ED%85%90%EC%B8%A0%20%EC%A0%9C%EC%9E%91%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%98%81%EC%83%81%20%EA%B8%B0%EB%B0%98%20%EA%B0%9D%EC%B2%B4%20%EB%AA%A8%EB%8D%B8%EB%A7%81%20%EC%97%B0%EA%B5%AC%20%EB%8F%99%ED%96%A5&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0724": {
+    "url": "https://api.openalex.org/works?search=%EC%8B%A4%EA%B0%90%20%EC%BD%98%ED%85%90%EC%B8%A0%20%EC%83%9D%EC%84%B1%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EB%B6%84%ED%95%B4%EB%B2%95%20%EA%B8%B0%EB%B0%98%20%EB%8B%A4%EC%88%98%20%EC%B9%B4%EB%A9%94%EB%9D%BC%20%EC%8B%9C%EC%8A%A4%ED%85%9C%20%EC%9E%90%EB%8F%99%20%EB%B3%B4%EC%A0%95%20%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0727": {
+    "url": "https://api.openalex.org/works?search=%EA%B8%B0%EC%88%A0%EA%B3%BC%20%EB%AC%B8%ED%99%94%EC%98%88%EC%88%A0%EA%B3%BC%EC%9D%98%20%EB%A7%8C%EB%82%A8&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0719": {
+    "url": "https://api.openalex.org/works?search=%5B%EA%B8%B0%ED%9A%8D%3A%20Ubiquitous.%2001%5D%20%ED%95%99%EC%8A%B5%EC%BD%98%ED%85%90%EC%B8%A0%EA%B0%80%20%EC%82%B4%EC%95%84%20%EC%88%A8%EC%89%B0%EB%8B%A4%20-%20%EC%9C%A0%EB%B9%84%EC%BF%BC%ED%84%B0%EC%8A%A4%20%EA%B0%80%EC%83%81%ED%98%84%EC%8B%A4%EA%B8%B0%EC%88%A0%EC%9D%B4%20%ED%95%B5%EC%8B%AC&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0729": {
+    "url": "https://api.openalex.org/works?search=%EC%8B%A4%EA%B0%90%EB%AC%B8%ED%99%94%EC%BB%A8%ED%85%90%EC%B8%A0%20%EA%B0%9C%EB%B0%9C%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%98%88%EC%88%A0%EC%A0%81%20%EC%83%81%EC%83%81%3A%20%EC%9A%B4%EC%A3%BC%EC%82%AC%20%EC%B2%9C%EB%B6%88%EC%B2%9C%ED%83%91%EC%9D%98%20%EC%8B%A0%EB%B9%84&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0723": {
+    "url": "https://api.openalex.org/works?search=%EC%9C%A0%EB%B9%84%ED%99%88%EC%97%90%EC%84%9C%20%EC%A1%B0%ED%99%94%EB%A1%9C%EC%9A%B4%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EA%B0%9C%EB%B0%9C%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%A0%95%ED%98%95%ED%99%94%EB%90%9C%20%EB%A7%A5%EB%9D%BD%20%EC%9D%B8%EC%8B%9D%20%EC%9D%91%EC%9A%A9%20%EB%AA%A8%ED%98%95&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0725": {
+    "url": "https://api.openalex.org/works?search=%EC%9C%A0%EB%B9%84%EC%BF%BC%ED%84%B0%EC%8A%A4%20%EC%BB%B4%ED%93%A8%ED%8C%85%20%ED%99%98%EA%B2%BD%EC%97%90%EC%84%9C%EC%9D%98%20%EA%B0%80%EC%83%81%ED%98%84%EC%8B%A4%20%EB%B0%8F%20%EC%83%81%ED%98%B8%EC%9E%91%EC%9A%A9&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0726": {
+    "url": "https://api.openalex.org/works?search=Mobile%20and%20Hand-held%20Mixed%20Reality&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0728": {
+    "url": "https://api.openalex.org/works?search=21C%EC%9D%98%20%EA%B3%BC%ED%95%99%EA%B3%BC%20%EC%98%88%EC%88%A0&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0734": {
+    "url": "https://api.openalex.org/works?search=UbiHome%20%EC%9D%84%20%EC%9C%84%ED%95%9C%20UbiTrack%20%EA%B8%B0%EB%B0%98%20%EC%9C%84%EC%B9%98%20%EC%B6%94%EC%A0%81%20%EB%B0%A9%EB%B2%95&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0735": {
+    "url": "https://api.openalex.org/works?search=%EA%B0%90%EA%B0%81%ED%98%95%20%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4%EB%A5%BC%20%ED%99%9C%EC%9A%A9%ED%95%9C%20%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8%20%EA%B8%B0%EB%B0%98%EC%9D%98%20%EA%B0%80%EC%83%81%ED%99%98%EA%B2%BD%20%EB%84%A4%EB%B9%84%EA%B2%8C%EC%9D%B4%EC%85%98&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0730": {
+    "url": "https://api.openalex.org/works?search=%EC%9D%BC%EB%B0%98%20%EC%82%AC%EC%9A%A9%EC%9E%90%EB%A5%BC%20%EC%9C%84%ED%95%9C%20VR%20%EB%94%94%EC%A7%80%ED%84%B8%20%EC%8A%A4%ED%86%A0%EB%A6%AC%ED%85%94%EB%A7%81&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0731": {
+    "url": "https://api.openalex.org/works?search=%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8%20%EC%9D%B8%EC%8B%9D%20%ED%97%AC%EC%8A%A4%EC%BC%80%EC%96%B4%20%EC%96%B4%ED%94%8C%EB%A6%AC%EC%BC%80%EC%9D%B4%EC%85%98%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EA%B0%9C%EC%9D%B8%ED%99%94%EB%90%9C%20%EC%A0%95%EB%B3%B4%20%EA%B3%B5%EA%B0%9C%20%EA%B8%B0%EB%B2%95&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0737": {
+    "url": "https://api.openalex.org/works?search=ubiController%20ubiHome%EC%9D%84%20%EC%9C%84%ED%95%9C%20%ED%96%89%EB%8F%99%20%EA%B8%B0%EB%B0%98%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%A0%9C%EC%96%B4%EA%B8%B0&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0736": {
+    "url": "https://api.openalex.org/works?search=3D%20%ED%8C%8C%EB%85%B8%EB%9D%BC%EB%AF%B9%20%EA%B0%80%EC%83%81%20%ED%99%98%EA%B2%BD%20%EC%83%9D%EC%84%B1%EC%9D%84%20%EC%9C%84%ED%95%9C%20%ED%88%AC%EC%98%81%EA%B8%B0%EB%B0%98%20%EB%A9%94%EC%89%AC%20%EB%AA%A8%EB%8D%B8%20%EC%83%9D%EC%84%B1%20%EA%B8%B0%EB%B2%95&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0732": {
+    "url": "https://api.openalex.org/works?search=%EC%82%AC%EC%83%9D%ED%99%9C%20%EB%B3%B4%ED%98%B8%EB%A5%BC%20%EC%9C%84%ED%95%9C%20%EC%83%9D%EC%B2%B4%20%EC%8B%A0%ED%98%B8%EA%B8%B0%EB%B0%98%20%EC%BB%A8%ED%83%9D%EC%8A%A4%ED%8A%B8%20%EB%B6%84%EC%84%9D%20%EB%B0%8F%20%EA%B5%AC%EB%B6%84%EA%B8%B0%EB%B2%95&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0733": {
+    "url": "https://api.openalex.org/works?search=%EC%8A%A4%EB%A7%88%ED%8A%B8%20%ED%99%88%20%ED%99%98%EA%B2%BD%EC%97%90%EC%84%9C%EC%9D%98%20%EA%B0%9C%EC%9D%B8%ED%99%94%EB%90%9C%20%EC%84%9C%EB%B9%84%EC%8A%A4%EB%A5%BC%20%EC%9C%84%ED%95%9C%20%EC%82%AC%EC%9A%A9%EC%9E%90%20%ED%94%84%EB%A1%9C%ED%8C%8C%EC%9D%BC%20%EA%B4%80%EB%A6%AC%20%EA%B8%B0%EB%B2%95&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0742": {
+    "url": "https://api.openalex.org/works?search=%EB%8B%A4%EC%8B%9C%EC%A0%90%20%EC%B9%B4%EB%A9%94%EB%9D%BC%EB%A1%9C%EB%B6%80%ED%84%B0%20%ED%9A%8D%EB%93%9D%EB%90%9C%20%EA%B9%8A%EC%9D%B4%20%EB%B0%8F%20%EC%BB%AC%EB%9F%AC%20%EC%98%81%EC%83%81%EC%9D%84%20%EC%9D%B4%EC%9A%A9%ED%95%9C%20%EC%8B%A4%EB%82%B4%ED%99%98%EA%B2%BD%EC%9D%98%20%ED%8C%8C%EB%85%B8%EB%9D%BC%EB%AF%B9%203D%20%EB%B3%B5%EC%9B%90&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0739": {
+    "url": "https://api.openalex.org/works?search=ubiTV%20Application&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0738": {
+    "url": "https://api.openalex.org/works?search=vrFlora&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0740": {
+    "url": "https://api.openalex.org/works?search=Video%20see-through%20HMD%20%EA%B8%B0%EB%B0%98%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%86%90%20%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0743": {
+    "url": "https://api.openalex.org/works?search=Video%20see-through%20HMD%20%EA%B8%B0%EB%B0%98%20%EC%8B%A4%EA%B0%90%20%EB%AA%A8%EB%8D%B8%20%EC%9E%AC%ED%98%84%EC%8B%9C%EC%9D%98%20%EB%AA%B0%EC%9E%85%EA%B0%90%20%ED%96%A5%EC%83%81%20%EB%B0%A9%EB%B2%95%EB%A1%A0&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0741": {
+    "url": "https://api.openalex.org/works?search=%EB%B0%98%EC%9D%91%ED%98%95%20%EB%A9%80%ED%8B%B0%EB%AF%B8%EB%94%94%EC%96%B4%20%EC%8B%9C%EC%8A%A4%ED%85%9C%EC%9D%84%20%EC%9D%B4%EC%9A%A9%ED%95%9C%20%EA%B0%9C%EC%9D%B8%ED%99%94%EB%90%9C%20%EC%8A%A4%ED%86%A0%EB%A6%AC%ED%85%94%EB%A7%81%20%EA%B8%B0%EB%B2%95&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0746": {
+    "url": "https://api.openalex.org/works?search=A%20Framework%20for%20Virtual%20Reality%20with%20Tangible%20Augmented%20Reality-based%20User%20Interface&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0748": {
+    "url": "https://api.openalex.org/works?search=Framework%20for%20Personalized%20User%20Interface%20by%20Sharing%20User-Centric%20Context%20between%20Real%20and%20Virtual%20Environments&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0752": {
+    "url": "https://api.openalex.org/works?search=Enhancing%20Robustness%20to%20lighting%20and%20Immersiveness%20in%20the%20AR%20based%20Product%20Design&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0744": {
+    "url": "https://api.openalex.org/works?search=Tangible%20media%20control%20system%20for%20intuitive%20interactions%20with%20multimedia%20contents&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0745": {
+    "url": "https://api.openalex.org/works?search=Registration%20of%20partial%203D%20point%20clouds%20acquired%20from%20a%20multi-view%20camera%20for%20indoor%20scene%20reconstruction&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0754": {
+    "url": "https://api.openalex.org/works?search=ubiController%3A%20Design%20and%20Implementation%20of%20Mobile%20Interactive%20User%20Interface&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0753": {
+    "url": "https://api.openalex.org/works?search=Context%20based%20personalized%20health%20monitoring%20system%20in%20a%20smart%20home%20environment&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0756": {
+    "url": "https://api.openalex.org/works?search=A%20New%20Paradigm%20for%20User%20Interaction%20in%20Ubiquitous%20Computing%20Environment&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0758": {
+    "url": "https://api.openalex.org/works?search=u-Contents%3A%20New%20Kinds%20of%20Realistic%20and%20Affective%20Contents%20in%20Ubiquitous%20Smart%20Space&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0761": {
+    "url": "https://api.openalex.org/works?search=ubiController%3A%20Situation-aware%20Mobile%20User%20Interface%20for%20Ubiquitous%20Computing%20Environment&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0762": {
+    "url": "https://api.openalex.org/works?search=How%20can%20an%20Interactive%20Storytelling%20be%20performed%20in%20Ubiquitous%20VR%3F&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0766": {
+    "url": "https://api.openalex.org/works?search=A%20User%20Survey%20on%3A%20How%20to%20Deal%20with%20Conflicts%20Resulting%20from%20Individual%20Input%20Devices%20in%20Context-Aware%20environments%3F&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0771": {
+    "url": "https://api.openalex.org/works?search=%EC%A0%81%EC%99%B8%EC%84%A0%20%EA%B8%B0%EB%B0%98%20%EC%8B%A4%EB%82%B4%20%EC%82%AC%EC%9A%A9%EC%9E%90%20%EC%9C%84%EC%B9%98%20%EC%B6%94%EC%A0%81%20%EC%8B%9C%EC%8A%A4%ED%85%9C&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0768": {
+    "url": "https://api.openalex.org/works?search=%EC%9C%A0%EB%B9%84%ED%94%8C%EB%A1%9C%EC%96%B4%EB%A5%BC%20%EC%9D%B4%EC%9A%A9%ED%95%9C%20%EC%82%AC%EC%9A%A9%EC%9E%90%20%EC%9D%B8%EC%A6%9D%20%EC%8B%9C%EC%8A%A4%ED%85%9C&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0772": {
+    "url": "https://api.openalex.org/works?search=Context-Aware%20Computing&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0776": {
+    "url": "https://api.openalex.org/works?search=%EC%83%81%ED%99%A9%EC%9D%B8%EC%A7%80%ED%98%95%20%EB%AF%B8%EB%94%94%EC%96%B4%EC%84%9C%EB%B9%84%EC%8A%A4%EB%A5%BC%20%EC%9C%84%ED%95%9C%20%EB%8B%A4%EC%A4%91%20%EC%82%AC%EC%9A%A9%EC%9E%90%EA%B0%84%20%EC%B6%A9%EB%8F%8C%ED%95%B4%EA%B2%B0%EA%B8%B0%EB%B2%95&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0773": {
+    "url": "https://api.openalex.org/works?search=%EA%B0%80%EC%83%81%20%EA%B3%B5%EA%B0%84%EA%B3%BC%20%ED%98%84%EC%8B%A4%20%EA%B3%B5%EA%B0%84%20%EC%83%81%EC%9D%98%20%EC%9D%B4%EC%9D%8C%EB%A7%A4%20%EC%97%86%EB%8A%94%20%EC%83%81%ED%98%B8%EC%9E%91%EC%9A%A9%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EB%8F%99%EC%A0%81%20%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC%20%EC%9E%AC%EA%B5%AC%EC%84%B1%EA%B8%B0%EB%B2%95&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0770": {
+    "url": "https://api.openalex.org/works?search=%EC%9D%B4%EA%B8%B0%EC%A2%85%20%EB%B6%84%EC%82%B0%20%EA%B0%80%EC%83%81%20%ED%99%98%EA%B2%BD%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8%20%EA%B8%B0%EB%B0%98%20%EC%83%81%ED%98%B8%EC%9E%91%EC%9A%A9%20%EC%8B%9C%EC%8A%A4%ED%85%9C&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0775": {
+    "url": "https://api.openalex.org/works?search=%EA%B0%90%EC%A0%95%20%EB%B6%84%EC%84%9D%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%83%9D%EC%B2%B4%20%EC%8B%A0%ED%98%B8%20%ED%8A%B9%EC%A7%95%20%EC%B6%94%EC%B6%9C&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0774": {
+    "url": "https://api.openalex.org/works?search=aPost-it%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%82%AC%EC%9A%A9%EC%9E%90%20%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8%20%EA%B4%80%EB%A6%AC%20%EA%B8%B0%EB%B2%95&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0780": {
+    "url": "https://api.openalex.org/works?search=%EC%A0%81%EC%99%B8%EC%84%A0%20%EC%B9%B4%EB%A9%94%EB%9D%BC%EB%A5%BC%20%EC%9D%B4%EC%9A%A9%ED%95%9C%20%EC%8B%A4%EC%8B%9C%EA%B0%84%20%EC%82%AC%EC%9A%A9%EC%9E%90%20%EB%B6%84%EB%A6%AC%20%EC%8B%9C%EC%8A%A4%ED%85%9C&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0777": {
+    "url": "https://api.openalex.org/works?search=%EB%B6%84%EC%82%B0%20%EA%B0%80%EC%83%81%20%ED%99%98%EA%B2%BD%EC%97%90%EC%84%9C%20%EA%B0%80%EC%83%81%EA%B0%9C%EC%B2%B4%EC%9D%98%20%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8%20%EA%B8%B0%EB%B0%98%20%EB%B0%98%EC%9D%91%20%EB%AA%A8%ED%98%95&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0783": {
+    "url": "https://api.openalex.org/works?search=Hand%20-%20Eye%20%EC%BA%98%EB%A6%AC%EB%B8%8C%EB%A0%88%EC%9D%B4%EC%85%98%EC%9D%84%20%ED%99%9C%EC%9A%A9%ED%95%9C%20%ED%96%85%ED%8B%B1%20%EC%A7%80%EC%9B%90%20%EC%A6%9D%EA%B0%95%20%ED%98%84%EC%8B%A4%20%EC%8B%9C%EC%8A%A4%ED%85%9C&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0778": {
+    "url": "https://api.openalex.org/works?search=%EC%9D%BC%EB%B0%98%EC%A0%81%EC%9D%B8%20%EA%B0%9D%EC%B2%B4%EB%A5%BC%20%EC%82%AC%EC%9A%A9%ED%95%9C%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EA%B8%B0%EB%B0%98%EC%9D%98%20%EA%B0%90%EA%B0%81%ED%98%95%20%EC%82%AC%EC%9A%A9%EC%9E%90%20%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0781": {
+    "url": "https://api.openalex.org/works?search=%EC%9E%90%EC%97%B0%EC%8A%A4%EB%9F%AC%EC%9A%B4%20%EC%83%81%ED%98%B8%EC%9E%91%EC%9A%A9%EC%9D%B4%20%EA%B0%80%EB%8A%A5%ED%95%9C%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%EA%B8%B0%EB%B0%98%20%EC%8B%A4%EA%B0%90%ED%98%95%20%EB%AA%A8%EB%8D%B8%EB%A7%81%20%ED%99%98%EA%B2%BD%EA%B5%AC%ED%98%84&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0779": {
+    "url": "https://api.openalex.org/works?search=ARPushPush%3A%20%EC%8B%A4%EB%82%B4%20%ED%99%98%EA%B2%BD%20%EC%A6%9D%EA%B0%95%20%ED%98%84%EC%8B%A4%20%EA%B2%8C%EC%9E%84&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0782": {
+    "url": "https://api.openalex.org/works?search=I%C2%B2-NEXT%EB%A5%BC%20%EC%9C%84%ED%95%9C%20%EC%A6%9D%EA%B0%95%20%ED%98%84%EC%8B%A4%EA%B8%B0%EB%B0%98%20%EA%B0%90%EA%B0%81%ED%98%95%20%EC%82%AC%EC%9A%A9%EC%9E%90%20%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0787": {
+    "url": "https://api.openalex.org/works?search=%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%9D%BC%EA%B4%84%20%EC%88%98%ED%96%89%EC%A7%80%EC%9B%90%20%ED%99%88%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%A0%9C%EC%96%B4%EA%B8%B0&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0796": {
+    "url": "https://api.openalex.org/works?search=A%203D%20Vision-based%20Interaction%20Method%20with%20a%20Simplified%20Hand%20Model&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0784": {
+    "url": "https://api.openalex.org/works?search=ARTable%3A%20%EA%B0%90%EA%B0%81%ED%98%95%20%EC%98%A4%EB%B8%8C%EC%A0%9D%ED%8A%B8%EB%A5%BC%20%EC%9D%B4%EC%9A%A9%ED%95%9C%20%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EA%B8%B0%EB%B0%98%20%EC%83%81%ED%98%B8%EC%9E%91%EC%9A%A9%20%EC%8B%9C%EC%8A%A4%ED%85%9C&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0785": {
+    "url": "https://api.openalex.org/works?search=%EA%B0%90%EC%A0%95%EB%B6%84%EC%84%9D%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EA%B2%BD%EB%9D%BD%EC%97%90%EC%84%9C%EC%9D%98%20%EC%83%9D%EC%B2%B4%20%EC%8B%A0%ED%98%B8%20%EC%B6%94%EC%B6%9C&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0786": {
+    "url": "https://api.openalex.org/works?search=ubiTrack%EC%9D%84%20%EC%9D%B4%EC%9A%A9%ED%95%9C%20%EB%B0%A9%EC%9C%84%20%EC%9D%B8%EC%8B%9D%20%EA%B8%B0%EB%B2%95&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0788": {
+    "url": "https://api.openalex.org/works?search=Garden%20Alive%3A%20%EC%83%81%ED%98%B8%EC%9E%91%EC%9A%A9%20%EA%B0%80%EB%8A%A5%ED%95%9C%20%EC%A7%80%EB%8A%A5%EC%A0%81%EC%9D%B8%20%EA%B0%80%EC%83%81%20%ED%99%94%EB%8B%A8&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0797": {
+    "url": "https://api.openalex.org/works?search=When%20VR%20meets%20UbiComp&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0801": {
+    "url": "https://api.openalex.org/works?search=Introduction%20of%20%3F&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0810": {
+    "url": "https://api.openalex.org/works?search=5W1H%3A%20Unified%20User-Centric%20Context&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0803": {
+    "url": "https://api.openalex.org/works?search=ubi-UCAM%202.0%3A%20A%20Unified%20Context-aware%20Application%20Model%20for%20Ubiquitous%20Computing%20Environments&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0806": {
+    "url": "https://api.openalex.org/works?search=wear-UCAM%3A%20A%20Toolkit%20for%20Wearable%20Computing&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0807": {
+    "url": "https://api.openalex.org/works?search=Conflict%20Resolution%20based%20on%20User%20Preference%20and%20Service%20Profile%20for%20Context-aware%20Media%20Services&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0820": {
+    "url": "https://api.openalex.org/works?search=Seamless%20Interactions%20between%20Real%20and%20Virtual%20Environments&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0825": {
+    "url": "https://api.openalex.org/works?search=vr-UCAM2.0%20%3A%20A%20Unified%20Context-aware%20Application%20Model%20for%20Virtual%20Environments&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0826": {
+    "url": "https://api.openalex.org/works?search=Context%20based%20AR%20Interaction%20Table%20using%20Tangible%20Objects&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0809": {
+    "url": "https://api.openalex.org/works?search=vrFlora%3A%20Reactive%20Multimedia%20Contents%20in%20Smart%20Home%20Environments&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0812": {
+    "url": "https://api.openalex.org/works?search=Orientation%20tracking%20exploiting%20ubiTrack&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0827": {
+    "url": "https://api.openalex.org/works?search=%EC%A6%9D%EA%B0%95%ED%98%84%EC%8B%A4%20%EA%B8%B0%EC%88%A0%20%EC%97%B0%EA%B5%AC%20%EB%8F%99%ED%96%A5%20%EB%B0%8F%20%EC%A0%84%EB%A7%9D&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0815": {
+    "url": "https://api.openalex.org/works?search=Conflict%20Management%20for%20Media%20Services%20by%20exploiting%20Service%20History%20and%20User%20Preference&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0828": {
+    "url": "https://api.openalex.org/works?search=%EC%82%AC%EC%9A%A9%EC%9E%90%20%EC%A4%91%EC%8B%AC%EC%9D%98%20%ED%99%98%EA%B2%BD%EB%A7%A5%EB%9D%BD%20%EA%B8%B0%EB%B0%98%20%EC%8A%A4%EB%A7%88%ED%8A%B8%20%ED%99%88%20%EC%9D%91%EC%9A%A9&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0829": {
+    "url": "https://api.openalex.org/works?search=%ED%8C%8C%EB%85%B8%EB%9D%BC%EB%AF%B9%203D%20%EA%B0%80%EC%83%81%20%ED%99%98%EA%B2%BD%20%EC%83%9D%EC%84%B1%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EB%8B%A4%EC%88%98%EC%9D%98%20%EC%B9%B4%EB%A9%94%EB%9D%BC%20%EC%BA%98%EB%A6%AC%EB%B8%8C%EB%A0%88%EC%9D%B4%EC%85%98&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0833": {
+    "url": "https://api.openalex.org/works?search=%ED%99%88%20%ED%99%98%EA%B2%BD%EC%97%90%EC%84%9C%20%EC%82%AC%EC%9A%A9%EC%9E%90%EC%83%81%ED%83%9C%EB%A5%BC%20%EA%B3%A0%EB%A0%A4%ED%95%9C%20%EC%9C%A0%EB%B9%84%EC%BF%BC%ED%84%B0%EC%8A%A4%20%EC%9D%8C%EC%95%85%EB%B0%A9%EC%86%A1%20%EC%8B%9C%EC%8A%A4%ED%85%9C%EC%9D%98%20%EC%84%A4%EA%B3%84%EC%99%80%20%EA%B5%AC%ED%98%84&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0830": {
+    "url": "https://api.openalex.org/works?search=%EC%9D%B4%EC%A7%88%EC%A0%81%EC%9D%B8%20%ED%98%91%EC%97%85%ED%99%98%EA%B2%BD%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%8B%9C%EA%B3%B5%EA%B0%84%EC%A0%81%20%EA%B3%84%EC%9C%84%EB%A5%BC%20%EC%9D%B4%EC%9A%A9%ED%95%9C%20%EC%8A%A4%ED%85%8C%EB%A0%88%EC%98%A4%20%EB%B9%84%EB%94%94%EC%98%A4%20%EC%95%95%EC%B6%95&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0832": {
+    "url": "https://api.openalex.org/works?search=%EA%B0%90%EA%B0%81%ED%98%95%20%EB%AF%B8%EB%94%94%EC%96%B4%20%EC%A0%9C%EC%96%B4%20%EC%8B%9C%EC%8A%A4%ED%85%9C&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0837": {
+    "url": "https://api.openalex.org/works?search=%EA%B0%80%EC%83%81%20%EA%B3%B5%EA%B0%84%EC%97%90%EC%84%9C%EC%9D%98%20%ED%98%91%EC%97%85%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%9D%B4%EC%A2%85%20%ED%94%8C%EB%9E%AB%ED%8F%BC%20%EA%B0%84%20%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4%EC%9D%98%20%EC%84%A4%EA%B3%84%20%EB%B0%8F%20%EC%A0%9C%EC%9E%91&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0831": {
+    "url": "https://api.openalex.org/works?search=%EC%9D%B4%EC%A7%88%EC%A0%81%EC%9D%B8%20%ED%99%98%EA%B2%BD%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%8A%A4%EC%BC%80%EB%9F%AC%EB%B8%94%20%EC%8A%A4%ED%85%8C%EB%A0%88%EC%98%A4%20%EC%98%81%EC%83%81%20%EB%B6%80%ED%98%B8%ED%99%94&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0838": {
+    "url": "https://api.openalex.org/works?search=%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8%20%EA%B8%B0%EB%B0%98%20%EB%B6%84%EC%82%B0%20%EC%83%81%ED%98%B8%EC%9E%91%EC%9A%A9%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EA%B0%80%EC%83%81%20%ED%99%98%EA%B2%BD%20%ED%94%84%EB%A0%88%EC%9E%84%EC%9B%8C%ED%81%AC&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0839": {
+    "url": "https://api.openalex.org/works?search=SpaceSensor%3A%20I-NEXT%20%EB%A5%BC%20%EC%9C%84%ED%95%9C%20%EA%B0%90%EC%A0%95%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0841": {
+    "url": "https://api.openalex.org/works?search=aPost-it%3A%20%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8%20%EA%B8%B0%EB%B0%98%20%EC%8B%A4%EA%B0%90%ED%98%95%20%EC%A0%95%EB%B3%B4%20%EC%A6%9D%EA%B0%95%20%EB%B0%8F%20%EA%B3%B5%EC%9C%A0%20%EC%8B%9C%EC%8A%A4%ED%85%9C&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0834": {
+    "url": "https://api.openalex.org/works?search=u-leaning%20%ED%99%98%EA%B2%BD%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%9A%94%EB%A6%AC%20%EA%B0%95%EC%8A%B5%20%EC%8B%9C%EC%8A%A4%ED%85%9C&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0836": {
+    "url": "https://api.openalex.org/works?search=Network%20%EA%B0%80%EC%83%81%ED%99%98%EA%B2%BD%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EB%8B%A8%EC%88%9C%ED%99%94%EB%90%9C%202.5D%20%EB%B9%84%EB%94%94%EC%98%A4%20%EC%95%84%EB%B0%94%ED%83%80%20%EC%83%9D%EC%84%B1&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0835": {
+    "url": "https://api.openalex.org/works?search=%EC%A6%9D%EA%B0%95%20%ED%98%84%EC%8B%A4%EC%9D%84%20%EC%9D%B4%EC%9A%A9%ED%95%9C%20cPost-it%20%EC%9D%91%EC%9A%A9&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0843": {
+    "url": "https://api.openalex.org/works?search=%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8%20%EA%B8%B0%EB%B0%98%20RCI%20%28Real-Cyber%20space%20Interaction%29%20%ED%94%84%EB%A0%88%EC%9E%84%EC%9B%8C%ED%81%AC&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0840": {
+    "url": "https://api.openalex.org/works?search=%EC%9C%A0%EB%B9%84%EC%BF%BC%ED%84%B0%EC%8A%A4%20%EC%BB%B4%ED%93%A8%ED%8C%85%20%ED%99%98%EA%B2%BD%EC%97%90%EC%84%9C%EC%9D%98%20%EA%B8%B0%EC%9E%90%EC%9E%AC%20%EA%B4%80%EB%A6%AC%EC%8B%9C%EC%8A%A4%ED%85%9C&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0842": {
+    "url": "https://api.openalex.org/works?search=%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8%20%EC%9D%B8%EC%8B%9D%20%EC%9D%91%EC%9A%A9%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%ED%86%B5%ED%95%A9%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%A7%80%EB%8A%A5%ED%98%95%20%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8%20%ED%86%B5%ED%95%A9%EA%B8%B0%20%EC%84%A4%EA%B3%84&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0844": {
+    "url": "https://api.openalex.org/works?search=%EC%9C%A0%EB%B9%84%EC%BF%BC%ED%84%B0%EC%8A%A4%20%EC%BB%B4%ED%93%A8%ED%8C%85%EC%9D%84%20%EC%9C%84%ED%95%9C%20%ED%99%98%EA%B2%BD%EB%A7%A5%EB%9D%BD%20%EC%9D%B8%EC%8B%9D%EA%B8%B0%EC%88%A0%28Context-Awareness%29%EC%9D%98%20%EC%86%8C%EA%B0%9C&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0852": {
+    "url": "https://api.openalex.org/works?search=Panoramic%20Mesh%20Model%20Generation%20for%20Indoor%20Environment%20Modeling&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0850": {
+    "url": "https://api.openalex.org/works?search=ubiTrack%3A%20Infrared-based%20User%20Tracking%20System%20for%20Indoor%20Environments&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0853": {
+    "url": "https://api.openalex.org/works?search=Dynamic%20Contents%20Provision%20for%20aPost-it&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0858": {
+    "url": "https://api.openalex.org/works?search=3%EC%B0%A8%EC%9B%90%20%EC%98%81%EC%83%81%20%EA%B8%B0%EB%B0%98%20%EC%8B%A4%EA%B0%90%ED%98%95%20%EA%B0%80%EC%83%81%20%ED%99%98%EA%B2%BD%20%EC%83%9D%EC%84%B1%20%EA%B8%B0%EB%B2%95%20%EC%97%B0%EA%B5%AC%20%EB%8F%99%ED%96%A5&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0855": {
+    "url": "https://api.openalex.org/works?search=I2-NEXT%3A%20Digital%20Heritage%20Expo&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0856": {
+    "url": "https://api.openalex.org/works?search=CIVE%3A%20Context-based%20Interactive%20System%20for%20Distributed%20Virtual%20Environment&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0857": {
+    "url": "https://api.openalex.org/works?search=%EC%8A%A4%EB%A7%88%ED%8A%B8%20%ED%99%88%20%EC%97%B0%EA%B5%AC%20%EB%8F%99%ED%96%A5%20%EB%B0%8F%20%EC%A0%84%EB%A7%9D&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0860": {
+    "url": "https://api.openalex.org/works?search=%EC%9C%A0%EB%B9%84%EC%BF%BC%ED%84%B0%EC%8A%A4%20%EC%BB%B4%ED%93%A8%ED%8C%85%20%ED%99%98%EA%B2%BD%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%84%BC%EC%8B%B1%20%EA%B8%B0%EC%88%A0%EA%B3%BC%20%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8%20-%20%EC%9D%B8%EC%8B%9D%20%EA%B8%B0%EC%88%A0%EC%9D%98%20%EC%97%B0%EA%B5%AC%20%EB%8F%99%ED%96%A5&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0854": {
+    "url": "https://api.openalex.org/works?search=vr-UCAM%3A%20Unified%20Context-aware%20Application%20Module%20for%20Virtual%20Reality&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0862": {
+    "url": "https://api.openalex.org/works?search=%EC%9C%A0%EB%B9%84%EC%BF%BC%ED%84%B0%EC%8A%A4%20%EC%BB%B4%ED%93%A8%ED%8C%85%20%ED%99%98%EA%B2%BD%EC%97%90%EC%84%9C%EC%9D%98%20%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8%20%EC%9D%B8%EC%8B%9D%20%EB%B0%8F%20%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8%20%EC%9D%B8%EC%8B%9D%20%EC%9D%91%EC%9A%A9%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%A0%9C%EC%9E%91%20%EA%B8%B0%EC%88%A0&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0864": {
+    "url": "https://api.openalex.org/works?search=ubiHome%20%ED%99%98%EA%B2%BD%20%EC%A0%9C%EC%96%B4%EB%A5%BC%20%EC%9C%84%ED%95%9C%20%EB%B9%84%EC%A0%BC%EA%B8%B0%EB%B0%98%EC%9D%98%203%EC%B0%A8%EC%9B%90%20%EA%B3%B5%EA%B0%84%EC%84%BC%EC%84%9C&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0859": {
+    "url": "https://api.openalex.org/works?search=ubiHome%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8%20%EA%B8%B0%EB%B0%98%20%EC%9D%91%EC%9A%A9%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EB%AA%A8%ED%98%95&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0861": {
+    "url": "https://api.openalex.org/works?search=%EB%A9%80%ED%8B%B0%EB%AA%A8%EB%8B%AC%20%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4%283%EC%B0%A8%EC%9B%90%20%EC%8B%9C%EA%B0%81%EA%B3%BC%20%EC%9D%8C%EC%84%B1%29%EB%A5%BC%20%EC%9D%B4%EC%9A%A9%ED%95%9C%20%EC%A7%80%EB%8A%A5%EC%A0%81%20%EA%B0%80%EC%83%81%EA%B2%80%EA%B0%9D%EA%B3%BC%EC%9D%98%20%EC%A0%84%EC%8B%A0%20%EA%B2%80%EB%8F%84%EA%B2%8C%EC%9E%84&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0863": {
+    "url": "https://api.openalex.org/works?search=%EC%8B%A4%EA%B0%90%EC%84%B1%20%EC%A6%9D%EC%A7%84%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%8A%A4%ED%85%8C%EB%A0%88%EC%98%A4%20%EB%B9%84%EB%94%94%EC%98%A4%20%EC%A0%84%EC%86%A1%20%EC%8B%9C%EC%8A%A4%ED%85%9C&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0865": {
+    "url": "https://api.openalex.org/works?search=%EC%9C%A0%EB%B9%84%EC%BF%BC%ED%84%B0%EC%8A%A4%20%EC%BB%B4%ED%93%A8%ED%8C%85%20%ED%99%98%EA%B2%BD%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8%20%EA%B8%B0%EB%B0%98%20%EC%95%A0%ED%94%8C%EB%A6%AC%EC%BC%80%EC%9D%B4%EC%85%98%20%EA%B5%AC%EC%A1%B0&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0870": {
+    "url": "https://api.openalex.org/works?search=TMR%3A%20RFID%20%ED%83%9C%EA%B7%B8%EB%A5%BC%20%EC%9D%B4%EC%9A%A9%ED%95%9C%20%EA%B0%90%EA%B0%81%ED%98%95%20%EB%A9%94%EC%9D%BC%20%EB%A6%AC%EB%8D%94&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0866": {
+    "url": "https://api.openalex.org/works?search=HMD%EB%A5%BC%20%EC%9D%B4%EC%9A%A9%ED%95%9C%20%EC%A6%9D%EA%B0%95%20%ED%98%84%EC%8B%A4%20%ED%82%A4%EB%B3%B4%EB%93%9C%20%EC%8B%9C%EC%8A%A4%ED%85%9C&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0871": {
+    "url": "https://api.openalex.org/works?search=%EC%9D%B4%EC%A2%85%20%ED%94%8C%EB%9E%AB%ED%8F%BC%20%EA%B0%84%20%ED%98%91%EC%97%85%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EB%B6%84%EC%82%B0%20%EA%B0%80%EC%83%81%20%ED%99%98%EA%B2%BD&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0872": {
+    "url": "https://api.openalex.org/works?search=Enhanced%20Access%20Grid%20%28e-AG%29%EB%A5%BC%20%ED%86%B5%ED%95%9C%203%EC%B0%A8%EC%9B%90%20%EB%AF%B8%EB%94%94%EC%96%B4%20%EA%B3%B5%EC%9C%A0&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0873": {
+    "url": "https://api.openalex.org/works?search=e-AG%EB%A5%BC%20%EC%9C%84%ED%95%9C%20%EC%8B%9C%EA%B3%B5%EA%B0%84%EC%A0%81%20%EA%B3%84%EC%9C%84%EB%A5%BC%20%EC%9D%B4%EC%9A%A9%ED%95%9C%203%EC%B0%A8%EC%9B%90%20%EB%B9%84%EB%94%94%EC%98%A4%20%EC%95%95%EC%B6%95&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0879": {
+    "url": "https://api.openalex.org/works?search=2.5D%20Video%20Avatar%20for%20Networked%20VRPhoto%20System&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0882": {
+    "url": "https://api.openalex.org/works?search=I-NEXT%3A%20An%20Interactive%20Networked%20Expression%20eXperience%20Testbed&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0888": {
+    "url": "https://api.openalex.org/works?search=%ED%98%91%EC%97%85%20%ED%99%98%EA%B2%BD%EC%9D%84%20%EC%9C%84%ED%95%9C%20Enhanced%20Access%20Grid%20System&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0869": {
+    "url": "https://api.openalex.org/works?search=%EC%BB%A8%ED%85%8D%EC%8A%A4%20%EA%B8%B0%EB%B0%98%20%EC%83%81%ED%98%B8%EC%9E%91%EC%9A%A9%EC%9D%84%20%EC%9C%84%ED%95%9C%20ubi-UCAM%EA%B3%BC%20NAVER%20%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0867": {
+    "url": "https://api.openalex.org/works?search=Wireless%20LAN%20Access%20Point%EB%A5%BC%20%EC%9D%B4%EC%9A%A9%ED%95%9C%20%EC%82%AC%EC%9A%A9%EC%9E%90%20%EC%9C%84%EC%B9%98%20%EC%B6%94%EC%A0%81&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0913": {
+    "url": "https://api.openalex.org/works?search=Stereo%20Image%20Coding%3A%20Disparity%20Estimation&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0916": {
+    "url": "https://api.openalex.org/works?search=%EC%8A%A4%ED%85%8C%EB%A0%88%EC%98%A4%20%EB%B9%84%EC%A0%BC%20%EB%B0%8F%20%EC%98%81%EC%83%81%EB%B3%B5%EC%9B%90%20%EA%B3%BC%EC%A0%95%EC%9D%98%20%ED%86%B5%ED%95%A9%EC%9D%84%20%EC%9C%84%ED%95%9C%20%ED%99%95%EB%A5%A0%20%EB%AA%A8%ED%98%95&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0918": {
+    "url": "https://api.openalex.org/works?search=%EC%8B%A0%EA%B2%BD%ED%9A%8C%EB%A1%9C%EB%A7%9D%EC%9D%84%20%EC%9D%B4%EC%9A%A9%ED%95%9C%20%EB%A7%A4%EB%8B%88%ED%93%B0%EB%A0%88%EC%9D%B4%ED%84%B0%EC%9D%98%20%EC%8B%9C%EA%B0%81%EC%A0%9C%EC%96%B4&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0919": {
+    "url": "https://api.openalex.org/works?search=%EA%B1%B0%EB%A6%AC%EC%98%81%EC%83%81%20%EB%B3%B5%EC%9B%90%20%EB%B0%8F%20%EB%B6%84%ED%95%A0%EC%9D%84%20%EC%9C%84%ED%95%9C%20%ED%99%95%EB%A5%A0%20%EB%AA%A8%ED%98%95&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0878": {
+    "url": "https://api.openalex.org/works?search=Tangible%20Media%20Player%20with%20embedded%20RF%20tags&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0907": {
+    "url": "https://api.openalex.org/works?search=Stereo%20Image%20Coding%3A%20Dependent%20Quantization&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0917": {
+    "url": "https://api.openalex.org/works?search=%ED%99%95%EB%A5%A0%20%EB%AA%A8%ED%98%95%EC%9D%84%20%EC%9D%B4%EC%9A%A9%ED%95%9C%20%EC%98%B5%ED%8B%B0%EC%BB%AC%20%ED%94%8C%EB%A1%9C%EC%9A%B0%EC%9D%98%20%EA%B3%84%EC%82%B0&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "p0921": {
+    "url": "https://api.openalex.org/works?search=A%20Unification%20Theory%20for%20Early%20Vision&per-page=5",
+    "result": "error",
+    "error": "HTTP Error 429: Too Many Requests"
+  }
+}

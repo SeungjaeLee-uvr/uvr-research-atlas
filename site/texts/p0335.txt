@@ -1,0 +1,487 @@
+
+=== PAGE 1 ===
+ 
+N. Streitz and P. Markopoulos (Eds.): DAPI 2014, LNCS 8530, pp. 109–118, 2014. 
+© Springer International Publishing Switzerland 2014 
+Smart Wristband: Touch-and-Motion–Tracking 
+Wearable 3D Input Device for Smart Glasses 
+Jooyeun Ham1, Jonggi Hong1, Youngkyoon Jang1,  
+Seung Hwan Ko2, and Woontack Woo1 
+1 Korea Advanced Institute of Science and Technology, Deajeon, South Korea 
+{yeon1001,koreahjg,y.jang,wwoo}@kaist.ac.kr 
+2 Seoul National University, Seoul, South Korea 
+maxko@snu.ac.kr 
+Abstract. The smart wristband is a novel type of wearable input device for 
+smart glasses, and it can control multi-di mensional contents by using touch and 
+motion. The smart wristband uses a t ouch-and-motion–tracking system with a 
+touch screen panel (TSP) and inertial measurement unit (IMU) to help users 
+control the smart glasses’ interface accurately and quickly wit hout environmen-
+tal noise, distortion, and multi-leveled pattern recognition tasks.  
+This paper presents the availability and usability of the smart glasses; how 
+exactly and quickly users can manipulate the smart glasses’ multi-dimensional 
+contents and augmented reality (AR) system by selecting, moving, and chang-
+ing contents via touching and dragging a finger and rotating the wrist; the  
+device’s point-and-click capacity; and its navigation, program switchover, 
+zoom in and out, undo and redo for interactions, and 3D virtual object manipu-
+lation aspects for application. 
+Keywords: Distributed, Ambient and pervasive interactions, Interactive matter 
+and physical computing, Wearable computing, Input Device, Smart device, 
+Smart glasses, Head-mounted display, touch-aware, motion-aware, multimodal/ 
+multisensory interaction, Symmetric interaction in real and virtual worlds.  
+1 Introduction 
+The use of interactive 3D environments has increased the demand for ubiquitous 
+technologies [1]. The continuous research on ubiquitous environments demands the 
+development of wearable computers to control the system. Although various ap-
+proaches were investigated to overcome the limitations of interaction between hu-
+mans and wearable computers, products have had difficulty maintaining a foothold in 
+the smart device market, and research has been limited due to the absence of a fast 
+and accurately responsive system. 
+A see-through head-mounted display (HMD) can provide a transparent display area 
+within a user's field of view, enabling a user to view both physical objects in the user's 
+surroundings and visual elements on the display. In some situations, however, such as 
+when the user is navigating a busy environment, displayed visual elements can be 
+
+=== PAGE 2 ===
+110 J. Ham et al. 
+ 
+distracting and/or may impair the user from viewing physical objects in his or her 
+surroundings [2]. Though a head-mounted display has a highly responsive output 
+system, there is no stable input device that understands a user’s command quickly and 
+accurately without distraction or that en ables multi-dimensional manipulation to  
+interact with the 3D environment of the real world or virtual world.  
+The new input device in this project, a wristband-type motion-aware touch panel, is 
+designed to resolve these problems, allowing for stability of input and a greater de-
+gree of freedom. In order to utilize a familiar input device, we chose a touch panel 
+that has been popular since smartphones as a main input channel began to dominate 
+the market for mobile devices. Obviously, using a touch panel for pointing is a more 
+stable input method than using hand gestur es or voice recognitio n because it is less 
+influenced by the surrounding environment. Another problem of limited DOF can be 
+mitigated by this device because it provides a higher degree of freedom by utilizing 
+the rotation of users’ wrists. The additional DOF can be efficiently used to deal with 
+various GUIs available through the HMD.  
+The finger and wrist have an advantage as the position for the wearable device be-
+cause these are the most familiar parts of body for manipulating devices, and they 
+have the greatest range of space to control. A large portion of the population already 
+uses their fingers and wrists to manipulate devices, manipulating devices that range 
+from drills to computers. Since using the suggested motion-aware touch panel utilizes 
+this familiar interaction, a motion sensor, and a touch pad with a cursor, users will not 
+be confused and find the use of this device unappealing. Also, a wristband-type de-
+vice is less likely to make people irritated, since the wearing sensation is similar to a 
+watch, and they will find the device less likely to misplace compared to a wallet or a 
+phone. The wrist is a very attractive body part for this device because it is connected 
+to the finger, which is the most delicate part of the human body, and also to the shoul-
+der and elbow, which have the largest range of motion among the body parts. The 
+shoulder and elbow increase the wrist’s position freely and widely. Although the 
+wristband form factor requires a relatively small screen size, people can use the  
+intuitive and delicate device without complicated procedures. 
+This paper presents a wristband-type 3D input system called smart wristband , 
+which applies users’ commands exactly by implementing the concepts above. 
+2 Prior Work 
+Smart devices have advanced rapidly. From the introduction of the first smart phone, 
+“Simon,” to the commercialization of the first wearable HMD took only twenty years. 
+HMDs are simply reinvented wearable computing for a new era; many researchers are 
+conducting research focused on HMD and related applications. HMD is a display 
+device worn on the head or as part of a helmet. A typical HMD has either one or two  
+ 
+ 
+
+=== PAGE 3 ===
+ Smart Wristband: Touch-and-Motion–Tracking Wearable 3D Input Device 111 
+ 
+small displays with lenses and semi-transparent mirrors embedded in a helmet, eye-
+glasses, or visor [3]. To widen the range of applications of HMD, including operation  
+in cluttered environments and human-computer interaction on-the-move, a variety of 
+input systems for HMD have been invented; however, due to limited input systems, 
+these devices are not yet a perfect tool for human-computer interaction or wearable 
+computing.  
+One of the input systems for HMD, speech recognition that enables human interac-
+tion with computers through a voice/speech platform in order to initiate an embedded 
+service or process has been advanced. Appl e’s Siri and Google’s Voice Search can 
+find directions and set important reminders. Moreover, research on gesture recogni-
+tion, which recognizes and identifies sign language by using cameras and computer-
+vision algorithms, allowing humans to communicate with a computer by hand-
+tracking and hand-posture recognition [4], has been conducted at research fields 
+through computer vision and image processing. Speech- and gesture-activated control 
+offer limited accuracy that varies from user to user and depends on ambient noise 
+levels. Speech and image input also raise user-privacy concerns when used in public 
+spaces and speed concerns for multi-processing tasks [5]. Even though hand-held 
+point-and-click controllers or one-handed keyboards like the Twiddler [6] are a more 
+stable input method, their degree of freedom is limited because of physical  
+constraints. 
+Recently, as interest in wearable computers has increased, the method to utilize a 
+wearable input device in the mobile environment has also investigated. Thomas et al. 
+endeavored to discover what part of the body is the most appropriate position if a TSP 
+can be attached to the body [7]. In this study, they showed that the thigh is the position 
+where a TSP made the best performance among the body parts. However, a thigh is hard 
+to utilize in the mobile environment because it is not easy to be reached by the hands. 
+The wrist, by contrast, is reached easily by the hand even while a user is running. More-
+over, using a TSP attached to the wrist showed  similar performance to that of a thigh. 
+Therefore, we could conclude that the wrist is a proper position for a wearable TSP. The 
+wrist is a very attractive body-part that is connected to the finger, which is the most 
+delicate part on the human body. The degree of freedom of the wrist is six, which means 
+users can manipulate six directions intuitively, and this range of motion is the highest 
+among the body parts. When the anatomical position is considered as 0°, around our 
+wrist there are two major exceptions: (1) shoulder rotation—arm abducted to 90°, elbow 
+flexed to 90°, with the position of the forearm reflecting the midpoint 0° between inter-
+nal and external rotation of the shoulder; and (2) supination and pronation—the arm 
+next to the body, elbow flexed to 90°, and the forearm in mid-position 0° between supi-
+nation and pronation [8]. The shoulder and elbow increase the range of the wrist’s mo-
+tion, which indicates that a wrist has a wide range of input variables such as position, 
+speed, and acceleration, even while the user is on the move. 
+
+=== PAGE 4 ===
+112 J. Ham et al. 
+ 
+3 Implementation
+3.1 User Interface 
+The user interface is com p
+smart wristband consists o
+and HMD projector. In t h
+modes (applications), aug m
+wristband. First, augment e
+Second, as the user moves h
+Third, the TSP assists as a 
+select an object of the scre e
+object. Fourth, an IMU fu n
+switch program mode or t o
+transfers to a computer, and
+Fig. 1. Concept sketch (Ba
+Touch Screen Panel. Th
+processing. The indium tin 
+posite of silver nanowires a
+and lower electrodes, resp e
+translated by the “eGalax T
+the cursor, write text, or dra
+Inertial Measurement U n
+9DOF Sensor Stick [10]. T
+roscope sensors are fused b
+IMU is 34.8 mm * 10.7 mm
+n 
+posed of the 3D HMD and the smart wristband, and 
+of three inputs and one output: TSP, IMU, HMD cam
+he wearing HMD environment, a user controls impla n
+mented information, and augmented objects with a s m
+ed computing information is projected on the glas
+his or her head, a camera takes information from an obj
+touch sensor for drawing an image or moving a curso
+en projected on the glasses to search for information on 
+nctions as a motion sensor to  control the selected obje c
+o scroll the projected screen. Finally, the input informa t
+d the processed information is displayed on the glasses. 
+ack) and actual implementation (Front) of the smart wristband 
+e touch screen panel (TSP) is fabricated by nano-de v
+oxide (ITO) on a flexible substrate and a multi-layer c o
+and carbon nanotubes on a glass substrate are used as u p
+ectively [9]. The resistances of four sides on electrodes 
+Touch” program to apply finger-touch on the TSP to m
+aw shapes on the projected display. 
+nit. The inertial measurement unit (IMU) is the Spar k
+The values from the accelerometer, magnetometer, and 
+by the razor-9dof-ahrs method [11]. The dimension of 
+m * 2.4 mm.   
+the 
+mera, 
+nted 
+mart 
+ses. 
+ect. 
+or to 
+the 
+ct to 
+tion 
+ 
+vice 
+om-
+pper 
+are 
+move 
+kfun 
+gy-
+the 
+
+
+=== PAGE 5 ===
+ Smart Wristband: T
+ 
+Fig. 2. Im
+3.2 Tools and Comman
+All of the interactions of t h
+between the HMD and fing
+The function of TSP is s
+from the HMD, they can m
+tap, with a short touch, on t
+IMU is used to detect t h
+computer system through a
+and acceleration of the m
+projected screen, as is the m
+The following intera c
+1-dimensional, 2-dimension
+Finger Touch – Point and 
+tion; users point and click th
+tion with the TSP. The TS P
+position of a user's fingers to
+to the projected screen [12]
+laptop, a substitute for a mo
+move a pointer, and “click” 
+Wrist Rotate – navigati o
+people can scroll the scree n
+played on the HMD, they s
+size of a head-mounted d i
+limited. Therefore, it is p r
+scrolling through the TSP 
+clutching. In contrast, scr o
+mented information easily 
+contents and application o
+control. 
+Touch-and-Motion–Tracking Wearable 3D Input Device 
+mplementation of TSP (Left) and IMU (Right) 
+nds 
+he smart wristband are composed of two basic interacti o
+er touch and between the HMD and wrist rotation. 
+imilar to a touch pad on a laptop. While users see a disp
+move a pointer to a certain location on the screen and t
+the TSP, which is recognized as a click-of-a-mouse inpu
+he motion of the wrist. Users can manipulate the wear a
+ quick or slow rota tion of the wrist. The position, velo c
+motion of the wrist are measured and reproduced on 
+motion of the wrist.  
+ctions are combined for different applications 
+nal, and 3-demensional interactions in various ways. 
+Click. The first application is a 1 and 2-dimensional inter
+he GUI interface on the screen through finger-touch inter
+P is a specialized surface that can translate the motion 
+o a relative position on the operating system that is outpu
+. The TSP has features in common with the touch pad o
+use where desk space is scarce. “Point” is the way that us
+is the way that they select or enter the target. 
+on. The second application is a 2-dimensional interact i
+n. When users want to see the other side of the screen d
+scroll augmented information by rotating the wrist. As 
+isplay is small, the contents shown to a user at once 
+robable that users will have to scroll the contents. H
+would trigger fatigue because it would require repeti t
+olling with wrist rotation allows users to control the a
+and intuitively. This interaction can expand the rang e
+of HMD by extending the screen that users can see 
+113 
+ 
+ons: 
+play 
+then 
+ut. 
+able 
+city, 
+the  
+of  
+rac-
+rac-
+and 
+utted 
+of a 
+sers 
+ion; 
+dis-
+the 
+are  
+ere, 
+tive 
+aug-
+e of 
+and  
+
+
+=== PAGE 6 ===
+114 J. Ham et al. 
+ 
+Fig. 3
+Quick Wrist Rotate – Pr o
+interaction; users can swit c
+the display to show differe n
+The different speed of rot a
+display. Contents implemen
+and email. In addition, HM
+in public to change conten t
+natural interaction. 
+Fig. 4. S
+Wrist Rotate with Finge r
+rotate and finger-touch tas k
+rotates the wrist clockwis e
+user will gain a close-up v i
+3. Navigate screen by using wrist rotation 
+ogram switchover. The third application is a 1-dimensio
+ch contents with the device. When a user needs to sw i
+nt contents, this can be done by rotating the wrist quic k
+ation can be used to trigger the change of contents on 
+nted in this project are sear ch screen, wallpapers, schedu
+MD users feel embarrassed when they must speak or ges t
+ts. To rectify this, the smart wristband provides private 
+Switch program by using quick wrist rotate 
+r Touch – Zoom in and out. The combination of w r
+ks results in a zoom-in or zoom-out function. When a u
+e and touches the finger on the TSP at the same time, 
+iew of contents on the HMD to see the enlarged page 
+ 
+onal 
+itch 
+kly. 
+the 
+ule, 
+ture 
+and 
+ 
+rist-
+user 
+the 
+at a 
+
+
+=== PAGE 7 ===
+ Smart Wristband: Touch-and-Motion–Tracking Wearable 3D Input Device 115 
+ 
+reduced size. Contrary to this, a countercloc kwise rotation with finger touch results in 
+zooming out quickly. To adjust the percentage of zoom setting, a user controls the 
+degree of rotation of the wrist. 
+Quick Wrist Rotate with Finger Touch – Undo and Redo. When a quick wrist 
+rotation and finger touch occur at once, undo and redo tasks are performed. While 
+touching the finger on the TSP, a quick rotation of the wrist counterclockwise undoes 
+the last action or actions that the user made. In addition, when a user quickly rotates 
+his or her wrist clockwise with a finger touch on the TSP, the system redoes  the last 
+action or actions that the user made. To undo/redo several actions at the same time, 
+the user would repeat the quick rotation several times. 
+4 Results 
+To emphasize the usability of the interface and interaction, we developed an applica-
+tion—3D virtual object manipulation. A 3D-augmented reality (AR) environment was 
+constructed by Qualcomm Vuforia SDK [13]. For selection, a user can click on the 
+3D object and then use drag-and-drop for translation of the object by using the TSP. 
+When the user wants to rotate the 3D virtual object, he or she can rotate the wrist, 
+making the 3D object rotate according to th e wrist rotation. As a test, we created a 
+target picture paper augmented on a table, and then had a user attempt to fit the target 
+with randomly distributed 3D virtual objects. As the demo shows, the user seemed 
+confident in using the device and correctly matched the objects to the pictures. This 
+application suggests that the smart wristband is a 3D input device that can control a 
+3D virtual environment. Moreover, by combination of TSP and IMU, people can con-
+trol the devices in more than three dimensions; for example, by moving the wrist and 
+touching on the screen at once, people can control other functions at once, such as 
+depth, time, and so on. This multi-dimensional control presents development possibil-
+ities as a 3D-drawing tool.  
+To confirm usability, we conducted several experiments to analyze how fast and 
+accurately users can react with this input device. We hired three subjects from our 
+university (two males and one female, with an average age of 27). The goal of this 
+experiment was to estimate the precision and task-completion time of using the wrist-
+band-type TSP, depending on the degree of freedom given to be controlled by wrist 
+rotation. The task was for the subjects to rotate their wrists to the given angles of yaw, 
+pitch, and roll; to help the participants understand the target position and actual posi-
+tion of their wrists, a physical target and a physical object rotated by the given yaw, 
+pitch, and roll angles were displayed. When participants believed their wrist positions 
+corresponded to the given angles, they were required to click the screen by tapping 
+the TSP on their wrists. Through the experiment, we were able analyze the behavior 
+of users with regard to how fast and accurately users can utilize our device.  
+We estimated the time and error to complete each trial. The result shows that task 
+completion time increases as the number of DOF increases, as shown in Figure 3d. 
+
+=== PAGE 8 ===
+116 J. Ham et al. 
+ 
+We additionally analyzed th
+as shown in Figures 3a, 3b ,
+between the target angles a
+The result shows that 1 D
+cases. However, 2 DOF pro
+although higher DOF prov i
+strate that it is not more effe
+the interaction should not h
+DOF following the number
+2D, and 3D interactions use
+Fig. 5. Applications 
+Fig. 6. Survey task: participa n
+then to click on the screen with
+he task completion time within the same numbers of D O
+, and 3c. We also estimated errors of angles, the differ e
+and the angles at the moment when the user finishes a t r
+OF produces significantly fewer errors than 2 or 3 D
+oduced more errors than 3 DOF. According to these resu
+ide more variables to control, the experimental results i
+fective than a lower DOF in speed and accuracy. Theref o
+have the highest DOF, but rather has to have the mini m
+r of variables of each different control. As a result, the 
+e 2, 2, and 3 DOF of control, respectively [14]. 
+for the 3D input device: 3D virtual object manipulation 
+nts rotated wrist to the given angles of yaw, pitch, and roll, 
+h the TSP on the wrist 
+OF, 
+ence 
+rial. 
+DOF 
+ults, 
+illu-
+ore, 
+mum 
+1D, 
+ 
+ 
+and 
+
+
+=== PAGE 9 ===
+ Smart Wristband: Touch-and-Motion–Tracking Wearable 3D Input Device 117 
+ 
+ 
+Fig. 7. Precision and task completion time in each dimension of (a) 1 DOF, (b) 2 DOF, and (c) 
+3 DOF, as well as (d) overall task completion time and error for each DOF 
+5 Conclusion 
+In this research, to improve the low degree of freedom and the instability of wearable 
+input devices, we presented a new input device with the ability to select and command 
+correctly, directly, and easily through the use of tactile and wrist motion: a wristband-
+type motion-aware touch panel. It was demonstrated that users were able to effective-
+ly use the wearable 3D input device for HMD-display object selection and control it 
+by using tactile input via a finger to select the correct object and by using gestures and 
+wrist rotation to control the screen or point at objects. In addition, five kinds of inte-
+ractions—tools and commands—have been implemented, and one application—
+results—has been realized; these were point and click, navigation, program switch-
+over, zoom in and out, undo and redo for the interactions and 3D virtual-object  
+manipulation for the application. 
+We humans have a lifetime of experience in perceiving our environments and inte-
+racting with physical objects with our fingers and wrists. As a higher level of technol-
+ogies has been continuously developed, our human requirements have grown excee-
+dingly challenging and include high spatial accuracy and resolution, low latency, and 
+high update rates. Therefore, this 3D-input device would satisfy our desires for an 
+intuitive and simple but delicate interaction by using cursor movement (TSP) and a 
+hand-gesture awareness system (IMU). 
+
+
+=== PAGE 10 ===
+118 J. Ham et al. 
+ 
+Acknowledgements. This work was supported by the Global Frontier R&D Program 
+on “Human-centered Interaction for Coexistence” funded by the National Research 
+Foundation of Korea grant funded by the Korean Government(MSIP)(2010-0029751).  
+References 
+1. Butterworth, J., et al.: 3DM: A three dimensional modeler using a head-mounted display. 
+In: Proceedings of the 1992 Symposium on Interactive 3D Graphics, pp. 135–138. ACM 
+(1992) 
+2. Mulholland, J.J., Maciocci, G.: Reactive user interface for head-mounted display. U.S.  
+Patent Application 13/800, 790 (2013) 
+3. Head Mounted display,  
+http://en.wikipedia.org/wiki/Head-mounted_display 
+4. Van Krevelen, D.W.F., Poelman, R.: A survey of augmented reality technologies, applica-
+tions and limitations. International Journal of Virtual Reality 9(2), 1 (2010) 
+5. Colaço, A., et al.: Mime: Compact, low power 3D gesture sensing for interaction with head 
+mounted displays. In: Proceedings of the 26th Annual ACM Symposium on User Interface 
+Software and Technology, pp. 227–236. ACM (2013) 
+6. Lyons, K., et al.: Twiddler typing: One-handed chording text entry for mobile phones. In: 
+Proceedings of the SIGCHI Conference on Human Factors in Computing Systems, pp. 
+671–678. ACM (2004) 
+7. Thomas, B., et al.: Where does the mouse go? An investigation into the placement of a 
+body-attached touchPad mouse for wearable computers. Personal and Ubiquitous Compu-
+ting 6(2), 97–112 (2002) 
+8. Code of federal regulations, Title 38 - Pe nsions, Bonuses, and Veterans’ Relief, 
+CHAPTER I–DEPARTMENT OF VETERANS AFFAIRS, Part 4–SCHEDULE FOR 
+RATING DISABILITIES, Subpart B—Disability Ratings, The Musculoskeletal System, § 
+4.71 Measurement of ankylosis and joint motion (2002) 
+9. Lee, P., et al.: Highly stretchable and highly conductive metal electrode by very long metal 
+nanowire percolation network. Advanced Materials 24(25), 3326–3332 (2012) 
+10. SparkfunTM, https://www.sparkfun.com/ 
+11. Razor 9DOF AHRS, https://github.com/ptrbrtz/razor-9dof-ahrs/ 
+wiki/Tutorial 
+12. Touchpad, http://en.wikipedia.org/wiki/Touchpad 
+13. Qualcomm Vuforia, https://www.vuforia.com/ 

@@ -1,0 +1,1029 @@
+
+=== PAGE 1 ===
+Spatial Affordance-aware Interactable Subspace Allocation for
+Mixed Reality Telepresence
+Dooyoung Kim*
+KAIST
+Seonji Kim†
+KAIST
+Selin Choi‡
+KAIST
+Woontack Woo§
+KAIST
+Table-Centric
+Collaboration
+ a
+cFloor-Centric
+Collaboration
+c
+b
+a b
+[ AR Host’s Space ] [ AR Client’s Space ] [ VR Client’s Space ]
+(B) Allocated Interactable Subspaces in Clients’ Spaces
+c
+a
+Main Interactable Area
+Movable Area
+Main Interactable Area
+Movable Area
+Main Interactable Area
+Movable Area
+b Wall-CentricCollaboration
+(A) Contextual Mutual Spaces in Host’s Space
+Figure 1: (A) All users can see the same AR host’s space but have different interactable subspaces for robust mutual space
+generation as the number of remote clients increases: AR host (red), AR client (yellow), and VR client (blue). (B) Remote AR/VR
+clients access the host’s space through their avatar, and their interactable subspaces and positions are determined in each context.
+ABSTRACT
+To enable remote Virtual Reality (VR) and Augmented Reality
+(AR) clients to collaborate as if they were in the same space during
+Mixed Reality (MR) telepresence, it is essential to overcome spatial
+heterogeneity and generate a unified shared collaborative environ-
+ment by integrating remote spaces into a target host space. Espe-
+cially when multiple remote users connect, a large shared space is
+necessary for people to maintain their personal space while col-
+laborating, but the existing simple intersection method leads to the
+creation of narrow shared spaces as the number of remote spaces
+increases. To robustly align to the host space even as the num-
+ber of remote spaces increases, we propose a spatial affordance-
+aware interactable subspace allocation algorithm. The key concept
+of our approach is to consider the perceivable and interactable ar-
+eas separately, where every user views the same mutual space, but
+each remote user has a different interactable subspace, considering
+their location and spatial affordance. We conducted an evaluation
+with 900 space combinations, varying the number of remote spaces
+as two, four, and six, and results show our method outperformed
+in securing wide interactable mutual space and instantiating users
+compared to the other spatial matching methods. Our work en-
+ables multiple clients from diverse remote locations to access the
+AR host’s space, allowing them to interact directly with the table,
+wall, or floor by aligning their physical subspaces within a con-
+nected mutual space.
+Index Terms: Mixed Reality, mutual space, spatial affordance,
+optimization, subspace allocation, scene graph.
+*e-mail: dooyoung.kim@kaist.ac.kr
+†e-mail: seonji.kim@kaist.ac.kr
+‡e-mail: selin.choi@kaist.ac.kr
+§e-mail: wwoo@kaist.ac.kr
+1 I NTRODUCTION
+Amidst the COVID-19 pandemic, numerous companies have
+adopted remote collaboration, reaping various positive outcomes
+such as flexibility, convenience, and cost savings. However, re-
+mote collaboration with limited interaction, such as 2D video con-
+ferencing, has resulted in low levels of presence and coexistence.
+From this perspective, a Mixed Reality (MR) telepresence system
+where remote clients access the Augmented Reality (AR) host’s
+space through AR/MR/Virtual Reality (VR) Head Mounted Dis-
+plays (HMDs) is gaining attention as the next era of remote collab-
+oration to enable co-presence between remote users [31, 36, 48, 40].
+Since multiple users were situated in heterogeneous environments,
+one of the critical issues is overcoming spatial dissimilarity and
+generating a mutual space where remote users could interact with
+objects in the host’s space [12, 22]. However, manual adjustment of
+physical space to match the AR host’s space is costly and even more
+problematic for collaboration across highly dissimilar and multiple
+spaces. To handle these issues, the MR telepresence system should
+understand the spatial configuration of host and remote spaces and
+figure out optimal aligning areas for each remote client’s space.
+For immersive MR remote collaboration, it is important that each
+user can intuitively interact with the table, wall, or floor in their con-
+nected virtual space by registering their physical space to the virtual
+space [22, 12, 10]. Recent work of mutual scene synthesis gener-
+ates a virtual scene corresponding to the semantic features of mul-
+tiple dissimilar physical spaces, and connected users could interact
+with semantically aligned areas [18, 17]. However, there needs to
+be more evaluation of matching three or more remote spaces. On
+the other hand, the surface-centric alignment was more robust to
+spatial dissimilarity [10], but it did not consider the precise align-
+ment of surfaces with different scales. Another problem with MR
+telepresence situations is that when a remote user’s avatar instan-
+tiates in another user’s space, the immersion is broken when the
+remote avatar overlaps the on-site user [10]. To this end, a new spa-
+tial matching method is needed that can robustly match interactable
+areas even if multiple users are accessing from dissimilar spaces,
+arXiv:2408.04297v1  [cs.ET]  8 Aug 2024
+
+=== PAGE 2 ===
+and that takes into account the instantiation location of each remote
+user’s avatar to avoid them overlapping on-site users.
+We propose a spatial affordance-aware interactable subspace al-
+location (SA-ISA) method that allows AR/VR clients from multiple
+remote spaces to access the AR host’s space by allocating different
+interactable subspaces to each remote user while all users see the
+entire AR host’s space. Fig. 1 shows this concept, and this idea is
+motivated by real-world collaboration in which people physically
+interact with their surroundings while they can see all space. Con-
+sidering the affordances of the space, we focused on three major
+collaboration contexts with general interaction targets: table, wall,
+and floor. We assumed the AR host user selected the collabora-
+tion context from the above three interaction targets, and the re-
+mote clients from multiple remote spaces could access and interact
+in the host’s space through the following four processes. The first
+step is to find the optimal physical objects of each client space with
+the selected target from the host space using the scene graph. The
+second step is to find optimal positions for each client space with
+an optimization algorithm to secure a wide semantically aligned
+interactable area, primarily considering the main interactable area.
+The third step is determining the optimal instantiation location of
+clients and hosts based on the aligned interactable areas to allow
+utilization of their own physical geometry while preventing invad-
+ing each user’s personal space. The last step is subspace extraction
+from each client’s space to ensure that each client has sufficient in-
+teractable space while minimizing semantically unmatched areas.
+To evaluate the superiority of the proposed SA-ISA, we ex-
+perimented with three main interaction targets (table, wall, and
+floor) and named each method SA-Table, SA-Wall, and SA-Floor.
+We compared our method with the semantic total intersection (S-
+TI) method, which defines a mutual space as the total intersected
+area [17], and the semantic interactable subspace allocation (S-ISA)
+method, which only set a maximizing semantic match ratio without
+considering the collaboration context and interaction target. For
+evaluation, we combined four host spaces and ten client spaces,
+varying the number of client spaces to two, four, and six (900 space
+combinations). First of all, the user instantiation success rate of
+subspace-based matching methods (SA-ISA and S-ISA) succeeded
+in instantiating users in most cases even as the number of clients in-
+creased if there were physically instantiable areas in each context,
+while S-TI could only place 13.25% with one host and four client
+spaces and could not allocate users in spatial combination with six
+client spaces. Moreover, results show that the SA-ISA could secure
+wider total interactable space according to the increase of client
+spaces, while S-TI’s total interactable space decreases. We also
+analyzed the spatial alignment results qualitatively. We concluded
+that SA-ISA effectively creates mutual space by reflecting on the
+collaboration context, while S-ISA and S-IT only apply to floor-
+centric standing scenarios.
+The contributions of this work can be threefold. First, we pro-
+posed a novel spatial affordance-aware interactable subspace allo-
+cation algorithm for an MR telepresence system that could be used
+for AR/VR clients from multiple remote spaces to access the AR
+host’s space. Second, we introduced an optimal user instantiation
+algorithm that considers the spatial affordance and the proxemics
+between users to prevent remote avatars from invading other users’
+personal spaces. Finally, we evaluated that SA-ISA (ours) can gen-
+erate collaborative spaces that are not only quantitatively superior in
+securing mutual space for interaction and user instantiation success
+rate but also qualitatively appropriate to the collaboration context
+through evaluation with 900 realistic space combinations. By uti-
+lizing SA-ISA with a playground boundary system used in typical
+VR HMDs, developers could summon multiple remote clients in
+proper locations to interact with nearby interaction targets by reg-
+istering each client’s physical space and connecting the AR host’s
+space.
+2 B ACKGROUND
+2.1 Dissimilar Space Matching
+Since the AR host’s space accessed through AR/VR HMDs looks
+different from the physical spaces where remote users are located,
+it is necessary to match the disparate spaces for collaboration with
+co-presence. The simplest way to do this is finding a mutual walk-
+able area by simply intersecting or aligning floor areas between
+spaces [25, 37]. To allow users to move around a larger-than-real
+VR space, several studies have been proposed to apply Redirected
+Walking (RDW) within the user’s perceptual threshold [33, 20, 38].
+Although RDW can be utilized to allow users to move around a
+larger virtual space, it has the limitation that it can only match the
+movable area because the physical and virtual spaces are distorted
+by the redirection gain [29, 28, 26]. RDW controllers for multi-
+ple VR users beyond a single VR user could adaptively redirect
+users considering the trajectories of multiple users [47, 5, 39], and
+other RDW controllers have divided physical and virtual spaces into
+polygons and applied appropriate redirection gains for each poly-
+gon [45, 46]. However, most of the RDW controllers have the lim-
+itation that the user may have an uncomfortable experience when
+applying the redirection gain by moving between the boundary val-
+ues of the threshold to maximize the redirection effect [35].
+On the other hand, a scene graph, a data structure that utilizes
+nodes and edges to depict the properties and relationships of ob-
+jects [2, 13], can be employed to detect object clusters from dissim-
+ilar spaces and generate new scenes by accounting for the relation-
+ships between objects [8, 52]. Jo et al. [14] correlated two confer-
+ence rooms with different arrangements of chairs for AR telepres-
+ence using scene graphs to determine the optimal position of each
+use, which is robust to slight scale and position differences. Fur-
+thermore, Keshavarzi et al. [18] utilize the scene graph from seman-
+tically intersected mutual space to create a new collaborative scene.
+Likewise, a scene graph can be used to find proper object cluster
+sets from dissimilar spaces by utilizing the semantic information of
+the space along with the relational meaning between objects [23].
+Although it is effective in measuring the relational similarity of ob-
+jects through scene graph comparison, there is a lack of research
+that actively uses scene graphs for spatial matching.
+2.2 Mutual Space Generation and User Positioning
+Beyond matching two different spaces, several studies aim to create
+an MR mutual space to allow remote AR/VR users from dissimi-
+lar physical spaces to access the target collaboration space. The
+most common method involves using semantically labeled spatial
+data to maximize the movable area or set intersected areas for se-
+mantic matching, but this often results in narrow mutual spaces and
+neglects collaboration context and user-space interactivity [25, 17].
+On the other hand, a method for transforming and matching spaces
+using translation gain-based RDW has been proposed that considers
+the interactivity of users and spaces [21, 19]. For precise matching
+with objects that the user interacts with, quantitative indicators to
+measure interactable boundary and plane were proposed [22], but it
+has the limitation that it can only be used for VR users. Numerous
+attempts have aligned dissimilar spaces around a main target object,
+such as a telepresence system that projects a remote user onto a sofa
+for seated collaboration [30]. Another approach involves modular
+space connection, extending the area around walls to scale multiple
+different spaces easily, but it has the limitation of requiring addi-
+tional equipment [51, 24].
+In MR telepresence with 3D avatars, adaptive placement of re-
+mote users in their own space and determining their position in the
+connected host’s space should be considered. Yoon et al. [50, 49]
+attempted to correlate users’ physical positions with remote avatars’
+positions to manage large spatial heterogeneity, but sudden telepor-
+tation of remote avatars due to discontinuous spatial coordinates
+
+=== PAGE 3 ===
+Host Space with
+Allocated Client Spaces
+Remote Client and Host Users’ 
+Optimal Instantiation Positions
+Target Object Sittable Obstacle
+C𝛼 Client 𝛼’s space H𝛽 Host 𝛽’s position
+User Instantiable Area Target Object Obstacle Edge
+Host’s Space Clients’ Spaces
+C) Spatial Affordance-aware User Instantiation
+A) Select Target Object with Scene Graph
+D) Interactable Subspace Extraction & Allocation
+B) Collaboration Context-aware Spatial Matching
+Semantically Unmatched Areas
+H1C4C1
+C3
+H3
+C2
+H2
+C3
+C1 C4
+C2
+H2
+H3
+C1’s Subspace
+C2’s Subspace
+C3’s Subspace
+C4’s Subspace
+Semantically 
+Unmatched Areas
+H1
+Target Object
+Figure 2: The overview of spatial matching for MR mutual space generation in a table-centric collaboration. A) Select a target object from
+each client’s space corresponding to the host’s target object with a scene graph, B) collaboration context-aware spatial matching, C) spatial
+affordance-aware user instantiation, and D) interactable subspace extraction and allocation.
+disrupted immersion. Another study proposed to predict and repo-
+sition the avatar’s trajectory considering the interacting object [44].
+It works when the next target object is clear; otherwise, it can lead
+to awkward turns if the prediction fails. In most MR telepresence
+situations, where remote users’ physical spaces are smaller than the
+AR host’s space, necessitating a visual transition to the interaction
+area and large-scale movement of the avatar [34], issues can arise,
+such as invading other users’ personal space or augmented avatars
+overlapping with other users [10]. Therefore, when multiple remote
+users access an AR host’s space, it is important to generate a mu-
+tual space by matching each remote space to the host’s space and
+adaptively positioning remote avatars.
+3 M ETHODOLOGY
+In this study, we proposed an interactable subspace allocation
+method and optimal user instantiating algorithm for generating mu-
+tual space from multiple spaces. Our target scenario is for AR/VR
+clients from multiple remote spaces to have access to the AR host’s
+space. This research aims to propose a spatial matching method
+that could generate a mutual space even if clients from four or more
+dissimilar remote spaces have access to the AR host’s space. The
+idea comes from a real-world meeting scenario with more than six
+people at a big table; the area that each user interacts with stays
+around where they are located. So even the remote users could view
+the same perceivable area of the AR host, we focused on precisely
+tailoring each user’s nearby interactable area. In other words, we
+assigned different interactable areas to each remote client. In this
+study, an interactable area is an area that users can touch with their
+hands or walk around. The allocated subspace refers to the par-
+tial area of each client’s physical space registered in the AR host’s
+space, which the client user can interact with their hands or physi-
+cally walk around.
+Fig. 2 shows the four sequential steps of our method. First, we
+assumed the host selects the collaboration context from three ma-
+jor interaction targets (table, wall, and floor), and our system will
+distinguish the most suitable objects in each client space with the
+scene graph. Second, receiving semantically labeled floorplans of
+host and client spaces as inputs, our optimization algorithm fig-
+ures out the optimal position of each client’s space to the AR host’s
+space. Thirdly, our user instantiation algorithm will find the opti-
+mal instantiation positions of users considering spatial affordance
+and proxemics. Finally, interactable subspace for each client space
+is extracted and allocated based on the selected client’s position.
+The initial collaboration environment can be set up through a series
+of steps by spatially matching the collaboration context, defining
+mutual spaces, and instantiating remote avatars so they do not in-
+vade other users’ personal spaces.
+3.1 Target Object Selection with Scene Graph
+We start with the collaboration scenario in which the AR host or-
+ganizing the MR remote collaboration has selected the target ob-
+ject to collaborate on in their space. Since there are various 3D
+model generation methods, such as Apple’s Roomplan 1, with au-
+tomatic semantic labeling from the scanned room [3, 32, 4], and
+by projecting these semantic 3D models onto a floor surface, it
+can be directly applied to our algorithm. Therefore, we assumed
+that pre-processed spatial information of physical space is already
+given and focused on the stages of the spatial matching algorithm
+in this study. The semantic information of the scene graph con-
+siders four different categories of affordance objects: table, wall,
+floor, and chair. All objects except the table and chair were tagged
+as obstacles. From receiving the semantically labeled floorplans
+of host and client spaces as inputs, target object selection is per-
+formed differently depending on whether the collaboration context
+requires an object-centered collaboration space. In this process, a
+scene graph based on the geometric and semantic information of
+objects is utilized to match the target object most suitable for each
+context [2, 43, 13, 23]. The object’s geometric information refers
+to the size and location information of the bounding box.
+Fig. 2A) shows a target object selection with a scene graph in
+table-centric collaboration. In this case, the scene graph was formed
+centered on the table according to the affordance and direction of
+directly related objects. The nodes connected to the central node
+(the table) include an obstacle object and a chair object with sit-
+1https://developer.apple.com/augmented-reality/roomplan/
+
+=== PAGE 4 ===
+table affordance. The edge of the scene graph is formed when an
+obstacle or sittable object is around the table, considering a user’s
+personal area size. Considering a human’s proxemics and remote
+proxemics [11, 37] of intimate space 0.45m with 0.15m margin, we
+set this personal area size as 0 .6m in this study. Then, we scored
+a matching rate for all tables in the client, choosing the table with
+the highest score as the target interactable object. Higher scores
+are assigned when similar affordance objects are in the same direc-
+tion [23]. The above matching process is performed for each table
+with a 90-degree rotation in each space, and preprocessed space can
+be obtained using the table with the highest matching rate and the
+rotation angle. Similarly, in the case of wall-centric collaboration,
+the wall with an adjacent wide floor was selected as the target ob-
+ject. In the case of floor-centric collaboration, the movable floor is
+the target object. By understanding the relationships between ob-
+jects through a scene graph and considering the semantic area rel-
+evant to the collaboration context, optimal object clusters and the
+rotation values for each space can be obtained.
+3.2 Collaboration Context-aware Spatial Matching
+Through the above process, we obtained floorplans of each space
+and the target object to be considered primarily in the spatial match-
+ing process. In this study, we divided the collaboration context into
+three main types and performed spatial matching accordingly. The
+first collaboration context is a table-centric scenario where users sit
+around a table and communicate with each other. Fig. 2B) show
+the example of a table-centric scenario and corresponding spatial
+matching results that each client space’s table boundary and host’s
+table boundary were aligned. We named this table-centric spatial
+matching as SA-Table. The second is vertical surface-based collab-
+oration. In this case, a mutual space is created for scenarios where
+users collaborate by placing post-its on the wall or having a meet-
+ing by writing on the board. We named it as SA-Wall. The last col-
+laboration context is where users stand around talking in an empty
+space. We named this type as SA-Floor. The objective function
+to perform spatial matching according to these three representative
+collaboration contexts can be formalized as follows:
+O(φ ) =ω1ψG,sem + ω2ψG,size
++ ω3ψI,hor + ω4ψI,ver + ω5ψI,mov. (1)
+Eq. (1) consists of two main components: the geometric term
+(ψG) and the interaction term ( ψI). The geometric term contains
+a semantic match ratio ( ψG,sem) and a matched space size ratio
+(ψG,size), which are general metrics that have been utilized in previ-
+ous spatial matching methods [17, 25]. These components are gen-
+erally utilized when matching heterogeneous spaces from a spatial
+perspective, aiming to create a large collaborative space from dif-
+ferent spaces. Next, the interaction term consists of three metrics
+considering users’ interactions, such as touch or walking [22]. First
+is the horizontal boundary sync ratio (ψI,hor), which measures how
+well the boundaries of the horizontal surface match. The second
+metric vertical surface sync ratio ( ψI,ver) measures how well the
+vertical surface being interacted with in the virtual space is aligned
+with the vertical surface in the user’s physical space. The final met-
+ric is the movable floor sync ratio ( ψI,mov), which measures the
+aligned movable floor between host and client spaces. For SA-
+Table, only ψI,hor is utilized, and the other two interaction terms
+are not used. Similarly, for SA-Wall, only ψI,ver is used as an in-
+teraction term, and for SA-Floor, only ( ψI,mov) is used for spatial
+matching. By performing the optimization algorithm using the ob-
+jective function, we could achieve space matching for each host
+space and client space pair according to the collaboration context.
+3.3 Spatial Affordance-aware User Instantiation
+Based on the optimal spatial matching, we propose a spatial
+affordance-aware user instantiation algorithm that finds the opti-
+mal starting position for users to prevent break-of-immersion by
+remote users’ avatars invading other user’s personal space [10, 42].
+Fig. 2C) shows the optimal instantiation position of each user in
+a table-centric collaboration scenario. Each client and host are
+located in corresponding positions considering the spatial affor-
+dance and personal area. Before beginning the collaboration, re-
+mote clients will be guided to the optimal initial position in their
+physical space and summoned to the host’s mutual space, consider-
+ing the relative position decided from the spatial matching results.
+We extracted the possible position candidates considering the
+collaboration context to find the optimal starting position set. For a
+table-centric scenario, we sampled the user’s position with step size
+(dstep m) around a matched boundary. We set the user’s center to be
+0.45m away from the horizontal surface’s boundary, considering a
+circle with a diameter of minimum personal area (0.6m). Similarly,
+we sampled the candidate positions withdstep m for wall-centric col-
+laboration, separating 0.45m from the matched perpendicular wall.
+Finally, for the floor, the user’s position is sampled on the floor with
+a sampling interval ofdstep m. Then, we exclude position candidates
+where users could not instantiate, such as the table, wall, obstacle,
+and semantically unmatched areas. We remained a sittable label
+as user instantiable areas for SA-table since collaboration around
+a table often involves sitting down. Furthermore, we eliminated
+position candidates when the user’s personal space (0 .6m) was not
+secured. Selected position candidates were then combined to find
+the conditions under which the clients could be positioned so that
+the gap between them was at least 0.6m and the target distance was
+the closest. The user instantiation algorithm first reduces the posi-
+tion candidates by increasing personal space and then finding the
+optimal users’ positions.
+3.4 Interactable Subspace Extraction & Allocation
+Based on each client’s instantiation position, we propose an inter-
+actable subspace extraction and allocation method to reduce the se-
+mantically unmatched area while ensuring the interactable space
+for users. Fig. 2D) shows the subspace extraction and allocation
+result in the table-centric scenario, and it shows much fewer se-
+mantically unmatched areas compared to Fig. 2B)’s host space with
+allocated client spaces. To do so, we first create four markers with
+lmm × 0.1m and the lm side of the marker parallel to the square that
+makes up the user’s personal area at 0 .3m from the user’s optimal
+position. Then, move four markers on each side up, down, left, and
+right by 0.1m until they collide with the semantically unmatched ar-
+eas. We set initial lm as 0.6m, the minimum personal space, which
+goes larger depending on the detection thresholds. If the system
+determines that the user has enough interactable area, subspace ex-
+traction focuses more on minimizing the semantic unmatched area
+by increasing the marker’s width. This allows us to extract a sub-
+space from each client’s space that minimizes unnecessary object
+augmentation while securing their interactive space.
+By allocating clients’ subspaces to the host space, each client has
+a different interactable subspace, as shown in Fig. 2D). The final
+mutual space can be created by drawing a wall across considered al-
+located subspaces’ boundaries. This simple form of diminished re-
+ality creates a mutual space, and the semantically unmatched parts
+are augmented in the host space. Through this subspace alloca-
+tion approach, we could ensure a wide interactable area even if the
+number of client spaces increases by separating the perceivable and
+interactable areas. Each client can only utilize the subspace allo-
+cated to them, and it is necessary to ensure that each remote user
+does not cross the boundary through safety zone visualization2.
+2https://www.meta.com/help/quest/articles/in-vr-experiences/oculus-
+
+=== PAGE 5 ===
+meeting-room-0
+meeting-room-2 meeting-room-3
+meeting-room-1 home-0 home-1 home-2 home-3 home-4
+office-0 office-1 office-2 office-3 office-4
+Host Space Set Client Space Set
+Figure 3: Top view of four host spaces (four meeting rooms) and ten client spaces (five homes and five offices) used for evaluation.
+4 E VALUATION
+4.1 Study Design and Quantitative Metrics
+We set two comparison groups to evaluate our spatial affordance-
+aware interactable subspace allocation (SA-ISA) method. The first
+comparison method is a semantic interactable subspace allocation
+(S-ISA), which adapts the subspace allocation method we have de-
+veloped but only considers geometric components. The second
+comparison method is a semantic total intersection method (S-TI),
+which only considers geometric terms and defines the mutual space
+as the total intersection area of all given spaces. For the quantita-
+tive evaluation, we utilized five metrics: one is the user instantiation
+success rate, and four metrics related to the matched space’s area.
+At first, we determine whether all users can be placed while secur-
+ing minimum personal space for each user. Considering computa-
+tion time and a sufficient number of possible position candidates,
+we set dstep for sampling each user’s position with a step size of
+0.2m. The user instantiation success rate is defined as the ratio of
+a number of space combinations where success in positioning the
+user by the total number of space combinations, which also allows
+us to determine whether mutual space can be created.
+Next, we utilized four metrics related to the interactable and ob-
+stacle areas of the matched space. In order to focus on the spatial
+matching results, we utilized the spatial matching results when the
+number of host users is one. First, we used the mean total inter-
+actable area, the average of the total union of all possible client
+areas. The interactable area means the client’s space was aligned
+with one semantic label with the host’s space so that they can in-
+teract with their physical space. In addition, we defined the mean
+total obstacle area as the sum of matched obstacle areas and seman-
+tically unmatched areas. A large mean total obstacle area indicates
+that many unnecessary objects should be augmented, so a smaller
+value means good spatial matching. The remaining two metrics are
+the mean interactable subspace area per client and the mean obsta-
+cle area per client. We decided to utilize these two metrics because
+SA-ISA allocates different interactable areas corresponding to each
+client. Whereas in the case of the S-TI, the total interactable area is
+the same as the interactable subspace area per client. By measuring
+both interactable and obstacle areas separately, we could compare
+the interactable area for each client according to spatial matching
+methods and the obstacle area for each client to see how much un-
+necessary object augmentation was needed.
+4.2 Input Data and System Implementation
+In this study, we utilized four host spaces and ten client spaces.
+Fig. 3 shows 14 input spaces created by floor planning based on
+features/boundary/
+real spaces. We assumed each space has a semantic label and starts
+from receiving semantically labeled floorplans of each space as in-
+puts. There were four host spaces consisting of three typical meet-
+ing rooms and one specialized room setup for XR telepresence 3.
+For client spaces, five rooms from homes and five office spaces
+were selected as typical spaces for remote users. Since we varied
+the number of client spaces, H1-C2 refers to a host space with two
+client spaces, H1-C4 refers to a host space with four client spaces,
+and H1-C6 refers to a host space with six client spaces. For H1-C2
+condition, we selected one space from host spaces, one from homes,
+and one from the offices, creating 4C1 × 5C1 × 5C1 = 100 space
+combinations. Similarly, for space combinations with H1-C4, we
+selected one from host spaces, two from home, and two from the of-
+fice, creating 4C1 × 5C2 × 5C2 = 400 space combinations. Finally,
+for H1-C6, one from host spaces, three spaces from home, and three
+from the office were selected, for a total of 4C1 × 5C3 × 5C3 = 400
+space combinations. To this end, we experimented with a total of
+900 space combinations.
+For optimization, the weight for geometric terms, ψG,sem and
+ψG,size in Eq. (1), were set as ten for every spatial matching method.
+In the case of S-IT and S-ISA, three interaction terms were all set as
+zero. For SA-ISA (SA-Table, SA-Wall, and SA-Floor), the weight
+of each interaction term was set as 100 for the corresponding con-
+text, and other interaction terms that are not relevant to the target
+context were set as zero. For instance, each weight in the Eq. (1)
+for SA-Table was set as ω1 = 10, ω2 = 10, ω3 = 100, ω4 = 0, and
+ω5 = 0. In this experiment, we assumed a single interaction target
+situation. However, we have built the algorithm so that if multi-
+ple interaction targets are all important, the weights can be adjusted
+to optimize for each scenario. We conducted our evaluations on a
+desktop with an Intel i9-10900X CPU, NVIDIA RTX 3090 GPU,
+64GB RAM, and 2TB SSD. For the optimization environment, we
+utilized meta-optimization algorithm from Pygmo 2.19.0 [6], based
+on self-adaptive fitness formulation by Farmani et al. [7], in the
+Python 3.9.13 Anaconda virtual environment [1]. Moreover, we
+used Pypex4 for computation with polygons. Python’s Pillow (PIL)
+9.4.0 library [41] was used for plots.
+4.3 Results
+4.3.1 User Instantiation Success Rate
+Fig. 4 shows the user instantiation success rate of SA-ISA (SA-
+Table, SA-Wall, and SA-Floor) and two comparison groups (S-ISA
+and S-TI). Fig. 4A) shows the success rate for 100 space combi-
+3https://www.cisco.com/c/en/us/products/collaboration-
+endpoints/immersive-telePresence/
+4https://github.com/mikecokina/pypex/
+
+=== PAGE 6 ===
+Figure 4: The user instantiation success rate in each condition. A) H1-C2, B) H1-C4, and C) H1-C6.
+Figure 5: The mean of interactable space area and obstacle area in each condition. A) Mean total mutual space area in A-1) H1-C2, A-2) H1-C4,
+and A-3) H1-C6. B) Mean interactable area per client and C) mean obstacle area per client.
+nations for H1-C2. Results show that SA-Table has a success rate
+of 0.95, and SA-Wall and SA-Floor succeed in allocating users in
+every condition. S-ISA could instantiate users in all cases regard-
+less of the number of hosts. Lastly, S-TI had a success rate of 0.96
+when the number of hosts was one, 0.91 with two, and 0.84 with
+three hosts. Fig. 4B) shows the user instantiation success rate for
+H1-C4’s 400 space combinations. SA-Table had a success rate of
+0.8825 for all, while SA-Wall shows 0.99 with one or two hosts
+and 0.97 with three hosts. Moreover, SA-Floor and S-ISA were
+successful in every condition. On the other hand, S-TI’s user in-
+stantiation success rate was 0.1325 when there was a single host.
+When the number of hosts was two, S-TI’s success rate was 0.06,
+and it was 0.0275 with three hosts. Finally, Fig. 4C) represents the
+user instantiation success rate for H1-C6’s 400 space combinations.
+SA-Table’s success rate was 0.4875, regardless of the number of
+hosts. SA-Wall had a success rate of 0.7425 with one host, 0.5775
+with two hosts, and 0.465 with three host users. SA-Floor and S-
+ISA succeeded in placing users in all cases. Lastly, S-TI failed to
+instantiate users in every condition in H1-C6.
+4.3.2 Mean Total Mutual Space Area
+Fig. 5A) shows the plots of the mean total interactable area and
+mean total obstacle area in the corresponding conditions with error
+bars using the standard error of the mean (SEM). Fig. 5A-1) shows
+the matching results of H1-C2. The mean total interactable area was
+8.79 m2 (SD = 3.09) for SA-table, 8.47m2 (SD = 4.47) for SA-wall,
+8.08 m2 (SD = 3.68) for SA-floor, 8.02 m2 (SD = 3.34) for S-ISA,
+and 6.40 m2 (SD = 1.94) for S-TI. The mean total obstacle area was
+1.00 m2 (SD = 0.96) for SA-table, 1.73m2 (SD = 2.18) for SA-wall,
+1.12 m2 (SD = 1.15) for SA-floor, 1.73 m2 (SD = 1.44) for S-ISA,
+and 6.04 m2 (SD = 2.85) for S-TI. Fig. 5A-2) shows the results of
+H1-C4. The mean total interactable area was 11.98 m2 (SD = 3.07)
+for SA-table, 11.72 m2 (SD = 4.54) for SA-wall, 10.84 m2 (SD =
+4.32) for SA-floor, 10.80 m2 (SD = 3.58) for S-ISA, and 5.25 m2
+(SD = 0.85) for S-TI. The mean total obstacle area was 2.21m2 (SD
+= 1.77) for SA-table, 2.65m2 (SD = 2.09) for SA-wall, 1.92m2 (SD
+= 1.45) for SA-floor, 3.53 m2 (SD = 2.37) for S-ISA, and 6.09 m2
+(SD = 2.19) for S-TI. Fig. 5A-3) shows the matching results of H1-
+C6. The mean total interactable area was 12.61 m2 (SD = 2.32) for
+SA-table, 12.57 m2 (SD = 4.60) for SA-wall, 11.51 m2 (SD = 4.53)
+for SA-floor, and 10.96 m2 (SD = 3.97) for S-ISA. The mean total
+obstacle area was 2.24 m2 (SD = 0.76) for SA-table, 3.67 m2 (SD
+= 2.25) for SA-wall, 2.82 m2 (SD = 1.74) for SA-floor,and 4.48 m2
+(SD = 2.71) for S-ISA. In the case of S-TI, no spatial combination
+succeeded for user instantiation out of 400 combinations.
+4.3.3 Mean Allocated Subspace Area per Client
+Fig. 5B) shows the plots of the mean interactable area per client
+with error bars using the SEM. For SA-Table, it was 5.24m2 (SD =
+2.44) at H1-C2, 5.24 m2 (SD = 2.39) at H1-C4, and 4.34 m2 (SD =
+
+=== PAGE 7 ===
+Figure 6: The representative spatial matching results of our method (SA-Table, SA-Wall, and SA-Floor) and comparison groups (S-ISA and S-TI).
+A) H1-C2, B) H1-C4, and C) H1-C6. H1, H2, and H3 refer to the sequential order of instantiated host users. C1 from C6 refers to clients from
+each space. The gray areas refer to semantically unmatched areas, and the instantiation failed users were written outside the host’s space.
+1.14) at H1-C6. For SA-Wall, it was 5.28m2 (SD = 3.72) at H1-C2,
+4.52 m2 (SD = 3.37) at H1-C4, and 3.89 m2 (SD = 2.67) at H1-C6.
+For SA-Floor, it was 5.52 m2 (SD = 2.27) at H1-C2, 5.24 m2 (SD
+= 2.15) at H1-C4, and 4.58 m2 (SD = 2.14) at H1-C6. For S-ISA, it
+was 5.64 m2 (SD = 2.96) at H1-C2, 5.36 m2 (SD = 2.99) at H1-C4,
+and 4.24 m2 (SD = 2.28) at H1-C6. For S-TI, it was 6.40 m2 (SD =
+1.94) at H1-C2, 5.25 m2 (SD = 0.85) at H1-C4. Since S-TI failed to
+instantiate users in H1-C6’s every condition, the interactable area
+could not be created.
+Fig. 5C) shows the plots of the mean obstacle area per client with
+error bars using the SEM. For SA-Table, the it was 0.61 m2 (SD =
+0.73) for H1-C2, 1.11 m2 (SD = 1.36) for H1-C4, and 0.94 m2 (SD
+= 0.77) for H1-C6. For SA-Wall, it was 1.15 m2 (SD = 1.82) at
+H1-C2, 1.18 m2 (SD = 1.44) at H1-C4, and 1.37 m2 (SD = 1.45) at
+H1-C6. For SA-Floor, it was 0.74 m2 (SD = 0.87) at H1-C2, 0.93
+m2 (SD = 0.95) at H1-C4, and 1.17 m2 (SD = 1.17) at H1-C6. For
+S-ISA, it was 1.25 m2 (SD = 1.24) at H1-C2, 2.01 m2 (SD = 1.76)
+at H1-C4, and 2.21 m2 (SD = 1.95) at H1-C6. In the case of S-TI,
+the results are the same as the above total because the interactable
+area of all clients is the same: 6.04 m2 (SD = 2.85) at H1-C2, 6.09
+m2 (SD = 2.19) at H1-C4. Since S-TI failed to instantiate users in
+H1-C6, the obstacle area could not be measured.
+5 D ISCUSSION
+5.1 Analysis
+The qualitative performance between SA-ISA and S-ISA can be
+found in Fig. 6, which is the representative spatial matching results
+with our method and two comparison groups (A: H1-C2, B: H1-C4,
+C: H1-C6). The gray areas in each spatial matching result indicate
+the semantically unmatched areas, and if the users are allocated on
+it, it refers to the sittable label. In the case of S-ISA, subspaces
+are allocated and matched to increase the semantic match ratio and
+create a large mutual space. Therefore, we observed that the spa-
+tial alignment results are similar to SA-Floor, which maximizes the
+floor that occupies the largest semantic label in a typical room. This
+means that S-ISA is mostly appropriate for floor-centric standing
+scenarios. On the other hand, Fig. 6’s SA-Table, SA-Wall, and SA-
+Floor show corresponding different spatial allocations considering
+the target interaction object. These spatial matching results support
+the idea that to create a mutual space for MR telepresence with in-
+teractable areas, collaboration-context and interaction terms must
+be considered rather than simply geometric terms.
+As the number of remote spaces increased, the subspace
+allocation-based space matching methods had a higher user instan-
+tiation success rate than the S-TI. Fig. 4A) shows that when the
+number of client spaces is two, SA-Table shows a 95% success rate
+regardless of the number of hosts, and SA-Wall, SA-Floor, and SA-
+ISA all succeed in user placement across 100 space combinations.
+In contrast, S-TI shows a decreasing trend in user instantiation suc-
+cess rate as the number of hosts increases, and this trend becomes
+more pronounced as the number of client spaces increases. Fig. 4B)
+show that when the number of client spaces increased to four, SA-
+Table had an 88.25% success rate, SA-Wall had a 97% success rate
+even with three host users, and SA-Floor and SA-ISA succeeded
+in placing users in all cases. However, the success rate of S-TI
+was 13.25% with one host user, 6% with two host users, and only
+2.75% with three host users. Finally, when the number of client
+spaces was six, the success rate was around 50% for SA-Table, be-
+cause the size of the collaboration tables used in meeting-room-2/-3
+in Fig. 3 could not physically accommodate more than seven users.
+In the case of SA-Wall H1-C6, a user instantiation success rate of
+74.25% for one host user, 57.75% for two host users, and 46.5%
+for three host users. This is also due to physical constraints, such
+as meeting-room-3’s wall length being unavailable for positioning
+seven people.
+As shown in Fig. 6’s SA-Floor and S-ISA cases, two methods
+configured mutual space based on movable area, so there is rela-
+tively more space. Since the floor is the most dominant semantic
+information in most spaces, all users were successfully placed re-
+gardless of the number of hosts. Finally, S-TI failed to place users in
+all cases of H1-C6 conditions. This is because only the white area
+within the highlighted subspace can be utilized, as shown in the
+S-TI results in Fig. 6C). This intersected area also contains many
+small areas where users could not secure personal space, so it failed
+to instantiate at least seven users in H1-C6. Through these results,
+we show that the S-TI mostly fails to create mutual spaces for more
+than four client spaces. At the same time, our proposed subspace
+allocation-based approaches were more robust in creating mutual
+collaboration spaces regardless of the increase in the number of re-
+mote spaces.
+Fig. 5A) show that the total interactable area of SA-ISA (SA-
+Table, SA-Wall, and SA-Floor) and S-ISA increased as the client
+
+=== PAGE 8 ===
+space increased. When the number of remote spaces increases,
+the collaborative space should be larger because there are more
+users. Furthermore, Fig. 5B) shows that all subspace-based match-
+ing methods could secure more than 4 m2 of the interactive area
+except SA-Wall, which secured 3 .89m2 in H1-C6. This shows
+that SA-ISA not only secures an expansive total interactive space
+but also ensures that each client has an interactable area around
+their instantiation position. On the other hand, the S-TI method,
+which defines the intersection of all spaces as a shared collabora-
+tion space, fails to place users in most cases of H1-C4 and H1-C6,
+where more than four client spaces were matched. Even for the
+13.25% of spaces that succeeded with H1-C4, the total interactable
+area was only 5 .25m2, less than half of the 10 .80m2 area of the
+SA-ISA method, which had the smallest area among four subspace
+allocation methods. In the case of H1-C6, none of the 400 space
+combinations could create a shared space, confirming that the ex-
+isting simple intersection method would be hard to support when
+summoning remote clients if the number of client spaces increased.
+In addition, the subspace allocation method could not only max-
+imize the interactive area but also reduce the unnecessary obstacle
+areas compared to the S-TI method. To prevent VR users’ colli-
+sion with physical objects and remote avatars passing through ob-
+jects, immovable areas should be highlighted in areas with inconsis-
+tent information based on the spatial matching results. Larger un-
+matched areas require more immovable area visualization, so a mu-
+tual space with smaller unmatched areas is a better choice. Fig. 5A)
+shows most cases of SA-ISA had a mean obstacle area within 2 m2
+except SA-Wall (H1-C6) was 3 .67m2. For SA-ISA, the total ob-
+stacle area was 3 .53m2 for H1-C4 and 4 .48m2 for H1-C6. On the
+other hand, in the mutual space generation succeeded case of S-TI,
+more than 6m2 of obstacles were augmented in H1-C2 and H1-C4,
+respectively. This necessity to visualize immovable area is even
+more significant if we check the mean obstacle area per client in
+Fig. 5B). SA-ISA methods augmented around 1m2 of obstacles per
+client, while S-ISA augmented around 2 m2 of area per client. In
+the case of S-TI, around 6m2 of obstacle areas are not interactable.
+This confirms that SA-ISA can significantly reduce the visualiza-
+tion of unnecessary immovable areas through object augmentation
+compared to simple intersections.
+5.2 Limitations
+Although we presented a new method for registering multiple re-
+mote spaces to the AR host’s space by allocating different sub-
+spaces to each client, several limitations remain. The first limita-
+tion is that our spatial allocation algorithm needs to consider group
+dynamics between users and is hard to perform in real-time. In
+this study, we focused on exploring how to mathematically allo-
+cate interactable subspaces so that each remote user could have an
+interactable area near their summoned location, but to apply it to
+real-world MR telepresence scenarios, it is necessary to adapt a
+feature that allows users to choose where to instantiate consider-
+ing the relationships between participants. In addition, our current
+algorithm’s computation time takes from a few seconds to a few
+minutes, depending on the complexity of the space and the number
+of spaces. Utilizing human-in-the-loop considering group dynam-
+ics and changing current CPU-based to GPU-based optimization
+will decrease computation time.
+The second limitation is that SA-ISA does not take into account
+the vertical height difference between the host space and remote
+spaces. In this study, we assumed that the horizontal interactable
+planes in the host and client space have the same height to focus on
+the aligning boundary and interactable area of the horizontal plane.
+Also, aligning a wall does not account for vertical differences, as-
+suming that the wall is flat without unevenness and high enough to
+be a typical room wall. However, in the real world, tables in each
+user’s room have different heights, and in some cases, the wall may
+have layers or different heights. To overcome this limitation, it is
+necessary to utilize space inputs with more details, such as surfaces’
+height and shape characteristics, and adapt vertical redirection tech-
+niques for accurate 3D subspace allocation.
+Finally, although the optimal subspace and user positions can
+be obtained, the effectiveness of subspace allocation has yet to be
+explored through user experiments. In particular, since there is a
+difference between the perceivable and interactable areas for each
+user, users may feel a breakpoint when they desire to interact with
+the area outside their registered subspace. Further user studies are
+needed to verify the usability and effectiveness of accessing the AR
+host’s space through the subspace allocation-based method com-
+pared to the simple intersection method, where all clients have the
+same interactable area. Moreover, users’ personal characteristics
+should be considered and inputted separately to perform spatial
+matching and user placement adaptively.
+6 C ONCLUSION AND FUTURE WORK
+This study proposed a novel interactable subspace allocation algo-
+rithm that considers spatial affordance for MR remote collaboration
+where remote AR/VR users from multiple dissimilar spaces access
+the host’s space. Using a scene graph, we find the pair of interaction
+targets (table, wall, and floor) between host and client spaces and
+propose a spatial matching algorithm considering the collaboration
+context. It could secure interactable subspaces for each client from
+heterogeneous spaces while minimizing unnecessary obstacle aug-
+mentation. Furthermore, we developed a spatial affordance-aware
+user instantiation algorithm considering the proxemics. We evalu-
+ated our method with spatial matching experiments with 900 realis-
+tic spatial combinations, varying the number of client spaces to two,
+four, and six. Results show that the proposed SA-ISA could gener-
+ate a larger total interactable space as the number of client spaces
+increases, and the unnecessary object augmentation is less than half
+of the simple semantical intersection method.
+To address the aforementioned limitations, the algorithm could
+be improved by showing an interactive area that varies depend-
+ing on where the user wants to be considering group dynamics or
+arranging people in a variety of facing formations depending on
+the task at hand [16, 27]. Alternatively, converting the algorithm
+to GPU-based computation with a human-in-the-loop interface for
+real-time computation and considering group dynamics is also nec-
+essary. Next, avatar repositioning techniques should be combined
+to overcome the horizontal surface height differences between the
+host and the remote space. To overcome vertical differences, VR
+hand redirection [9] or a deictic motion retargeting with a predic-
+tion mode can be used for both AR and VR clients [15]. Finally,
+it is necessary to create the final mutual space utilizing the sub-
+space boundaries and initial positions of the users obtained from
+our algorithm. Within this generated mutual space, the user study
+considering individual characteristics is needed to validate the pros
+and cons of our subspace allocation-based approach. By enabling
+immersive MR remote collaboration in a generated mutual space,
+distant people can collaborate as if they were in the same location.
+It can lead to the creation of strong working groups or be used for
+solving urban concentration by overcoming spatial constraints.
+ACKNOWLEDGMENTS
+This research was supported by the National Research Council of
+Science and Technology(NST) funded by the Ministry of Science
+and ICT (MSIT), Republic of Korea (No. CRC 21011, 50%) and
+Institute of Information & communications Technology Planning &
+Evaluation (IITP) grant funded by the Korea government (MSIT)
+(No. RS-2024-00397663, Real-time XR Interface Technology De-
+velopment for Environmental Adaptation, 50%).
+
+=== PAGE 9 ===
+REFERENCES
+[1] Anaconda software distribution, 2020. 5
+[2] I. Armeni, Z.-Y . He, J. Gwak, A. R. Zamir, M. Fischer, J. Malik, and
+S. Savarese. 3d scene graph: A structure for unified semantics, 3d
+space, and camera. In Proceedings of the IEEE International Confer-
+ence on Computer Vision, pp. 5664–5673, 2019. 2, 3
+[3] I. Armeni, O. Sener, A. R. Zamir, H. Jiang, I. Brilakis, M. Fischer,
+and S. Savarese. 3d semantic parsing of large-scale indoor spaces. In
+Proceedings of the IEEE conference on computer vision and pattern
+recognition, pp. 1534–1543, 2016. 3
+[4] A. Avetisyan, C. Xie, H. Howard-Jenkins, T.-Y . Yang, S. Aroudj,
+S. Patra, F. Zhang, D. Frost, L. Holland, C. Orme, et al. Scene-
+script: Reconstructing scenes with an autoregressive structured lan-
+guage model. arXiv preprint arXiv:2403.13064, 2024. 3
+[5] E. R. Bachmann, E. Hodgson, C. Hoffbauer, and J. Messinger.
+Multi-user redirected walking and resetting using artificial potential
+fields. IEEE transactions on visualization and computer graphics ,
+25(5):2022–2031, 2019. 2
+[6] F. Biscani and D. Izzo. A parallel global multiobjective framework for
+optimization: pagmo. Journal of Open Source Software , 5(53):2338,
+2020. doi: 10.21105/joss.02338 5
+[7] R. Farmani and J. A. Wright. Self-adaptive fitness formulation for
+constrained optimization. IEEE transactions on evolutionary compu-
+tation, 7(5):445–455, 2003. 5
+[8] Q. Fu, X. Chen, X. Wang, S. Wen, B. Zhou, and H. Fu. Adaptive syn-
+thesis of indoor scenes via activity-associated object relation graphs.
+ACM Transactions on Graphics (TOG), 36(6):1–13, 2017. 2
+[9] E. J. Gonzalez, E. D. Chase, P. Kotipalli, and S. Follmer. A model
+predictive control approach for reach redirection in virtual reality. In
+Proceedings of the 2022 CHI Conference on Human Factors in Com-
+puting Systems, pp. 1–15, 2022. 8
+[10] J. E. S. Grønbæk, K. Pfeuffer, E. Velloso, M. Astrup, M. I. S. Peder-
+sen, M. Kjær, G. Leiva, and H. Gellersen. Partially blended realities:
+Aligning dissimilar spaces for distributed mixed reality meetings. In
+Proceedings of the 2023 CHI Conference on Human Factors in Com-
+puting Systems, pp. 1–16, 2023. 1, 3, 4
+[11] E. T. Hall. The hidden dimension, vol. 609. Anchor, 1966. 4
+[12] H. G. Hoffman. Physically touching virtual objects using tactile aug-
+mentation enhances the realism of virtual environments. In Pro-
+ceedings. IEEE 1998 Virtual Reality Annual International Symposium
+(Cat. No. 98CB36180), pp. 59–63. IEEE, 1998. 1
+[13] N. Hughes, Y . Chang, and L. Carlone. Hydra: A real-time spatial
+perception system for 3d scene graph construction and optimization.
+arXiv preprint arXiv:2201.13360, 2022. 2, 3
+[14] D. Jo, K.-H. Kim, and G. J. Kim. Spacetime: adaptive control of the
+teleported avatar for improved ar tele-conference experience. Com-
+puter Animation and Virtual Worlds, 26(3-4):259–269, 2015. 2
+[15] J. Kang, D. Yang, T. Kim, Y . Lee, and S.-H. Lee. Real-time retargeting
+of deictic motion to virtual avatars for augmented reality telepresence.
+In 2023 IEEE International Symposium on Mixed and Augmented Re-
+ality (ISMAR), pp. 885–893. IEEE, 2023. 8
+[16] A. Kendon. Conducting interaction: Patterns of behavior in focused
+encounters, vol. 7. CUP Archive, 1990. 8
+[17] M. Keshavarzi, A. Y . Yang, W. Ko, and L. Caldas. Optimization and
+manipulation of contextual mutual spaces for multi-user virtual and
+augmented reality interaction. In 2020 IEEE Conference on Virtual
+Reality and 3D User Interfaces (VR) , pp. 353–362. IEEE, 2020. 1, 2,
+4
+[18] M. Keshavarzi, M. Zollhoefer, A. Y . Yang, P. Peluse, and L. Caldas.
+Mutual scene synthesis for mixed reality telepresence. arXiv preprint
+arXiv:2204.00161, 2022. 1, 2
+[19] D. Kim, H.-I. Kim, and W. Woo. Mutual space generation with relative
+translation gains in redirected walking for asymmetric remote collab-
+oration. In 2022 IEEE International Symposium on Mixed and Aug-
+mented Reality Adjunct (ISMAR-Adjunct) , pp. 674–677. IEEE, 2022.
+2
+[20] D. Kim, S. Kim, J.-e. Shin, B. Yoon, J. Kim, J. Lee, and W. Woo. The
+effects of spatial configuration on relative translation gain thresholds
+in redirected walking. Virtual Reality, pp. 1–18, 2022. 2
+[21] D. Kim, J.-e. Shin, J. Lee, and W. Woo. Adjusting relative translation
+gains according to space size in redirected walking for mixed reality
+mutual space generation. In 2021 IEEE Virtual Reality and 3D User
+Interfaces (VR), pp. 653–660. IEEE, 2021. 2
+[22] D. Kim and W. Woo. Edge-centric space rescaling with redirected
+walking for dissimilar physical-virtual space registration. In 2023
+IEEE International Symposium on Mixed and Augmented Reality (IS-
+MAR). IEEE, 2023. 1, 2, 4
+[23] S. Kim, D. Kim, J.-E. Shin, and W. Woo. Object cluster registration of
+dissimilar rooms using geometric spatial affordance graph to generate
+shared virtual spaces. In 2024 IEEE Conference Virtual Reality and
+3D User Interfaces (VR) , pp. 796–805. IEEE, 2024. 2, 3, 4
+[24] J. Lawrence, D. B. Goldman, S. Achar, G. M. Blascovich, J. G.
+Desloge, T. Fortes, E. M. Gomez, S. H¨aberling, H. Hoppe, A. Huibers,
+et al. Project starline: A high-fidelity telepresence system. 2021. 2
+[25] N. H. Lehment, D. Merget, and G. Rigoll. Creating automatically
+aligned consensus realities for ar videoconferencing. In 2014 IEEE
+International Symposium on Mixed and Augmented Reality (ISMAR) ,
+pp. 201–206. IEEE, 2014. 2, 4
+[26] Y .-J. Li, M. Wang, F. Steinicke, and Q. Zhao. Openrdw: A redi-
+rected walking library and benchmark with multi-user, learning-based
+functionalities and state-of-the-art algorithms. In 2021 IEEE Inter-
+national symposium on mixed and augmented reality (ISMAR) , pp.
+21–30. IEEE, 2021. 2
+[27] P. Marshall, Y . Rogers, and N. Pantidi. Using f-formations to analyse
+spatial patterns of interaction in physical environments. In Proceed-
+ings of the ACM 2011 conference on Computer supported cooperative
+work, pp. 445–454, 2011. 8
+[28] T. Nescher, M. Zank, and A. Kunz. Simultaneous mapping and redi-
+rected walking for ad hoc free walking in virtual environments . IEEE,
+2016. 2
+[29] C. T. Neth, J. L. Souman, D. Engel, U. Kloos, H. H. Bulthoff, and B. J.
+Mohler. Velocity-dependent dynamic curvature gain for redirected
+walking. IEEE transactions on visualization and computer graphics ,
+18(7):1041–1052, 2012. 2
+[30] T. Pejsa, J. Kantor, H. Benko, E. Ofek, and A. Wilson. Room2room:
+Enabling life-size telepresence in a projected augmented reality envi-
+ronment. In Proceedings of the 19th ACM conference on computer-
+supported cooperative work & social computing , pp. 1716–1725,
+2016. 2
+[31] T. Piumsomboon, G. A. Lee, J. D. Hart, B. Ens, R. W. Lindeman,
+B. H. Thomas, and M. Billinghurst. Mini-me: An adaptive avatar for
+mixed reality remote collaboration. In Proceedings of the 2018 CHI
+conference on human factors in computing systems , pp. 1–13, 2018. 1
+[32] C. R. Qi, H. Su, K. Mo, and L. J. Guibas. Pointnet: Deep learning on
+point sets for 3d classification and segmentation. In Proceedings of
+the IEEE conference on computer vision and pattern recognition , pp.
+652–660, 2017. 3
+[33] S. Razzaque, Z. Kohn, and M. C. Whitton. Redirected walking. Cite-
+seer, 2005. 2
+[34] T. Rhee, S. Thompson, D. Medeiros, R. Dos Anjos, and A. Chalmers.
+Augmented virtual teleportation for high-fidelity telecollabora-
+tion. IEEE transactions on visualization and computer graphics ,
+26(5):1923–1933, 2020. 3
+[35] H. Sakono, K. Matsumoto, T. Narumi, and H. Kuzuoka. Redirected
+walking using continuous curvature manipulation. IEEE Transactions
+on Visualization & Computer Graphics, 27(11):4278–4288, 2021. 2
+[36] J.-E. Shin, B. Yoon, D. Kim, H.-I. Kim, and W. Woo. The effects
+of device and spatial layout on social presence during a dynamic re-
+mote collaboration task in mixed reality. In 2022 IEEE International
+Symposium on Mixed and Augmented Reality (ISMAR) , pp. 394–403.
+IEEE, 2022. 1
+[37] M. Sousa, D. Mendes, D. Medeiros, A. Ferreira, J. M. Pereira, and
+J. Jorge. Remote proxemics. Collaboration meets interactive spaces ,
+pp. 47–73, 2016. 2, 4
+[38] F. Steinicke, G. Bruder, J. Jerald, H. Frenz, and M. Lappe. Estimation
+of detection thresholds for redirected walking techniques.IEEE trans-
+actions on visualization and computer graphics, 16(1):17–27, 2009. 2
+[39] M. A. St ¨ormer, T. Schmelter, M. Weingart, L. Hernadi, J. Hoster,
+E. Langbehn, and K. Hildebrand. A study on multi-user interaction-
+
+=== PAGE 10 ===
+based redirected walking. In Proceedings of the 2023 ACM Sympo-
+sium on Spatial User Interaction , pp. 1–11, 2023. 2
+[40] T. Teo, L. Lawrence, G. A. Lee, M. Billinghurst, and M. Adcock.
+Mixed reality remote collaboration combining 360 video and 3d re-
+construction. In Proceedings of the 2019 CHI conference on human
+factors in computing systems , pp. 1–14, 2019. 1
+[41] P. Umesh. Image processing in python. CSI Communications , 23,
+2012. 5
+[42] J. V on Willich, M. Funk, F. M ¨uller, K. Marky, J. Riemann, and
+M. M ¨uhlh¨auser. You invaded my tracking space! using augmented
+virtuality for spotting passersby in room-scale virtual reality. In Pro-
+ceedings of the 2019 on Designing Interactive Systems Conference ,
+pp. 487–496, 2019. 4
+[43] K. Wang, Y .-A. Lin, B. Weissmann, M. Savva, A. X. Chang, and
+D. Ritchie. Planit: Planning and instantiating indoor scenes with rela-
+tion graph and spatial prior networks. ACM Transactions on Graphics
+(TOG), 38(4):1–15, 2019. 3
+[44] X. Wang, H. Ye, C. Sandor, W. Zhang, and H. Fu. Predict-and-drive:
+Avatar motion adaption in room-scale augmented reality telepresence
+with heterogeneous spaces. IEEE Transactions on Visualization and
+Computer Graphics, 28(11):3705–3714, 2022. 3
+[45] N. L. Williams, A. Bera, and D. Manocha. Arc: Alignment-based
+redirection controller for redirected walking in complex environ-
+ments. IEEE Transactions on Visualization and Computer Graphics ,
+27(5):2535–2544, 2021. 2
+[46] N. L. Williams, A. Bera, and D. Manocha. Redirected walking in static
+and dynamic scenes using visibility polygons. IEEE transactions on
+visualization and computer graphics , 27(11):4267–4277, 2021. 2
+[47] S.-Z. Xu, J.-H. Liu, M. Wang, F.-L. Zhang, and S.-H. Zhang. Multi-
+user redirected walking in separate physical spaces for online vr sce-
+narios. IEEE Transactions on Visualization and Computer Graphics ,
+2023. 2
+[48] B. Yoon, J.-e. Shin, H.-i. Kim, S. Y . Oh, D. Kim, and W. Woo. Ef-
+fects of avatar transparency on social presence in task-centric mixed
+reality remote collaboration. IEEE Transactions on Visualization and
+Computer Graphics, 2023. 1
+[49] L. Yoon, D. Yang, C. Chung, and S.-H. Lee. A full body avatar-
+based telepresence system for dissimilar spaces. arXiv preprint
+arXiv:2103.04380, 2021. 2
+[50] L. Yoon, D. Yang, J. Kim, C. Chung, and S.-H. Lee. Placement re-
+targeting of virtual avatars to dissimilar indoor environments. IEEE
+Transactions on Visualization and Computer Graphics, 2020. 2
+[51] Y . Zhang, J. Yang, Z. Liu, R. Wang, G. Chen, X. Tong, and B. Guo.
+Virtualcube: An immersive 3d video communication system. IEEE
+Transactions on Visualization and Computer Graphics , 28(5):2146–
+2156, 2022. 2
+[52] Y . Zhou, Z. While, and E. Kalogerakis. Scenegraphnet: Neural mes-
+sage passing for 3d indoor scene augmentation. In Proceedings of the
+IEEE/CVF International Conference on Computer Vision , pp. 7384–
+7392, 2019. 2
